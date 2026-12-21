@@ -209,6 +209,11 @@ class Incident:
             "verdict": self.expected_verdict,
             "root_cause_ids": [c.id for c in causes if self.is_visible(c)],
             "root_cause_components": sorted({c.match_component or c.component for c in causes}),
+            # One entry per cause. A cause with no record in the bundle (a data shift) is matched by component.
+            "causes": [
+                {"id": c.id if self.is_visible(c) else None, "component": c.match_component or c.component, "kind": c.kind}
+                for c in causes
+            ],
             "expected_level": self.expected_level,
             "replayable": self.replayable and any(c.replay_action and c.is_cause for c in self.changes),
             "red_herring_ids": [c.id for c in self.changes if not c.is_cause and self.is_visible(c)],

@@ -63,10 +63,18 @@ def write_sets(out: Path, which: str = "all") -> dict[str, int]:
     written = {}
     for name in names:
         target = out if name == "examples" and out.name == "examples" else out / name
+        record = target / "FROZEN.json"
+        kept = record.read_text() if name == "heldout" and record.exists() else None
         generate(SETS[name], target)
         written[name] = len(SETS[name])
         if name == "heldout":
-            freeze(target)
+            if kept is None:
+                freeze(target)
+            else:
+                record.write_text(kept)  # never re-freeze: a regenerated held-out set must match the original record
+                changed = verify_frozen(target)
+                if changed:
+                    raise RuntimeError(f"held-out set differs from FROZEN.json: {changed[:5]}")
     return written
 
 
