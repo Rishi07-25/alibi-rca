@@ -82,3 +82,26 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   - I did not change the agent, scorer or threshold after seeing them. Details are in `docs/RESULTS.md`.
 - Not run: anything needing a model. No model has been chosen.
 - Tests: 92 passed. ruff check and ruff format are clean.
+
+## M5: hostile inputs (2026-12-21)
+
+- New `tests/test_hostile.py`, 21 tests. Each case must finish, write all three outputs, and never claim more than
+  it shows.
+- Cases covered:
+  - an empty bundle, and a bundle made entirely of garbage (truncated JSON, ragged CSV, binary, UTF-16, a 3 MB
+    single line, 30-level nesting)
+  - each top-level file or folder of the running example removed in turn (12 cases)
+  - innocent errors made 30 times louder
+  - HTML, script and template text inside change messages and logs
+  - a symlink loop, links to `/etc` and `/etc/hosts`
+  - 1,500 extra log files
+  - an instruction hidden in a file name
+  - an unseen failure class
+  - shuffled log lines
+- Existing rule tests already cover path traversal, prompt injection, masking, malicious replay SQL and budget stops.
+- No agent code had to change for these tests to pass. Two of my new test expectations were wrong and I corrected
+  them:
+  - Escaped `javascript:` text in the report is inert. The test now checks for a live tag or link instead.
+  - The unseen business-rule class is mapped to the nearest playbook (app_code), not to generic. The loader infers
+    the kind from the text. The answer is still right and PROVEN.
+- Tests: 113 passed. ruff is clean.
