@@ -105,3 +105,27 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   - The unseen business-rule class is mapped to the nearest playbook (app_code), not to generic. The loader infers
     the kind from the text. The answer is still right and PROVEN.
 - Tests: 113 passed. ruff is clean.
+
+## M6: submission material (2026-12-21)
+
+- Documents written:
+  - README.md
+  - docs/DESIGN.md
+  - docs/EXPLAINED.md (with 15 judge questions)
+  - docs/USAGE_DECLARATION.md
+  - docs/DECK_CHECK.md
+  - docs/DEMO.md (2-minute script)
+  - docs/RESULTS.md
+  - LICENSE (MIT)
+  - THIRD_PARTY.md (all dependency licences are permissive)
+- Budget fix: replay statements and LLM HTTP calls are now cut to the remaining time budget. There are two new tests.
+- Dependencies: every package, transitive ones included, is pinned in `requirements.lock` and used by setup.sh and
+  the Dockerfile.
+- Bug found while checking: `alibi --help` crashed. typer 0.15.1 does not work with click 8.2+. I pinned click 8.1.8
+  and added CLI tests.
+- Clean-clone setup test, on the same Mac:
+  - with uv: 115 passed (before the click fix)
+  - pip with Python 3.11 and no uv on PATH: 121 passed, and `--help` works
+  - The regenerated example is byte-identical to the committed one.
+  - Not tested: Docker (not installed here) and a truly different machine.
+- Tests: 121 passed. ruff is clean.
