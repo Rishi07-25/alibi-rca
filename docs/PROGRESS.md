@@ -29,3 +29,24 @@ Does not work / not done:
 - No real LLM has been run. Anthropic and OpenAI-compatible HTTP providers exist but are untested (no key, no choice).
 - Docker image not built here (Docker is not installed on this machine).
 - Results so far are on our own simulator only.
+
+## M2 (21 Dec) — investigation
+Works:
+- Detection: median/MAD baselines on the same hour (and same weekday when there are >= 3 samples); seasonal dips and
+  planned maintenance become false alarms with a full report; job-failure and error-alert signals without metric
+  history; `insufficient_data` when there is nothing to compare against; alert grouping by lineage and time; severity
+  with its inputs stated.
+- Lineage walk (upstream suspects, downstream blast radius), one UTC timeline keeping original timestamps.
+- Suspects from change records, external events, new error bursts (attached to a nearby change when there is one),
+  output-data shifts and repeated job failures. Code checks for each: timing, lineage, output health, control
+  comparison, job failures. Loudness (error-line count) is recorded and not scored.
+- Nine playbooks + generic fallback, discovered by file glob; a new class is a new file (tested).
+- LLM path behind the provider interface: hypotheses, tool plan, diagnosis, all schema-validated with retries and a
+  safe fallback; unknown tools refused; the LLM cannot choose a root cause against the evidence or set confidence.
+  Exercised only with the fake provider.
+- Citation checker; loop back to investigation with a wider window when evidence is thin (bounded, recorded).
+
+Tests: `79 passed` (pytest -q). New: `tests/test_investigate.py` (fake-LLM control, retries, writer disagreement,
+control comparison, loop-back).
+
+Does not work / not done: no real LLM run. Severity uses deviation/threshold/blast radius only (no business data).
