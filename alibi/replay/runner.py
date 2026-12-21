@@ -18,7 +18,7 @@ from alibi.config import AlibiConfig
 from alibi.gateway import AccessDenied, ReadOnlyGateway
 from alibi.investigate.lineage import Lineage, norm
 from alibi.investigate.suspects import Suspect
-from alibi.replay.sandbox import ReplayState, SandboxError, run_metric
+from alibi.replay.sandbox import OutOfTime, ReplayState, SandboxError, run_metric
 
 HARD_CHECKS = ("timing", "lineage", "control")
 ACTIONS = {"revert_sql": "sql", "revert_config": "config", "restore_schema": None, "replace_partition": "table"}
@@ -70,6 +70,22 @@ def run_replay(
     graph: Lineage,
     observed: float | None,
     cfg: AlibiConfig,
+    deadline: float | None = None,
+) -> ReplayResult:
+    try:
+        return _run_replay(gw, replay_files, suspects, graph, observed, cfg, deadline)
+    except OutOfTime as exc:
+        return ReplayResult("failed", f"replay stopped: {exc}")
+
+
+def _run_replay(
+    gw: ReadOnlyGateway,
+    replay_files: list[str],
+    suspects: list[Suspect],
+    graph: Lineage,
+    observed: float | None,
+    cfg: AlibiConfig,
+    deadline: float | None,
 ) -> ReplayResult:
     manifest_path = next(
         (f for f in replay_files if PurePosixPath(f).name in ("manifest.yaml", "manifest.yml", "manifest.json")), None
@@ -100,8 +116,8 @@ def run_replay(
     res = ReplayResult("complete", "", unmatched=unmatched)
     res.not_replayable = [s.id for s in suspects if s.id not in {a.suspect_id for a in arts}]
     try:
-        res.broken_value = run_metric(broken, metric_sql, cfg.replay)
-        res.healthy_value = run_metric(healthy, metric_sql, cfg.replay)
+        res.broken_value = run_metric(broken, metric_sql, cfg.replay, deadline)
+        res.healthy_value = run_metric(healthy, metric_sql, cfg.replay, deadline)
         res.runs = 2
     except SandboxError as exc:
         return ReplayResult("failed", f"pipeline did not run in the sandbox: {exc}", unmatched=unmatched)
@@ -131,12 +147,18 @@ def run_replay(
     for i in matched:
         a = arts[i]
         try:
-            undo = run_metric(_state(gw, base, manifest, arts, use_after=set(range(len(arts))) - {i}), metric_sql, cfg.replay)
-            inject = run_metric(_state(gw, base, manifest, arts, use_after={i}), metric_sql, cfg.replay)
+            undo = run_metric(
+                _state(gw, base, manifest, arts, use_after=set(range(len(arts))) - {i}), metric_sql, cfg.replay, deadline
+            )
+            inject = run_metric(_state(gw, base, manifest, arts, use_after={i}), metric_sql, cfg.replay, deadline)
         except SandboxError as exc:
             res.status = "partial"
             res.detail += f"{a.suspect_id}: replay failed ({exc}). "
             continue
+        except OutOfTime as exc:
+            res.status = "partial"
+            res.detail += f"stopped before all suspects were replayed: {exc}. "
+            return res
         res.runs += 2
         rec = (undo - res.broken_value) / (res.healthy_value - res.broken_value)
         rcr = (inject - res.healthy_value) / (res.broken_value - res.healthy_value)
@@ -153,20 +175,26 @@ def run_replay(
             )
         )
     if not any(r.passes for r in res.per_suspect):
-        _pairs(gw, base, manifest, arts, matched, metric_sql, res, cfg)
+        try:
+            _pairs(gw, base, manifest, arts, matched, metric_sql, res, cfg, deadline)
+        except OutOfTime as exc:
+            res.status = "partial"
+            res.detail += f"pair replay stopped: {exc}. "
     res.detail = res.detail or f"{len(res.per_suspect)} suspect(s) replayed, {res.runs} sandbox runs"
     return res
 
 
-def _pairs(gw, base, manifest, arts, matched, metric_sql, res: ReplayResult, cfg: AlibiConfig) -> None:
+def _pairs(gw, base, manifest, arts, matched, metric_sql, res: ReplayResult, cfg: AlibiConfig, deadline: float | None) -> None:
     thr = cfg.confidence.replay_threshold
     contributing = [r for r in res.per_suspect if r.undo_recovery > 0.05 or r.inject_recreation > 0.05]
     idx = {arts[i].suspect_id: i for i in matched}
     for a, b in list(itertools.combinations(sorted(contributing, key=lambda r: -r.undo_recovery), 2))[: cfg.replay.max_pairs]:
         i, j = idx[a.suspect_id], idx[b.suspect_id]
         try:
-            undo = run_metric(_state(gw, base, manifest, arts, use_after=set(range(len(arts))) - {i, j}), metric_sql, cfg.replay)
-            inject = run_metric(_state(gw, base, manifest, arts, use_after={i, j}), metric_sql, cfg.replay)
+            undo = run_metric(
+                _state(gw, base, manifest, arts, use_after=set(range(len(arts))) - {i, j}), metric_sql, cfg.replay, deadline
+            )
+            inject = run_metric(_state(gw, base, manifest, arts, use_after={i, j}), metric_sql, cfg.replay, deadline)
         except SandboxError as exc:
             res.pairs.append({"suspects": [a.suspect_id, b.suspect_id], "error": str(exc)})
             continue

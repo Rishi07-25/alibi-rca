@@ -41,6 +41,7 @@ def _post(url: str, headers: dict[str, str], body: dict, timeout: float = 120) -
 
 class AnthropicProvider:
     name = "anthropic"
+    timeout: float = 120.0
 
     def __init__(self, model: str) -> None:
         self.model = model
@@ -57,6 +58,7 @@ class AnthropicProvider:
                 "system": system,
                 "messages": [{"role": "user", "content": user}],
             },
+            self.timeout,
         )
         text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
         usage = data.get("usage", {})
@@ -67,6 +69,7 @@ class AnthropicProvider:
 
 class OpenAICompatibleProvider:
     name = "openai_compatible"
+    timeout: float = 120.0
 
     def __init__(self, model: str) -> None:
         self.model = model
@@ -83,6 +86,7 @@ class OpenAICompatibleProvider:
                 "temperature": temperature,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             },
+            self.timeout,
         )
         text = data["choices"][0]["message"]["content"] or ""
         usage = data.get("usage", {})

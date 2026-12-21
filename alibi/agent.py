@@ -323,7 +323,12 @@ class Run:
             return
         self.budget.check_time()
         observed = self.bundle.signal.value if self.bundle.signal else None
-        self.replay = run_replay(self.gw, self.bundle.replay_files, self.suspects, self.graph, observed, self.opts.config)
+        # Keep a reserve so diagnosis and the report still fit inside the time budget after replay.
+        reserve = min(10.0, 0.1 * self.budget.wall_limit)
+        deadline = time.monotonic() + max(0.0, self.budget.remaining_seconds() - reserve)
+        self.replay = run_replay(
+            self.gw, self.bundle.replay_files, self.suspects, self.graph, observed, self.opts.config, deadline
+        )
         self.trace.step(
             "replay",
             "replay_done",

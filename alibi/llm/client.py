@@ -38,6 +38,9 @@ class LLMClient:
         problem = ""
         for attempt in range(1, self.cfg.max_retries + 2):
             text = user if not problem else f"{user}\n\nYour previous reply was rejected: {problem}. Reply with valid JSON only."
+            self.budget.check_time()
+            if hasattr(self.provider, "timeout"):  # an HTTP call may not outlive the time budget
+                self.provider.timeout = max(1.0, min(120.0, self.budget.remaining_seconds()))
             try:
                 out = self.provider.complete(prompt_id, prompt.system, text, self.cfg.max_output_tokens, self.cfg.temperature)
             except ProviderUnavailable as exc:

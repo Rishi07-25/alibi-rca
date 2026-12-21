@@ -47,3 +47,35 @@ def test_token_budget_blocks_llm_calls(bundles: Path, tmp_path: Path) -> None:
 def test_running_example_is_fast(run_once) -> None:
     pkg, _ = run_once("running_example")
     assert pkg.usage["wall_seconds"] < 180
+
+
+def test_replay_stops_at_the_deadline_and_never_proves(bundles, tmp_path, monkeypatch) -> None:
+    import time
+
+    import alibi.agent as agent_mod
+    from alibi.replay import runner
+
+    original = runner.run_replay
+    monkeypatch.setattr(agent_mod, "run_replay", lambda *a: original(*a[:-1], time.monotonic()))
+    pkg = investigate(bundles / "running_example", tmp_path / "o", Options(config=load_config()))
+    assert pkg.replay.status == "failed" and "time budget" in pkg.replay.detail
+    assert pkg.confidence["level"] != "PROVEN"
+
+
+def test_replay_cut_short_keeps_what_it_measured(bundles, tmp_path, monkeypatch) -> None:
+    from alibi.replay import runner
+    from alibi.replay.sandbox import OutOfTime
+
+    calls = {"n": 0}
+    real = runner.run_metric
+
+    def limited(*a, **k):
+        calls["n"] += 1
+        if calls["n"] > 4:  # broken, healthy, then one suspect's undo and inject
+            raise OutOfTime("time budget exhausted (test)")
+        return real(*a, **k)
+
+    monkeypatch.setattr(runner, "run_metric", limited)
+    pkg = investigate(bundles / "running_example", tmp_path / "o", Options(config=load_config()))
+    assert pkg.replay.status == "partial" and "stopped" in pkg.replay.detail
+    assert len(pkg.replay.per_suspect) == 1

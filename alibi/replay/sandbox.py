@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 import tempfile
 import threading
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -33,6 +34,10 @@ ALLOWED_STATEMENTS = frozenset(
     }
 )
 _IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+
+
+class OutOfTime(Exception):
+    """The investigation's time budget ran out before or during a replay run."""
 
 
 class SandboxError(Exception):
@@ -59,13 +64,17 @@ def check_sql(sql: str) -> None:
             raise SandboxError(f"statement type {st.type.name} is not allowed in replay")
 
 
-def run_metric(state: ReplayState, metric_query: str, cfg: ReplayConfig) -> float:
+def run_metric(state: ReplayState, metric_query: str, cfg: ReplayConfig, deadline: float | None = None) -> float:
     """Build the pipeline from ``state`` in a fresh sandbox and return the single metric value."""
-    return run_queries(state, {"value": metric_query}, cfg)["value"]
+    return run_queries(state, {"value": metric_query}, cfg, deadline)["value"]
 
 
-def run_queries(state: ReplayState, queries: dict[str, str], cfg: ReplayConfig) -> dict[str, float]:
-    """Build the pipeline once, then evaluate each query (first column of first row) as a number."""
+def run_queries(
+    state: ReplayState, queries: dict[str, str], cfg: ReplayConfig, deadline: float | None = None
+) -> dict[str, float]:
+    """Build the pipeline once, then evaluate each query (first column of first row) as a number.
+
+    ``deadline`` is a time.monotonic() value; each statement's timeout is cut so no run outlives it."""
     for name in state.tables:
         if not _IDENT.match(name):
             raise SandboxError(f"invalid table name: {name!r}")
@@ -87,8 +96,8 @@ def run_queries(state: ReplayState, queries: dict[str, str], cfg: ReplayConfig) 
         con.execute("SET enable_external_access = false")
         con.execute("SET lock_configuration = true")
         for name in state.pipeline:
-            _timed(con, state.sql[name], cfg.statement_timeout_seconds)
-        results = {key: _number(_timed(con, q, cfg.statement_timeout_seconds), key) for key, q in queries.items()}
+            _timed(con, state.sql[name], _limit(cfg, deadline), deadline)
+        results = {key: _number(_timed(con, q, _limit(cfg, deadline), deadline), key) for key, q in queries.items()}
     finally:
         con.close()
     return results
@@ -103,7 +112,16 @@ def _number(rows: list[tuple], key: str) -> float:
         raise SandboxError(f"query {key!r} returned a non-numeric value: {rows[0][0]!r}") from exc
 
 
-def _timed(con: duckdb.DuckDBPyConnection, sql: str, timeout: float) -> list[tuple]:
+def _limit(cfg: ReplayConfig, deadline: float | None) -> float:
+    if deadline is None:
+        return cfg.statement_timeout_seconds
+    left = deadline - time.monotonic()
+    if left <= 0:
+        raise OutOfTime("time budget exhausted before the replay run finished")
+    return min(cfg.statement_timeout_seconds, left)
+
+
+def _timed(con: duckdb.DuckDBPyConnection, sql: str, timeout: float, deadline: float | None = None) -> list[tuple]:
     timer = threading.Timer(timeout, con.interrupt)
     timer.start()
     try:
@@ -112,7 +130,9 @@ def _timed(con: duckdb.DuckDBPyConnection, sql: str, timeout: float) -> list[tup
             result = con.execute(st)
         return result.fetchall() if result is not None and result.description else []
     except duckdb.InterruptException as exc:
-        raise SandboxError(f"statement exceeded {timeout}s") from exc
+        if deadline is not None and time.monotonic() >= deadline:
+            raise OutOfTime("time budget exhausted during a replay statement") from exc
+        raise SandboxError(f"statement exceeded {timeout:.3g}s") from exc
     except duckdb.Error as exc:
         raise SandboxError(f"SQL failed: {str(exc).splitlines()[0]}") from exc
     finally:
