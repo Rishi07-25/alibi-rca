@@ -1,6 +1,6 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md requirements.lock ./
 COPY alibi ./alibi
 COPY simulator ./simulator
 COPY evaluation ./evaluation
@@ -10,6 +10,6 @@ COPY config ./config
 COPY schemas ./schemas
 COPY examples ./examples
 COPY tests ./tests
-RUN pip install --no-cache-dir -e '.[dev]' && python -m pytest -q
+RUN pip install --no-cache-dir -c requirements.lock -e '.[dev]' && python -m pytest -q
 ENTRYPOINT ["alibi"]
 CMD ["demo", "--out", "/out/demo"]
