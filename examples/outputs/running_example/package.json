@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-11T08:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-21T17:33:06.301611Z"
+    "generated_at_utc": "2026-12-21T17:45:52.059356Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -1403,7 +1403,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "83ac46d683a319df",
-    "git_commit": "0df19fec94a8"
+    "git_commit": "1fef92834398"
   },
   "bundle_notes": {
     "files": [

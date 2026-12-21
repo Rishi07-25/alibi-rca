@@ -1,0 +1,1013 @@
+{
+ "set": "heldout",
+ "mode": "reduced (no LLM)",
+ "note": "Simulated incidents from this project's own generator. Not real production incidents.",
+ "summary": {
+  "alibi": {
+   "n": 15,
+   "correct_overall": [
+    12,
+    15
+   ],
+   "root_cause_correct": [
+    10,
+    12
+   ],
+   "root_cause_partly": [
+    12,
+    12
+   ],
+   "level_matches_expected": [
+    13,
+    13
+   ],
+   "false_alarms_dismissed": [
+    1,
+    2
+   ],
+   "missing_evidence_unknown": [
+    1,
+    1
+   ],
+   "high_confidence_wrong": [
+    2,
+    15
+   ],
+   "claims_backed": [
+    218,
+    218
+   ],
+   "median_seconds": 0.634,
+   "median_tokens": 0,
+   "stable_over_repeats": [
+    15,
+    15,
+    5
+   ]
+  },
+  "alibi_no_replay": {
+   "n": 15,
+   "correct_overall": [
+    13,
+    15
+   ],
+   "root_cause_correct": [
+    11,
+    12
+   ],
+   "root_cause_partly": [
+    12,
+    12
+   ],
+   "level_matches_expected": [
+    6,
+    13
+   ],
+   "false_alarms_dismissed": [
+    1,
+    2
+   ],
+   "missing_evidence_unknown": [
+    1,
+    1
+   ],
+   "high_confidence_wrong": [
+    0,
+    15
+   ],
+   "claims_backed": [
+    232,
+    232
+   ],
+   "median_seconds": 0.626,
+   "median_tokens": 0
+  },
+  "loudest_error": {
+   "n": 15,
+   "correct_overall": [
+    8,
+    15
+   ],
+   "root_cause_correct": [
+    8,
+    12
+   ],
+   "root_cause_partly": [
+    9,
+    12
+   ],
+   "level_matches_expected": [
+    0,
+    13
+   ],
+   "false_alarms_dismissed": [
+    0,
+    2
+   ],
+   "missing_evidence_unknown": [
+    0,
+    1
+   ],
+   "high_confidence_wrong": [
+    6,
+    15
+   ],
+   "claims_backed": [
+    0,
+    0
+   ],
+   "median_seconds": 0.0,
+   "median_tokens": 0
+  }
+ },
+ "rows": {
+  "alibi": [
+   {
+    "incident": "ho_api_major_no_replay",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUSPECTED",
+    "expected_level": "SUSPECTED",
+    "named": [
+     "EVT-307"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 0.553,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_auth_key",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUPPORTED",
+    "expected_level": "SUPPORTED",
+    "named": [
+     "SEC-7157"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 0.617,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_config_grace",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "PROVEN",
+    "expected_level": "PROVEN",
+    "named": [
+     "CFG-4701",
+     "EVT-124"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": false,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": true,
+    "cited": 11,
+    "cited_resolved": 11,
+    "seconds": 1.235,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_dq_mislabel",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "PROVEN",
+    "expected_level": "PROVEN",
+    "named": [
+     "data:landing_scan_events"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 15,
+    "cited_resolved": 15,
+    "seconds": 1.124,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_false_maintenance",
+    "truth_verdict": "false_alarm",
+    "verdict": "false_alarm",
+    "level": "NOT_APPLICABLE",
+    "expected_level": null,
+    "named": [],
+    "verdict_ok": true,
+    "kind": "false_alarm",
+    "correct": true,
+    "level_ok": null,
+    "high_confidence_wrong": false,
+    "cited": 7,
+    "cited_resolved": 7,
+    "seconds": 0.634,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_false_seasonal",
+    "truth_verdict": "false_alarm",
+    "verdict": "incident",
+    "level": "SUSPECTED",
+    "expected_level": null,
+    "named": [
+     "data:raw_scans"
+    ],
+    "verdict_ok": false,
+    "kind": "false_alarm",
+    "correct": false,
+    "level_ok": null,
+    "high_confidence_wrong": false,
+    "cited": 12,
+    "cited_resolved": 12,
+    "seconds": 0.612,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_gcp_pii",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUPPORTED",
+    "expected_level": "SUPPORTED",
+    "named": [
+     "GCP-89853"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 0.622,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_infra_oom",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUPPORTED",
+    "expected_level": "SUPPORTED",
+    "named": [
+     "INF-8461"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 19,
+    "cited_resolved": 19,
+    "seconds": 0.541,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_missing_evidence",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "UNKNOWN",
+    "expected_level": "UNKNOWN",
+    "named": [],
+    "verdict_ok": true,
+    "kind": "missing_evidence",
+    "correct": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 4,
+    "cited_resolved": 4,
+    "seconds": 0.419,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_promise_rule",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "PROVEN",
+    "expected_level": "PROVEN",
+    "named": [
+     "BR-548"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 1.1,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_schema_ts",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "PROVEN",
+    "expected_level": "PROVEN",
+    "named": [
+     "SCH-921"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 19,
+    "cited_resolved": 19,
+    "seconds": 1.053,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_schema_ts_no_replay",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUPPORTED",
+    "expected_level": "SUPPORTED",
+    "named": [
+     "SCH-540"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 0.573,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_sql_unit",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "PROVEN",
+    "expected_level": "PROVEN",
+    "named": [
+     "59fa5d4"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 1.091,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_two_faults",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "PROVEN",
+    "expected_level": "PROVEN",
+    "named": [
+     "data:raw_scans"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": false,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": true,
+    "cited": 10,
+    "cited_resolved": 10,
+    "seconds": 1.044,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_tz_injection",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "PROVEN",
+    "expected_level": "PROVEN",
+    "named": [
+     "b8d3d1a"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 19,
+    "cited_resolved": 19,
+    "seconds": 1.27,
+    "tokens": 0
+   }
+  ],
+  "alibi_no_replay": [
+   {
+    "incident": "ho_api_major_no_replay",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUSPECTED",
+    "expected_level": "SUSPECTED",
+    "named": [
+     "EVT-307"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 0.573,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_auth_key",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUPPORTED",
+    "expected_level": "SUPPORTED",
+    "named": [
+     "SEC-7157"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 0.623,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_config_grace",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUSPECTED",
+    "expected_level": "PROVEN",
+    "named": [
+     "CFG-4701"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 15,
+    "cited_resolved": 15,
+    "seconds": 0.696,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_dq_mislabel",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUSPECTED",
+    "expected_level": "PROVEN",
+    "named": [
+     "data:landing_scan_events"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 15,
+    "cited_resolved": 15,
+    "seconds": 0.687,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_false_maintenance",
+    "truth_verdict": "false_alarm",
+    "verdict": "false_alarm",
+    "level": "NOT_APPLICABLE",
+    "expected_level": null,
+    "named": [],
+    "verdict_ok": true,
+    "kind": "false_alarm",
+    "correct": true,
+    "level_ok": null,
+    "high_confidence_wrong": false,
+    "cited": 7,
+    "cited_resolved": 7,
+    "seconds": 0.626,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_false_seasonal",
+    "truth_verdict": "false_alarm",
+    "verdict": "incident",
+    "level": "SUSPECTED",
+    "expected_level": null,
+    "named": [
+     "data:raw_scans"
+    ],
+    "verdict_ok": false,
+    "kind": "false_alarm",
+    "correct": false,
+    "level_ok": null,
+    "high_confidence_wrong": false,
+    "cited": 12,
+    "cited_resolved": 12,
+    "seconds": 0.605,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_gcp_pii",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUPPORTED",
+    "expected_level": "SUPPORTED",
+    "named": [
+     "GCP-89853"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 0.609,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_infra_oom",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUPPORTED",
+    "expected_level": "SUPPORTED",
+    "named": [
+     "INF-8461"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 19,
+    "cited_resolved": 19,
+    "seconds": 0.563,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_missing_evidence",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "UNKNOWN",
+    "expected_level": "UNKNOWN",
+    "named": [],
+    "verdict_ok": true,
+    "kind": "missing_evidence",
+    "correct": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 4,
+    "cited_resolved": 4,
+    "seconds": 0.412,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_promise_rule",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUSPECTED",
+    "expected_level": "PROVEN",
+    "named": [
+     "BR-548"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 0.651,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_schema_ts",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUPPORTED",
+    "expected_level": "PROVEN",
+    "named": [
+     "SCH-921"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 19,
+    "cited_resolved": 19,
+    "seconds": 0.674,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_schema_ts_no_replay",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUPPORTED",
+    "expected_level": "SUPPORTED",
+    "named": [
+     "SCH-540"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 0.544,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_sql_unit",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUSPECTED",
+    "expected_level": "PROVEN",
+    "named": [
+     "59fa5d4"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 17,
+    "cited_resolved": 17,
+    "seconds": 0.674,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_two_faults",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUSPECTED",
+    "expected_level": "PROVEN",
+    "named": [
+     "7e21cbc"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": false,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 16,
+    "cited_resolved": 16,
+    "seconds": 0.647,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_tz_injection",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUPPORTED",
+    "expected_level": "PROVEN",
+    "named": [
+     "b8d3d1a"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 23,
+    "cited_resolved": 23,
+    "seconds": 0.67,
+    "tokens": 0
+   }
+  ],
+  "loudest_error": [
+   {
+    "incident": "ho_api_major_no_replay",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "SUSPECTED",
+    "named": [
+     "EVT-307"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_auth_key",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "SUPPORTED",
+    "named": [
+     "SEC-7157"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_config_grace",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "PROVEN",
+    "named": [
+     "EVT-124"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": false,
+    "partly": false,
+    "level_ok": false,
+    "high_confidence_wrong": true,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_dq_mislabel",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "PROVEN",
+    "named": [
+     "data:landing_scan_events"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_false_maintenance",
+    "truth_verdict": "false_alarm",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": null,
+    "named": [
+     "CFG-3438"
+    ],
+    "verdict_ok": false,
+    "kind": "false_alarm",
+    "correct": false,
+    "level_ok": null,
+    "high_confidence_wrong": true,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_false_seasonal",
+    "truth_verdict": "false_alarm",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": null,
+    "named": [
+     "EVT-915"
+    ],
+    "verdict_ok": false,
+    "kind": "false_alarm",
+    "correct": false,
+    "level_ok": null,
+    "high_confidence_wrong": true,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_gcp_pii",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "SUPPORTED",
+    "named": [
+     "EVT-767"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": false,
+    "partly": false,
+    "level_ok": false,
+    "high_confidence_wrong": true,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_infra_oom",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "SUPPORTED",
+    "named": [
+     "INF-8461"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_missing_evidence",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "UNKNOWN",
+    "named": [],
+    "verdict_ok": true,
+    "kind": "missing_evidence",
+    "correct": false,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_promise_rule",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "PROVEN",
+    "named": [
+     "BR-548"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_schema_ts",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "PROVEN",
+    "named": [
+     "SCH-921"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_schema_ts_no_replay",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "SUPPORTED",
+    "named": [
+     "SCH-540"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_sql_unit",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "PROVEN",
+    "named": [
+     "59fa5d4"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_two_faults",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "PROVEN",
+    "named": [
+     "7e21cbc"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": false,
+    "partly": true,
+    "level_ok": false,
+    "high_confidence_wrong": true,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   },
+   {
+    "incident": "ho_tz_injection",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": null,
+    "expected_level": "PROVEN",
+    "named": [
+     "EVT-487"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": false,
+    "partly": false,
+    "level_ok": false,
+    "high_confidence_wrong": true,
+    "cited": 0,
+    "cited_resolved": 0,
+    "seconds": 0.0,
+    "tokens": 0
+   }
+  ]
+ }
+}

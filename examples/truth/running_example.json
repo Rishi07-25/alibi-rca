@@ -9,6 +9,13 @@
   "root_cause_components": [
     "event_normalizer"
   ],
+  "causes": [
+    {
+      "id": "f240528",
+      "component": "event_normalizer",
+      "kind": "commit"
+    }
+  ],
   "expected_level": "PROVEN",
   "replayable": true,
   "red_herring_ids": [

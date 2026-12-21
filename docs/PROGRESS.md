@@ -65,3 +65,20 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   - `--no-replay`
 - Tests: 87 passed. ruff check and ruff format are clean.
 - Known limit: replay artifacts compose per target table, so two changes rewriting the same table artifact do not compose. This is documented for DESIGN.md.
+
+## M4: evaluation (2026-12-21)
+
+- Added `evaluation/score.py` (scorer), `evaluation/run.py` (comparison runner) and `evaluation/baselines.py`
+  (loudest-error; plain-LLM code, not run). Added `tests/test_evaluation.py` (5 tests).
+- The held-out set was frozen and committed (`1fef928`) before the first run. `alibi generate` now refuses to change
+  a frozen set instead of silently re-freezing it.
+- The truth files now list each cause. A data shift has no recorded change, so it is matched by component.
+- Held-out results, reduced mode, first and only run:
+  - Alibi: 12/15 correct, 2/15 high-confidence wrong.
+  - Alibi without replay: 13/15 correct, 0/15 high-confidence wrong.
+  - Loudest-error: 8/15 correct, 6/15 high-confidence wrong.
+  - All three Alibi misses trace back to the simulator's ground truth, mostly a "red herring" that really moves
+    the metric.
+  - I did not change the agent, scorer or threshold after seeing them. Details are in `docs/RESULTS.md`.
+- Not run: anything needing a model. No model has been chosen.
+- Tests: 92 passed. ruff check and ruff format are clean.

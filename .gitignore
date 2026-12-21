@@ -12,3 +12,4 @@ evaluation/data/*
 !evaluation/data/heldout/
 evaluation/data/heldout/*
 !evaluation/data/heldout/FROZEN.json
+evaluation/results/

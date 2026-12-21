@@ -73,7 +73,8 @@ def evaluate(
     """Run the comparison versions on a set and score them against ground truth."""
     from evaluation.run import evaluate_set
 
-    report = evaluate_set(data / which, out / which, load_config(config), repeats=repeats, no_llm=no_llm)
+    opts = _options(config, no_llm, False)
+    report = evaluate_set(data / which, out / which, opts.config, repeats=repeats, no_llm=no_llm, provider=opts.provider)
     typer.echo(report)
 
 
