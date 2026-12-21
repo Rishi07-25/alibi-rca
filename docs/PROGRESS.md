@@ -50,3 +50,18 @@ Tests: `79 passed` (pytest -q). New: `tests/test_investigate.py` (fake-LLM contr
 control comparison, loop-back).
 
 Does not work / not done: no real LLM run. Severity uses deviation/threshold/blast radius only (no business data).
+
+## M3: replay (2026-12-21)
+
+- Undo/inject replay was already wired in M1/M2; this milestone added the skip rule and its tests.
+- Replay is now **skipped** (status `skipped`) when none of the suspects still open after the timing, lineage and control checks has replay material. The open suspects are listed under missing evidence.
+- New `tests/test_replay.py` (8 tests) covers:
+  - the confidence table, with the threshold read from config only
+  - two partial faults proven jointly as a pair, while neither passes alone
+  - a deliberately unfaithful replay, which cannot reach PROVEN
+  - a manifest path escaping the bundle, which is refused
+  - a `COPY ... TO` statement in replay SQL, which is blocked (no file written)
+  - the skip rule
+  - `--no-replay`
+- Tests: 87 passed. ruff check and ruff format are clean.
+- Known limit: replay artifacts compose per target table, so two changes rewriting the same table artifact do not compose. This is documented for DESIGN.md.

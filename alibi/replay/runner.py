@@ -20,6 +20,7 @@ from alibi.investigate.lineage import Lineage, norm
 from alibi.investigate.suspects import Suspect
 from alibi.replay.sandbox import ReplayState, SandboxError, run_metric
 
+HARD_CHECKS = ("timing", "lineage", "control")
 ACTIONS = {"revert_sql": "sql", "revert_config": "config", "restore_schema": None, "replace_partition": "table"}
 
 
@@ -48,7 +49,7 @@ class SuspectReplay:
 
 @dataclass
 class ReplayResult:
-    status: str  # not_available | failed | unfaithful | complete | partial
+    status: str  # not_available | not_run | skipped | failed | unfaithful | complete | partial
     detail: str
     broken_value: float | None = None
     healthy_value: float | None = None
@@ -88,6 +89,14 @@ def run_replay(
         )
     except (KeyError, TypeError, ValueError, yaml.YAMLError, AccessDenied, FileNotFoundError, SandboxError) as exc:
         return ReplayResult("failed", f"replay material unusable: {type(exc).__name__}: {exc}")
+    open_ids = {s.id for s in suspects if not any(s.checks.get(k) and s.checks[k].result == "against" for k in HARD_CHECKS)}
+    if not any(a.suspect_id in open_ids for a in arts):
+        return ReplayResult(
+            "skipped",
+            "replay cannot separate the remaining suspects: none of them has replay material",
+            unmatched=unmatched,
+            not_replayable=sorted(open_ids),
+        )
     res = ReplayResult("complete", "", unmatched=unmatched)
     res.not_replayable = [s.id for s in suspects if s.id not in {a.suspect_id for a in arts}]
     try:
