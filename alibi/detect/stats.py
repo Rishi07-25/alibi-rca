@@ -1,0 +1,169 @@
+"""Robust baselines for metric series: median and MAD over the same hour of day (and same weekday)."""
+
+from __future__ import annotations
+
+import statistics
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+
+from alibi.bundle.records import MetricPoint
+from alibi.config import DetectConfig
+from alibi.investigate.lineage import norm
+
+
+@dataclass(frozen=True)
+class SeriesKey:
+    metric: str
+    component: str | None
+    segment: str | None
+
+    def label(self) -> str:
+        parts = [self.metric]
+        if self.component:
+            parts.append(f"@{self.component}")
+        if self.segment:
+            parts.append(f"[{self.segment}]")
+        return "".join(parts)
+
+
+@dataclass(frozen=True)
+class Baseline:
+    method: str
+    n: int
+    median: float
+    scale: float
+    sample_ids: tuple[str, ...]
+
+    def z(self, value: float) -> float:
+        return (value - self.median) / self.scale
+
+
+@dataclass(frozen=True)
+class Finding:
+    key: SeriesKey
+    anomalous: bool
+    onset: datetime | None
+    peak_z: float
+    last_z: float | None
+    last_value: float | None
+    baseline_median: float | None
+    n_points: int
+    evidence_ids: tuple[str, ...]
+
+
+def _robust(values: list[float]) -> tuple[float, float]:
+    med = statistics.median(values)
+    mad = statistics.median(abs(v - med) for v in values)
+    return med, mad
+
+
+def _scale(med: float, mad: float) -> float:
+    return max(1.4826 * mad, 1e-6 + 0.005 * abs(med))
+
+
+def is_anomalous(z: float, direction: str | None, threshold: float) -> bool:
+    if direction == "drop":
+        return z <= -threshold
+    if direction == "rise":
+        return z >= threshold
+    return abs(z) >= threshold
+
+
+class MetricIndex:
+    def __init__(self, points: list[MetricPoint], cfg: DetectConfig) -> None:
+        self.cfg = cfg
+        self._series: dict[SeriesKey, list[MetricPoint]] = {}
+        for p in points:
+            self._series.setdefault(SeriesKey(p.metric, p.component, p.segment), []).append(p)
+        self._by_slot: dict[SeriesKey, dict[tuple[int, int], list[MetricPoint]]] = {}
+        for key, pts in self._series.items():
+            pts.sort(key=lambda x: x.ts)
+            slots: dict[tuple[int, int], list[MetricPoint]] = {}
+            for p in pts:
+                slots.setdefault((p.ts.hour, p.ts.minute), []).append(p)
+            self._by_slot[key] = slots
+
+    def series_keys(self) -> list[SeriesKey]:
+        return sorted(self._series, key=lambda k: (k.metric, k.component or "", k.segment or ""))
+
+    def series(self, key: SeriesKey) -> list[MetricPoint]:
+        return self._series.get(key, [])
+
+    def find(self, metric: str | None = None, component: str | None = None, segment: str | None = None) -> list[SeriesKey]:
+        out = []
+        for k in self.series_keys():
+            if metric and norm(k.metric) != norm(metric):
+                continue
+            if component and k.component and norm(k.component) != norm(component):
+                continue
+            if segment and k.segment and norm(k.segment) != norm(segment):
+                continue
+            out.append(k)
+        return out
+
+    def baseline(self, key: SeriesKey, ts: datetime, weekday: bool = False) -> Baseline | None:
+        slot = self._by_slot.get(key, {}).get((ts.hour, ts.minute))
+        if not slot:
+            slot = self._nearest_slot(key, ts)
+        lo = ts - timedelta(days=self.cfg.history_days)
+        hist = [p for p in slot if lo <= p.ts < ts - timedelta(hours=20)]
+        if weekday:
+            hist = [p for p in hist if p.ts.weekday() == ts.weekday()]
+        need = self.cfg.min_weekday_samples if weekday else self.cfg.min_samples
+        if len(hist) < need:
+            return None
+        med, mad = _robust([p.value for p in hist])
+        scale = _scale(med, mad)
+        if weekday:
+            hour_bl = self.baseline(key, ts, weekday=False)
+            if hour_bl:
+                scale = max(scale, 0.5 * hour_bl.scale)
+        method = "same weekday and hour" if weekday else "same hour of day"
+        return Baseline(method, len(hist), med, scale, tuple(p.evidence_id for p in hist[-3:]))
+
+    def _nearest_slot(self, key: SeriesKey, ts: datetime) -> list[MetricPoint]:
+        """For series that are not hourly-aligned, use every point within 30 minutes of the same time of day."""
+        target = ts.hour * 60 + ts.minute
+        return [p for p in self._series.get(key, []) if abs((p.ts.hour * 60 + p.ts.minute) - target) <= 30]
+
+    def point_at(self, key: SeriesKey, ts: datetime, tolerance_minutes: int = 45) -> MetricPoint | None:
+        best = None
+        for p in self._series.get(key, []):
+            d = abs((p.ts - ts).total_seconds()) / 60
+            if d <= tolerance_minutes and (best is None or d < abs((best.ts - ts).total_seconds()) / 60):
+                best = p
+        return best
+
+    def analyse(self, key: SeriesKey, start: datetime, end: datetime, direction: str | None) -> Finding:
+        """Is the series anomalous between start and end? Onset = first anomalous point of the final run."""
+        pts = [p for p in self._series.get(key, []) if start <= p.ts <= end]
+        zs: list[tuple[MetricPoint, float]] = []
+        for p in pts:
+            bl = self.baseline(key, p.ts)
+            if bl is not None:
+                zs.append((p, bl.z(p.value)))
+        thr = self.cfg.robust_z_threshold
+        onset = None
+        run: list[MetricPoint] = []
+        for p, z in zs:
+            if is_anomalous(z, direction, thr):
+                run.append(p)
+            else:
+                run = []
+        if run:
+            onset = run[0].ts
+        peak = max((abs(z) for _, z in zs), default=0.0)
+        last_z = zs[-1][1] if zs else None
+        final_bl = self.baseline(key, end)
+        ids = tuple(p.evidence_id for p in run[:2] + run[-1:]) if run else tuple(p.evidence_id for p, _ in zs[-1:])
+        return Finding(
+            key=key,
+            anomalous=bool(run) and run[-1] is zs[-1][0],
+            onset=onset,
+            peak_z=round(peak, 2),
+            last_z=round(last_z, 2) if last_z is not None else None,
+            last_value=zs[-1][0].value if zs else None,
+            baseline_median=final_bl.median if final_bl else None,
+            n_points=len(zs),
+            evidence_ids=tuple(dict.fromkeys(ids)),
+        )

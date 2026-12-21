@@ -1,0 +1,13 @@
+id: infra_config
+name: Infrastructure or configuration changes
+description: Resource limits, scaling, runtime configuration or parameters changed.
+change_kinds: [config, infra]
+signal_patterns:
+  - '\b(oom|out of memory|killed|exit 137|evicted|cpu|memory|quota|scal|replica|node pool|disk)\b'
+  - '\b(config|setting|parameter|threshold|window|timeout|limit)\b'
+evidence_first:
+  - {search: 'oom|killed|137|evicted|memory', why: resource exhaustion}
+  - {search: 'config|setting|changed from', why: configuration changes with old and new values}
+tools: [search, query_runs, query_metrics, read_file]
+replay_actions: [revert_config]
+control: workloads that kept the old configuration

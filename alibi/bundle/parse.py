@@ -1,0 +1,135 @@
+"""Low-level, tolerant parsing of bundle file contents into lists of records."""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+from typing import Any
+
+import yaml
+
+Record = dict[str, Any]
+
+
+class ParseError(Exception):
+    pass
+
+
+def structured(relpath: str, text: str) -> tuple[list[tuple[Record, int | None]], str] | None:
+    """Parse JSON / JSONL / YAML / CSV. Returns ([(record, line_no or None)], format) or None if not structured."""
+    lower = relpath.lower()
+    stripped = text.lstrip()
+    if lower.endswith(".csv") or lower.endswith(".tsv"):
+        return _csv(text, "\t" if lower.endswith(".tsv") else ","), "csv"
+    if lower.endswith(".jsonl") or lower.endswith(".ndjson"):
+        return _jsonl(text), "jsonl"
+    if lower.endswith(".json") or stripped.startswith(("{", "[")):
+        try:
+            return _records(json.loads(text)), "json"
+        except json.JSONDecodeError as exc:
+            lines = _jsonl_or_none(text)
+            if lines is not None:
+                return lines, "jsonl"
+            if lower.endswith(".json"):
+                raise ParseError(f"invalid JSON: {exc.msg} at line {exc.lineno}") from exc
+            return None
+    if lower.endswith((".yaml", ".yml")):
+        try:
+            return _records(yaml.safe_load(text)), "yaml"
+        except yaml.YAMLError as exc:
+            raise ParseError(f"invalid YAML: {str(exc).splitlines()[0]}") from exc
+    if _looks_like_csv(text):
+        return _csv(text, ","), "csv"
+    return None
+
+
+def raw_structure(relpath: str, text: str) -> Any:
+    """The parsed object itself (for lineage maps and signal objects)."""
+    lower = relpath.lower()
+    if lower.endswith((".yaml", ".yml")):
+        return yaml.safe_load(text)
+    return json.loads(text)
+
+
+def _records(obj: Any) -> list[tuple[Record, int | None]]:
+    if isinstance(obj, list):
+        return [(r, None) for r in obj if isinstance(r, dict)]
+    if isinstance(obj, dict):
+        list_values = [v for v in obj.values() if isinstance(v, list) and v and all(isinstance(x, dict) for x in v)]
+        if len(list_values) == 1 and len(obj) <= 3:
+            return [(r, None) for r in list_values[0]]
+        return [(obj, None)]
+    return []
+
+
+def _jsonl(text: str) -> list[tuple[Record, int | None]]:
+    out: list[tuple[Record, int | None]] = []
+    for i, line in enumerate(text.splitlines(), start=1):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            obj = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict):
+            out.append((obj, i))
+    return out
+
+
+def _jsonl_or_none(text: str) -> list[tuple[Record, int | None]] | None:
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    if len(lines) < 2:
+        return None
+    parsed = _jsonl(text)
+    return parsed if len(parsed) >= max(1, len(lines) // 2) else None
+
+
+def _csv(text: str, delimiter: str) -> list[tuple[Record, int | None]]:
+    reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
+    out: list[tuple[Record, int | None]] = []
+    try:
+        for i, row in enumerate(reader, start=2):
+            out.append(({(k or "").strip(): (v.strip() if isinstance(v, str) else v) for k, v in row.items()}, i))
+    except csv.Error as exc:
+        raise ParseError(f"invalid CSV: {exc}") from exc
+    return out
+
+
+def _looks_like_csv(text: str) -> bool:
+    lines = [ln for ln in text.splitlines()[:6] if ln.strip()]
+    if len(lines) < 2:
+        return False
+    counts = {ln.count(",") for ln in lines}
+    return len(counts) == 1 and next(iter(counts)) >= 2
+
+
+def get(record: Record, *names: str) -> Any:
+    """First present value among synonym keys, matched case-insensitively."""
+    lowered = {str(k).lower().strip(): v for k, v in record.items()}
+    for name in names:
+        v = lowered.get(name)
+        if v not in (None, ""):
+            return v
+    return None
+
+
+def as_float(value: Any) -> float | None:
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        return float(str(value).strip().rstrip("%"))
+    except ValueError:
+        return None
+
+
+def as_list(value: Any) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, list | tuple | set):
+        return [str(v) for v in value if v not in (None, "")]
+    if isinstance(value, dict):
+        return [str(x) for v in value.values() for x in as_list(v)]
+    text = str(value)
+    return [p.strip() for p in text.replace(";", ",").split(",") if p.strip()]

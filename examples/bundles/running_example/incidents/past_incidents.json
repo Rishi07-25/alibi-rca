@@ -1,0 +1,12 @@
+[
+  {
+    "id": "INC-6441",
+    "summary": "on_time_share dip during partner API throttling",
+    "root_cause": "partner API rate limiting; recovered after quota increase"
+  },
+  {
+    "id": "INC-9263",
+    "summary": "billing extract late",
+    "root_cause": "scheduler backlog after region failover"
+  }
+]

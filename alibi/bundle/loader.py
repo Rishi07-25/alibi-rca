@@ -1,0 +1,670 @@
+"""Tolerant bundle loader. Files are recognised by name hints and by content; nothing here crashes on bad input.
+
+Every file is read through the gateway, so the loader only ever sees masked text.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import UTC, datetime
+from pathlib import PurePosixPath
+from typing import Any
+
+from alibi.bundle.parse import ParseError, Record, as_float, as_list, get, raw_structure, structured
+from alibi.bundle.records import (
+    Alert,
+    Bundle,
+    Change,
+    ExternalEvent,
+    FileNote,
+    LogLine,
+    Maintenance,
+    MetricPoint,
+    PastIncident,
+    RunRecord,
+    Signal,
+)
+from alibi.evidence import EvidenceItem
+from alibi.gateway import AccessDenied, ReadOnlyGateway
+from alibi.timeutil import LEADING_TS, parse_ts
+
+TS_KEYS = ("ts", "timestamp", "time", "datetime", "observed_at", "fired_at", "at", "date", "event_time", "created_at")
+COMPONENT_KEYS = ("component", "service", "job", "job_name", "table", "source", "pipeline", "task", "resource", "target")
+SEGMENT_KEYS = ("segment", "hub", "region", "partition", "dimension", "label", "site", "tenant")
+
+_LEVEL = re.compile(r"\b(TRACE|DEBUG|INFO|NOTICE|WARN|WARNING|ERROR|ERR|CRITICAL|FATAL|SEVERE)\b")
+_BRACKET_COMPONENT = re.compile(r"\[([A-Za-z][\w.\-/]{1,80})\]")
+_KV_COMPONENT = re.compile(r"\b(?:component|service|job|logger|source)=([\w.\-/]+)")
+_COLON_COMPONENT = re.compile(r"^\s*([A-Za-z][\w.\-]{1,60}):\s")
+_GITLOG = re.compile(r"^commit ([0-9a-f]{7,40})\s*$", re.M)
+
+CHANGE_KIND_WORDS = {
+    "permission": ("permission", "iam", "role", "acl", "access", "credential", "grant", "revoke", "service account", "key rotat"),
+    "schema": ("schema", "contract", "ddl", "migration", "column"),
+    "config": ("config", "setting", "flag", "parameter", "threshold", "window"),
+    "deploy": ("deploy", "release", "rollout", "version"),
+    "infra": ("infra", "terraform", "scaling", "instance", "node pool", "network", "quota", "machine", "memory", "cpu"),
+    "data": ("data", "source", "partition", "backfill", "feed"),
+    "dependency": ("dependency", "library", "upgrade", "package", "sdk", "api"),
+    "commit": ("commit", "code", "merge", "pr", "pull request", "refactor", "fix"),
+}
+
+NAME_HINTS: list[tuple[str, tuple[str, ...]]] = [
+    ("signal", ("signal", "trigger")),
+    ("maintenance", ("maintenance", "calendar", "freeze", "planned")),
+    ("lineage", ("lineage", "dag", "depend", "graph", "topology")),
+    ("changes", ("change", "commit", "deploy", "audit", "release", "gitlog", "git_log")),
+    ("runs", ("run", "job_history", "execution", "history")),
+    ("metrics", ("metric", "kpi", "timeseries", "series")),
+    ("alerts", ("alert", "alarm", "page")),
+    ("events", ("event", "status", "vendor", "provider", "external")),
+    ("incidents", ("incident", "postmortem", "post_mortem", "rca")),
+    ("schema", ("schema", "contract", "ddl")),
+    ("config", ("config", "conf", "settings", "env", "params")),
+    ("logs", ("log",)),
+]
+
+
+def load_bundle(gateway: ReadOnlyGateway, name: str) -> Bundle:
+    bundle = Bundle(name=name)
+    signal_candidates: list[tuple[int, str, Any]] = []
+    diffs: list[tuple[str, str]] = []
+    for relpath in gateway.list_files():
+        try:
+            text = gateway.read_text(relpath)
+        except (AccessDenied, FileNotFoundError, OSError) as exc:
+            bundle.problems.append(f"{relpath}: could not read ({exc})")
+            continue
+        try:
+            kind, reason = _ingest(bundle, gateway, relpath, text, signal_candidates, diffs)
+        except (ParseError, ValueError, TypeError, KeyError, AttributeError) as exc:
+            kind, reason = "malformed", f"{type(exc).__name__}: {exc}"
+            bundle.problems.append(f"{relpath}: malformed, skipped ({exc})")
+        bundle.files.append(FileNote(relpath, kind, reason))
+    for refused in gateway.refused:
+        bundle.problems.append(f"refused: {refused}")
+    _attach_diffs(bundle, gateway, diffs)
+    _choose_signal(bundle, gateway, signal_candidates)
+    bundle.logs.sort(key=lambda r: r.ts or _EPOCH0)
+    bundle.metrics.sort(key=lambda r: r.ts)
+    bundle.changes.sort(key=lambda c: (c.ts or _EPOCH0, c.id))
+    return bundle
+
+
+_EPOCH0 = datetime(1970, 1, 1, tzinfo=UTC)
+
+
+def _hint(relpath: str) -> str | None:
+    lower = relpath.lower()
+    stem = PurePosixPath(lower).name
+    for kind, words in NAME_HINTS:
+        if any(w in stem for w in words):
+            return kind
+    parent = "/".join(PurePosixPath(lower).parts[:-1])
+    for kind, words in NAME_HINTS:
+        if any(w in parent for w in words):
+            return kind
+    return None
+
+
+def _ingest(
+    bundle: Bundle,
+    gw: ReadOnlyGateway,
+    relpath: str,
+    text: str,
+    signal_candidates: list[tuple[int, str, Any]],
+    diffs: list[tuple[str, str]],
+) -> tuple[str, str]:
+    lower = relpath.lower()
+    parts = PurePosixPath(lower).parts
+    if parts and parts[0] == "replay":
+        bundle.replay_files.append(relpath)
+        return "replay", "under replay/"
+    if not text.strip():
+        return "empty", "empty file"
+    if lower.endswith((".diff", ".patch")) or text.startswith("diff --git") or ("\n+++ " in text and "\n--- " in text):
+        diffs.append((relpath, text))
+        return "diff", "unified diff content"
+    if _GITLOG.search(text) and text.lstrip().startswith("commit "):
+        n = _parse_gitlog(bundle, relpath, text)
+        return "changes", f"git log text ({n} commits)"
+    hint = _hint(relpath)
+    if lower.endswith(".sql"):
+        (bundle.schema_files if hint == "schema" else bundle.sql_files).append(relpath)
+        return ("schema" if hint == "schema" else "sql"), "SQL file"
+    parsed = structured(relpath, text)
+    if parsed is not None:
+        records, fmt = parsed
+        kind = _structured_kind(hint, records, relpath, text)
+        _dispatch(bundle, gw, relpath, text, kind, records, signal_candidates)
+        return kind, f"{fmt}; {'name hint' if kind == hint else 'content'}"
+    if _is_log(text):
+        n = _parse_text_log(bundle, relpath, text)
+        return "logs", f"text log ({n} timestamped lines)"
+    if hint == "signal":
+        signal_candidates.append((0, relpath, text))
+        return "signal", "name hint, plain text"
+    if hint == "lineage" and "->" in text:
+        _parse_arrow_lineage(bundle, relpath, text)
+        return "lineage", "arrow edges"
+    if hint in ("config", "schema"):
+        (bundle.config_files if hint == "config" else bundle.schema_files).append(relpath)
+        return hint, "name hint"
+    if lower.endswith((".ini", ".conf", ".toml", ".properties", ".cfg")):
+        bundle.config_files.append(relpath)
+        return "config", "config file extension"
+    return "unknown", "not recognised; available to search"
+
+
+def _is_log(text: str) -> bool:
+    lines = [ln for ln in text.splitlines() if ln.strip()][:200]
+    if not lines:
+        return False
+    stamped = sum(1 for ln in lines if LEADING_TS.match(ln.strip()))
+    return stamped / len(lines) >= 0.3
+
+
+def _structured_kind(hint: str | None, records: list[tuple[Record, int | None]], relpath: str, text: str) -> str:
+    keys: set[str] = set()
+    for rec, _ in records[:20]:
+        keys |= {str(k).lower() for k in rec}
+    if hint == "signal":
+        return "signal"
+    by_content = _content_kind(keys, records, relpath, text)
+    if by_content in (None, "signal") and hint:
+        return hint
+    return by_content or hint or "unknown"
+
+
+def _content_kind(keys: set[str], records: list[tuple[Record, int | None]], relpath: str, text: str) -> str | None:
+    def has(*names: str) -> bool:
+        return any(n in keys for n in names)
+
+    try:
+        obj = raw_structure(relpath, text) if not relpath.lower().endswith((".csv", ".jsonl", ".tsv")) else None
+    except (json.JSONDecodeError, ValueError):
+        obj = None
+    if isinstance(obj, dict) and ("edges" in obj or "nodes" in obj):
+        return "lineage"
+    if (
+        isinstance(obj, dict)
+        and len(records) == 1
+        and has("metric", "value", "observed", "current", "condition", "threshold", "alertname", "alert", "status")
+    ):
+        return "signal"
+    if has("from", "source", "upstream") and has("to", "target", "downstream") and not has("value", "status"):
+        return "lineage"
+    if has("root_cause", "postmortem", "resolution", "cause"):
+        return "incidents"
+    if has("sha", "commit", "change_id", "diff", "diff_file", "patch") or (
+        has("kind", "type", "change_type", "category") and has("author", "summary", "description", "old_value", "new_value")
+    ):
+        return "changes"
+    if (
+        has("status", "state", "result")
+        and has("job", "job_name", "task", "pipeline", "dag")
+        and has("started_at", "start", "start_time", "ts", "timestamp", "time")
+    ):
+        return "runs"
+    if has("value", "val") and has(*TS_KEYS) and has("metric", "name", "metric_name", "series"):
+        return "metrics"
+    if has("start", "window_start", "from_time") and has("end", "window_end", "to_time") and has("reason", "description"):
+        return "maintenance"
+    if has("service", "provider", "vendor") and has("status", "impact"):
+        return "events"
+    if has("alert", "alertname", "rule", "alert_name"):
+        return "alerts"
+    if has("message", "msg") and has("level", "severity") and has(*TS_KEYS):
+        return "logs"
+    if len(records) == 1 and has("metric", "value", "observed", "current", "condition", "threshold"):
+        return "signal"
+    if has(*TS_KEYS) and len(records) > 3 and _numeric_columns(records):
+        return "metrics"
+    return None
+
+
+def _numeric_columns(records: list[tuple[Record, int | None]]) -> list[str]:
+    sample = records[0][0]
+    cols = []
+    for k in sample:
+        if str(k).lower() in TS_KEYS or str(k).lower() in SEGMENT_KEYS or str(k).lower() in COMPONENT_KEYS:
+            continue
+        if all(as_float(r.get(k)) is not None for r, _ in records[:10]):
+            cols.append(k)
+    return cols
+
+
+def _rid(gw: ReadOnlyGateway, relpath: str, rec: Record, line: int | None, index: int) -> str:
+    if line is not None:
+        return gw.store.line_id(relpath, line)
+    eid = f"{relpath}#r{index}"
+    gw.store.add(EvidenceItem(eid, relpath, "record", json.dumps(rec, default=str, sort_keys=True)))
+    return eid
+
+
+def _ts(bundle: Bundle, relpath: str, value: Any) -> tuple[datetime | None, str | None]:
+    dt, assumed = parse_ts(value)
+    if assumed and relpath not in bundle.assumed_utc_sources:
+        bundle.assumed_utc_sources.append(relpath)
+    return dt, (str(value) if value is not None else None)
+
+
+def _dispatch(
+    bundle: Bundle,
+    gw: ReadOnlyGateway,
+    relpath: str,
+    text: str,
+    kind: str,
+    records: list[tuple[Record, int | None]],
+    signal_candidates: list[tuple[int, str, Any]],
+) -> None:
+    if kind == "signal":
+        priority = 0 if "signal" in relpath.lower() else 1
+        for i, (rec, line) in enumerate(records):
+            signal_candidates.append((priority, _rid(gw, relpath, rec, line, i), rec))
+        return
+    if kind == "lineage":
+        _parse_lineage(bundle, gw, relpath, text, records)
+        return
+    if kind in ("config", "schema"):
+        (bundle.config_files if kind == "config" else bundle.schema_files).append(relpath)
+        return
+    handler = {
+        "alerts": _alert,
+        "logs": _log_record,
+        "metrics": _metric,
+        "runs": _run,
+        "changes": _change,
+        "events": _event,
+        "maintenance": _maintenance,
+        "incidents": _incident,
+    }.get(kind)
+    if handler is None:
+        return
+    numeric = _numeric_columns(records) if kind == "metrics" and records else []
+    for i, (rec, line) in enumerate(records):
+        eid = _rid(gw, relpath, rec, line, i)
+        if kind == "metrics":
+            _metric(bundle, relpath, eid, rec, numeric)
+        else:
+            handler(bundle, relpath, eid, rec)  # type: ignore[operator]
+
+
+def _alert(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
+    fired, raw = _ts(bundle, relpath, get(rec, "fired_at", "starts_at", "startsat", *TS_KEYS))
+    bundle.alerts.append(
+        Alert(
+            evidence_id=eid,
+            name=str(get(rec, "alert", "alertname", "alert_name", "rule", "name", "title") or "alert"),
+            component=_str(get(rec, *COMPONENT_KEYS)),
+            fired_at=fired,
+            fired_at_raw=raw,
+            severity=_str(get(rec, "severity", "priority", "level")),
+            message=str(get(rec, "message", "description", "summary", "text") or ""),
+        )
+    )
+
+
+def _log_record(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
+    ts, raw = _ts(bundle, relpath, get(rec, *TS_KEYS))
+    bundle.logs.append(
+        LogLine(
+            evidence_id=eid,
+            ts=ts,
+            ts_raw=raw,
+            level=_level(str(get(rec, "level", "severity", "lvl") or "INFO")),
+            component=_str(get(rec, *COMPONENT_KEYS, "logger")) or _stem(relpath),
+            message=str(get(rec, "message", "msg", "text", "event") or ""),
+        )
+    )
+
+
+def _metric(bundle: Bundle, relpath: str, eid: str, rec: Record, numeric: list[str]) -> None:
+    ts, _ = _ts(bundle, relpath, get(rec, *TS_KEYS, "hour", "window"))
+    if ts is None:
+        return
+    component = _str(get(rec, *COMPONENT_KEYS))
+    segment = _str(get(rec, *SEGMENT_KEYS))
+    value = as_float(get(rec, "value", "val", "y"))
+    name = _str(get(rec, "metric", "metric_name", "name", "series"))
+    if value is not None and name:
+        bundle.metrics.append(MetricPoint(eid, ts, name, value, component, segment))
+        return
+    for col in numeric:
+        v = as_float(rec.get(col))
+        if v is not None:
+            bundle.metrics.append(MetricPoint(eid, ts, str(col), v, component, segment))
+
+
+def _run(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
+    started, _ = _ts(bundle, relpath, get(rec, "started_at", "start", "start_time", *TS_KEYS))
+    ended, _ = _ts(bundle, relpath, get(rec, "ended_at", "end", "end_time", "finished_at"))
+    bundle.runs.append(
+        RunRecord(
+            evidence_id=eid,
+            job=str(get(rec, "job", "job_name", "task", "pipeline", "dag", "name") or _stem(relpath)),
+            started_at=started,
+            ended_at=ended,
+            status=str(get(rec, "status", "state", "result") or "unknown").lower(),
+            error=str(get(rec, "error", "message", "reason") or ""),
+            rows=as_float(get(rec, "rows", "records", "row_count", "rows_written")),
+            segment=_str(get(rec, *SEGMENT_KEYS)),
+        )
+    )
+
+
+def _change(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
+    ts, raw = _ts(bundle, relpath, get(rec, "deployed_at", "applied_at", "committed_at", "merged_at", *TS_KEYS))
+    summary = str(get(rec, "summary", "message", "description", "title", "subject") or "")
+    cid = str(get(rec, "id", "change_id", "sha", "commit", "hash") or f"{_stem(relpath)}-{len(bundle.changes) + 1}")
+    raw_kind = str(get(rec, "kind", "type", "change_type", "category") or "")
+    files = as_list(get(rec, "files", "paths", "changed_files"))
+    bundle.changes.append(
+        Change(
+            evidence_id=eid,
+            id=cid,
+            ts=ts,
+            ts_raw=raw,
+            kind=normalise_change_kind(raw_kind, summary),
+            component=_str(get(rec, *COMPONENT_KEYS, "repo")),
+            summary=summary,
+            author=str(get(rec, "author", "user", "actor", "by") or ""),
+            scope=as_list(get(rec, "scope", "segments", "affected", "hubs", "regions", "applies_to")),
+            files=files,
+            diff=str(get(rec, "diff", "patch") or "") if "\n" in str(get(rec, "diff", "patch") or "") else "",
+            diff_evidence_id=_str(get(rec, "diff_file", "patch_file")),
+            before=_str(get(rec, "before", "old", "old_value", "from")),
+            after=_str(get(rec, "after", "new", "new_value", "to")),
+        )
+    )
+
+
+def _event(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
+    ts, raw = _ts(bundle, relpath, get(rec, "start", "started_at", "began_at", *TS_KEYS))
+    end, _ = _ts(bundle, relpath, get(rec, "end", "resolved_at", "ended_at"))
+    bundle.events.append(
+        ExternalEvent(
+            evidence_id=eid,
+            id=str(get(rec, "id", "event_id", "incident_id") or f"{_stem(relpath)}-{len(bundle.events) + 1}"),
+            ts=ts,
+            ts_raw=raw,
+            end=end,
+            service=_str(get(rec, "service", "provider", "vendor")),
+            component=_str(get(rec, "component", "affects_component", "target", "job")),
+            status=str(get(rec, "status", "impact", "severity") or ""),
+            summary=str(get(rec, "summary", "description", "title", "message") or ""),
+            scope=as_list(get(rec, "scope", "segments", "affected", "regions", "hubs")),
+        )
+    )
+
+
+def _maintenance(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
+    start, _ = _ts(bundle, relpath, get(rec, "start", "window_start", "from_time", "starts_at"))
+    end, _ = _ts(bundle, relpath, get(rec, "end", "window_end", "to_time", "ends_at"))
+    if start is None or end is None:
+        bundle.problems.append(f"{eid}: maintenance window without start/end, ignored")
+        return
+    bundle.maintenance.append(
+        Maintenance(
+            eid,
+            start,
+            end,
+            as_list(get(rec, "components", "component", "services", "targets")),
+            str(get(rec, "reason", "description", "title") or ""),
+        )
+    )
+
+
+def _incident(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
+    bundle.incidents.append(
+        PastIncident(
+            eid,
+            str(get(rec, "id", "incident_id") or eid),
+            str(get(rec, "summary", "title", "description") or ""),
+            str(get(rec, "root_cause", "cause", "resolution") or ""),
+        )
+    )
+
+
+def _parse_text_log(bundle: Bundle, relpath: str, text: str) -> int:
+    default_component = _stem(relpath)
+    count = 0
+    for i, line in enumerate(text.splitlines(), start=1):
+        s = line.strip()
+        m = LEADING_TS.match(s)
+        if not m:
+            continue
+        ts, raw = _ts(bundle, relpath, m.group("ts"))
+        rest = s[m.end() :].strip(" -|]")
+        lm = _LEVEL.search(rest[:40])
+        level = _level(lm.group(1)) if lm else "INFO"
+        after_level = rest[lm.end() :].strip(" -|:]") if lm else rest
+        component = None
+        for rx, target in ((_KV_COMPONENT, rest), (_BRACKET_COMPONENT, after_level[:80]), (_COLON_COMPONENT, after_level)):
+            cm = rx.search(target)
+            if cm:
+                component = cm.group(1)
+                break
+        bundle.logs.append(LogLine(f"{relpath}#L{i}", ts, raw, level, component or default_component, after_level))
+        count += 1
+    return count
+
+
+def _parse_gitlog(bundle: Bundle, relpath: str, text: str) -> int:
+    lines = text.splitlines()
+    starts = [i for i, ln in enumerate(lines) if _GITLOG.match(ln)]
+    for n, start in enumerate(starts):
+        end = starts[n + 1] if n + 1 < len(starts) else len(lines)
+        block = lines[start:end]
+        sha = _GITLOG.match(block[0]).group(1)  # type: ignore[union-attr]
+        author = next((ln[7:].strip() for ln in block if ln.startswith("Author:")), "")
+        date_raw = next((ln[5:].strip() for ln in block if ln.startswith("Date:")), None)
+        ts, _ = _ts(bundle, relpath, _git_date(date_raw))
+        msg_lines = [ln.strip() for ln in block[1:] if ln.startswith("    ")]
+        diff_at = next((j for j, ln in enumerate(block) if ln.startswith("diff --git")), None)
+        diff = "\n".join(block[diff_at:]) if diff_at is not None else ""
+        files = re.findall(r"^\+\+\+ b/(\S+)", diff, re.M)
+        summary = " ".join(msg_lines)[:500]
+        bundle.changes.append(
+            Change(
+                evidence_id=f"{relpath}#L{start + 1}-L{end}",
+                id=sha,
+                ts=ts,
+                ts_raw=date_raw,
+                kind=normalise_change_kind("commit", summary),
+                component=_component_from_files(files),
+                summary=summary,
+                author=author,
+                files=files,
+                diff=diff,
+                diff_evidence_id=f"{relpath}#L{start + 1 + diff_at}-L{end}" if diff_at is not None else None,
+            )
+        )
+    return len(starts)
+
+
+def _git_date(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    for fmt in ("%a %b %d %H:%M:%S %Y %z", "%Y-%m-%d %H:%M:%S %z"):
+        try:
+            return datetime.strptime(raw, fmt).isoformat()
+        except ValueError:
+            continue
+    return raw
+
+
+def _attach_diffs(bundle: Bundle, gw: ReadOnlyGateway, diffs: list[tuple[str, str]]) -> None:
+    for relpath, text in diffs:
+        n_lines = len(text.splitlines())
+        eid = gw.store.line_id(relpath, 1, n_lines)
+        stem = PurePosixPath(relpath).stem.lower()
+        target = next(
+            (
+                c
+                for c in bundle.changes
+                if (c.diff_evidence_id and PurePosixPath(c.diff_evidence_id).name.lower() == PurePosixPath(relpath).name.lower())
+                or (c.id and len(c.id) >= 4 and (c.id.lower() in stem or stem in c.id.lower()))
+            ),
+            None,
+        )
+        files = re.findall(r"^\+\+\+ b/(\S+)", text, re.M)
+        if target is None:
+            date_m = re.search(r"^Date:\s*(.+)$", text, re.M)
+            ts, raw = _ts(bundle, relpath, _git_date(date_m.group(1).strip()) if date_m else None)
+            subject = re.search(r"^Subject:\s*(.+)$", text, re.M)
+            target = Change(
+                evidence_id=eid,
+                id=PurePosixPath(relpath).stem,
+                ts=ts,
+                ts_raw=raw,
+                kind="commit",
+                component=_component_from_files(files),
+                summary=subject.group(1).strip() if subject else f"diff {PurePosixPath(relpath).name}",
+                files=files,
+            )
+            bundle.changes.append(target)
+        target.diff = text
+        target.diff_evidence_id = eid
+        if not target.files:
+            target.files = files
+        if not target.component:
+            target.component = _component_from_files(files)
+
+
+def _component_from_files(files: list[str]) -> str | None:
+    if not files:
+        return None
+    return PurePosixPath(files[0]).stem
+
+
+def _parse_lineage(
+    bundle: Bundle, gw: ReadOnlyGateway, relpath: str, text: str, records: list[tuple[Record, int | None]]
+) -> None:
+    obj: Any
+    try:
+        obj = raw_structure(relpath, text) if not relpath.lower().endswith((".csv", ".jsonl")) else None
+    except (json.JSONDecodeError, ValueError):
+        obj = None
+    edges: list[tuple[str, str]] = []
+    if isinstance(obj, dict) and isinstance(obj.get("nodes"), list):
+        for node in obj["nodes"]:
+            if isinstance(node, dict):
+                name = str(get(node, "name", "id", "node"))
+                edges += [(u, name) for u in as_list(get(node, "upstream", "inputs", "depends_on", "parents"))]
+                edges += [(name, d) for d in as_list(get(node, "downstream", "outputs", "children"))]
+    edge_records = obj.get("edges") if isinstance(obj, dict) and isinstance(obj.get("edges"), list) else None
+    if edge_records is not None:
+        records = [(e, None) for e in edge_records if isinstance(e, dict)]
+    for rec, _ in records:
+        u = get(rec, "from", "source", "upstream", "parent")
+        d = get(rec, "to", "target", "downstream", "child")
+        if u is not None and d is not None:
+            for uu in as_list(u):
+                for dd in as_list(d):
+                    edges.append((uu, dd))
+    if not edges and isinstance(obj, dict):
+        for node, ups in obj.items():
+            if isinstance(ups, list | str) and node not in ("edges", "nodes"):
+                edges += [(u, str(node)) for u in as_list(ups)]
+    eid = gw.store.line_id(relpath, 1, max(1, len(text.splitlines())))
+    for u, d in edges:
+        bundle.lineage.append((str(u), str(d), eid))
+
+
+def _parse_arrow_lineage(bundle: Bundle, relpath: str, text: str) -> None:
+    for i, line in enumerate(text.splitlines(), start=1):
+        nodes = [n.strip() for n in line.split("->") if n.strip()]
+        for u, d in zip(nodes, nodes[1:], strict=False):
+            bundle.lineage.append((u, d, f"{relpath}#L{i}"))
+
+
+def _choose_signal(bundle: Bundle, gw: ReadOnlyGateway, candidates: list[tuple[int, str, Any]]) -> None:
+    candidates.sort(key=lambda c: (c[0], c[1]))
+    for _, eid, rec in candidates:
+        signal = _signal_from(bundle, eid, rec)
+        if signal is not None:
+            bundle.signal = signal
+            return
+    if bundle.alerts:
+        first = sorted(bundle.alerts, key=lambda a: (a.fired_at is None, a.fired_at or _EPOCH0))[0]
+        bundle.problems.append(f"no signal file; using earliest alert {first.evidence_id} as the signal")
+        bundle.signal = Signal(
+            evidence_id=first.evidence_id,
+            kind="error_alert",
+            observed_at=first.fired_at,
+            observed_at_raw=first.fired_at_raw,
+            component=first.component,
+            message=first.message,
+            name=first.name,
+        )
+
+
+def _signal_from(bundle: Bundle, eid: str, rec: Any) -> Signal | None:
+    if isinstance(rec, str):
+        m = re.search(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:?\d{2})?", rec)
+        ts, raw = _ts(bundle, eid, m.group(0) if m else None)
+        return Signal(eid, "error_alert", ts, raw, message=rec.strip()[:1000], name="text signal")
+    if not isinstance(rec, dict):
+        return None
+    ts, raw = _ts(
+        bundle, eid, get(rec, "observed_at", "fired_at", "triggered_at", "startsat", "starts_at", "raised_at", *TS_KEYS)
+    )
+    value = as_float(get(rec, "value", "observed", "current", "observed_value"))
+    metric = _str(get(rec, "metric", "metric_name", "kpi", "series"))
+    status = str(get(rec, "status", "state", "result") or "").lower()
+    kind_raw = str(get(rec, "kind", "type", "signal_type") or "").lower()
+    if "fail" in kind_raw or (status in ("failed", "failure", "error") and value is None):
+        kind = "job_failure"
+    elif value is not None and metric:
+        kind = "metric"
+    elif "error" in kind_raw or "log" in kind_raw:
+        kind = "error_alert"
+    else:
+        kind = "metric" if value is not None else "other"
+    condition = str(get(rec, "direction", "condition", "operator", "comparison") or "").lower()
+    direction = None
+    if any(w in condition for w in ("drop", "below", "<", "less", "decrease", "low")):
+        direction = "drop"
+    elif any(w in condition for w in ("rise", "above", ">", "more", "increase", "high", "spike")):
+        direction = "rise"
+    return Signal(
+        evidence_id=eid,
+        kind=kind,
+        observed_at=ts,
+        observed_at_raw=raw,
+        component=_str(get(rec, *COMPONENT_KEYS)),
+        metric=metric or (_str(get(rec, "name")) if kind == "metric" else None),
+        segment=_str(get(rec, *SEGMENT_KEYS)),
+        value=value,
+        threshold=as_float(get(rec, "threshold", "slo", "sla", "target", "limit")),
+        direction=direction,
+        message=str(get(rec, "message", "description", "summary", "error") or ""),
+        name=str(get(rec, "name", "alert", "title", "id") or "signal"),
+    )
+
+
+def normalise_change_kind(raw: str, summary: str) -> str:
+    r = raw.lower().strip()
+    for kind, words in CHANGE_KIND_WORDS.items():
+        if r == kind or any(r.startswith(w) for w in words if len(w) > 2):
+            return kind
+    text = f"{r} {summary.lower()}"
+    for kind, words in CHANGE_KIND_WORDS.items():
+        if any(re.search(rf"\b{re.escape(w)}", text) for w in words):
+            return kind
+    return "other"
+
+
+def _level(raw: str) -> str:
+    r = raw.upper()
+    return {"WARNING": "WARN", "ERR": "ERROR", "FATAL": "CRITICAL", "SEVERE": "CRITICAL", "NOTICE": "INFO"}.get(r, r)
+
+
+def _stem(relpath: str) -> str:
+    return PurePosixPath(relpath).stem
+
+
+def _str(v: Any) -> str | None:
+    return None if v is None or v == "" else str(v)

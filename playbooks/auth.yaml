@@ -1,0 +1,13 @@
+id: auth
+name: Authentication, permissions and connectivity
+description: Credentials, roles, keys, network paths or certificates changed or expired.
+change_kinds: [permission]
+signal_patterns:
+  - '\b(401|403|unauthori[sz]ed|forbidden|permission[_ ]denied|access denied|iam|role|credential|token expired|certificate)\b'
+  - '\b(connection refused|connection reset|dns|tls|ssl|firewall|vpc)\b'
+evidence_first:
+  - {search: '401|403|denied|unauthori|forbidden', why: authorisation failures}
+  - {search: 'iam|role|rotat|revok|credential|key', why: permission and credential changes}
+tools: [search, query_runs, read_file]
+replay_actions: []
+control: jobs using other identities or credentials

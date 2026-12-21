@@ -8,3 +8,7 @@ __pycache__/
 build/
 out/
 runs/
+evaluation/data/*
+!evaluation/data/heldout/
+evaluation/data/heldout/*
+!evaluation/data/heldout/FROZEN.json

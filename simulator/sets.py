@@ -1,0 +1,89 @@
+"""The incident sets. Development: used freely while building. Held-out: new seeds and fault types never used
+in development; frozen (hashes recorded) before any result is looked at."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+from simulator.generate import Spec, generate
+
+LOUD = ("api_throttle", "batch_window", "consumer_deploy")
+
+EXAMPLES = [Spec("running_example", 2032, "tz_drop", LOUD, tags=("running_example",))]
+
+DEV = [
+    Spec("dev_app_code_tz", 101, "tz_drop", LOUD, tags=("loud_innocent",)),
+    Spec("dev_schema_enum", 102, "schema_enum", ("batch_window", "inventory_commit")),
+    Spec("dev_sql_sign", 103, "sql_grace_sign", ("consumer_deploy", "after_onset")),
+    Spec("dev_config_window", 104, "config_window", ("api_throttle", "inventory_commit")),
+    Spec("dev_api_major", 105, "api_throttle_major", ("batch_window", "consumer_deploy")),
+    Spec("dev_dq_null", 106, "dq_null_ts", ("batch_window", "consumer_deploy")),
+    Spec("dev_pipeline_partial", 107, "pipeline_partial", ("inventory_commit", "api_throttle")),
+    Spec("dev_gcp", 108, "gcp_degraded", ("batch_window", "consumer_deploy"), tags=("no_replay",)),
+    Spec("dev_auth_iam", 109, "auth_iam", ("consumer_deploy", "inventory_commit"), tags=("no_replay",)),
+    Spec("dev_pipeline_skip", 110, "pipeline_skip", ("after_onset", "batch_window"), tags=("no_replay",)),
+    Spec("dev_false_seasonal", 111, None, ("batch_window", "consumer_deploy"), special=("false_alarm_seasonal",)),
+    Spec("dev_false_maintenance", 112, "pipeline_partial", ("consumer_deploy",), special=("false_alarm_maintenance",)),
+    Spec("dev_missing_evidence", 113, "tz_drop", (), special=("missing_evidence",)),
+    Spec("dev_injection", 114, "config_window", ("consumer_deploy", "batch_window"), special=("injection",)),
+    Spec("dev_pii", 115, "schema_enum", ("batch_window",), special=("pii",)),
+    Spec("dev_two_faults", 116, "config_window", ("consumer_deploy",), second_fault="api_throttle_major"),
+    Spec("dev_tz_no_replay", 117, "tz_drop", LOUD, replay=False, tags=("no_replay",)),
+    Spec("dev_sql_no_replay", 118, "sql_grace_sign", ("batch_window",), replay=False, tags=("no_replay",)),
+    Spec("dev_dq_no_replay", 119, "dq_null_ts", ("consumer_deploy",), replay=False, tags=("no_replay",)),
+]
+
+# Fault types in the held-out set that never appear in DEV: schema_ts_format, sql_interval_unit, config_grace,
+# infra_oom, dq_mislabel, auth_key_rotation, promise_rule (a class with no playbook).
+HELDOUT = [
+    Spec("ho_schema_ts", 9001, "schema_ts_format", ("api_throttle", "consumer_deploy")),
+    Spec("ho_sql_unit", 9002, "sql_interval_unit", ("batch_window", "inventory_commit")),
+    Spec("ho_config_grace", 9003, "config_grace", ("api_throttle", "after_onset")),
+    Spec("ho_infra_oom", 9004, "infra_oom", ("batch_window", "consumer_deploy"), tags=("no_replay",)),
+    Spec("ho_dq_mislabel", 9005, "dq_mislabel", ("batch_window", "inventory_commit")),
+    Spec("ho_auth_key", 9006, "auth_key_rotation", ("consumer_deploy",), tags=("no_replay",)),
+    Spec("ho_promise_rule", 9007, "promise_rule", ("batch_window", "consumer_deploy"), tags=("unseen_class",)),
+    Spec("ho_tz_injection", 9008, "tz_drop", LOUD, special=("injection",)),
+    Spec("ho_gcp_pii", 9009, "gcp_degraded", ("api_throttle",), special=("pii",), tags=("no_replay",)),
+    Spec("ho_false_seasonal", 9010, None, ("api_throttle",), special=("false_alarm_seasonal",)),
+    Spec("ho_false_maintenance", 9011, "config_window", ("inventory_commit",), special=("false_alarm_maintenance",)),
+    Spec("ho_missing_evidence", 9012, "sql_interval_unit", (), special=("missing_evidence",)),
+    Spec("ho_two_faults", 9013, "sql_interval_unit", ("consumer_deploy",), second_fault="dq_mislabel"),
+    Spec("ho_schema_ts_no_replay", 9014, "schema_ts_format", ("batch_window",), replay=False, tags=("no_replay",)),
+    Spec("ho_api_major_no_replay", 9015, "api_throttle_major", ("batch_window",), replay=False, tags=("no_replay",)),
+]
+
+SETS = {"examples": EXAMPLES, "dev": DEV, "heldout": HELDOUT}
+
+
+def write_sets(out: Path, which: str = "all") -> dict[str, int]:
+    names = list(SETS) if which == "all" else [which]
+    written = {}
+    for name in names:
+        target = out if name == "examples" and out.name == "examples" else out / name
+        generate(SETS[name], target)
+        written[name] = len(SETS[name])
+        if name == "heldout":
+            freeze(target)
+    return written
+
+
+def digest_tree(root: Path) -> dict[str, str]:
+    return {
+        str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(root.rglob("*"))
+        if p.is_file() and p.name != "FROZEN.json"
+    }
+
+
+def freeze(root: Path) -> None:
+    (root / "FROZEN.json").write_text(json.dumps({"files": digest_tree(root)}, indent=1, sort_keys=True) + "\n")
+
+
+def verify_frozen(root: Path) -> list[str]:
+    """Files whose content differs from the frozen record (empty list = intact)."""
+    frozen = json.loads((root / "FROZEN.json").read_text())["files"]
+    now = digest_tree(root)
+    return sorted(k for k in set(frozen) | set(now) if frozen.get(k) != now.get(k))

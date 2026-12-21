@@ -1,0 +1,305 @@
+"""Stage 1: is this a real incident, a false alarm, or is there not enough data to say?
+
+Statistics and rules only. No LLM.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+
+from alibi.bundle.records import Bundle, RunRecord, Signal
+from alibi.config import DetectConfig
+from alibi.detect.stats import Baseline, MetricIndex, SeriesKey, is_anomalous
+from alibi.evidence import EvidenceStore
+from alibi.investigate.lineage import Lineage, norm
+from alibi.timeutil import iso
+
+FAILED = ("fail", "error", "timeout", "timed_out", "killed", "skipped", "aborted", "cancel")
+
+
+@dataclass
+class Detection:
+    verdict: str  # incident | false_alarm | insufficient_data
+    reason: str
+    evidence: list[str] = field(default_factory=list)
+    onset: datetime | None = None
+    symptom: str = ""
+    series: SeriesKey | None = None
+    baseline: dict[str, object] | None = None
+    deviation: float | None = None
+    grouped_alerts: list[str] = field(default_factory=list)
+    unrelated_alerts: list[str] = field(default_factory=list)
+    signal_node: str | None = None
+    notes: list[str] = field(default_factory=list)
+
+
+def detect(bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceStore, cfg: DetectConfig) -> Detection:
+    sig = bundle.signal
+    if sig is None:
+        return Detection("insufficient_data", "no signal could be found in the bundle")
+    node = _signal_node(sig, graph, bundle)
+    if sig.kind == "metric":
+        det = _metric(sig, bundle, index, store, cfg)
+    elif sig.kind == "job_failure":
+        det = _job_failure(sig, bundle, store)
+    else:
+        det = _error_alert(sig, bundle, index, store, cfg)
+    det.signal_node = node
+    if det.verdict == "incident":
+        _maintenance(det, sig, bundle, graph, node)
+    _group_alerts(det, sig, bundle, graph, node, cfg)
+    if sig.evidence_id not in det.evidence:
+        det.evidence.insert(0, sig.evidence_id)
+    return det
+
+
+def _signal_node(sig: Signal, graph: Lineage, bundle: Bundle) -> str | None:
+    for cand in (sig.component, sig.metric, sig.name):
+        n = graph.resolve(cand)
+        if n:
+            return n
+    if sig.kind == "metric" and sig.metric:
+        comp = next((m.component for m in bundle.metrics if norm(m.metric) == norm(sig.metric) and m.component), None)
+        if comp:
+            return graph.resolve(comp) or norm(comp)
+    return norm(sig.component) or None
+
+
+def _metric(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStore, cfg: DetectConfig) -> Detection:
+    keys = index.find(sig.metric, sig.component, sig.segment)
+    if not keys or sig.observed_at is None:
+        missing = "metric history" if not keys else "signal timestamp"
+        return Detection(
+            "insufficient_data",
+            f"no {missing} to compare the signal against",
+            symptom=_symptom(sig),
+            notes=[f"missing: {missing}"],
+        )
+    key = keys[0]
+    value = sig.value
+    point = index.point_at(key, sig.observed_at)
+    if value is None and point is not None:
+        value = point.value
+    if value is None:
+        return Detection("insufficient_data", "the signal carries no value and no matching data point", symptom=_symptom(sig))
+    hour_bl = index.baseline(key, sig.observed_at)
+    week_bl = index.baseline(key, sig.observed_at, weekday=True)
+    if hour_bl is None:
+        return Detection(
+            "insufficient_data",
+            f"fewer than {cfg.min_samples} comparable historical points for {key.label()}",
+            symptom=_symptom(sig),
+            series=key,
+        )
+    direction = sig.direction or _direction_from_threshold(sig, value)
+    thr = cfg.robust_z_threshold
+    z_hour = hour_bl.z(value)
+    z_week = week_bl.z(value) if week_bl else None
+    base_id = _baseline_evidence(store, key, sig.observed_at, hour_bl, week_bl, value)
+    evidence = [sig.evidence_id, base_id] + ([point.evidence_id] if point else [])
+    bl_info = _bl_dict(hour_bl, z_hour, week_bl, z_week)
+    deviation = (value - hour_bl.median) / abs(hour_bl.median) if hour_bl.median else None
+    finding = index.analyse(key, sig.observed_at - timedelta(hours=24), sig.observed_at, direction)
+    onset = finding.onset or sig.observed_at
+    if is_anomalous(z_hour, direction, thr):
+        if z_week is not None and not is_anomalous(z_week, direction, thr):
+            return Detection(
+                "false_alarm",
+                f"value {value:.4g} is abnormal against the same hour on all days (z={z_hour:.1f}) but normal for the "
+                f"same weekday and hour (median {week_bl.median:.4g}, z={z_week:.1f}): known weekly seasonality",
+                evidence,
+                None,
+                _symptom(sig),
+                key,
+                bl_info,
+                deviation,
+            )
+        return Detection(
+            "incident",
+            f"value {value:.4g} vs baseline median {hour_bl.median:.4g} ({hour_bl.method}, n={hour_bl.n}), robust z={z_hour:.1f}",
+            evidence,
+            onset,
+            _symptom(sig),
+            key,
+            bl_info,
+            deviation,
+        )
+    return Detection(
+        "false_alarm",
+        f"value {value:.4g} is within normal variation of {hour_bl.method} (median {hour_bl.median:.4g}, z={z_hour:.1f}, "
+        f"threshold {thr})",
+        evidence,
+        None,
+        _symptom(sig),
+        key,
+        bl_info,
+        deviation,
+    )
+
+
+def _direction_from_threshold(sig: Signal, value: float) -> str | None:
+    if sig.threshold is None:
+        return None
+    return "drop" if value < sig.threshold else "rise"
+
+
+def _baseline_evidence(
+    store: EvidenceStore, key: SeriesKey, ts: datetime, hour_bl: Baseline, week_bl: Baseline | None, value: float
+) -> str:
+    text = (
+        f"baseline for {key.label()} at {iso(ts)}: {hour_bl.method} median={hour_bl.median:.4g} "
+        f"scale={hour_bl.scale:.3g} n={hour_bl.n}; observed={value:.4g}"
+    )
+    if week_bl:
+        text += f"; same weekday median={week_bl.median:.4g} n={week_bl.n}"
+    return store.derived(f"baseline:{key.label()}", text, list(hour_bl.sample_ids))
+
+
+def _bl_dict(hour_bl: Baseline, z_hour: float, week_bl: Baseline | None, z_week: float | None) -> dict[str, object]:
+    d: dict[str, object] = {
+        "method": hour_bl.method,
+        "n": hour_bl.n,
+        "median": round(hour_bl.median, 6),
+        "scale": round(hour_bl.scale, 6),
+        "robust_z": round(z_hour, 2),
+    }
+    if week_bl is not None and z_week is not None:
+        d["weekday"] = {"n": week_bl.n, "median": round(week_bl.median, 6), "robust_z": round(z_week, 2)}
+    return d
+
+
+def _runs_for(job: str | None, bundle: Bundle) -> list[RunRecord]:
+    if not job:
+        return []
+    n = norm(job)
+    return sorted((r for r in bundle.runs if norm(r.job) == n), key=lambda r: r.started_at or datetime.min)
+
+
+def failed(status: str) -> bool:
+    return any(w in status.lower() for w in FAILED)
+
+
+def _job_failure(sig: Signal, bundle: Bundle, store: EvidenceStore) -> Detection:
+    job = sig.component or sig.name
+    runs = [r for r in _runs_for(job, bundle) if r.started_at]
+    if not runs or sig.observed_at is None:
+        return Detection(
+            "incident",
+            "job failure reported; no run history available to judge whether it is transient",
+            symptom=_symptom(sig),
+            notes=["missing: run history for the failed job"],
+        )
+    before = [r for r in runs if r.started_at <= sig.observed_at]
+    after = [r for r in runs if r.started_at > sig.observed_at]
+    history = [r for r in before if r.started_at < sig.observed_at - timedelta(hours=24)]
+    hist_fail = sum(failed(r.status) for r in history) / len(history) if history else 0.0
+    recent_fail = [r for r in before[-6:] if failed(r.status)]
+    onset = _first_of_last_failure_run(before) or sig.observed_at
+    evidence = [r.evidence_id for r in recent_fail[-3:]]
+    fid = store.derived(
+        f"runs:{norm(job)}",
+        f"{job}: {len(recent_fail)} of last {len(before[-6:])} runs failed; "
+        f"historical failure rate {hist_fail:.0%} over {len(history)} runs",
+        evidence,
+    )
+    if after and not failed(after[0].status) and hist_fail >= 0.1 and len(recent_fail) <= 1:
+        return Detection(
+            "false_alarm",
+            f"isolated failure of a job that fails {hist_fail:.0%} of the time and succeeded on the next run",
+            [fid, after[0].evidence_id],
+            None,
+            _symptom(sig),
+        )
+    return Detection(
+        "incident",
+        f"{len(recent_fail)} of the last {len(before[-6:])} runs of {job} failed (historical failure rate {hist_fail:.0%})",
+        [fid, *evidence],
+        onset,
+        _symptom(sig),
+    )
+
+
+def _first_of_last_failure_run(runs: list[RunRecord]) -> datetime | None:
+    first = None
+    for r in reversed(runs):
+        if failed(r.status):
+            first = r.started_at
+        else:
+            break
+    return first
+
+
+def _error_alert(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStore, cfg: DetectConfig) -> Detection:
+    if sig.observed_at is None:
+        return Detection("insufficient_data", "alert has no usable timestamp", symptom=_symptom(sig))
+    comp = norm(sig.component)
+    errors = [
+        ln for ln in bundle.logs if ln.ts and ln.level in ("ERROR", "CRITICAL") and (not comp or norm(ln.component) == comp)
+    ]
+    if not errors:
+        return Detection(
+            "incident",
+            "alert fired; no error logs were provided to confirm or dismiss it",
+            symptom=_symptom(sig),
+            onset=sig.observed_at,
+            notes=["missing: error logs for the alerting component"],
+        )
+    window = [e for e in errors if sig.observed_at - timedelta(hours=1) <= e.ts <= sig.observed_at]
+    hist = [e for e in errors if sig.observed_at - timedelta(days=7) <= e.ts < sig.observed_at - timedelta(hours=2)]
+    span_h = max(1.0, min(7 * 24.0, (sig.observed_at - min(e.ts for e in errors)).total_seconds() / 3600 - 2))
+    rate = len(hist) / span_h
+    ev = store.derived(
+        f"errors:{comp or 'all'}",
+        f"{len(window)} error lines in the hour before the alert; baseline {rate:.2f} per hour",
+        [e.evidence_id for e in window[:3]],
+    )
+    if len(window) <= max(2, 3 * rate):
+        return Detection(
+            "false_alarm", f"error volume ({len(window)}/h) is not above the usual rate ({rate:.1f}/h)", [ev], None, _symptom(sig)
+        )
+    return Detection("incident", f"error volume {len(window)}/h vs usual {rate:.1f}/h", [ev], window[0].ts, _symptom(sig))
+
+
+def _maintenance(det: Detection, sig: Signal, bundle: Bundle, graph: Lineage, node: str | None) -> None:
+    if not bundle.maintenance or sig.observed_at is None:
+        return
+    up = {n for n, _ in graph.upstream(node)} if node else set()
+    for m in bundle.maintenance:
+        covered = {graph.resolve(c) or norm(c) for c in m.components}
+        if m.start <= sig.observed_at <= m.end and (not m.components or covered & (up | {node})):
+            det.verdict = "false_alarm"
+            det.reason = (
+                f"the signal falls inside planned maintenance ({iso(m.start)} to {iso(m.end)}) on "
+                f"{', '.join(m.components) or 'the platform'}: {m.reason}. Underlying deviation: {det.reason}"
+            )
+            det.evidence.append(m.evidence_id)
+            return
+
+
+def _group_alerts(det: Detection, sig: Signal, bundle: Bundle, graph: Lineage, node: str | None, cfg: DetectConfig) -> None:
+    related = ({n for n, _ in graph.upstream(node)} | {n for n, _ in graph.downstream(node)}) if node else set()
+    for a in bundle.alerts:
+        if a.evidence_id == sig.evidence_id:
+            continue
+        near = (
+            a.fired_at
+            and sig.observed_at
+            and abs((a.fired_at - sig.observed_at).total_seconds()) <= cfg.group_window_minutes * 60
+        )
+        an = graph.resolve(a.component)
+        if near and an and an in related:
+            det.grouped_alerts.append(a.evidence_id)
+        else:
+            det.unrelated_alerts.append(a.evidence_id)
+
+
+def _symptom(sig: Signal) -> str:
+    if sig.kind == "metric":
+        seg = f" for {sig.segment}" if sig.segment else ""
+        val = f" = {sig.value:.4g}" if sig.value is not None else ""
+        thr = f" (threshold {sig.threshold:g})" if sig.threshold is not None else ""
+        return f"{sig.metric}{seg}{val}{thr} at {sig.observed_at_raw}"
+    if sig.kind == "job_failure":
+        return f"job {sig.component or sig.name} failed at {sig.observed_at_raw}: {sig.message}"[:300]
+    return f"{sig.name}: {sig.message}"[:300]

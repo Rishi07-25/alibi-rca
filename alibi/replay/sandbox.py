@@ -1,0 +1,119 @@
+"""DuckDB replay sandbox. Bundle SQL is untrusted, so it runs only here and only under these restrictions:
+
+* in-memory database, one thread, memory limit;
+* input tables are copied to a fresh temporary directory and loaded *before* lockdown;
+* then external access is disabled and the configuration locked, so SQL cannot read or write files,
+  attach databases, install extensions or change settings;
+* each statement is checked against an allowlist of statement types before it runs;
+* every statement has a time limit enforced by interrupting the connection.
+
+No Python or shell from a bundle is ever executed.
+"""
+
+from __future__ import annotations
+
+import re
+import tempfile
+import threading
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import duckdb
+
+from alibi.config import ReplayConfig
+
+ALLOWED_STATEMENTS = frozenset(
+    {
+        duckdb.StatementType.SELECT,
+        duckdb.StatementType.CREATE,
+        duckdb.StatementType.INSERT,
+        duckdb.StatementType.UPDATE,
+        duckdb.StatementType.DELETE,
+        duckdb.StatementType.DROP,
+    }
+)
+_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+
+
+class SandboxError(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class ReplayState:
+    """One version of the pipeline: SQL files by name, config values, input tables as CSV text."""
+
+    sql: dict[str, str]
+    config: dict[str, str]
+    tables: dict[str, str]
+    pipeline: tuple[str, ...] = field(default=())
+
+
+def check_sql(sql: str) -> None:
+    try:
+        statements = duckdb.extract_statements(sql)
+    except duckdb.Error as exc:
+        raise SandboxError(f"SQL does not parse: {exc}") from exc
+    for st in statements:
+        if st.type not in ALLOWED_STATEMENTS:
+            raise SandboxError(f"statement type {st.type.name} is not allowed in replay")
+
+
+def run_metric(state: ReplayState, metric_query: str, cfg: ReplayConfig) -> float:
+    """Build the pipeline from ``state`` in a fresh sandbox and return the single metric value."""
+    return run_queries(state, {"value": metric_query}, cfg)["value"]
+
+
+def run_queries(state: ReplayState, queries: dict[str, str], cfg: ReplayConfig) -> dict[str, float]:
+    """Build the pipeline once, then evaluate each query (first column of first row) as a number."""
+    for name in state.tables:
+        if not _IDENT.match(name):
+            raise SandboxError(f"invalid table name: {name!r}")
+    missing = [n for n in state.pipeline if n not in state.sql]
+    if missing:
+        raise SandboxError(f"pipeline SQL missing: {missing}")
+    for text in [*(state.sql[n] for n in state.pipeline), *queries.values()]:
+        check_sql(text)
+    con = duckdb.connect(":memory:", config={"memory_limit": cfg.memory_limit, "threads": 1})
+    try:
+        with tempfile.TemporaryDirectory(prefix="alibi-replay-") as tmp:
+            for name, csv_text in state.tables.items():
+                path = Path(tmp) / f"{name}.csv"
+                path.write_text(csv_text, encoding="utf-8")
+                con.execute(f'CREATE TABLE "{name}" AS SELECT * FROM read_csv(?, header=true, sample_size=-1)', [str(path)])
+        con.execute("CREATE TABLE alibi_config (key VARCHAR, value VARCHAR)")
+        if state.config:
+            con.executemany("INSERT INTO alibi_config VALUES (?, ?)", [[k, str(v)] for k, v in sorted(state.config.items())])
+        con.execute("SET enable_external_access = false")
+        con.execute("SET lock_configuration = true")
+        for name in state.pipeline:
+            _timed(con, state.sql[name], cfg.statement_timeout_seconds)
+        results = {key: _number(_timed(con, q, cfg.statement_timeout_seconds), key) for key, q in queries.items()}
+    finally:
+        con.close()
+    return results
+
+
+def _number(rows: list[tuple], key: str) -> float:
+    if not rows or rows[0][0] is None:
+        raise SandboxError(f"query {key!r} returned no value")
+    try:
+        return float(rows[0][0])
+    except (TypeError, ValueError) as exc:
+        raise SandboxError(f"query {key!r} returned a non-numeric value: {rows[0][0]!r}") from exc
+
+
+def _timed(con: duckdb.DuckDBPyConnection, sql: str, timeout: float) -> list[tuple]:
+    timer = threading.Timer(timeout, con.interrupt)
+    timer.start()
+    try:
+        result = None
+        for st in duckdb.extract_statements(sql):
+            result = con.execute(st)
+        return result.fetchall() if result is not None and result.description else []
+    except duckdb.InterruptException as exc:
+        raise SandboxError(f"statement exceeded {timeout}s") from exc
+    except duckdb.Error as exc:
+        raise SandboxError(f"SQL failed: {str(exc).splitlines()[0]}") from exc
+    finally:
+        timer.cancel()

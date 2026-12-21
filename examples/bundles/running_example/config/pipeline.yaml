@@ -1,0 +1,13 @@
+pipeline:
+  hubs:
+  - CHN
+  - HYD
+  - KOL
+  - BLR
+  batch_window_minutes: '30'
+  grace_minutes: '30'
+regions:
+  CHN: asia-south1
+  HYD: asia-south1
+  KOL: asia-south2
+  BLR: asia-south2

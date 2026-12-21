@@ -1,0 +1,15 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY alibi ./alibi
+COPY simulator ./simulator
+COPY evaluation ./evaluation
+COPY playbooks ./playbooks
+COPY prompts ./prompts
+COPY config ./config
+COPY schemas ./schemas
+COPY examples ./examples
+COPY tests ./tests
+RUN pip install --no-cache-dir -e '.[dev]' && python -m pytest -q
+ENTRYPOINT ["alibi"]
+CMD ["demo", "--out", "/out/demo"]

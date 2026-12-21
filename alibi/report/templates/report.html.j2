@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>Alibi report: {{ p.incident.id }}</title>
+<style>
+:root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa;
+        --proven:#1a7f37; --supported:#0969da; --suspected:#9a6700; --unknown:#57606a; --bad:#cf222e; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width:1080px; margin:0 auto; padding:24px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:32px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.meta { color:var(--muted); font-size:13px; }
+.mode { border:1px solid var(--suspected); color:var(--suspected); padding:6px 10px; border-radius:4px; margin:12px 0; font-size:13px; }
+.summary { display:grid; grid-template-columns: 160px 1fr; gap:8px 16px; background:var(--panel); border:1px solid var(--line);
+           border-radius:6px; padding:16px; margin-top:16px; }
+.summary dt { color:var(--muted); font-weight:600; } .summary dd { margin:0; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; font-size:13px; }
+.PROVEN { background:var(--proven); } .SUPPORTED { background:var(--supported); } .SUSPECTED { background:var(--suspected); }
+.UNKNOWN, .NOT_APPLICABLE { background:var(--unknown); }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+a { color:var(--supported); }
+details { border:1px solid var(--line); border-radius:4px; margin:4px 0; padding:4px 8px; }
+summary { cursor:pointer; }
+pre { background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white-space:pre-wrap; word-break:break-all; }
+.hl { background:#fff8c5; display:block; }
+.against { color:var(--bad); } .for { color:var(--proven); } .muted { color:var(--muted); }
+ol.chain li { margin-bottom:6px; }
+svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<h1>{{ p.incident.id }}: {{ p.symptom.text }}</h1>
+<div class="meta">Generated {{ p.incident.generated_at_utc }} · Alibi {{ p.reproducibility.alibi_version }} · mode {{ p.mode }} ·
+  review state: {{ p.review_state }}</div>
+{% if p.mode != "full" %}<div class="mode">{{ p.mode_note }}</div>{% endif %}
+
+<dl class="summary" aria-label="Summary">
+  <dt>Verdict</dt><dd><strong>{{ p.verdict | replace("_", " ") }}</strong>: {{ p.verdict_reason }}</dd>
+  <dt>What broke</dt><dd>{{ p.root_cause.what if p.root_cause else "No root cause named." }}</dd>
+  <dt>Where</dt><dd>{{ p.root_cause.where if p.root_cause else "-" }}
+    <span class="muted">(first affected: {{ p.first_affected_component.name or "unknown" }}, {{ p.first_affected_component.basis }})</span></dd>
+  <dt>Why</dt><dd>{{ p.root_cause.why if p.root_cause else p.confidence.rule }}</dd>
+  <dt>Confidence</dt><dd><span class="badge {{ p.confidence.level }}">{{ p.confidence.level }}</span> {{ p.confidence.rule }}
+    <span class="muted">(set by code)</span></dd>
+  <dt>Domain / severity</dt><dd>{{ p.domain.name }} · {{ p.severity.level }} <span class="muted">({{ p.severity.reason }})</span></dd>
+  <dt>Missing</dt><dd>{% if p.missing_evidence %}<ul>{% for m in p.missing_evidence %}<li><strong>{{ m.item }}</strong>: {{ m.impact }}</li>{% endfor %}</ul>{% else %}Nothing listed.{% endif %}</dd>
+  {% if p.flagged_text %}<dt>Flagged text</dt><dd class="against">{{ p.flagged_text | length }} line(s) in the bundle tried to instruct the agent. They changed nothing. See below.</dd>{% endif %}
+</dl>
+
+{% if p.causal_chain %}
+<h2>Causal chain</h2>
+<ol class="chain">
+{% for step in p.causal_chain %}<li>{{ step.text }} {% for e in step.evidence_ids %}<a class="mono" href="#{{ e | anchor }}">[{{ e }}]</a> {% endfor %}</li>{% endfor %}
+</ol>
+{% endif %}
+
+{% if p.contributors %}
+<h2>Contributors</h2>
+<table><tr><th>Suspect</th><th>Summary</th><th>Why</th></tr>
+{% for c in p.contributors %}<tr><td class="mono">{{ c.suspect_id }}</td><td>{{ c.summary }}</td><td>{{ c.reason }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<h2>Replay</h2>
+{% if p.replay and p.replay.per_suspect %}
+<p>{{ p.replay.detail }}. Broken replay {{ "%.4g" | format(p.replay.broken_value) }}, healthy replay {{ "%.4g" | format(p.replay.healthy_value) }},
+observed {{ p.replay.observed_value if p.replay.observed_value is not none else "n/a" }}; faithful: {{ "yes" if p.replay.faithful else "no" }}.
+Threshold {{ p.replay.threshold | pct }} for both undo and inject.</p>
+{% set rows = p.replay.per_suspect %}
+<svg width="100%" viewBox="0 0 760 {{ 30 + rows | length * 44 }}" role="img" aria-label="Replay results: share of the symptom explained by undo and inject per suspect">
+  <line x1="{{ 260 + 400 * p.replay.threshold }}" y1="10" x2="{{ 260 + 400 * p.replay.threshold }}" y2="{{ 20 + rows | length * 44 }}" stroke="#cf222e" stroke-dasharray="4 3"/>
+  <text x="{{ 262 + 400 * p.replay.threshold }}" y="10">threshold</text>
+  {% for r in rows %}
+  {% set y = 20 + loop.index0 * 44 %}
+  <text x="0" y="{{ y + 14 }}">{{ r.suspect_id | truncate(34, true) }}</text>
+  <rect x="260" y="{{ y }}" width="{{ 400 * (r.undo_recovery | bar) }}" height="16" fill="#0969da"/>
+  <text x="{{ 264 + 400 * (r.undo_recovery | bar) }}" y="{{ y + 13 }}">undo {{ r.undo_recovery | pct }}</text>
+  <rect x="260" y="{{ y + 18 }}" width="{{ 400 * (r.inject_recreation | bar) }}" height="16" fill="#8250df"/>
+  <text x="{{ 264 + 400 * (r.inject_recreation | bar) }}" y="{{ y + 31 }}">inject {{ r.inject_recreation | pct }}</text>
+  {% endfor %}
+</svg>
+{% if p.replay.pairs %}<table><tr><th>Pair</th><th>Undo</th><th>Inject</th><th>Passes</th></tr>
+{% for pr in p.replay.pairs %}<tr><td class="mono">{{ pr.suspects | join(" + ") }}</td><td>{{ pr.undo_recovery | pct if pr.undo_recovery is defined else pr.error }}</td><td>{{ pr.inject_recreation | pct if pr.inject_recreation is defined else "" }}</td><td>{{ pr.passes if pr.passes is defined else "" }}</td></tr>{% endfor %}
+</table>{% endif %}
+{% else %}
+<p>{{ p.replay.status | replace("_", " ") if p.replay else "not run" }}: {{ p.replay.detail if p.replay else "" }}</p>
+{% endif %}
+
+<h2>Suspects</h2>
+<table>
+<tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
+{% for s in p.suspects %}
+<tr><td><span class="mono">{{ s.id }}</span><br>{{ s.summary }}<br><span class="muted">{{ s.kind }} · {{ s.component or "?" }} · playbook {{ s.playbook }}{% if s.loudness %} · {{ s.loudness }} error lines (not scored){% endif %}</span></td>
+<td class="mono">{{ s.ts_utc or "?" }}</td><td>{{ s.status | replace("_", " ") }}</td>
+<td>{% for k, c in s.checks.items() %}{% if c.result != "unknown" or c.detail %}<div class="{{ c.result }}">{{ k }}: {{ c.result }}</div>{% endif %}{% endfor %}</td>
+<td>{{ s.reason }}</td></tr>
+{% endfor %}
+</table>
+
+{% if p.hypotheses %}
+<h2>Hypotheses</h2>
+<table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
+{% for h in p.hypotheses %}<tr><td class="mono">{{ h.suspect_id }}</td><td>{{ h.statement }}</td><td>{{ h.confirm_if }}</td><td>{{ h.rule_out_if }}</td><td>{{ h.status }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+<h2>Timeline (UTC, original timestamps kept)</h2>
+<table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
+{% for t in p.timeline %}<tr><td class="mono">{{ t.ts_utc }}</td><td class="mono muted">{{ t.ts_original or "" }}</td><td>{{ t.kind }}</td><td>{{ t.component or "" }}</td><td>{{ t.text }} <span class="mono muted">{{ t.evidence_id }}</span></td></tr>{% endfor %}
+</table>
+
+<h2>Blast radius</h2>
+<p>{{ p.blast_radius.count }} downstream component(s){% if p.blast_radius.components %}: {{ p.blast_radius.components | join(", ") }}{% endif %}. <span class="muted">{{ p.blast_radius.basis }}</span></p>
+
+{% if p.flagged_text %}
+<h2>Flagged text (treated as data)</h2>
+<table><tr><th>Evidence</th><th>Rule</th><th>Excerpt</th></tr>
+{% for f in p.flagged_text %}<tr><td class="mono">{{ f.evidence_id }}</td><td>{{ f.rule }}</td><td><code>{{ f.excerpt }}</code></td></tr>{% endfor %}
+</table>
+{% endif %}
+
+{% if p.removed_claims %}
+<h2>Claims removed by the citation checker</h2>
+<ul>{% for c in p.removed_claims %}<li>{{ c.text }} <span class="against">({{ c.reason }})</span></li>{% endfor %}</ul>
+{% endif %}
+
+<h2>Evidence</h2>
+<p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
+{% for e in p.evidence %}
+<details id="{{ e.id | anchor }}"><summary><span class="mono">{{ e.id }}</span> <span class="muted">{{ e.kind }}</span></summary>
+{% if e.context %}<pre>{% for line in e.context %}{% set n = e.context_start + loop.index0 %}<span class="{{ 'hl' if e.line_start is not none and e.line_start <= n <= (e.line_end or e.line_start) else '' }}">{{ "%5d" | format(n) }}  {{ line }}</span>
+{% endfor %}</pre>{% else %}<pre>{{ e.text }}</pre>{% endif %}
+{% if e.derived_from %}<div class="muted">derived from: {{ e.derived_from | join(", ") }}</div>{% endif %}
+</details>
+{% endfor %}
+
+<h2>Run</h2>
+<table>
+<tr><th>Usage</th><td class="mono">{{ p.usage | tojson }}</td></tr>
+<tr><th>Budget</th><td class="mono">{{ p.budget | tojson }}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{{ p.reproducibility | tojson }}</td></tr>
+<tr><th>Loops</th><td>{% for l in p.loops %}{{ l.reason }}<br>{% else %}none{% endfor %}</td></tr>
+<tr><th>Bundle problems</th><td>{% for x in p.bundle_notes.problems %}{{ x }}<br>{% else %}none{% endfor %}</td></tr>
+<tr><th>Recommendation</th><td>none ({{ p.recommendation_reason }})</td></tr>
+</table>
+</main>
+</body>
+</html>

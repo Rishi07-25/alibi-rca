@@ -1,0 +1,790 @@
+{
+  "$defs": {
+    "ChainStepOut": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text",
+        "evidence_ids"
+      ],
+      "title": "ChainStepOut",
+      "type": "object"
+    },
+    "CheckOut": {
+      "additionalProperties": false,
+      "properties": {
+        "result": {
+          "enum": [
+            "for",
+            "against",
+            "neutral",
+            "unknown"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "result",
+        "detail",
+        "evidence_ids"
+      ],
+      "title": "CheckOut",
+      "type": "object"
+    },
+    "EvidenceOut": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "line_start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Line Start"
+        },
+        "line_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Line End"
+        },
+        "context_start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Context Start"
+        },
+        "context": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Context",
+          "type": "array"
+        },
+        "derived_from": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Derived From",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "kind",
+        "text",
+        "line_start",
+        "line_end",
+        "context_start",
+        "context",
+        "derived_from"
+      ],
+      "title": "EvidenceOut",
+      "type": "object"
+    },
+    "ReplayOut": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "broken_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Broken Value"
+        },
+        "healthy_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Healthy Value"
+        },
+        "observed_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observed Value"
+        },
+        "faithful": {
+          "title": "Faithful",
+          "type": "boolean"
+        },
+        "per_suspect": {
+          "items": {
+            "$ref": "#/$defs/ReplaySuspectOut"
+          },
+          "title": "Per Suspect",
+          "type": "array"
+        },
+        "pairs": {
+          "items": {
+            "type": "object"
+          },
+          "title": "Pairs",
+          "type": "array"
+        },
+        "not_replayable": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Not Replayable",
+          "type": "array"
+        },
+        "unmatched_manifest_entries": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unmatched Manifest Entries",
+          "type": "array"
+        },
+        "sandbox_runs": {
+          "title": "Sandbox Runs",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "status",
+        "detail",
+        "threshold",
+        "broken_value",
+        "healthy_value",
+        "observed_value",
+        "faithful",
+        "per_suspect",
+        "pairs",
+        "not_replayable",
+        "unmatched_manifest_entries",
+        "sandbox_runs"
+      ],
+      "title": "ReplayOut",
+      "type": "object"
+    },
+    "ReplaySuspectOut": {
+      "additionalProperties": false,
+      "properties": {
+        "suspect_id": {
+          "title": "Suspect Id",
+          "type": "string"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "undo_value": {
+          "title": "Undo Value",
+          "type": "number"
+        },
+        "inject_value": {
+          "title": "Inject Value",
+          "type": "number"
+        },
+        "undo_recovery": {
+          "title": "Undo Recovery",
+          "type": "number"
+        },
+        "inject_recreation": {
+          "title": "Inject Recreation",
+          "type": "number"
+        },
+        "passes": {
+          "title": "Passes",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "suspect_id",
+        "action",
+        "target",
+        "undo_value",
+        "inject_value",
+        "undo_recovery",
+        "inject_recreation",
+        "passes"
+      ],
+      "title": "ReplaySuspectOut",
+      "type": "object"
+    },
+    "RootCauseOut": {
+      "additionalProperties": false,
+      "properties": {
+        "suspect_id": {
+          "title": "Suspect Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Component"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "what": {
+          "title": "What",
+          "type": "string"
+        },
+        "where": {
+          "title": "Where",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "suspect_id",
+        "kind",
+        "component",
+        "summary",
+        "what",
+        "where",
+        "why",
+        "evidence_ids"
+      ],
+      "title": "RootCauseOut",
+      "type": "object"
+    },
+    "SuspectOut": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Component"
+        },
+        "ts_utc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ts Utc"
+        },
+        "ts_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ts Original"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "playbook": {
+          "title": "Playbook",
+          "type": "string"
+        },
+        "checks": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CheckOut"
+          },
+          "title": "Checks",
+          "type": "object"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "loudness": {
+          "description": "error lines attached; recorded, never scored",
+          "title": "Loudness",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "root_cause",
+            "contributor",
+            "rejected",
+            "open"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "source",
+        "component",
+        "ts_utc",
+        "ts_original",
+        "summary",
+        "playbook",
+        "checks",
+        "score",
+        "loudness",
+        "status",
+        "reason",
+        "evidence_ids"
+      ],
+      "title": "SuspectOut",
+      "type": "object"
+    },
+    "TimelineOut": {
+      "additionalProperties": false,
+      "properties": {
+        "ts_utc": {
+          "title": "Ts Utc",
+          "type": "string"
+        },
+        "ts_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ts Original"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Component"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ts_utc",
+        "ts_original",
+        "source",
+        "kind",
+        "component",
+        "text",
+        "evidence_id"
+      ],
+      "title": "TimelineOut",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "incident": {
+      "title": "Incident",
+      "type": "object"
+    },
+    "mode": {
+      "enum": [
+        "full",
+        "no_replay",
+        "reduced_no_llm",
+        "reduced_no_llm_no_replay"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "mode_note": {
+      "title": "Mode Note",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "incident",
+        "false_alarm",
+        "insufficient_data"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "verdict_reason": {
+      "title": "Verdict Reason",
+      "type": "string"
+    },
+    "verdict_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Verdict Evidence",
+      "type": "array"
+    },
+    "domain": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Domain",
+      "type": "object"
+    },
+    "severity": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Severity",
+      "type": "object"
+    },
+    "first_affected_component": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "First Affected Component",
+      "type": "object"
+    },
+    "symptom": {
+      "title": "Symptom",
+      "type": "object"
+    },
+    "root_cause": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RootCauseOut"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "causal_chain": {
+      "items": {
+        "$ref": "#/$defs/ChainStepOut"
+      },
+      "title": "Causal Chain",
+      "type": "array"
+    },
+    "confidence": {
+      "title": "Confidence",
+      "type": "object"
+    },
+    "contributors": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Contributors",
+      "type": "array"
+    },
+    "rejected_suspects": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Rejected Suspects",
+      "type": "array"
+    },
+    "suspects": {
+      "items": {
+        "$ref": "#/$defs/SuspectOut"
+      },
+      "title": "Suspects",
+      "type": "array"
+    },
+    "hypotheses": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Hypotheses",
+      "type": "array"
+    },
+    "replay": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReplayOut"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "missing_evidence": {
+      "items": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Missing Evidence",
+      "type": "array"
+    },
+    "flagged_text": {
+      "items": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Flagged Text",
+      "type": "array"
+    },
+    "removed_claims": {
+      "items": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Removed Claims",
+      "type": "array"
+    },
+    "timeline": {
+      "items": {
+        "$ref": "#/$defs/TimelineOut"
+      },
+      "title": "Timeline",
+      "type": "array"
+    },
+    "blast_radius": {
+      "title": "Blast Radius",
+      "type": "object"
+    },
+    "alerts": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Alerts",
+      "type": "object"
+    },
+    "loops": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Loops",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceOut"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "budget": {
+      "title": "Budget",
+      "type": "object"
+    },
+    "usage": {
+      "title": "Usage",
+      "type": "object"
+    },
+    "reproducibility": {
+      "title": "Reproducibility",
+      "type": "object"
+    },
+    "bundle_notes": {
+      "title": "Bundle Notes",
+      "type": "object"
+    },
+    "recommendation": {
+      "default": null,
+      "title": "Recommendation",
+      "type": "null"
+    },
+    "recommendation_reason": {
+      "const": "Level 2",
+      "default": "Level 2",
+      "title": "Recommendation Reason",
+      "type": "string"
+    },
+    "review_state": {
+      "const": "awaiting_human_review",
+      "default": "awaiting_human_review",
+      "title": "Review State",
+      "type": "string"
+    }
+  },
+  "required": [
+    "incident",
+    "mode",
+    "mode_note",
+    "verdict",
+    "verdict_reason",
+    "verdict_evidence",
+    "domain",
+    "severity",
+    "first_affected_component",
+    "symptom",
+    "root_cause",
+    "causal_chain",
+    "confidence",
+    "contributors",
+    "rejected_suspects",
+    "suspects",
+    "hypotheses",
+    "replay",
+    "missing_evidence",
+    "flagged_text",
+    "removed_claims",
+    "timeline",
+    "blast_radius",
+    "alerts",
+    "loops",
+    "evidence",
+    "budget",
+    "usage",
+    "reproducibility",
+    "bundle_notes"
+  ],
+  "title": "Package",
+  "type": "object"
+}

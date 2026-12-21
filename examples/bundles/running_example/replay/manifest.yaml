@@ -1,0 +1,27 @@
+pipeline:
+- sql/ingest.sql
+- sql/parse.sql
+- sql/kpi.sql
+tables:
+  swiftscan_feed: data/swiftscan_feed.csv
+  promises: data/promises.csv
+config:
+  batch_window_minutes: '30'
+  grace_minutes: '30'
+metric_query: metric.sql
+changes:
+- action: replace_partition
+  change_id: EVT-782
+  target: swiftscan_feed
+  before: before/EVT-782_swiftscan_feed.csv
+  after: data/swiftscan_feed.csv
+- action: revert_config
+  change_id: CFG-2618
+  target: batch_window_minutes
+  before: '60'
+  after: '30'
+- action: revert_sql
+  change_id: f240528
+  target: sql/parse.sql
+  before: before/f240528_parse.sql
+  after: sql/parse.sql

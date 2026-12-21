@@ -1,0 +1,11 @@
+id: data_quality
+name: Data quality or unexpected source data
+description: The source data itself changed - nulls, duplicates, mislabelled values, volume shifts - with no code change.
+change_kinds: [data]
+signal_patterns:
+  - '\b(null|empty|missing|duplicate|mislabel|outlier|volume|distribution|unexpected|invalid)\b'
+evidence_first:
+  - {search: 'null|empty|missing|duplicate|invalid', why: signs of bad source rows}
+tools: [query_metrics, search, read_file]
+replay_actions: [replace_partition]
+control: other sources or segments over the same period

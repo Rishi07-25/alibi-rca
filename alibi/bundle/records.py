@@ -1,0 +1,160 @@
+"""Normalised records built from bundle files. Every record carries the evidence ID it came from."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime
+
+
+@dataclass
+class Signal:
+    evidence_id: str
+    kind: str  # metric | job_failure | error_alert | other
+    observed_at: datetime | None
+    observed_at_raw: str | None
+    component: str | None = None
+    metric: str | None = None
+    segment: str | None = None
+    value: float | None = None
+    threshold: float | None = None
+    direction: str | None = None  # drop | rise | None
+    message: str = ""
+    name: str = ""
+
+
+@dataclass
+class Alert:
+    evidence_id: str
+    name: str
+    component: str | None
+    fired_at: datetime | None
+    fired_at_raw: str | None
+    severity: str | None
+    message: str
+
+
+@dataclass
+class LogLine:
+    evidence_id: str
+    ts: datetime | None
+    ts_raw: str | None
+    level: str
+    component: str | None
+    message: str
+
+
+@dataclass
+class MetricPoint:
+    evidence_id: str
+    ts: datetime
+    metric: str
+    value: float
+    component: str | None = None
+    segment: str | None = None
+
+
+@dataclass
+class RunRecord:
+    evidence_id: str
+    job: str
+    started_at: datetime | None
+    ended_at: datetime | None
+    status: str
+    error: str = ""
+    rows: float | None = None
+    segment: str | None = None
+
+
+@dataclass
+class Change:
+    evidence_id: str
+    id: str
+    ts: datetime | None
+    ts_raw: str | None
+    kind: str
+    component: str | None
+    summary: str
+    author: str = ""
+    scope: list[str] = field(default_factory=list)
+    files: list[str] = field(default_factory=list)
+    diff: str = ""
+    diff_evidence_id: str | None = None
+    before: str | None = None
+    after: str | None = None
+
+
+@dataclass
+class ExternalEvent:
+    evidence_id: str
+    id: str
+    ts: datetime | None
+    ts_raw: str | None
+    end: datetime | None
+    service: str | None
+    component: str | None
+    status: str
+    summary: str
+    scope: list[str] = field(default_factory=list)
+
+
+@dataclass
+class Maintenance:
+    evidence_id: str
+    start: datetime
+    end: datetime
+    components: list[str]
+    reason: str
+
+
+@dataclass
+class PastIncident:
+    evidence_id: str
+    id: str
+    summary: str
+    root_cause: str
+
+
+@dataclass
+class FileNote:
+    path: str
+    kind: str
+    reason: str
+
+
+@dataclass
+class Bundle:
+    name: str
+    signal: Signal | None = None
+    alerts: list[Alert] = field(default_factory=list)
+    logs: list[LogLine] = field(default_factory=list)
+    metrics: list[MetricPoint] = field(default_factory=list)
+    runs: list[RunRecord] = field(default_factory=list)
+    lineage: list[tuple[str, str, str]] = field(default_factory=list)  # (upstream, downstream, evidence_id)
+    changes: list[Change] = field(default_factory=list)
+    events: list[ExternalEvent] = field(default_factory=list)
+    maintenance: list[Maintenance] = field(default_factory=list)
+    incidents: list[PastIncident] = field(default_factory=list)
+    config_files: list[str] = field(default_factory=list)
+    schema_files: list[str] = field(default_factory=list)
+    sql_files: list[str] = field(default_factory=list)
+    replay_files: list[str] = field(default_factory=list)
+    files: list[FileNote] = field(default_factory=list)
+    problems: list[str] = field(default_factory=list)
+    assumed_utc_sources: list[str] = field(default_factory=list)
+
+    def present(self) -> dict[str, bool]:
+        return {
+            "signal": self.signal is not None,
+            "alerts": bool(self.alerts),
+            "logs": bool(self.logs),
+            "metrics": bool(self.metrics),
+            "run_history": bool(self.runs),
+            "lineage": bool(self.lineage),
+            "config": bool(self.config_files),
+            "schemas": bool(self.schema_files),
+            "changes": bool(self.changes),
+            "external_events": bool(self.events),
+            "maintenance_calendar": bool(self.maintenance),
+            "past_incidents": bool(self.incidents),
+            "replay_material": bool(self.replay_files),
+        }

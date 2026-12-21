@@ -1,0 +1,13 @@
+id: schema
+name: Schema or data-contract changes
+description: A producer changed column names, types, formats or allowed values.
+change_kinds: [schema]
+signal_patterns:
+  - '\b(schema|contract|column|field|type mismatch|enum|format|ddl|migration)\b'
+  - '\b(cast|parse error|unexpected value|null)\b'
+evidence_first:
+  - {search: 'schema|contract|column|format', why: announced or recorded contract changes}
+  - {search: 'cast|parse|unexpected|invalid', why: rows that no longer parse}
+tools: [search, read_file, query_metrics]
+replay_actions: [restore_schema]
+control: segments or producers still on the old contract

@@ -1,0 +1,11 @@
+id: generic
+name: Unclassified failure (generic fallback)
+description: Used when no failure class matches. Investigates every recent change with the standard checks.
+fallback: true
+change_kinds: []
+signal_patterns: []
+evidence_first:
+  - {search: 'error|fail|exception|changed|deploy', why: any recent change or failure}
+tools: [list_files, search, read_file, query_metrics, query_runs]
+replay_actions: [revert_sql, revert_config, restore_schema, replace_partition]
+control: any peers the change does not apply to

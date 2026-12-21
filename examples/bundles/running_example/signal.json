@@ -1,0 +1,11 @@
+{
+  "id": "ALR-62ef73",
+  "name": "on_time_share below threshold",
+  "metric": "on_time_share",
+  "component": "ontime_kpi",
+  "segment": "CHN",
+  "value": 0.2431,
+  "threshold": 0.9,
+  "condition": "below",
+  "observed_at": "2026-11-11T08:00:00+05:30"
+}

@@ -1,0 +1,12 @@
+id: app_code
+name: Framework or application-code defects
+description: Application or framework code changed behaviour, often silently (no errors).
+change_kinds: [commit, deploy]
+signal_patterns:
+  - '\.(py|java|scala|go|js|ts|rb)\b'
+  - '\b(refactor|fix|bug|regression|exception|traceback|null pointer|timezone|utc|offset|parse)\b'
+evidence_first:
+  - {search: 'refactor|fix|regression|traceback|exception', why: code changes and runtime exceptions}
+tools: [read_file, search, query_metrics]
+replay_actions: [revert_sql]
+control: segments or code paths the change does not touch

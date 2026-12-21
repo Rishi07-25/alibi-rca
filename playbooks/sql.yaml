@@ -1,0 +1,12 @@
+id: sql
+name: SQL or transformation errors
+description: A query or transformation changed its logic (filters, joins, units, comparisons).
+change_kinds: [commit, deploy]
+signal_patterns:
+  - '\.sql\b|\b(select|join|where|group by|interval|coalesce|cast)\b'
+  - '\b(query|transform|dbt|view|model)\b'
+evidence_first:
+  - {search: '\.sql|select |join |where ', why: changed queries and their diffs}
+tools: [read_file, search, query_metrics]
+replay_actions: [revert_sql]
+control: outputs built by queries that did not change

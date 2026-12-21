@@ -1,0 +1,13 @@
+id: pipeline
+name: Data pipeline failures
+description: A job did not run, ran late, ran out of order or wrote a partial output.
+change_kinds: [config, deploy, run_failure]
+signal_patterns:
+  - '\b(skipped|sensor|upstream|dependency not met|not finali[sz]ed|partial|incomplete|backfill|late)\b'
+  - '\b(dag|schedul|orchestrat|airflow|composer|cron)'
+evidence_first:
+  - {search: 'skipp|sensor|not finali|incomplete|partial', why: runs that did not complete or read unfinished inputs}
+  - {search: 'schedul|dag|depends', why: scheduler and dependency changes}
+tools: [search, query_runs, query_metrics, read_file]
+replay_actions: [replace_partition, revert_config]
+control: same job for other segments, or other jobs with the same schedule

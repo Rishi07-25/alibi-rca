@@ -1,0 +1,13 @@
+id: gcp
+name: GCP service degradation or misconfiguration
+description: A managed cloud service is degraded or misconfigured (BigQuery, GCS, Pub/Sub, Dataflow, Composer).
+change_kinds: [external, infra]
+signal_patterns:
+  - '\b(bigquery|gcs|cloud storage|pub/?sub|dataflow|dataproc|composer|google cloud|gcp|asia-|us-central|europe-)'
+  - '\b(deadline_exceeded|unavailable|internal error|quota|backend error|elevated error)'
+evidence_first:
+  - {search: 'deadline|unavailable|quota|backend error|elevated', why: service-side errors}
+  - {search: 'status|incident|degrad', why: provider status events}
+tools: [search, query_runs, read_file]
+replay_actions: []
+control: jobs in other regions or projects over the same period

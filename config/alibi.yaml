@@ -1,0 +1,41 @@
+# Alibi agent configuration. This file belongs to the agent, never to a bundle.
+# Nothing inside an incident bundle can override these values.
+# The replay threshold was fixed on 2026-12-21, before any evaluation run. Do not tune it on results.
+version: 1
+seed: 7
+
+confidence:
+  replay_threshold: 0.80          # undo recovery AND inject recreation must both reach this
+  replay_fidelity_tolerance: 0.25 # broken replay must reproduce the observed symptom within this share
+  control_min_peers: 1
+
+detect:
+  robust_z_threshold: 3.5
+  min_samples: 8
+  min_weekday_samples: 3
+  history_days: 35
+  group_window_minutes: 180
+
+investigate:
+  lookback_hours: 72
+  burst_merge_minutes: 45
+  max_hypotheses: 5
+
+budget:
+  wall_clock_seconds: 180   # target; the hard ceiling below can never be exceeded
+  hard_ceiling_seconds: 900
+  max_tool_calls: 80
+  max_tokens: 150000
+  max_investigation_loops: 2
+
+llm:
+  provider: none            # none | fake | anthropic | openai_compatible
+  model: null
+  temperature: 0
+  max_output_tokens: 2000
+  max_retries: 2
+
+replay:
+  statement_timeout_seconds: 20
+  memory_limit: 512MB
+  max_pairs: 6

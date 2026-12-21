@@ -26,11 +26,13 @@ build-backend = "setuptools.build_meta"
 include = ["alibi*", "simulator*", "evaluation*"]
 
 [tool.ruff]
-line-length = 110
+line-length = 130
 target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+# B008: Typer declares CLI options as default arguments. E501: long strings are left to the formatter.
+ignore = ["B008", "E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

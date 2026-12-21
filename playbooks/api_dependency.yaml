@@ -1,0 +1,14 @@
+id: api_dependency
+name: API failures, rate limits and dependency issues
+description: An external API or library dependency failed, throttled or changed behaviour.
+change_kinds: [dependency, external]
+signal_patterns:
+  - '\b(429|rate.?limit|throttl|too many requests|quota exceeded)\b'
+  - '\b(503|502|504|timeout|unavailable|upstream|partner|vendor|third.party|sdk|library|upgrade)\b'
+evidence_first:
+  - {search: '429|rate.?limit|throttl', why: throttling and how often retries succeeded}
+  - {search: 'upgrade|version|sdk|library', why: dependency version changes}
+tools: [search, query_metrics, read_file]
+replay_actions: [replace_partition]
+control: segments served by other providers or endpoints
+counter_evidence: errors that are retried successfully usually lose little or no data

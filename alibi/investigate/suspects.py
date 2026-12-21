@@ -1,0 +1,442 @@
+"""Suspects and the code-computed evidence for and against each one.
+
+A suspect is anything that changed before the symptom: a change record, an external event, a new error
+burst, a shift in a component's output data, or a run of job failures. Each suspect gets the same checks:
+
+* timing        did it happen before the symptom's onset, inside the lookback window?
+* lineage       is its component upstream of the symptom?
+* output        did its own component's output become abnormal after it, and not before?
+* control       for a change with a declared scope, did peers outside the scope stay healthy?
+* runs          did jobs on its component start failing after it?
+
+The number of error lines attached to a suspect is recorded as ``loudness`` and deliberately not scored.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+
+from alibi.bundle.records import Bundle
+from alibi.config import AlibiConfig
+from alibi.detect.detector import Detection, failed
+from alibi.detect.stats import MetricIndex
+from alibi.evidence import EvidenceStore
+from alibi.investigate.lineage import Lineage, norm
+from alibi.investigate.timeline import template
+from alibi.timeutil import iso
+
+WEIGHTS = {
+    "timing": (1.0, -4.0),
+    "lineage": (2.0, -3.0),
+    "output": (2.0, -2.0),
+    "control": (3.0, -3.0),
+    "runs": (1.0, 0.0),
+}
+DERIVED_PENALTY = 1.0  # suspects inferred from symptoms are less specific than recorded changes
+
+
+@dataclass
+class Check:
+    result: str  # for | against | neutral | unknown
+    detail: str
+    evidence: list[str] = field(default_factory=list)
+
+
+@dataclass
+class Suspect:
+    id: str
+    kind: str
+    source: str  # change | event | error_burst | data_shift | run_failures
+    component: str | None
+    node: str | None
+    ts: datetime | None
+    ts_raw: str | None
+    summary: str
+    evidence: list[str]
+    scope: list[str] = field(default_factory=list)
+    loudness: int = 0
+    checks: dict[str, Check] = field(default_factory=dict)
+    score: float = 0.0
+    playbook: str | None = None
+    status: str = "open"
+    reason: str = ""
+    extra_evidence: list[str] = field(default_factory=list)
+
+    def all_evidence(self) -> list[str]:
+        ids = list(self.evidence) + list(self.extra_evidence)
+        for c in self.checks.values():
+            ids += c.evidence
+        return list(dict.fromkeys(ids))
+
+    def against(self) -> list[str]:
+        return [k for k, c in self.checks.items() if c.result == "against"]
+
+    def supports(self) -> list[str]:
+        return [k for k, c in self.checks.items() if c.result == "for"]
+
+
+def extract_suspects(
+    bundle: Bundle, det: Detection, graph: Lineage, index: MetricIndex, store: EvidenceStore, cfg: AlibiConfig
+) -> list[Suspect]:
+    observed = bundle.signal.observed_at if bundle.signal else None
+    anchor = det.onset or observed
+    if anchor is None:
+        return []
+    lo = anchor - timedelta(hours=cfg.investigate.lookback_hours)
+    hi = observed or anchor
+    suspects: list[Suspect] = []
+    for c in bundle.changes:
+        if c.ts is None or lo <= c.ts <= hi:
+            ev = [c.evidence_id] + ([c.diff_evidence_id] if c.diff_evidence_id and "#" in c.diff_evidence_id else [])
+            suspects.append(
+                Suspect(
+                    c.id,
+                    c.kind,
+                    "change",
+                    c.component,
+                    graph.resolve(c.component) or _node_from_files(graph, c.files),
+                    c.ts,
+                    c.ts_raw,
+                    c.summary,
+                    ev,
+                    list(c.scope),
+                )
+            )
+    for e in bundle.events:
+        if e.ts is None or lo <= e.ts <= hi:
+            comp = e.component or e.service
+            suspects.append(
+                Suspect(
+                    e.id,
+                    "external",
+                    "event",
+                    comp,
+                    graph.resolve(e.component) or graph.resolve(e.service),
+                    e.ts,
+                    e.ts_raw,
+                    f"{e.service}: {e.summary}",
+                    [e.evidence_id],
+                    list(e.scope),
+                )
+            )
+    _attach_or_add_bursts(bundle, suspects, graph, lo, hi, cfg)
+    _add_data_shifts(det, suspects, graph, index, store, lo, hi)
+    _add_run_failures(bundle, suspects, graph, lo, hi)
+    return suspects
+
+
+def _node_from_files(graph: Lineage, files: list[str]) -> str | None:
+    for f in files:
+        for part in re.split(r"[/.]", f):
+            n = graph.resolve(part)
+            if n:
+                return n
+    return None
+
+
+def _attach_or_add_bursts(
+    bundle: Bundle, suspects: list[Suspect], graph: Lineage, lo: datetime, hi: datetime, cfg: AlibiConfig
+) -> None:
+    """Group new ERROR/CRITICAL lines by component and template. A burst near a suspect on the same node is
+    attached to it as evidence; otherwise it becomes its own suspect. Templates already common before the
+    window are not new and are ignored."""
+    groups: dict[tuple[str, str], list] = {}
+    for ln in bundle.logs:
+        if ln.ts is None or ln.level not in ("ERROR", "CRITICAL"):
+            continue
+        groups.setdefault((norm(ln.component), template(ln.message)), []).append(ln)
+    merge = timedelta(minutes=cfg.investigate.burst_merge_minutes)
+    for (comp, _), lines in sorted(groups.items(), key=lambda kv: kv[1][0].ts):
+        inside = [ln for ln in lines if lo <= ln.ts <= hi]
+        before = [ln for ln in lines if ln.ts < lo]
+        if len(inside) < 3 or len(before) >= len(inside):
+            continue
+        first = inside[0]
+        node = graph.resolve(first.component)
+        host = next(
+            (
+                s
+                for s in suspects
+                if s.source in ("change", "event")
+                and s.ts
+                and abs(s.ts - first.ts) <= merge
+                and (s.node == node or norm(s.component) == comp)
+            ),
+            None,
+        )
+        ids = [first.evidence_id, inside[len(inside) // 2].evidence_id, inside[-1].evidence_id]
+        if host:
+            host.loudness += len(inside)
+            host.extra_evidence += [i for i in ids if i not in host.extra_evidence]
+            continue
+        sid = f"burst:{comp or 'logs'}:{len([s for s in suspects if s.source == 'error_burst']) + 1}"
+        suspects.append(
+            Suspect(
+                sid,
+                "error_burst",
+                "error_burst",
+                first.component,
+                node,
+                first.ts,
+                first.ts_raw,
+                f"{len(inside)} new error lines: {first.message[:160]}",
+                list(dict.fromkeys(ids)),
+                loudness=len(inside),
+            )
+        )
+
+
+def _add_data_shifts(
+    det: Detection, suspects: list[Suspect], graph: Lineage, index: MetricIndex, store: EvidenceStore, lo: datetime, hi: datetime
+) -> None:
+    """Where the anomaly first appears on the path to the symptom, the source data may have shifted.
+
+    A node qualifies if one of its series is abnormal now and none of its upstream nodes' series is.
+    """
+    if not det.signal_node or det.series is None:
+        return
+    upstream = [n for n, d in graph.upstream(det.signal_node) if d > 0]
+    abnormal: dict[str, list] = {}
+    for node in upstream:
+        for key in _series_for(index, graph, node, det.series.segment):
+            f = index.analyse(key, max(lo, hi - timedelta(hours=24)), hi, None)
+            if f.anomalous and f.onset:
+                abnormal.setdefault(node, []).append(f)
+    for node, findings in abnormal.items():
+        if any(u in abnormal for u, d in graph.upstream(node) if d > 0):
+            continue
+        f = min(findings, key=lambda x: x.onset)
+        text = "; ".join(f"{x.key.label()} abnormal since {iso(x.onset)} (peak z {x.peak_z})" for x in findings)
+        eid = store.derived(
+            f"shift:{node}", f"output of {graph.display(node)} changed: {text}", [i for x in findings for i in x.evidence_ids]
+        )
+        suspects.append(
+            Suspect(
+                f"data:{node}",
+                "data",
+                "data_shift",
+                graph.display(node),
+                node,
+                f.onset,
+                iso(f.onset),
+                f"output data of {graph.display(node)} shifted: {text}",
+                [eid],
+            )
+        )
+
+
+def _add_run_failures(bundle: Bundle, suspects: list[Suspect], graph: Lineage, lo: datetime, hi: datetime) -> None:
+    by_job: dict[str, list] = {}
+    for r in bundle.runs:
+        if r.started_at and lo <= r.started_at <= hi and failed(r.status):
+            by_job.setdefault(r.job, []).append(r)
+    for job, runs in sorted(by_job.items()):
+        node = graph.resolve(job)
+        if len(runs) < 2 or any(s.node == node and s.source in ("change", "event") for s in suspects if node):
+            continue
+        runs.sort(key=lambda r: r.started_at)
+        suspects.append(
+            Suspect(
+                f"runs:{norm(job)}",
+                "run_failure",
+                "run_failures",
+                job,
+                node,
+                runs[0].started_at,
+                iso(runs[0].started_at),
+                f"{len(runs)} failed runs of {job}: {runs[0].error[:160]}",
+                [r.evidence_id for r in runs[:3]],
+                [r.segment] if runs[0].segment else [],
+            )
+        )
+
+
+def _series_for(index: MetricIndex, graph: Lineage, node: str, segment: str | None) -> list:
+    keys = [k for k in index.series_keys() if graph.resolve(k.component) == node]
+    if segment:
+        seg = [k for k in keys if k.segment is None or norm(k.segment) == norm(segment)]
+        return seg
+    return keys
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Checks
+# ---------------------------------------------------------------------------------------------------------
+
+
+def run_checks(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, index: MetricIndex, cfg: AlibiConfig) -> None:
+    onset = det.onset or (bundle.signal.observed_at if bundle.signal else None)
+    observed = bundle.signal.observed_at if bundle.signal else onset
+    s.checks["timing"] = _timing(s, onset, cfg)
+    s.checks["lineage"] = _lineage(s, det, graph)
+    s.checks["output"] = _output(s, det, graph, index, observed)
+    s.checks["control"] = _control(s, bundle, det, index, observed)
+    s.checks["runs"] = _runs(s, bundle, graph, observed)
+    s.score = score(s)
+
+
+def score(s: Suspect) -> float:
+    total = 0.0
+    for name, check in s.checks.items():
+        plus, minus = WEIGHTS[name]
+        total += plus if check.result == "for" else minus if check.result == "against" else 0.0
+    if s.source in ("data_shift", "error_burst", "run_failures"):
+        total -= DERIVED_PENALTY
+    return total
+
+
+def _timing(s: Suspect, onset: datetime | None, cfg: AlibiConfig) -> Check:
+    if s.ts is None or onset is None:
+        return Check("unknown", "time of the change is unknown")
+    delta = (onset - s.ts).total_seconds() / 60
+    if delta < -15:
+        return Check("against", f"happened {abs(delta):.0f} min after the symptom began ({iso(onset)})", s.evidence[:1])
+    if delta > cfg.investigate.lookback_hours * 60:
+        return Check("neutral", f"{delta / 60:.0f} h before onset, outside the lookback window")
+    return Check("for", f"{delta:.0f} min before the symptom began ({iso(onset)})", s.evidence[:1])
+
+
+def _lineage(s: Suspect, det: Detection, graph: Lineage) -> Check:
+    if graph.empty:
+        return Check("unknown", "no lineage provided")
+    if not det.signal_node or det.signal_node not in graph.names:
+        return Check("unknown", "the symptom's component is not in the lineage")
+    if s.node is None:
+        return Check("unknown", f"component {s.component!r} is not in the lineage")
+    dist = dict(graph.upstream(det.signal_node))
+    if s.node in dist:
+        ev = graph.path_evidence(s.node, det.signal_node)
+        return Check("for", f"{graph.display(s.node)} is {dist[s.node]} step(s) upstream of {graph.display(det.signal_node)}", ev)
+    return Check(
+        "against",
+        f"{graph.display(s.node)} is not upstream of {graph.display(det.signal_node)}",
+        sorted(set(graph.evidence.values()))[:1],
+    )
+
+
+def _output_nodes(graph: Lineage, node: str, index: MetricIndex) -> list[str]:
+    """The node itself if it has metrics, else the nearest downstream nodes (up to two steps) that do."""
+    have = {graph.resolve(k.component) for k in index.series_keys() if k.component}
+    if node in have:
+        return [node]
+    for depth in (1, 2):
+        found = [n for n, d in graph.downstream(node) if d == depth and n in have]
+        if found:
+            return found
+    return []
+
+
+def _output(s: Suspect, det: Detection, graph: Lineage, index: MetricIndex, observed: datetime | None) -> Check:
+    if s.source == "data_shift":
+        return Check("for", "this suspect is the observed output shift itself", s.evidence)
+    if s.node is None or observed is None or s.ts is None:
+        return Check("unknown", "no component output metrics to examine")
+    segment = det.series.segment if det.series else None
+    keys = [k for n in _output_nodes(graph, s.node, index) for k in _series_for(index, graph, n, segment)]
+    if not keys:
+        return Check("unknown", f"no output metrics for {s.component}")
+    start = s.ts - timedelta(hours=6)
+    abnormal, normal, early = [], [], []
+    for key in keys:
+        f = index.analyse(key, start, observed, None)
+        if f.anomalous and f.onset and f.onset < s.ts - timedelta(minutes=30):
+            early.append(f)
+        elif f.anomalous:
+            abnormal.append(f)
+        else:
+            normal.append(f)
+    if abnormal:
+        x = abnormal[0]
+        lag = (x.onset - s.ts).total_seconds() / 3600 if x.onset else 0
+        if lag > 2.5:
+            return Check(
+                "against",
+                f"{x.key.label()} stayed normal for {lag:.1f} h after this change before turning abnormal",
+                list(x.evidence_ids),
+            )
+        return Check("for", f"{x.key.label()} turned abnormal at {iso(x.onset)} (peak z {x.peak_z})", list(x.evidence_ids))
+    if early:
+        x = early[0]
+        return Check(
+            "against", f"{x.key.label()} was already abnormal at {iso(x.onset)}, before this change", list(x.evidence_ids)
+        )
+    labels = ", ".join(f.key.label() for f in normal[:3])
+    return Check(
+        "against",
+        f"output stayed within normal range after the change ({labels})",
+        [i for f in normal[:2] for i in f.evidence_ids],
+    )
+
+
+def _control(s: Suspect, bundle: Bundle, det: Detection, index: MetricIndex, observed: datetime | None) -> Check:
+    if not s.scope or s.source == "data_shift" or observed is None or s.ts is None:
+        return Check("unknown", "no declared scope, so no control group")
+    scope = {norm(x) for x in s.scope}
+    if det.series is not None:
+        keys = [k for k in index.find(det.series.metric, det.series.component) if k.segment]
+        segments = {norm(k.segment): k for k in keys}
+        if len(segments) < 2:
+            return Check("unknown", "the symptom metric is not split by segment")
+        treated = [k for n, k in segments.items() if n in scope]
+        controls = [k for n, k in segments.items() if n not in scope]
+        if not controls:
+            return Check("unknown", "the change applies to every segment; no control group")
+        sig_seg = norm(det.series.segment) if det.series.segment else None
+        if sig_seg and sig_seg not in scope:
+            return Check("against", f"scope {sorted(s.scope)} does not include the alerting segment {det.series.segment}")
+        tf = [index.analyse(k, s.ts, observed, None) for k in treated]
+        cf = [index.analyse(k, s.ts, observed, None) for k in controls]
+        t_bad = [f for f in tf if f.anomalous]
+        c_bad = [f for f in cf if f.anomalous]
+        ev = [i for f in (t_bad[:1] + cf[:2]) for i in f.evidence_ids]
+        if t_bad and not c_bad:
+            return Check(
+                "for",
+                f"in-scope {', '.join(f.key.segment for f in t_bad)} broke; out-of-scope "
+                f"{', '.join(f.key.segment for f in cf)} stayed healthy",
+                ev,
+            )
+        if c_bad and len(c_bad) * 2 >= len(cf):
+            return Check("against", f"out-of-scope peers broke too ({', '.join(f.key.segment for f in c_bad)})", ev)
+        return Check("neutral", "control comparison inconclusive", ev)
+    return _control_runs(s, bundle, scope, observed)
+
+
+def _control_runs(s: Suspect, bundle: Bundle, scope: set[str], observed: datetime) -> Check:
+    runs = [r for r in bundle.runs if r.started_at and r.segment and s.ts <= r.started_at <= observed]
+    if not runs:
+        return Check("unknown", "no segment-level data for a control comparison")
+    treated = [r for r in runs if norm(r.segment) in scope]
+    controls = [r for r in runs if norm(r.segment) not in scope]
+    if not treated or not controls:
+        return Check("unknown", "no jobs outside the change's scope to compare against")
+    t_rate = sum(failed(r.status) for r in treated) / len(treated)
+    c_rate = sum(failed(r.status) for r in controls) / len(controls)
+    ev = [r.evidence_id for r in [*(r for r in treated if failed(r.status))][:2]] + [controls[0].evidence_id]
+    if t_rate >= 0.5 and c_rate <= 0.1:
+        return Check("for", f"in-scope jobs failed {t_rate:.0%} of runs; similar jobs outside scope failed {c_rate:.0%}", ev)
+    if c_rate >= 0.5:
+        return Check("against", f"jobs outside scope failed too ({c_rate:.0%})", ev)
+    return Check("neutral", f"in-scope failure rate {t_rate:.0%} vs {c_rate:.0%} outside scope", ev)
+
+
+def _runs(s: Suspect, bundle: Bundle, graph: Lineage, observed: datetime | None) -> Check:
+    if s.node is None or s.ts is None or observed is None:
+        return Check("unknown", "")
+    fails = [
+        r
+        for r in bundle.runs
+        if r.started_at and s.ts <= r.started_at <= observed and failed(r.status) and (graph.resolve(r.job) == s.node)
+    ]
+    if s.scope:
+        scoped = [r for r in fails if r.segment and norm(r.segment) in {norm(x) for x in s.scope}]
+        fails = scoped or fails
+    if len(fails) >= 2:
+        return Check(
+            "for",
+            f"{len(fails)} failed runs of {fails[0].job} after this change ({fails[0].error[:80]})",
+            [r.evidence_id for r in fails[:2]],
+        )
+    return Check("neutral", "no job failures on this component after the change")
