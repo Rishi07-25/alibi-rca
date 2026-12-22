@@ -26,6 +26,7 @@ class Spec:
     special: tuple[str, ...] = ()  # false_alarm_seasonal | false_alarm_maintenance | missing_evidence | injection | pii
     second_fault: str | None = None
     tags: tuple[str, ...] = field(default=())
+    answer_key: int = 2  # the first held-out set (frozen 2026-12-21) was generated with answer key 1
 
 
 def build(spec: Spec) -> Incident:
@@ -62,9 +63,25 @@ def build(spec: Spec) -> Incident:
         inc.replayable = False
     for special in spec.special:
         SPECIALS[special](inc)
+    if spec.answer_key >= 2:
+        inc.answer_key, inc.catalog = spec.answer_key, True
+        _apply_answer_key(inc)
     if inc.expected_level is None and inc.expected_verdict == "incident":
         inc.expected_level = _expected_level(inc)
     return inc
+
+
+MATERIAL_SHARE = 0.20  # fixed with answer key v2 on 2026-12-22, before the second held-out set was generated
+
+
+def _apply_answer_key(inc: Incident) -> None:
+    if inc.expected_verdict == "false_alarm" and inc.weekday_dip:
+        healthy, broken = (s[inc.p.target]["kpi"] for s in inc.states())
+        if abs(healthy - broken) > 0.005:
+            raise ValueError(f"{inc.name}: a seasonal false alarm whose changes move the KPI ({healthy:.4f} -> {broken:.4f})")
+        return
+    if inc.expected_verdict == "incident":
+        inc.measure(MATERIAL_SHARE)
 
 
 def _expected_level(inc: Incident) -> str:

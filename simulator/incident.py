@@ -106,6 +106,9 @@ class Incident:
     weekday_dip: float = 0.0
     notes: list[str] = field(default_factory=list)
     extra_files: dict[str, str] = field(default_factory=dict)
+    answer_key: int = 1  # 1: causes are the injected faults. 2: also any change measured to move the KPI materially
+    measured: dict[str, dict[str, float]] = field(default_factory=dict)
+    catalog: bool = False
 
     def is_visible(self, c: ChangeSpec) -> bool:
         """True when the agent can see this change under its own ID (a change record or an external event)."""
@@ -142,6 +145,27 @@ class Incident:
                 else:
                     feed = m.rows(feed)
         return sql, config, feed, promises
+
+    def measure(self, material: float) -> list[str]:
+        """Answer key v2. Apply each change alone to the healthy state, and remove it alone from the broken state,
+        using the simulator's own pipeline (not the bundle's replay material). A change that explains at least
+        ``material`` of the KPI drop either way is a cause, whatever the scenario called it. Returns promoted IDs."""
+        healthy, broken = (s[self.p.target]["kpi"] for s in self.states())
+        symptom = healthy - broken
+        promoted = []
+        for c in self.changes:
+            if c.mutation is None or abs(symptom) < 1e-6:
+                continue
+            alone = evaluate(self.p, *self._apply(lambda x, c=c: x is c))[self.p.target]["kpi"]
+            without = evaluate(self.p, *self._apply(lambda x, c=c: x is not c))[self.p.target]["kpi"]
+            inject, undo = (healthy - alone) / symptom, (without - broken) / symptom
+            self.measured[c.id] = {"inject_share": round(inject, 4), "undo_share": round(undo, 4)}
+            if not c.is_cause and max(inject, undo) >= material:
+                c.is_cause = True
+                promoted.append(c.id)
+        if promoted:
+            self.notes.append(f"answer key v2: {', '.join(promoted)} measured to explain >= {material:.0%} of the drop")
+        return promoted
 
     def states(self) -> tuple[dict[str, dict[str, float]], dict[str, dict[str, float]]]:
         healthy = evaluate(self.p, *self._apply(lambda c: False))
@@ -198,6 +222,8 @@ class Incident:
         self._write_alerts(bundle_dir)
         if self.replayable and any(c.replay_action for c in self.changes):
             self._write_replay(bundle_dir)
+        if self.catalog:
+            self._write_catalog(bundle_dir)
         for rel, text in self.extra_files.items():
             (bundle_dir / rel).parent.mkdir(parents=True, exist_ok=True)
             (bundle_dir / rel).write_text(text)
@@ -221,8 +247,29 @@ class Incident:
             "healthy_value": round(healthy[self.p.target]["kpi"], 4),
             "notes": self.notes,
         }
+        if self.answer_key >= 2:  # keys absent from answer key 1, so the first frozen held-out set is reproduced byte for byte
+            truth |= {"answer_key": self.answer_key, "measured_shares": self.measured}
         _dump_json(truth_dir / f"{self.name}.json", truth)
         return truth
+
+    def _write_catalog(self, d: Path) -> None:
+        r = random.Random(self.p.seed * 31 + 7)
+        nodes = sorted({n for e in self.p.lineage() for n in e})
+        rows = []
+        for n in nodes:
+            consumer = n in self.p.consumers
+            tier = r.choice(["tier1", "tier2"]) if consumer else ("tier2" if n == self.p.kpi else "tier3")
+            rows.append(
+                {
+                    "component": n,
+                    "tier": tier,
+                    "customer_facing": consumer and r.random() < 0.5,
+                    "sla": r.choice(["99.5% by 09:00 IST", "hourly", "daily 06:00 IST"]) if consumer or n == self.p.kpi else None,
+                    "owner": f"team-{n.split('_')[0]}",
+                }
+            )
+        (d / "catalog").mkdir(exist_ok=True)
+        _dump_yaml(d / "catalog" / "services.yaml", rows)
 
     def _write_signal(self, d: Path, observed: float) -> None:
         if self.signal_kind == "job_failure" and self.signal_job:

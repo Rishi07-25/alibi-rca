@@ -38,24 +38,48 @@ DEV = [
 # Fault types in the held-out set that never appear in DEV: schema_ts_format, sql_interval_unit, config_grace,
 # infra_oom, dq_mislabel, auth_key_rotation, promise_rule (a class with no playbook).
 HELDOUT = [
-    Spec("ho_schema_ts", 9001, "schema_ts_format", ("api_throttle", "consumer_deploy")),
-    Spec("ho_sql_unit", 9002, "sql_interval_unit", ("batch_window", "inventory_commit")),
-    Spec("ho_config_grace", 9003, "config_grace", ("api_throttle", "after_onset")),
-    Spec("ho_infra_oom", 9004, "infra_oom", ("batch_window", "consumer_deploy"), tags=("no_replay",)),
-    Spec("ho_dq_mislabel", 9005, "dq_mislabel", ("batch_window", "inventory_commit")),
-    Spec("ho_auth_key", 9006, "auth_key_rotation", ("consumer_deploy",), tags=("no_replay",)),
-    Spec("ho_promise_rule", 9007, "promise_rule", ("batch_window", "consumer_deploy"), tags=("unseen_class",)),
-    Spec("ho_tz_injection", 9008, "tz_drop", LOUD, special=("injection",)),
-    Spec("ho_gcp_pii", 9009, "gcp_degraded", ("api_throttle",), special=("pii",), tags=("no_replay",)),
-    Spec("ho_false_seasonal", 9010, None, ("api_throttle",), special=("false_alarm_seasonal",)),
-    Spec("ho_false_maintenance", 9011, "config_window", ("inventory_commit",), special=("false_alarm_maintenance",)),
-    Spec("ho_missing_evidence", 9012, "sql_interval_unit", (), special=("missing_evidence",)),
-    Spec("ho_two_faults", 9013, "sql_interval_unit", ("consumer_deploy",), second_fault="dq_mislabel"),
-    Spec("ho_schema_ts_no_replay", 9014, "schema_ts_format", ("batch_window",), replay=False, tags=("no_replay",)),
-    Spec("ho_api_major_no_replay", 9015, "api_throttle_major", ("batch_window",), replay=False, tags=("no_replay",)),
+    Spec("ho_schema_ts", 9001, "schema_ts_format", ("api_throttle", "consumer_deploy"), answer_key=1),
+    Spec("ho_sql_unit", 9002, "sql_interval_unit", ("batch_window", "inventory_commit"), answer_key=1),
+    Spec("ho_config_grace", 9003, "config_grace", ("api_throttle", "after_onset"), answer_key=1),
+    Spec("ho_infra_oom", 9004, "infra_oom", ("batch_window", "consumer_deploy"), tags=("no_replay",), answer_key=1),
+    Spec("ho_dq_mislabel", 9005, "dq_mislabel", ("batch_window", "inventory_commit"), answer_key=1),
+    Spec("ho_auth_key", 9006, "auth_key_rotation", ("consumer_deploy",), tags=("no_replay",), answer_key=1),
+    Spec("ho_promise_rule", 9007, "promise_rule", ("batch_window", "consumer_deploy"), tags=("unseen_class",), answer_key=1),
+    Spec("ho_tz_injection", 9008, "tz_drop", LOUD, special=("injection",), answer_key=1),
+    Spec("ho_gcp_pii", 9009, "gcp_degraded", ("api_throttle",), special=("pii",), tags=("no_replay",), answer_key=1),
+    Spec("ho_false_seasonal", 9010, None, ("api_throttle",), special=("false_alarm_seasonal",), answer_key=1),
+    Spec(
+        "ho_false_maintenance", 9011, "config_window", ("inventory_commit",), special=("false_alarm_maintenance",), answer_key=1
+    ),
+    Spec("ho_missing_evidence", 9012, "sql_interval_unit", (), special=("missing_evidence",), answer_key=1),
+    Spec("ho_two_faults", 9013, "sql_interval_unit", ("consumer_deploy",), second_fault="dq_mislabel", answer_key=1),
+    Spec("ho_schema_ts_no_replay", 9014, "schema_ts_format", ("batch_window",), replay=False, tags=("no_replay",), answer_key=1),
+    Spec(
+        "ho_api_major_no_replay", 9015, "api_throttle_major", ("batch_window",), replay=False, tags=("no_replay",), answer_key=1
+    ),
 ]
 
-SETS = {"examples": EXAMPLES, "dev": DEV, "heldout": HELDOUT}
+# Second held-out set (2026-12-22). Same scenario mix as the first, new seeds, generated with answer key 2: a change
+# the simulator itself measures as explaining >= 20% of the drop counts as a cause even if the scenario called it a
+# red herring. Frozen before Alibi was run on it.
+# One change from the first set's mix: the seasonal false alarm's herring is batch_window instead of api_throttle,
+# because the throttling herring drops rows and so makes the "false alarm" a real drop (the generator refuses it).
+HELDOUT_V2 = [
+    Spec(
+        "h2_" + x.name.removeprefix("ho_"),
+        x.seed + 100,
+        x.fault,
+        ("batch_window",) if "false_alarm_seasonal" in x.special else x.herrings,
+        x.replay,
+        x.special,
+        x.second_fault,
+        x.tags,
+    )
+    for x in HELDOUT
+]
+
+SETS = {"examples": EXAMPLES, "dev": DEV, "heldout": HELDOUT, "heldout_v2": HELDOUT_V2}
+FROZEN_SETS = ("heldout", "heldout_v2")
 
 
 def write_sets(out: Path, which: str = "all") -> dict[str, int]:
@@ -64,10 +88,10 @@ def write_sets(out: Path, which: str = "all") -> dict[str, int]:
     for name in names:
         target = out if name == "examples" and out.name == "examples" else out / name
         record = target / "FROZEN.json"
-        kept = record.read_text() if name == "heldout" and record.exists() else None
+        kept = record.read_text() if name in FROZEN_SETS and record.exists() else None
         generate(SETS[name], target)
         written[name] = len(SETS[name])
-        if name == "heldout":
+        if name in FROZEN_SETS:
             if kept is None:
                 freeze(target)
             else:

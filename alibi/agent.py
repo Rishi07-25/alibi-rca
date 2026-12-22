@@ -45,6 +45,7 @@ MISSING_IMPACT = {
     "run_history": "No run history: job failures and job-level control comparisons are unavailable.",
     "replay_material": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED.",
     "maintenance_calendar": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal.",
+    "service_catalog": "No service catalog: business impact (tiers, customer-facing outputs, SLAs) is unknown; severity uses deviation, SLA breach and downstream spread only.",
 }
 
 

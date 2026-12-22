@@ -52,7 +52,7 @@ def investigate(
 @app.command()
 def generate(
     out: Path = typer.Option(REPO_ROOT / "evaluation" / "data", "--out", help="where to write the sets"),
-    which: str = typer.Option("all", "--set", help="dev | heldout | examples | all"),
+    which: str = typer.Option("all", "--set", help="dev | heldout | heldout_v2 | examples | all"),
 ) -> None:
     """Generate simulated incident bundles (and ground truth kept outside the bundles)."""
     from simulator.sets import write_sets
@@ -64,7 +64,7 @@ def generate(
 @app.command()
 def evaluate(
     data: Path = typer.Option(REPO_ROOT / "evaluation" / "data", "--data"),
-    which: str = typer.Option("heldout", "--set", help="dev | heldout"),
+    which: str = typer.Option("heldout", "--set", help="dev | heldout | heldout_v2"),
     out: Path = typer.Option(REPO_ROOT / "evaluation" / "results", "--out"),
     repeats: int = typer.Option(5, "--repeats"),
     no_llm: bool = typer.Option(False, "--no-llm"),

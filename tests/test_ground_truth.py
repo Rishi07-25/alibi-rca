@@ -30,3 +30,29 @@ def test_truth_values_absent_from_bundle_text(bundles: Path, truth_dir: Path) ->
     blob = "\n".join(p.read_text(errors="ignore") for p in (bundles / "running_example").rglob("*") if p.is_file())
     assert truth["fault_type"] not in blob
     assert "is_cause" not in blob and "red_herring" not in blob
+
+
+def test_answer_key_v2_promotes_a_herring_that_moves_the_metric(tmp_path) -> None:
+    import json
+
+    from simulator.generate import Spec, generate
+
+    generate([Spec("k", 9103, "config_grace", ("api_throttle", "after_onset"))], tmp_path)
+    truth = json.loads((tmp_path / "truth" / "k.json").read_text())
+    shares = truth["measured_shares"]
+    promoted = [i for i, s in shares.items() if max(s.values()) >= 0.2]
+    assert promoted and set(promoted) <= {c["id"] for c in truth["causes"]}
+    assert any("answer key v2" in n for n in truth["notes"])
+
+
+def test_first_heldout_set_still_reproduces_its_frozen_bytes(tmp_path) -> None:
+    import shutil
+    from pathlib import Path
+
+    from simulator.sets import HELDOUT, verify_frozen, write_sets
+
+    frozen = Path(__file__).parents[1] / "evaluation" / "data" / "heldout" / "FROZEN.json"
+    (tmp_path / "heldout").mkdir()
+    shutil.copy(frozen, tmp_path / "heldout" / "FROZEN.json")
+    assert write_sets(tmp_path, "heldout") == {"heldout": len(HELDOUT)}
+    assert verify_frozen(tmp_path / "heldout") == []

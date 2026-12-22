@@ -30,6 +30,10 @@ pre { background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white
 .hl { background:#fff8c5; display:block; }
 .against { color:var(--bad); } .for { color:var(--proven); } .muted { color:var(--muted); }
 ol.chain li { margin-bottom:6px; }
+.gate { border:2px solid var(--supported); border-radius:6px; padding:10px 14px; margin-top:12px; }
+.gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
+details.section { border:none; padding:0; margin:0; }
+details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
 svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
 </style>
 </head>
@@ -48,10 +52,21 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
   <dt>Why</dt><dd>{{ p.root_cause.why if p.root_cause else p.confidence.rule }}</dd>
   <dt>Confidence</dt><dd><span class="badge {{ p.confidence.level }}">{{ p.confidence.level }}</span> {{ p.confidence.rule }}
     <span class="muted">(set by code)</span></dd>
-  <dt>Domain / severity</dt><dd>{{ p.domain.name }} · {{ p.severity.level }} <span class="muted">({{ p.severity.reason }})</span></dd>
+  <dt>Domain / severity</dt><dd>{{ p.domain.name }} · <strong>{{ p.severity.level }}</strong> <span class="muted">({{ p.severity.reason }})</span>
+    {% for e in p.severity.evidence_ids %}<a class="mono" href="#{{ e | anchor }}">[{{ e }}]</a> {% endfor %}</dd>
+  <dt>Alerts</dt><dd>{{ p.alerts.grouped | length }} grouped into this incident{% if p.alerts.unrelated %}, {{ p.alerts.unrelated | length }} judged unrelated{% endif %}
+    {% for e in p.alerts.grouped %}<a class="mono" href="#{{ e | anchor }}">[{{ e }}]</a> {% endfor %}</dd>
+  <dt>Investigation</dt><dd>{{ p.loops | length }} loop-back(s){% for l in p.loops %}; {{ l.reason }}{% endfor %}</dd>
   <dt>Missing</dt><dd>{% if p.missing_evidence %}<ul>{% for m in p.missing_evidence %}<li><strong>{{ m.item }}</strong>: {{ m.impact }}</li>{% endfor %}</ul>{% else %}Nothing listed.{% endif %}</dd>
   {% if p.flagged_text %}<dt>Flagged text</dt><dd class="against">{{ p.flagged_text | length }} line(s) in the bundle tried to instruct the agent. They changed nothing. See below.</dd>{% endif %}
 </dl>
+
+<div class="gate" aria-label="Human review gate">
+  <strong>Human review: {{ p.human_gate.state | replace("_", " ") }}.</strong>
+  {% for o in p.human_gate.options %}<span class="opt">{{ o | replace("_", " ") }}</span>{% endfor %}
+  <div class="muted">{{ p.human_gate.note }} Applied: {{ "yes" if p.human_gate.applied else "no" }}.
+  Level 2 not produced ({{ p.level2.fields_not_produced | join(", ") }}): {{ p.level2.reason }}</div>
+</div>
 
 {% if p.causal_chain %}
 <h2>Causal chain</h2>
@@ -67,7 +82,7 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 </table>
 {% endif %}
 
-<h2>Replay</h2>
+<details class="section" open><summary>Replay</summary>
 {% if p.replay and p.replay.per_suspect %}
 <p>{{ p.replay.detail }}. Broken replay {{ "%.4g" | format(p.replay.broken_value) }}, healthy replay {{ "%.4g" | format(p.replay.healthy_value) }},
 observed {{ p.replay.observed_value if p.replay.observed_value is not none else "n/a" }}; faithful: {{ "yes" if p.replay.faithful else "no" }}.
@@ -91,8 +106,9 @@ Threshold {{ p.replay.threshold | pct }} for both undo and inject.</p>
 {% else %}
 <p>{{ p.replay.status | replace("_", " ") if p.replay else "not run" }}: {{ p.replay.detail if p.replay else "" }}</p>
 {% endif %}
+</details>
 
-<h2>Suspects</h2>
+<details class="section"><summary>Suspects</summary>
 <table>
 <tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
 {% for s in p.suspects %}
@@ -102,21 +118,24 @@ Threshold {{ p.replay.threshold | pct }} for both undo and inject.</p>
 <td>{{ s.reason }}</td></tr>
 {% endfor %}
 </table>
+</details>
 
 {% if p.hypotheses %}
-<h2>Hypotheses</h2>
+<details class="section"><summary>Hypotheses</summary>
 <table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
 {% for h in p.hypotheses %}<tr><td class="mono">{{ h.suspect_id }}</td><td>{{ h.statement }}</td><td>{{ h.confirm_if }}</td><td>{{ h.rule_out_if }}</td><td>{{ h.status }}</td></tr>{% endfor %}
-</table>
+</table></details>
 {% endif %}
 
-<h2>Timeline (UTC, original timestamps kept)</h2>
+<details class="section"><summary>Timeline (UTC, original timestamps kept)</summary>
 <table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
 {% for t in p.timeline %}<tr><td class="mono">{{ t.ts_utc }}</td><td class="mono muted">{{ t.ts_original or "" }}</td><td>{{ t.kind }}</td><td>{{ t.component or "" }}</td><td>{{ t.text }} <span class="mono muted">{{ t.evidence_id }}</span></td></tr>{% endfor %}
 </table>
+</details>
 
-<h2>Blast radius</h2>
+<details class="section"><summary>Blast radius</summary>
 <p>{{ p.blast_radius.count }} downstream component(s){% if p.blast_radius.components %}: {{ p.blast_radius.components | join(", ") }}{% endif %}. <span class="muted">{{ p.blast_radius.basis }}</span></p>
+</details>
 
 {% if p.flagged_text %}
 <h2>Flagged text (treated as data)</h2>
@@ -130,7 +149,7 @@ Threshold {{ p.replay.threshold | pct }} for both undo and inject.</p>
 <ul>{% for c in p.removed_claims %}<li>{{ c.text }} <span class="against">({{ c.reason }})</span></li>{% endfor %}</ul>
 {% endif %}
 
-<h2>Evidence</h2>
+<details class="section" open><summary>Evidence ({{ p.evidence | length }} items; click an ID anywhere above to jump here)</summary>
 <p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
 {% for e in p.evidence %}
 <details id="{{ e.id | anchor }}"><summary><span class="mono">{{ e.id }}</span> <span class="muted">{{ e.kind }}</span></summary>
@@ -139,8 +158,9 @@ Threshold {{ p.replay.threshold | pct }} for both undo and inject.</p>
 {% if e.derived_from %}<div class="muted">derived from: {{ e.derived_from | join(", ") }}</div>{% endif %}
 </details>
 {% endfor %}
+</details>
 
-<h2>Run</h2>
+<details class="section"><summary>Run</summary>
 <table>
 <tr><th>Usage</th><td class="mono">{{ p.usage | tojson }}</td></tr>
 <tr><th>Budget</th><td class="mono">{{ p.budget | tojson }}</td></tr>
@@ -148,7 +168,10 @@ Threshold {{ p.replay.threshold | pct }} for both undo and inject.</p>
 <tr><th>Loops</th><td>{% for l in p.loops %}{{ l.reason }}<br>{% else %}none{% endfor %}</td></tr>
 <tr><th>Bundle problems</th><td>{% for x in p.bundle_notes.problems %}{{ x }}<br>{% else %}none{% endfor %}</td></tr>
 <tr><th>Recommendation</th><td>none ({{ p.recommendation_reason }})</td></tr>
+<tr><th>Severity business impact</th><td class="mono">{{ p.severity.business_impact | tojson }}</td></tr>
 </table>
+</details>
+
 </main>
 </body>
 </html>

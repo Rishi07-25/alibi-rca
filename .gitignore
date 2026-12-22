@@ -12,4 +12,7 @@ evaluation/data/*
 !evaluation/data/heldout/
 evaluation/data/heldout/*
 !evaluation/data/heldout/FROZEN.json
+!evaluation/data/heldout_v2/
+evaluation/data/heldout_v2/*
+!evaluation/data/heldout_v2/FROZEN.json
 evaluation/results/

@@ -115,6 +115,18 @@ class PastIncident:
 
 
 @dataclass
+class CatalogEntry:
+    """What the business says about one component: how critical it is and who depends on it."""
+
+    evidence_id: str
+    component: str
+    tier: str | None
+    customer_facing: bool | None
+    sla: str | None
+    impact: str | None
+
+
+@dataclass
 class FileNote:
     path: str
     kind: str
@@ -134,6 +146,7 @@ class Bundle:
     events: list[ExternalEvent] = field(default_factory=list)
     maintenance: list[Maintenance] = field(default_factory=list)
     incidents: list[PastIncident] = field(default_factory=list)
+    catalog: list[CatalogEntry] = field(default_factory=list)
     config_files: list[str] = field(default_factory=list)
     schema_files: list[str] = field(default_factory=list)
     sql_files: list[str] = field(default_factory=list)
@@ -156,5 +169,6 @@ class Bundle:
             "external_events": bool(self.events),
             "maintenance_calendar": bool(self.maintenance),
             "past_incidents": bool(self.incidents),
+            "service_catalog": bool(self.catalog),
             "replay_material": bool(self.replay_files),
         }

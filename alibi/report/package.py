@@ -101,6 +101,29 @@ class ReplayOut(_M):
     sandbox_runs: int
 
 
+class HumanGate(_M):
+    """Every package stops here. The agent can only create the gate in this state; the types allow nothing else,
+    so it cannot approve, reject or mark anything as applied. A human records the decision outside Alibi."""
+
+    state: Literal["awaiting_review"] = "awaiting_review"
+    options: tuple[Literal["approve"], Literal["reject"], Literal["request_more_investigation"]] = (
+        "approve",
+        "reject",
+        "request_more_investigation",
+    )
+    decision: None = None
+    decided_by: None = None
+    decided_at: None = None
+    applied: Literal[False] = False
+    note: str = "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+
+
+class Level2NotProduced(_M):
+    produced: Literal[False] = False
+    fields_not_produced: tuple[str, ...] = ("remediation_plan", "rollback_plan", "approval_package", "applied_changes")
+    reason: str = "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+
+
 class Package(_M):
     schema_version: str = SCHEMA_VERSION
     incident: dict[str, Any]
@@ -110,7 +133,7 @@ class Package(_M):
     verdict_reason: str
     verdict_evidence: list[str]
     domain: dict[str, str]
-    severity: dict[str, str]
+    severity: dict[str, Any] = Field(description="level, reason, business_impact (catalogued components affected), evidence_ids")
     first_affected_component: dict[str, str | None]
     symptom: dict[str, Any]
     root_cause: RootCauseOut | None
@@ -136,6 +159,8 @@ class Package(_M):
     recommendation: None = None
     recommendation_reason: Literal["Level 2"] = "Level 2"
     review_state: Literal["awaiting_human_review"] = "awaiting_human_review"
+    human_gate: HumanGate = Field(default_factory=lambda: HumanGate())
+    level2: Level2NotProduced = Field(default_factory=lambda: Level2NotProduced())
 
 
 def package_json_schema() -> dict[str, Any]:

@@ -15,6 +15,7 @@ from alibi.bundle.parse import ParseError, Record, as_float, as_list, get, raw_s
 from alibi.bundle.records import (
     Alert,
     Bundle,
+    CatalogEntry,
     Change,
     ExternalEvent,
     FileNote,
@@ -30,6 +31,7 @@ from alibi.gateway import AccessDenied, ReadOnlyGateway
 from alibi.timeutil import LEADING_TS, parse_ts
 
 TS_KEYS = ("ts", "timestamp", "time", "datetime", "observed_at", "fired_at", "at", "date", "event_time", "created_at")
+CATALOG_KEYS = ("tier", "criticality", "customer_facing", "business_impact", "sla", "slo", "consumers")
 COMPONENT_KEYS = ("component", "service", "job", "job_name", "table", "source", "pipeline", "task", "resource", "target")
 SEGMENT_KEYS = ("segment", "hub", "region", "partition", "dimension", "label", "site", "tenant")
 
@@ -60,6 +62,7 @@ NAME_HINTS: list[tuple[str, tuple[str, ...]]] = [
     ("alerts", ("alert", "alarm", "page")),
     ("events", ("event", "status", "vendor", "provider", "external")),
     ("incidents", ("incident", "postmortem", "post_mortem", "rca")),
+    ("catalog", ("catalog", "ownership", "criticality", "business", "slo")),
     ("schema", ("schema", "contract", "ddl")),
     ("config", ("config", "conf", "settings", "env", "params")),
     ("logs", ("log",)),
@@ -211,6 +214,8 @@ def _content_kind(keys: set[str], records: list[tuple[Record, int | None]], relp
         return "metrics"
     if has("start", "window_start", "from_time") and has("end", "window_end", "to_time") and has("reason", "description"):
         return "maintenance"
+    if has(*CATALOG_KEYS) and has("component", "service", "name", "table", "job") and not has(*TS_KEYS):
+        return "catalog"
     if has("service", "provider", "vendor") and has("status", "impact"):
         return "events"
     if has("alert", "alertname", "rule", "alert_name"):
@@ -279,6 +284,7 @@ def _dispatch(
         "events": _event,
         "maintenance": _maintenance,
         "incidents": _incident,
+        "catalog": _catalog,
     }.get(kind)
     if handler is None:
         return
@@ -395,6 +401,24 @@ def _event(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
             status=str(get(rec, "status", "impact", "severity") or ""),
             summary=str(get(rec, "summary", "description", "title", "message") or ""),
             scope=as_list(get(rec, "scope", "segments", "affected", "regions", "hubs")),
+        )
+    )
+
+
+def _catalog(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
+    component = _str(get(rec, "component", "service", "name", "table", "job"))
+    if component is None:
+        bundle.problems.append(f"{eid}: catalog entry without a component, ignored")
+        return
+    facing = get(rec, "customer_facing", "external", "customer")
+    bundle.catalog.append(
+        CatalogEntry(
+            evidence_id=eid,
+            component=component,
+            tier=_str(get(rec, "tier", "criticality", "priority")),
+            customer_facing=None if facing is None else str(facing).strip().lower() in ("true", "yes", "1", "y"),
+            sla=_str(get(rec, "sla", "slo", "sla_minutes")),
+            impact=_str(get(rec, "business_impact", "impact", "consumers", "description")),
         )
     )
 

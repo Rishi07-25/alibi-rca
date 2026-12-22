@@ -5,8 +5,10 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from alibi.agent import Run
+from alibi.investigate.lineage import norm
 from alibi.investigate.suspects import Suspect
 from alibi.report.html import render_html
 from alibi.report.package import (
@@ -56,7 +58,9 @@ def build_package(run: Run) -> Package:
     ]
     timeline = _timeline(run)
     replay = _replay_out(run)
+    severity = _severity(run)
     cited = _cited_ids(run, suspects, chain, timeline, root)
+    cited += [e for e in [*severity["evidence_ids"], *(run.det.grouped_alerts if run.det else [])] if e not in cited]
     evidence = _evidence(run, cited)
     domain = _domain(run)
     pkg = Package(
@@ -83,7 +87,7 @@ def build_package(run: Run) -> Package:
         verdict_reason=det.reason if det else (run.stop_reason or "bundle could not be analysed"),
         verdict_evidence=det.evidence if det else [],
         domain=domain,
-        severity=_severity(run),
+        severity=severity,
         first_affected_component=_first_affected(run),
         symptom={
             "text": det.symptom if det else "",
@@ -326,30 +330,86 @@ def _domain(run: Run) -> dict[str, str]:
     return {"id": pb.fallback.id, "name": pb.fallback.name, "basis": "no root cause; not classified"}
 
 
-def _severity(run: Run) -> dict[str, str]:
+CRITICAL_TIERS = ("tier1", "tier-1", "tier 1", "t1", "critical", "p0", "p1", "high")
+
+
+def _business_impact(run: Run) -> list[dict[str, Any]]:
+    """Catalog entries for the alerting component and everything downstream of it (what the business loses)."""
+    bundle, det = run.bundle, run.det
+    if bundle is None or not bundle.catalog:
+        return []
+    affected = {norm(c) for c in run.blast_radius()["components"]}  # type: ignore[union-attr]
+    if det and det.signal_node:
+        affected.add(norm(run.graph.display(det.signal_node)))
+    if bundle.signal and bundle.signal.component:
+        affected.add(norm(bundle.signal.component))
+    out = []
+    for e in bundle.catalog:
+        if norm(e.component) in affected:
+            critical = bool(e.tier and e.tier.strip().lower() in CRITICAL_TIERS)
+            out.append(
+                {
+                    "component": e.component,
+                    "tier": e.tier,
+                    "customer_facing": e.customer_facing,
+                    "sla": e.sla,
+                    "impact": e.impact,
+                    "critical": critical or bool(e.customer_facing),
+                    "evidence_id": e.evidence_id,
+                }
+            )
+    return out
+
+
+def _describe_business(b: dict[str, Any]) -> str:
+    facts = [b["tier"], "customer-facing" if b["customer_facing"] else None, f"SLA {b['sla']}" if b["sla"] else None]
+    return f"{b['component']} ({', '.join(x for x in facts if x) or 'catalogued'})"
+
+
+def _severity(run: Run) -> dict[str, Any]:
+    """Severity from business impact, SLA/threshold breach and downstream spread. Every input is named in the reason."""
     det, bundle = run.det, run.bundle
     if det is None or det.verdict != "incident":
-        return {"level": "SEV4", "reason": f"not an incident ({det.verdict if det else 'not analysed'})"}
+        return {
+            "level": "SEV4",
+            "reason": f"not an incident ({det.verdict if det else 'not analysed'})",
+            "business_impact": [],
+            "evidence_ids": [],
+        }
     sig = bundle.signal if bundle else None
-    spread = run.blast_radius()["count"]
+    radius = run.blast_radius()
+    spread = int(radius["count"])  # type: ignore[call-overload]
     impact = abs(det.deviation) if det.deviation is not None else None
     breach = None
     if sig and sig.value is not None and sig.threshold is not None:
         breach = sig.value < sig.threshold if (sig.direction or "drop") == "drop" else sig.value > sig.threshold
+    business = _business_impact(run)
+    critical = [b for b in business if b["critical"]]
     parts = [
         f"relative deviation {impact:.0%}" if impact is not None else "deviation unknown",
         "SLA/threshold breached" if breach else ("threshold not breached" if breach is False else "no threshold given"),
         f"{spread} downstream component(s)",
     ]
+    if business:
+        parts.append("business impact: " + ", ".join(_describe_business(b) for b in business))
+    elif bundle is not None and not bundle.catalog:
+        parts.append("business impact unknown (no service catalog)")
+    else:
+        parts.append("no catalogued component affected")
     if sig and sig.kind == "job_failure":
         parts.append("job failure")
-    if breach and ((impact or 0) >= 0.3 or spread >= 3):
+    if breach and (critical or (impact or 0) >= 0.3 or spread >= 3):
         level = "SEV1"
-    elif breach or (impact or 0) >= 0.15 or (sig and sig.kind == "job_failure" and spread >= 1):
+    elif breach or critical or (impact or 0) >= 0.15 or (sig and sig.kind == "job_failure" and spread >= 1):
         level = "SEV2"
     else:
         level = "SEV3"
-    return {"level": level, "reason": "; ".join(parts)}
+    evidence = [
+        e
+        for e in [det.evidence[0] if det.evidence else None, *radius["evidence_ids"], *[b["evidence_id"] for b in business]]
+        if e
+    ]  # type: ignore[misc]
+    return {"level": level, "reason": "; ".join(parts), "business_impact": business, "evidence_ids": evidence}
 
 
 def _first_affected(run: Run) -> dict[str, str | None]:

@@ -136,6 +136,102 @@
       "title": "EvidenceOut",
       "type": "object"
     },
+    "HumanGate": {
+      "additionalProperties": false,
+      "description": "Every package stops here. The agent can only create the gate in this state; the types allow nothing else,\nso it cannot approve, reject or mark anything as applied. A human records the decision outside Alibi.",
+      "properties": {
+        "state": {
+          "const": "awaiting_review",
+          "default": "awaiting_review",
+          "title": "State",
+          "type": "string"
+        },
+        "options": {
+          "default": [
+            "approve",
+            "reject",
+            "request_more_investigation"
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "approve",
+              "type": "string"
+            },
+            {
+              "const": "reject",
+              "type": "string"
+            },
+            {
+              "const": "request_more_investigation",
+              "type": "string"
+            }
+          ],
+          "title": "Options",
+          "type": "array"
+        },
+        "decision": {
+          "default": null,
+          "title": "Decision",
+          "type": "null"
+        },
+        "decided_by": {
+          "default": null,
+          "title": "Decided By",
+          "type": "null"
+        },
+        "decided_at": {
+          "default": null,
+          "title": "Decided At",
+          "type": "null"
+        },
+        "applied": {
+          "const": false,
+          "default": false,
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "note": {
+          "default": "Alibi cannot pass this gate or record a decision; a human reviewer decides.",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "title": "HumanGate",
+      "type": "object"
+    },
+    "Level2NotProduced": {
+      "additionalProperties": false,
+      "properties": {
+        "produced": {
+          "const": false,
+          "default": false,
+          "title": "Produced",
+          "type": "boolean"
+        },
+        "fields_not_produced": {
+          "default": [
+            "remediation_plan",
+            "rollback_plan",
+            "approval_package",
+            "applied_changes"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Fields Not Produced",
+          "type": "array"
+        },
+        "reason": {
+          "default": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "title": "Level2NotProduced",
+      "type": "object"
+    },
     "ReplayOut": {
       "additionalProperties": false,
       "properties": {
@@ -571,9 +667,7 @@
       "type": "object"
     },
     "severity": {
-      "additionalProperties": {
-        "type": "string"
-      },
+      "description": "level, reason, business_impact (catalogued components affected), evidence_ids",
       "title": "Severity",
       "type": "object"
     },
@@ -751,6 +845,12 @@
       "default": "awaiting_human_review",
       "title": "Review State",
       "type": "string"
+    },
+    "human_gate": {
+      "$ref": "#/$defs/HumanGate"
+    },
+    "level2": {
+      "$ref": "#/$defs/Level2NotProduced"
     }
   },
   "required": [
