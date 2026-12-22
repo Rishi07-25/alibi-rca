@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "id": "dev_missing_evidence",
+    "bundle": "dev_missing_evidence",
+    "signal": {
+      "kind": "metric",
+      "name": "on_time_rate below threshold",
+      "component": "ontime_kpi",
+      "metric": "on_time_rate",
+      "segment": "CHN",
+      "value": 0.3004,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-20T04:30:00Z",
+      "observed_at_original": "2026-11-20T10:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-22T15:21:48.229613Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "value 0.3004 vs baseline median 0.9591 (same hour of day, n=28), robust z=-71.1",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:on_time_rate@ontime_kpi[CHN]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "generic",
+    "name": "Unclassified failure (generic fallback)",
+    "basis": "no root cause; not classified"
+  },
+  "severity": {
+    "level": "SEV1",
+    "reason": "relative deviation 69%; SLA/threshold breached; 0 downstream component(s); business impact: ontime_kpi (tier2, SLA 99.5% by 09:00 IST)",
+    "business_impact": [
+      {
+        "component": "ontime_kpi",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r5"
+      }
+    ],
+    "evidence_ids": [
+      "signal.json#r0",
+      "catalog/services.yaml#r5"
+    ]
+  },
+  "first_affected_component": {
+    "name": "ontime_kpi",
+    "basis": "alerting component; no lineage, so upstream components could not be examined"
+  },
+  "symptom": {
+    "text": "on_time_rate for CHN = 0.3004 (threshold 0.9) at 2026-11-20T10:00:00+05:30",
+    "series": "on_time_rate@ontime_kpi[CHN]",
+    "onset_utc": "2026-11-20T02:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.9591,
+      "scale": 0.009266,
+      "robust_z": -71.09,
+      "weekday": {
+        "n": 4,
+        "median": 0.9594,
+        "robust_z": -108.41
+      }
+    },
+    "relative_deviation": -0.6868
+  },
+  "root_cause": null,
+  "causal_chain": [
+    {
+      "text": "Symptom observed: on_time_rate for CHN = 0.3004 (threshold 0.9) at 2026-11-20T10:00:00+05:30",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "UNKNOWN",
+    "rule": "no suspect survived the checks",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [],
+  "suspects": [],
+  "hypotheses": [],
+  "replay": {
+    "status": "not_available",
+    "detail": "no replay material in the bundle",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "changes",
+      "impact": "No change history: commits, config, schema and deploys before onset cannot be examined, so any root cause would be a guess."
+    },
+    {
+      "item": "lineage",
+      "impact": "No lineage: cannot tell which components are upstream of the symptom; lineage checks are unavailable."
+    },
+    {
+      "item": "logs",
+      "impact": "No logs: error bursts and service messages cannot be examined."
+    },
+    {
+      "item": "run history",
+      "impact": "No run history: job failures and job-level control comparisons are unavailable."
+    },
+    {
+      "item": "replay material",
+      "impact": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED."
+    },
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-20T02:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "ontime_kpi",
+      "text": "on_time_rate@ontime_kpi[CHN] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-20T03:55:00Z",
+      "ts_original": "2026-11-20T03:55:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-20T04:30:00Z",
+      "ts_original": "2026-11-20T10:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "ontime_kpi",
+      "text": "on_time_rate below threshold",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-20T04:35:00Z",
+      "ts_original": "2026-11-20T04:35:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "billing_extract",
+      "text": "FreshnessLag: billing_extract data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    }
+  ],
+  "blast_radius": {
+    "components": [],
+    "count": 0,
+    "basis": "no lineage for the alerting component",
+    "evidence_ids": []
+  },
+  "alerts": {
+    "grouped": [],
+    "unrelated": [
+      "alerts.json#r0",
+      "alerts.json#r1"
+    ]
+  },
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"condition\": \"below\", \"id\": \"ALR-eb1a5f\", \"metric\": \"on_time_rate\", \"name\": \"on_time_rate below threshold\", \"observed_at\": \"2026-11-20T10:00:00+05:30\", \"segment\": \"CHN\", \"threshold\": 0.9, \"value\": 0.3004}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:on_time_rate@ontime_kpi[CHN]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for on_time_rate@ontime_kpi[CHN] at 2026-11-20T04:30:00Z: same hour of day median=0.9591 scale=0.00927 n=28; observed=0.3004; same weekday median=0.9594 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-20T04:30:00Z,on_time_rate,ontime_kpi,CHN,0.3004",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-20T03:30:00Z,delivered_rows,scan_landing,DEL,176.1100",
+        "2026-11-20T03:30:00Z,null_ts_rate,scan_landing,DEL,0.0013",
+        "2026-11-20T03:30:00Z,delivery_slack_min,delivery_events,DEL,154.7822",
+        "2026-11-20T04:30:00Z,on_time_rate,ontime_kpi,CHN,0.3004",
+        "2026-11-20T04:30:00Z,rows_landed,scan_landing,CHN,432.0615",
+        "2026-11-20T04:30:00Z,delivered_rows,scan_landing,CHN,219.5364",
+        "2026-11-20T04:30:00Z,null_ts_rate,scan_landing,CHN,0.0002"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-20T03:55:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"billing_extract\", \"fired_at\": \"2026-11-20T04:35:00Z\", \"message\": \"billing_extract data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"customer_facing\": false, \"owner\": \"team-ontime\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "sandbox_runs": 0,
+    "wall_seconds": 0.419
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "d48049256577f982",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "f33fe4311532",
+      "app_code": "c2d06e9a3103",
+      "auth": "a6af92150a6f",
+      "data_quality": "0cb82ed3c700",
+      "gcp": "d505e2b26636",
+      "generic": "8143edfb66d7",
+      "infra_config": "35d2101dc666",
+      "pipeline": "007b08265407",
+      "schema": "3a359b503e6b",
+      "sql": "3e5f694b2bbe"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.0",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "16e36be8e63b6480",
+    "git_commit": "045501dd4b1d"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [],
+    "masked": {}
+  },
+  "recommendation": null,
+  "recommendation_reason": "Level 2",
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
+}

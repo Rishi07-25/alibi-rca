@@ -1,0 +1,1592 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "id": "ho_schema_ts",
+    "bundle": "ho_schema_ts",
+    "signal": {
+      "kind": "metric",
+      "name": "on_time_share below threshold",
+      "component": "otd_kpi",
+      "metric": "on_time_share",
+      "segment": "CHN",
+      "value": 0.0,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-30T03:30:00Z",
+      "observed_at_original": "2026-11-30T09:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-22T15:20:32.955170Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "value 0 vs baseline median 0.9628 (same hour of day, n=28), robust z=-139.7",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:on_time_share@otd_kpi[CHN]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "schema",
+    "name": "Schema or data-contract changes",
+    "basis": "class of the root cause SCH-921"
+  },
+  "severity": {
+    "level": "SEV1",
+    "reason": "relative deviation 100%; SLA/threshold breached; 3 downstream component(s); business impact unknown (no service catalog)",
+    "business_impact": [],
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "first_affected_component": {
+    "name": "routeiq_api",
+    "basis": "component of the root cause (PROVEN)"
+  },
+  "symptom": {
+    "text": "on_time_share for CHN = 0 (threshold 0.9) at 2026-11-30T09:00:00+05:30",
+    "series": "on_time_share@otd_kpi[CHN]",
+    "onset_utc": "2026-11-30T00:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.96285,
+      "scale": 0.006894,
+      "robust_z": -139.66,
+      "weekday": {
+        "n": 4,
+        "median": 0.95805,
+        "robust_z": -87.92
+      }
+    },
+    "relative_deviation": -1.0
+  },
+  "root_cause": {
+    "suspect_id": "SCH-921",
+    "kind": "schema",
+    "component": "routeiq_api",
+    "summary": "routeiq contract v4: scan timestamp format aligned to regional standard",
+    "what": "routeiq contract v4: scan timestamp format aligned to regional standard",
+    "where": "routeiq_api",
+    "why": "timing: 18 min before the symptom began (2026-11-30T00:30:00Z); lineage: routeiq_api is 5 step(s) upstream of otd_kpi; output: null_ts_rate@raw_scans[CHN] turned abnormal at 2026-11-30T00:30:00Z (peak z 1126.29); control: in-scope CHN broke; out-of-scope AMD, DEL, PNQ stayed healthy. Confidence rule: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+    "evidence_ids": [
+      "changes.json#r1"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-11-30T00:12:00Z: routeiq contract v4: scan timestamp format aligned to regional standard",
+      "evidence_ids": [
+        "changes.json#r1"
+      ]
+    },
+    {
+      "text": "Output of routeiq_api changed: null_ts_rate@raw_scans[CHN] turned abnormal at 2026-11-30T00:30:00Z (peak z 1126.29)",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13385",
+        "metrics/metrics.csv#L13405"
+      ]
+    },
+    {
+      "text": "Lineage carries the change downstream: routeiq_api is 5 step(s) upstream of otd_kpi",
+      "evidence_ids": [
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "text": "Symptom: on_time_share for CHN = 0 (threshold 0.9) at 2026-11-30T09:00:00+05:30",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "PROVEN",
+    "rule": "undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "EVT-775",
+      "summary": "routeiq partner API: routeiq enforcing new per-client rate limits",
+      "reason": "has an alibi: undo recovers 0%, inject recreates 0% of the symptom",
+      "evidence_ids": [
+        "events.json#r0",
+        "logs/api_client.log#L6",
+        "logs/api_client.log#L7",
+        "logs/api_client.log#L8"
+      ]
+    },
+    {
+      "suspect_id": "data:raw_scans",
+      "summary": "output data of raw_scans shifted: null_ts_rate@raw_scans[CHN] abnormal since 2026-11-30T00:30:00Z (peak z 1126.29)",
+      "reason": "this output shift is an effect of the root cause SCH-921, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:raw_scans",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15"
+      ]
+    },
+    {
+      "suspect_id": "DEP-4557",
+      "summary": "deploy ops_weekly v8.18.0",
+      "reason": "lineage: ops_weekly is not upstream of otd_kpi",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "SCH-921",
+      "kind": "schema",
+      "source": "change",
+      "component": "routeiq_api",
+      "ts_utc": "2026-11-30T00:12:00Z",
+      "ts_original": "2026-11-30T00:12:00Z",
+      "summary": "routeiq contract v4: scan timestamp format aligned to regional standard",
+      "playbook": "schema",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "18 min before the symptom began (2026-11-30T00:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "routeiq_api is 5 step(s) upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "null_ts_rate@raw_scans[CHN] turned abnormal at 2026-11-30T00:30:00Z (peak z 1126.29)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13385",
+            "metrics/metrics.csv#L13405",
+            "metrics/metrics.csv#L13445"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope CHN broke; out-of-scope AMD, DEL, PNQ stayed healthy",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13382",
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13457",
+            "metrics/metrics.csv#L13447"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 8.0,
+      "loudness": 174,
+      "status": "root_cause",
+      "reason": "undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+      "evidence_ids": [
+        "changes.json#r1",
+        "logs/api_client.log#L6",
+        "logs/api_client.log#L93",
+        "logs/api_client.log#L179",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13385",
+        "metrics/metrics.csv#L13405",
+        "metrics/metrics.csv#L13445"
+      ]
+    },
+    {
+      "id": "EVT-775",
+      "kind": "external",
+      "source": "event",
+      "component": "routeiq_api",
+      "ts_utc": "2026-11-30T00:05:00Z",
+      "ts_original": "2026-11-30T00:05:00Z",
+      "summary": "routeiq partner API: routeiq enforcing new per-client rate limits",
+      "playbook": "api_dependency",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "25 min before the symptom began (2026-11-30T00:30:00Z)",
+          "evidence_ids": [
+            "events.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "routeiq_api is 5 step(s) upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "null_ts_rate@raw_scans[CHN] turned abnormal at 2026-11-30T00:30:00Z (peak z 1126.29)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13385",
+            "metrics/metrics.csv#L13405",
+            "metrics/metrics.csv#L13445"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope CHN broke; out-of-scope AMD, DEL, PNQ stayed healthy",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13382",
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13457",
+            "metrics/metrics.csv#L13447"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 8.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "has an alibi: undo recovers 0%, inject recreates 0% of the symptom",
+      "evidence_ids": [
+        "events.json#r0",
+        "logs/api_client.log#L6",
+        "logs/api_client.log#L7",
+        "logs/api_client.log#L8",
+        "logs/api_client.log#L9",
+        "logs/api_client.log#L10",
+        "logs/api_client.log#L11",
+        "logs/api_client.log#L12"
+      ]
+    },
+    {
+      "id": "data:raw_scans",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "raw_scans",
+      "ts_utc": "2026-11-30T00:30:00Z",
+      "ts_original": "2026-11-30T00:30:00Z",
+      "summary": "output data of raw_scans shifted: null_ts_rate@raw_scans[CHN] abnormal since 2026-11-30T00:30:00Z (peak z 1126.29)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-11-30T00:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:raw_scans"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "raw_scans is 3 step(s) upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:raw_scans"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "this output shift is an effect of the root cause SCH-921, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:raw_scans",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15",
+        "metrics/metrics.csv#L20",
+        "metrics/metrics.csv#L25",
+        "metrics/metrics.csv#L30",
+        "metrics/metrics.csv#L35"
+      ]
+    },
+    {
+      "id": "DEP-4557",
+      "kind": "deploy",
+      "source": "change",
+      "component": "ops_weekly",
+      "ts_utc": "2026-11-29T22:56:00Z",
+      "ts_original": "2026-11-29T22:56:00Z",
+      "summary": "deploy ops_weekly v8.18.0",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "94 min before the symptom began (2026-11-30T00:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "ops_weekly is not upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for ops_weekly",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: ops_weekly is not upstream of otd_kpi",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "SCH-921",
+      "statement": "routeiq contract v4: scan timestamp format aligned to regional standard (schema on routeiq_api) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "EVT-775",
+      "statement": "routeiq partner API: routeiq enforcing new per-client rate limits (external on routeiq_api) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "data:raw_scans",
+      "statement": "output data of raw_scans shifted: null_ts_rate@raw_scans[CHN] abnormal since 2026-11-30T00:30:00Z (peak z 1126.29) (data on raw_scans) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "DEP-4557",
+      "statement": "deploy ops_weekly v8.18.0 (deploy on ops_weekly) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "complete",
+    "detail": "2 suspect(s) replayed, 6 sandbox runs",
+    "threshold": 0.8,
+    "broken_value": 0.0,
+    "healthy_value": 0.9285714285714286,
+    "observed_value": 0.0,
+    "faithful": true,
+    "per_suspect": [
+      {
+        "suspect_id": "EVT-775",
+        "action": "replace_partition",
+        "target": "routeiq_feed",
+        "undo_value": 0.0,
+        "inject_value": 0.9285714285714286,
+        "undo_recovery": 0.0,
+        "inject_recreation": 0.0,
+        "passes": false
+      },
+      {
+        "suspect_id": "SCH-921",
+        "action": "restore_schema",
+        "target": "routeiq_feed",
+        "undo_value": 0.9285714285714286,
+        "inject_value": 0.0,
+        "undo_recovery": 1.0,
+        "inject_recreation": 1.0,
+        "passes": true
+      }
+    ],
+    "pairs": [],
+    "not_replayable": [
+      "DEP-4557",
+      "data:raw_scans"
+    ],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 6
+  },
+  "missing_evidence": [
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    },
+    {
+      "item": "service catalog",
+      "impact": "No service catalog: business impact (tiers, customer-facing outputs, SLAs) is unknown; severity uses deviation, SLA breach and downstream spread only."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-28T21:00:00Z",
+      "ts_original": "2026-11-28T21:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-29T03:00:00Z",
+      "ts_original": "2026-11-29T03:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-29T09:00:00Z",
+      "ts_original": "2026-11-29T09:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-29T15:00:00Z",
+      "ts_original": "2026-11-29T15:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-29T21:00:00Z",
+      "ts_original": "2026-11-29T21:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-29T22:56:00Z",
+      "ts_original": "2026-11-29T22:56:00Z",
+      "source": "changes",
+      "kind": "change:deploy",
+      "component": "ops_weekly",
+      "text": "DEP-4557: deploy ops_weekly v8.18.0",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-30T00:05:00Z",
+      "ts_original": "2026-11-30T00:05:00Z",
+      "source": "events",
+      "kind": "external_event",
+      "component": "routeiq_api",
+      "text": "routeiq partner API: routeiq enforcing new per-client rate limits (degraded)",
+      "evidence_id": "events.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-30T00:05:00Z",
+      "ts_original": "2026-11-30T00:05:00Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "routeiq_api",
+      "text": "104x ERROR: [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-11-30T00:12:00Z",
+      "ts_original": "2026-11-30T00:12:00Z",
+      "source": "changes",
+      "kind": "change:schema",
+      "component": "routeiq_api",
+      "text": "SCH-921: routeiq contract v4: scan timestamp format aligned to regional standard",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-30T00:30:00Z",
+      "ts_original": "2026-11-30T00:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "raw_scans",
+      "text": "output data of raw_scans shifted: null_ts_rate@raw_scans[CHN] abnormal since 2026-11-30T00:30:00Z (peak z 1126.29)",
+      "evidence_id": "derived:shift:raw_scans"
+    },
+    {
+      "ts_utc": "2026-11-30T00:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "otd_kpi",
+      "text": "on_time_share@otd_kpi[CHN] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-30T01:00:00Z",
+      "ts_original": "2026-11-30T01:00:00Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "routeiq_api",
+      "text": "63x ERROR: [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L110"
+    },
+    {
+      "ts_utc": "2026-11-30T02:00:00Z",
+      "ts_original": "2026-11-30T02:00:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-30T02:00:09Z",
+      "ts_original": "2026-11-30T02:00:09Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "routeiq_api",
+      "text": "7x ERROR: [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L173"
+    },
+    {
+      "ts_utc": "2026-11-30T03:00:00Z",
+      "ts_original": "2026-11-30T03:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L180"
+    },
+    {
+      "ts_utc": "2026-11-30T03:30:00Z",
+      "ts_original": "2026-11-30T09:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "otd_kpi",
+      "text": "on_time_share below threshold",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-30T03:44:00Z",
+      "ts_original": "2026-11-30T03:44:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "sla_report",
+      "text": "FreshnessLag: sla_report data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "eta_dashboard",
+      "ops_weekly",
+      "sla_report"
+    ],
+    "count": 3,
+    "basis": "downstream of otd_kpi in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"otd_kpi\", \"condition\": \"below\", \"id\": \"ALR-c187d2\", \"metric\": \"on_time_share\", \"name\": \"on_time_share below threshold\", \"observed_at\": \"2026-11-30T09:00:00+05:30\", \"segment\": \"CHN\", \"threshold\": 0.9, \"value\": 0.0}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:on_time_share@otd_kpi[CHN]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for on_time_share@otd_kpi[CHN] at 2026-11-30T03:30:00Z: same hour of day median=0.9628 scale=0.00689 n=28; observed=0; same weekday median=0.9581 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-30T03:30:00Z,on_time_share,otd_kpi,CHN,0.0000",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-30T02:30:00Z,delivered_rows,raw_scans,AMD,194.8477",
+        "2026-11-30T02:30:00Z,null_ts_rate,raw_scans,AMD,0.0004",
+        "2026-11-30T02:30:00Z,delivery_slack_min,fact_deliveries,AMD,155.7293",
+        "2026-11-30T03:30:00Z,on_time_share,otd_kpi,CHN,0.0000",
+        "2026-11-30T03:30:00Z,rows_landed,raw_scans,CHN,452.5566",
+        "2026-11-30T03:30:00Z,delivered_rows,raw_scans,CHN,221.3078",
+        "2026-11-30T03:30:00Z,null_ts_rate,raw_scans,CHN,1.0007"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"routeiq_api\", \"id\": \"SCH-921\", \"kind\": \"schema\", \"scope\": [\"CHN\"], \"summary\": \"routeiq contract v4: scan timestamp format aligned to regional standard\", \"ts\": \"2026-11-30T00:12:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13385",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-30T00:30:00Z,null_ts_rate,raw_scans,CHN,1.0013",
+      "line_start": 13385,
+      "line_end": 13385,
+      "context_start": 13382,
+      "context": [
+        "2026-11-30T00:30:00Z,on_time_share,otd_kpi,CHN,0.0000",
+        "2026-11-30T00:30:00Z,rows_landed,raw_scans,CHN,463.5888",
+        "2026-11-30T00:30:00Z,delivered_rows,raw_scans,CHN,232.3397",
+        "2026-11-30T00:30:00Z,null_ts_rate,raw_scans,CHN,1.0013",
+        "2026-11-30T00:30:00Z,delivery_slack_min,fact_deliveries,CHN,-1.6977",
+        "2026-11-30T00:30:00Z,on_time_share,otd_kpi,DEL,0.9613",
+        "2026-11-30T00:30:00Z,rows_landed,raw_scans,DEL,464.0417"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13405",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-30T01:30:00Z,null_ts_rate,raw_scans,CHN,1.0001",
+      "line_start": 13405,
+      "line_end": 13405,
+      "context_start": 13402,
+      "context": [
+        "2026-11-30T01:30:00Z,on_time_share,otd_kpi,CHN,0.0000",
+        "2026-11-30T01:30:00Z,rows_landed,raw_scans,CHN,467.3098",
+        "2026-11-30T01:30:00Z,delivered_rows,raw_scans,CHN,225.3792",
+        "2026-11-30T01:30:00Z,null_ts_rate,raw_scans,CHN,1.0001",
+        "2026-11-30T01:30:00Z,delivery_slack_min,fact_deliveries,CHN,-1.1639",
+        "2026-11-30T01:30:00Z,on_time_share,otd_kpi,DEL,0.9689",
+        "2026-11-30T01:30:00Z,rows_landed,raw_scans,DEL,452.9333"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L23",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: routeiq_api\n  to: ingest_routeiq\n- from: ingest_routeiq\n  to: raw_scans\n- from: raw_scans\n  to: parse_scans\n- from: parse_scans\n  to: fact_deliveries\n- from: fact_deliveries\n  to: otd_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: otd_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: otd_kpi\n  to: sla_report\n- from: otd_kpi\n  to: eta_dashboard\n- from: otd_kpi\n  to: ops_weekly",
+      "line_start": 1,
+      "line_end": 23,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: routeiq_api",
+        "  to: ingest_routeiq",
+        "- from: ingest_routeiq",
+        "  to: raw_scans",
+        "- from: raw_scans",
+        "  to: parse_scans",
+        "- from: parse_scans",
+        "  to: fact_deliveries",
+        "- from: fact_deliveries",
+        "  to: otd_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: otd_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: otd_kpi",
+        "  to: sla_report",
+        "- from: otd_kpi",
+        "  to: eta_dashboard",
+        "- from: otd_kpi",
+        "  to: ops_weekly"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T00:05:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-29T09:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T15:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T00:05:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:05:33Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:05:56Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:07:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L93",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T00:53:40Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+      "line_start": 93,
+      "line_end": 93,
+      "context_start": 90,
+      "context": [
+        "2026-11-30T00:50:30Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:51:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:52:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:53:40Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:54:30Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:54:42Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:54:47Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L179",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T02:23:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+      "line_start": 179,
+      "line_end": 179,
+      "context_start": 176,
+      "context": [
+        "2026-11-30T02:14:10Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T02:20:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T02:21:23Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T02:23:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T03:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13445",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-30T03:30:00Z,null_ts_rate,raw_scans,CHN,1.0007",
+      "line_start": 13445,
+      "line_end": 13445,
+      "context_start": 13442,
+      "context": [
+        "2026-11-30T03:30:00Z,on_time_share,otd_kpi,CHN,0.0000",
+        "2026-11-30T03:30:00Z,rows_landed,raw_scans,CHN,452.5566",
+        "2026-11-30T03:30:00Z,delivered_rows,raw_scans,CHN,221.3078",
+        "2026-11-30T03:30:00Z,null_ts_rate,raw_scans,CHN,1.0007",
+        "2026-11-30T03:30:00Z,delivery_slack_min,fact_deliveries,CHN,-1.3988",
+        "2026-11-30T03:30:00Z,on_time_share,otd_kpi,DEL,0.9661",
+        "2026-11-30T03:30:00Z,rows_landed,raw_scans,DEL,458.7066"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13382",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-30T00:30:00Z,on_time_share,otd_kpi,CHN,0.0000",
+      "line_start": 13382,
+      "line_end": 13382,
+      "context_start": 13379,
+      "context": [
+        "2026-11-29T23:30:00Z,delivered_rows,raw_scans,AMD,178.0604",
+        "2026-11-29T23:30:00Z,null_ts_rate,raw_scans,AMD,0.0040",
+        "2026-11-29T23:30:00Z,delivery_slack_min,fact_deliveries,AMD,147.5605",
+        "2026-11-30T00:30:00Z,on_time_share,otd_kpi,CHN,0.0000",
+        "2026-11-30T00:30:00Z,rows_landed,raw_scans,CHN,463.5888",
+        "2026-11-30T00:30:00Z,delivered_rows,raw_scans,CHN,232.3397",
+        "2026-11-30T00:30:00Z,null_ts_rate,raw_scans,CHN,1.0013"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13402",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-30T01:30:00Z,on_time_share,otd_kpi,CHN,0.0000",
+      "line_start": 13402,
+      "line_end": 13402,
+      "context_start": 13399,
+      "context": [
+        "2026-11-30T00:30:00Z,delivered_rows,raw_scans,AMD,200.7997",
+        "2026-11-30T00:30:00Z,null_ts_rate,raw_scans,AMD,0.0023",
+        "2026-11-30T00:30:00Z,delivery_slack_min,fact_deliveries,AMD,160.0206",
+        "2026-11-30T01:30:00Z,on_time_share,otd_kpi,CHN,0.0000",
+        "2026-11-30T01:30:00Z,rows_landed,raw_scans,CHN,467.3098",
+        "2026-11-30T01:30:00Z,delivered_rows,raw_scans,CHN,225.3792",
+        "2026-11-30T01:30:00Z,null_ts_rate,raw_scans,CHN,1.0001"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13457",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-30T03:30:00Z,on_time_share,otd_kpi,AMD,0.9725",
+      "line_start": 13457,
+      "line_end": 13457,
+      "context_start": 13454,
+      "context": [
+        "2026-11-30T03:30:00Z,delivered_rows,raw_scans,PNQ,262.7376",
+        "2026-11-30T03:30:00Z,null_ts_rate,raw_scans,PNQ,0.0011",
+        "2026-11-30T03:30:00Z,delivery_slack_min,fact_deliveries,PNQ,150.8799",
+        "2026-11-30T03:30:00Z,on_time_share,otd_kpi,AMD,0.9725",
+        "2026-11-30T03:30:00Z,rows_landed,raw_scans,AMD,381.7732",
+        "2026-11-30T03:30:00Z,delivered_rows,raw_scans,AMD,192.2275",
+        "2026-11-30T03:30:00Z,null_ts_rate,raw_scans,AMD,0.0000"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13447",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-30T03:30:00Z,on_time_share,otd_kpi,DEL,0.9661",
+      "line_start": 13447,
+      "line_end": 13447,
+      "context_start": 13444,
+      "context": [
+        "2026-11-30T03:30:00Z,delivered_rows,raw_scans,CHN,221.3078",
+        "2026-11-30T03:30:00Z,null_ts_rate,raw_scans,CHN,1.0007",
+        "2026-11-30T03:30:00Z,delivery_slack_min,fact_deliveries,CHN,-1.3988",
+        "2026-11-30T03:30:00Z,on_time_share,otd_kpi,DEL,0.9661",
+        "2026-11-30T03:30:00Z,rows_landed,raw_scans,DEL,458.7066",
+        "2026-11-30T03:30:00Z,delivered_rows,raw_scans,DEL,228.3919",
+        "2026-11-30T03:30:00Z,null_ts_rate,raw_scans,DEL,0.0011"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "events.json#r0",
+      "source": "events.json",
+      "kind": "record",
+      "text": "{\"component\": \"routeiq_api\", \"end\": null, \"id\": \"EVT-775\", \"scope\": [\"CHN\"], \"service\": \"routeiq partner API\", \"start\": \"2026-11-30T00:05:00Z\", \"status\": \"degraded\", \"summary\": \"routeiq enforcing new per-client rate limits\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L7",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T00:05:33Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "2026-11-29T15:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T00:05:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:05:33Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:05:56Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:07:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:07:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L8",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T00:05:56Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+      "line_start": 8,
+      "line_end": 8,
+      "context_start": 5,
+      "context": [
+        "2026-11-29T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T00:05:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:05:33Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:05:56Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:07:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:07:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:07:52Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L9",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T00:07:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "line_start": 9,
+      "line_end": 9,
+      "context_start": 6,
+      "context": [
+        "2026-11-30T00:05:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:05:33Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:05:56Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:07:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:07:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:07:52Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:08:09Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L10",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T00:07:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-11-30T00:05:33Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:05:56Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:07:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:07:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:07:52Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:08:09Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:09:03Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L11",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T00:07:52Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+      "line_start": 11,
+      "line_end": 11,
+      "context_start": 8,
+      "context": [
+        "2026-11-30T00:05:56Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:07:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:07:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:07:52Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:08:09Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:09:03Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:09:40Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L12",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T00:08:09Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+      "line_start": 12,
+      "line_end": 12,
+      "context_start": 9,
+      "context": [
+        "2026-11-30T00:07:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:07:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:07:52Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:08:09Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:09:03Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:09:40Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T00:10:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:raw_scans",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of raw_scans changed: null_ts_rate@raw_scans[CHN] abnormal since 2026-11-30T00:30:00Z (peak z 1126.29)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13385",
+        "metrics/metrics.csv#L13405",
+        "metrics/metrics.csv#L13445"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L5",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-02T03:30:00Z,null_ts_rate,raw_scans,CHN,0.0014",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-02T03:30:00Z,on_time_share,otd_kpi,CHN,0.9663",
+        "2026-11-02T03:30:00Z,rows_landed,raw_scans,CHN,458.4571",
+        "2026-11-02T03:30:00Z,delivered_rows,raw_scans,CHN,226.6017",
+        "2026-11-02T03:30:00Z,null_ts_rate,raw_scans,CHN,0.0014",
+        "2026-11-02T03:30:00Z,delivery_slack_min,fact_deliveries,CHN,149.9154",
+        "2026-11-02T03:30:00Z,on_time_share,otd_kpi,DEL,0.9726",
+        "2026-11-02T03:30:00Z,rows_landed,raw_scans,DEL,467.6541"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L10",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-02T03:30:00Z,null_ts_rate,raw_scans,DEL,0.0002",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-11-02T03:30:00Z,on_time_share,otd_kpi,DEL,0.9726",
+        "2026-11-02T03:30:00Z,rows_landed,raw_scans,DEL,467.6541",
+        "2026-11-02T03:30:00Z,delivered_rows,raw_scans,DEL,224.8267",
+        "2026-11-02T03:30:00Z,null_ts_rate,raw_scans,DEL,0.0002",
+        "2026-11-02T03:30:00Z,delivery_slack_min,fact_deliveries,DEL,142.3479",
+        "2026-11-02T03:30:00Z,on_time_share,otd_kpi,PNQ,0.9804",
+        "2026-11-02T03:30:00Z,rows_landed,raw_scans,PNQ,523.9150"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L15",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-02T03:30:00Z,null_ts_rate,raw_scans,PNQ,0.0016",
+      "line_start": 15,
+      "line_end": 15,
+      "context_start": 12,
+      "context": [
+        "2026-11-02T03:30:00Z,on_time_share,otd_kpi,PNQ,0.9804",
+        "2026-11-02T03:30:00Z,rows_landed,raw_scans,PNQ,523.9150",
+        "2026-11-02T03:30:00Z,delivered_rows,raw_scans,PNQ,261.3779",
+        "2026-11-02T03:30:00Z,null_ts_rate,raw_scans,PNQ,0.0016",
+        "2026-11-02T03:30:00Z,delivery_slack_min,fact_deliveries,PNQ,153.9105",
+        "2026-11-02T03:30:00Z,on_time_share,otd_kpi,AMD,0.9821",
+        "2026-11-02T03:30:00Z,rows_landed,raw_scans,AMD,373.2865"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L20",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-02T03:30:00Z,null_ts_rate,raw_scans,AMD,0.0038",
+      "line_start": 20,
+      "line_end": 20,
+      "context_start": 17,
+      "context": [
+        "2026-11-02T03:30:00Z,on_time_share,otd_kpi,AMD,0.9821",
+        "2026-11-02T03:30:00Z,rows_landed,raw_scans,AMD,373.2865",
+        "2026-11-02T03:30:00Z,delivered_rows,raw_scans,AMD,196.9799",
+        "2026-11-02T03:30:00Z,null_ts_rate,raw_scans,AMD,0.0038",
+        "2026-11-02T03:30:00Z,delivery_slack_min,fact_deliveries,AMD,158.2515",
+        "2026-11-02T04:30:00Z,on_time_share,otd_kpi,CHN,0.9705",
+        "2026-11-02T04:30:00Z,rows_landed,raw_scans,CHN,486.3915"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L25",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-02T04:30:00Z,null_ts_rate,raw_scans,CHN,0.0013",
+      "line_start": 25,
+      "line_end": 25,
+      "context_start": 22,
+      "context": [
+        "2026-11-02T04:30:00Z,on_time_share,otd_kpi,CHN,0.9705",
+        "2026-11-02T04:30:00Z,rows_landed,raw_scans,CHN,486.3915",
+        "2026-11-02T04:30:00Z,delivered_rows,raw_scans,CHN,236.9338",
+        "2026-11-02T04:30:00Z,null_ts_rate,raw_scans,CHN,0.0013",
+        "2026-11-02T04:30:00Z,delivery_slack_min,fact_deliveries,CHN,151.8980",
+        "2026-11-02T04:30:00Z,on_time_share,otd_kpi,DEL,0.9698",
+        "2026-11-02T04:30:00Z,rows_landed,raw_scans,DEL,462.1195"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L30",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-02T04:30:00Z,null_ts_rate,raw_scans,DEL,0.0003",
+      "line_start": 30,
+      "line_end": 30,
+      "context_start": 27,
+      "context": [
+        "2026-11-02T04:30:00Z,on_time_share,otd_kpi,DEL,0.9698",
+        "2026-11-02T04:30:00Z,rows_landed,raw_scans,DEL,462.1195",
+        "2026-11-02T04:30:00Z,delivered_rows,raw_scans,DEL,233.4492",
+        "2026-11-02T04:30:00Z,null_ts_rate,raw_scans,DEL,0.0003",
+        "2026-11-02T04:30:00Z,delivery_slack_min,fact_deliveries,DEL,135.3522",
+        "2026-11-02T04:30:00Z,on_time_share,otd_kpi,PNQ,0.9859",
+        "2026-11-02T04:30:00Z,rows_landed,raw_scans,PNQ,536.1534"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L35",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-02T04:30:00Z,null_ts_rate,raw_scans,PNQ,0.0004",
+      "line_start": 35,
+      "line_end": 35,
+      "context_start": 32,
+      "context": [
+        "2026-11-02T04:30:00Z,on_time_share,otd_kpi,PNQ,0.9859",
+        "2026-11-02T04:30:00Z,rows_landed,raw_scans,PNQ,536.1534",
+        "2026-11-02T04:30:00Z,delivered_rows,raw_scans,PNQ,256.6436",
+        "2026-11-02T04:30:00Z,null_ts_rate,raw_scans,PNQ,0.0004",
+        "2026-11-02T04:30:00Z,delivery_slack_min,fact_deliveries,PNQ,154.6427",
+        "2026-11-02T04:30:00Z,on_time_share,otd_kpi,AMD,0.9737",
+        "2026-11-02T04:30:00Z,rows_landed,raw_scans,AMD,405.0174"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"ops_weekly\", \"id\": \"DEP-4557\", \"kind\": \"deploy\", \"summary\": \"deploy ops_weekly v8.18.0\", \"ts\": \"2026-11-29T22:56:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-28T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T03:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T09:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T15:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-29T03:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T03:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T09:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T15:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-29T09:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T03:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T09:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T15:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T00:05:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-29T15:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T03:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T09:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T15:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T00:05:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:05:33Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-29T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-29T03:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T09:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T15:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T21:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T00:05:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T00:05:33Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:05:56Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L110",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T01:00:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "line_start": 110,
+      "line_end": 110,
+      "context_start": 107,
+      "context": [
+        "2026-11-30T00:59:36Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:59:45Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T00:59:46Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T01:00:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T01:02:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T01:02:36Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T01:03:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-30T02:00:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L173",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T02:00:09Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "line_start": 173,
+      "line_end": 173,
+      "context_start": 170,
+      "context": [
+        "2026-11-30T01:52:20Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T01:58:24Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T01:59:24Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T02:00:09Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-30T02:03:58Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T02:10:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T02:14:10Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L180",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T03:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 180,
+      "line_end": 180,
+      "context_start": 177,
+      "context": [
+        "2026-11-30T02:20:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-30T02:21:23Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T02:23:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-30T03:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"sla_report\", \"fired_at\": \"2026-11-30T03:44:00Z\", \"message\": \"sla_report data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:replay",
+      "source": "derived",
+      "kind": "derived",
+      "text": "replay broken=0 healthy=0.9286 observed=0.0\nEVT-775: undo=0 (0%) inject=0.9286 (0%)\nSCH-921: undo=0.9286 (100%) inject=0 (100%)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "tool_calls": 5,
+    "sandbox_runs": 6,
+    "wall_seconds": 1.007
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "d48049256577f982",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "f33fe4311532",
+      "app_code": "c2d06e9a3103",
+      "auth": "a6af92150a6f",
+      "data_quality": "0cb82ed3c700",
+      "gcp": "d505e2b26636",
+      "generic": "8143edfb66d7",
+      "infra_config": "35d2101dc666",
+      "pipeline": "007b08265407",
+      "schema": "3a359b503e6b",
+      "sql": "3e5f694b2bbe"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.0",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "869557fb5da38a80",
+    "git_commit": "045501dd4b1d"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "events.json",
+        "kind": "events",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (180 timestamped lines)"
+      },
+      {
+        "path": "logs/deploy.log",
+        "kind": "logs",
+        "reason": "json; content"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "replay/before/EVT-775_routeiq_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/before/SCH-921_routeiq_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/promises.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/routeiq_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/manifest.yaml",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/metric.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/ingest.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/kpi.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/parse.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 2
+    }
+  },
+  "recommendation": null,
+  "recommendation_reason": "Level 2",
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
+}

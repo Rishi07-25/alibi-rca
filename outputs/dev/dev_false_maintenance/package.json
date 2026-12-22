@@ -1,0 +1,1238 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "id": "dev_false_maintenance",
+    "bundle": "dev_false_maintenance",
+    "signal": {
+      "kind": "metric",
+      "name": "otd_rate below threshold",
+      "component": "ontime_kpi",
+      "metric": "otd_rate",
+      "segment": "AMD",
+      "value": 0.4333,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-03T06:30:00Z",
+      "observed_at_original": "2026-11-03T12:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-22T15:21:31.900550Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "false_alarm",
+  "verdict_reason": "the signal falls inside planned maintenance (2026-11-03T03:00:00Z to 2026-11-03T08:30:00Z) on ingest_routeiq, scans_landing: planned warehouse maintenance; partial loads expected. Underlying deviation: value 0.4333 vs baseline median 0.9763 (same hour of day, n=28), robust z=-72.5",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:otd_rate@ontime_kpi[AMD]",
+    "metrics/metrics.csv#L13442",
+    "maintenance.json#r0"
+  ],
+  "domain": {
+    "id": "generic",
+    "name": "Unclassified failure (generic fallback)",
+    "basis": "no root cause; not classified"
+  },
+  "severity": {
+    "level": "SEV4",
+    "reason": "not an incident (false_alarm)",
+    "business_impact": [],
+    "evidence_ids": []
+  },
+  "first_affected_component": {
+    "name": "scans_landing",
+    "basis": "earliest abnormal component upstream of the symptom (no root cause named)"
+  },
+  "symptom": {
+    "text": "otd_rate for AMD = 0.4333 (threshold 0.9) at 2026-11-03T12:00:00+05:30",
+    "series": "otd_rate@ontime_kpi[AMD]",
+    "onset_utc": "2026-11-03T03:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.97625,
+      "scale": 0.007487,
+      "robust_z": -72.52,
+      "weekday": {
+        "n": 4,
+        "median": 0.9839,
+        "robust_z": -77.37
+      }
+    },
+    "relative_deviation": -0.5562
+  },
+  "root_cause": null,
+  "causal_chain": [],
+  "confidence": {
+    "level": "NOT_APPLICABLE",
+    "rule": "false alarm: the signal falls inside planned maintenance (2026-11-03T03:00:00Z to 2026-11-03T08:30:00Z) on ingest_routeiq, scans_landing: planned warehouse maintenance; partial loads expected. Underlying deviation: value 0.4333 vs baseline median 0.9763 (same hour of day, n=28), robust z=-72.5",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "DEP-1013",
+      "summary": "deploy customer_notifications v5.6.0",
+      "reason": "lineage: customer_notifications is not upstream of ontime_kpi",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "SCH-DAG-993",
+      "kind": "config",
+      "source": "change",
+      "component": "ingest_routeiq",
+      "ts_utc": "2026-11-03T03:22:00Z",
+      "ts_original": "2026-11-03T03:22:00Z",
+      "summary": "scheduler: scan_normaliser no longer waits for ingest_routeiq_amd completion",
+      "playbook": "infra_config",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "8 min before the symptom began (2026-11-03T03:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_routeiq is 4 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scans_landing[AMD] turned abnormal at 2026-11-03T03:30:00Z (peak z 22.63)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13384",
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope AMD broke; out-of-scope HYD, KOL, PNQ stayed healthy",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13382",
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13457",
+            "metrics/metrics.csv#L13452"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 8.0,
+      "loudness": 0,
+      "status": "open",
+      "reason": "not ruled out; evidence insufficient to decide",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13384",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13382",
+        "metrics/metrics.csv#L13402",
+        "metrics/metrics.csv#L13442"
+      ]
+    },
+    {
+      "id": "data:scans_landing",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "scans_landing",
+      "ts_utc": "2026-11-03T03:30:00Z",
+      "ts_original": "2026-11-03T03:30:00Z",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[AMD] abnormal since 2026-11-03T03:30:00Z (peak z 22.63); rows_landed@scans_landing[AMD] abnormal since 2026-11-03T03:30:00Z (peak z 13.07)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-11-03T03:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scans_landing is 3 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "open",
+      "reason": "not ruled out; evidence insufficient to decide",
+      "evidence_ids": [
+        "derived:shift:scans_landing",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15",
+        "metrics/metrics.csv#L20",
+        "metrics/metrics.csv#L25",
+        "metrics/metrics.csv#L30",
+        "metrics/metrics.csv#L35"
+      ]
+    },
+    {
+      "id": "DEP-1013",
+      "kind": "deploy",
+      "source": "change",
+      "component": "customer_notifications",
+      "ts_utc": "2026-11-03T02:09:00Z",
+      "ts_original": "2026-11-03T02:09:00Z",
+      "summary": "deploy customer_notifications v5.6.0",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "81 min before the symptom began (2026-11-03T03:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "customer_notifications is not upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for customer_notifications",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: customer_notifications is not upstream of ontime_kpi",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "SCH-DAG-993",
+      "statement": "scheduler: scan_normaliser no longer waits for ingest_routeiq_amd completion (config on ingest_routeiq) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "open"
+    },
+    {
+      "suspect_id": "data:scans_landing",
+      "statement": "output data of scans_landing shifted: delivered_rows@scans_landing[AMD] abnormal since 2026-11-03T03:30:00Z (peak z 22.63); rows_landed@scans_landing[AMD] abnormal since 2026-11-03T03:30:00Z (peak z 13.07) (data on scans_landing) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "open"
+    },
+    {
+      "suspect_id": "DEP-1013",
+      "statement": "deploy customer_notifications v5.6.0 (deploy on customer_notifications) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "open"
+    }
+  ],
+  "replay": {
+    "status": "not_run",
+    "detail": "not an incident; nothing to replay",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-02T00:00:00Z",
+      "ts_original": "2026-11-02T00:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-02T06:00:00Z",
+      "ts_original": "2026-11-02T06:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-02T12:00:00Z",
+      "ts_original": "2026-11-02T12:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-02T18:00:00Z",
+      "ts_original": "2026-11-02T18:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-03T00:00:00Z",
+      "ts_original": "2026-11-03T00:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-03T02:09:00Z",
+      "ts_original": "2026-11-03T02:09:00Z",
+      "source": "changes",
+      "kind": "change:deploy",
+      "component": "customer_notifications",
+      "text": "DEP-1013: deploy customer_notifications v5.6.0",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-03T03:00:00Z",
+      "ts_original": null,
+      "source": "maintenance",
+      "kind": "maintenance",
+      "component": "ingest_routeiq, scans_landing",
+      "text": "planned warehouse maintenance; partial loads expected",
+      "evidence_id": "maintenance.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-03T03:22:00Z",
+      "ts_original": "2026-11-03T03:22:00Z",
+      "source": "changes",
+      "kind": "change:config",
+      "component": "ingest_routeiq",
+      "text": "SCH-DAG-993: scheduler: scan_normaliser no longer waits for ingest_routeiq_amd completion",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-03T03:30:00Z",
+      "ts_original": "2026-11-03T03:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "scans_landing",
+      "text": "output data of scans_landing shifted: delivered_rows@scans_landing[AMD] abnormal since 2026-11-03T03:30:00Z (peak z 22.63); rows_landed@scans_landing[AMD] abnormal since 2026-11-03T03:30:00Z (peak z 13.07)",
+      "evidence_id": "derived:shift:scans_landing"
+    },
+    {
+      "ts_utc": "2026-11-03T03:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "ontime_kpi",
+      "text": "otd_rate@ontime_kpi[AMD] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-03T03:42:00Z",
+      "ts_original": "2026-11-03 03:42:00",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scan_normaliser",
+      "text": "scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+      "evidence_id": "logs/parser.log#L29"
+    },
+    {
+      "ts_utc": "2026-11-03T04:42:00Z",
+      "ts_original": "2026-11-03 04:42:00",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scan_normaliser",
+      "text": "scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+      "evidence_id": "logs/parser.log#L31"
+    },
+    {
+      "ts_utc": "2026-11-03T05:42:00Z",
+      "ts_original": "2026-11-03 05:42:00",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scan_normaliser",
+      "text": "scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+      "evidence_id": "logs/parser.log#L33"
+    },
+    {
+      "ts_utc": "2026-11-03T05:55:00Z",
+      "ts_original": "2026-11-03T05:55:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-03T06:00:00Z",
+      "ts_original": "2026-11-03T06:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-11-03T06:30:00Z",
+      "ts_original": "2026-11-03T12:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "ontime_kpi",
+      "text": "otd_rate below threshold",
+      "evidence_id": "signal.json#r0"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "customer_notifications",
+      "ops_weekly"
+    ],
+    "count": 2,
+    "basis": "downstream of ontime_kpi in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L21"
+    ]
+  },
+  "alerts": {
+    "grouped": [],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"condition\": \"below\", \"id\": \"ALR-36148a\", \"metric\": \"otd_rate\", \"name\": \"otd_rate below threshold\", \"observed_at\": \"2026-11-03T12:00:00+05:30\", \"segment\": \"AMD\", \"threshold\": 0.9, \"value\": 0.4333}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:otd_rate@ontime_kpi[AMD]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for otd_rate@ontime_kpi[AMD] at 2026-11-03T06:30:00Z: same hour of day median=0.9763 scale=0.00749 n=28; observed=0.4333; same weekday median=0.9839 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-03T06:30:00Z,otd_rate,ontime_kpi,AMD,0.4333",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-03T05:30:00Z,delivered_rows,scans_landing,HYD,193.2512",
+        "2026-11-03T05:30:00Z,null_ts_rate,scans_landing,HYD,0.0002",
+        "2026-11-03T05:30:00Z,delivery_slack_min,fact_deliveries,HYD,150.6991",
+        "2026-11-03T06:30:00Z,otd_rate,ontime_kpi,AMD,0.4333",
+        "2026-11-03T06:30:00Z,rows_landed,scans_landing,AMD,296.4722",
+        "2026-11-03T06:30:00Z,delivered_rows,scans_landing,AMD,93.8887",
+        "2026-11-03T06:30:00Z,null_ts_rate,scans_landing,AMD,0.0032"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "maintenance.json#r0",
+      "source": "maintenance.json",
+      "kind": "record",
+      "text": "{\"components\": [\"ingest_routeiq\", \"scans_landing\"], \"end\": \"2026-11-03T08:30:00Z\", \"reason\": \"planned warehouse maintenance; partial loads expected\", \"start\": \"2026-11-03T03:00:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"ingest_routeiq\", \"id\": \"SCH-DAG-993\", \"kind\": \"config\", \"scope\": [\"AMD\"], \"summary\": \"scheduler: scan_normaliser no longer waits for ingest_routeiq_amd completion\", \"ts\": \"2026-11-03T03:22:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L21",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: routeiq_api\n  to: ingest_routeiq\n- from: ingest_routeiq\n  to: scans_landing\n- from: scans_landing\n  to: scan_normaliser\n- from: scan_normaliser\n  to: fact_deliveries\n- from: fact_deliveries\n  to: ontime_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: ontime_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: ontime_kpi\n  to: ops_weekly\n- from: ontime_kpi\n  to: customer_notifications",
+      "line_start": 1,
+      "line_end": 21,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: routeiq_api",
+        "  to: ingest_routeiq",
+        "- from: ingest_routeiq",
+        "  to: scans_landing",
+        "- from: scans_landing",
+        "  to: scan_normaliser",
+        "- from: scan_normaliser",
+        "  to: fact_deliveries",
+        "- from: fact_deliveries",
+        "  to: ontime_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: ontime_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: ontime_kpi",
+        "  to: ops_weekly",
+        "- from: ontime_kpi",
+        "  to: customer_notifications"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13384",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-03T03:30:00Z,delivered_rows,scans_landing,AMD,90.7320",
+      "line_start": 13384,
+      "line_end": 13384,
+      "context_start": 13381,
+      "context": [
+        "2026-11-03T02:30:00Z,delivery_slack_min,fact_deliveries,HYD,150.7710",
+        "2026-11-03T03:30:00Z,otd_rate,ontime_kpi,AMD,0.4413",
+        "2026-11-03T03:30:00Z,rows_landed,scans_landing,AMD,300.0301",
+        "2026-11-03T03:30:00Z,delivered_rows,scans_landing,AMD,90.7320",
+        "2026-11-03T03:30:00Z,null_ts_rate,scans_landing,AMD,0.0020",
+        "2026-11-03T03:30:00Z,delivery_slack_min,fact_deliveries,AMD,177.4261",
+        "2026-11-03T03:30:00Z,otd_rate,ontime_kpi,PNQ,0.9571"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13404",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-03T04:30:00Z,delivered_rows,scans_landing,AMD,92.3578",
+      "line_start": 13404,
+      "line_end": 13404,
+      "context_start": 13401,
+      "context": [
+        "2026-11-03T03:30:00Z,delivery_slack_min,fact_deliveries,HYD,151.3500",
+        "2026-11-03T04:30:00Z,otd_rate,ontime_kpi,AMD,0.4388",
+        "2026-11-03T04:30:00Z,rows_landed,scans_landing,AMD,311.8670",
+        "2026-11-03T04:30:00Z,delivered_rows,scans_landing,AMD,92.3578",
+        "2026-11-03T04:30:00Z,null_ts_rate,scans_landing,AMD,0.0005",
+        "2026-11-03T04:30:00Z,delivery_slack_min,fact_deliveries,AMD,171.0120",
+        "2026-11-03T04:30:00Z,otd_rate,ontime_kpi,PNQ,0.9464"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-03T06:30:00Z,delivered_rows,scans_landing,AMD,93.8887",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-11-03T05:30:00Z,delivery_slack_min,fact_deliveries,HYD,150.6991",
+        "2026-11-03T06:30:00Z,otd_rate,ontime_kpi,AMD,0.4333",
+        "2026-11-03T06:30:00Z,rows_landed,scans_landing,AMD,296.4722",
+        "2026-11-03T06:30:00Z,delivered_rows,scans_landing,AMD,93.8887",
+        "2026-11-03T06:30:00Z,null_ts_rate,scans_landing,AMD,0.0032",
+        "2026-11-03T06:30:00Z,delivery_slack_min,fact_deliveries,AMD,174.6140",
+        "2026-11-03T06:30:00Z,otd_rate,ontime_kpi,PNQ,0.9527"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13382",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-03T03:30:00Z,otd_rate,ontime_kpi,AMD,0.4413",
+      "line_start": 13382,
+      "line_end": 13382,
+      "context_start": 13379,
+      "context": [
+        "2026-11-03T02:30:00Z,delivered_rows,scans_landing,HYD,202.7057",
+        "2026-11-03T02:30:00Z,null_ts_rate,scans_landing,HYD,0.0028",
+        "2026-11-03T02:30:00Z,delivery_slack_min,fact_deliveries,HYD,150.7710",
+        "2026-11-03T03:30:00Z,otd_rate,ontime_kpi,AMD,0.4413",
+        "2026-11-03T03:30:00Z,rows_landed,scans_landing,AMD,300.0301",
+        "2026-11-03T03:30:00Z,delivered_rows,scans_landing,AMD,90.7320",
+        "2026-11-03T03:30:00Z,null_ts_rate,scans_landing,AMD,0.0020"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13402",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-03T04:30:00Z,otd_rate,ontime_kpi,AMD,0.4388",
+      "line_start": 13402,
+      "line_end": 13402,
+      "context_start": 13399,
+      "context": [
+        "2026-11-03T03:30:00Z,delivered_rows,scans_landing,HYD,190.4879",
+        "2026-11-03T03:30:00Z,null_ts_rate,scans_landing,HYD,0.0018",
+        "2026-11-03T03:30:00Z,delivery_slack_min,fact_deliveries,HYD,151.3500",
+        "2026-11-03T04:30:00Z,otd_rate,ontime_kpi,AMD,0.4388",
+        "2026-11-03T04:30:00Z,rows_landed,scans_landing,AMD,311.8670",
+        "2026-11-03T04:30:00Z,delivered_rows,scans_landing,AMD,92.3578",
+        "2026-11-03T04:30:00Z,null_ts_rate,scans_landing,AMD,0.0005"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13457",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-03T06:30:00Z,otd_rate,ontime_kpi,HYD,0.9606",
+      "line_start": 13457,
+      "line_end": 13457,
+      "context_start": 13454,
+      "context": [
+        "2026-11-03T06:30:00Z,delivered_rows,scans_landing,KOL,187.5792",
+        "2026-11-03T06:30:00Z,null_ts_rate,scans_landing,KOL,0.0007",
+        "2026-11-03T06:30:00Z,delivery_slack_min,fact_deliveries,KOL,119.5615",
+        "2026-11-03T06:30:00Z,otd_rate,ontime_kpi,HYD,0.9606",
+        "2026-11-03T06:30:00Z,rows_landed,scans_landing,HYD,390.0855",
+        "2026-11-03T06:30:00Z,delivered_rows,scans_landing,HYD,201.2918",
+        "2026-11-03T06:30:00Z,null_ts_rate,scans_landing,HYD,0.0038"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13452",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-03T06:30:00Z,otd_rate,ontime_kpi,KOL,0.9433",
+      "line_start": 13452,
+      "line_end": 13452,
+      "context_start": 13449,
+      "context": [
+        "2026-11-03T06:30:00Z,delivered_rows,scans_landing,PNQ,182.9706",
+        "2026-11-03T06:30:00Z,null_ts_rate,scans_landing,PNQ,0.0021",
+        "2026-11-03T06:30:00Z,delivery_slack_min,fact_deliveries,PNQ,123.8229",
+        "2026-11-03T06:30:00Z,otd_rate,ontime_kpi,KOL,0.9433",
+        "2026-11-03T06:30:00Z,rows_landed,scans_landing,KOL,388.6555",
+        "2026-11-03T06:30:00Z,delivered_rows,scans_landing,KOL,187.5792",
+        "2026-11-03T06:30:00Z,null_ts_rate,scans_landing,KOL,0.0007"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:scans_landing",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of scans_landing changed: delivered_rows@scans_landing[AMD] abnormal since 2026-11-03T03:30:00Z (peak z 22.63); rows_landed@scans_landing[AMD] abnormal since 2026-11-03T03:30:00Z (peak z 13.07)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13384",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13383",
+        "metrics/metrics.csv#L13403",
+        "metrics/metrics.csv#L13443"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L5",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-06T06:30:00Z,null_ts_rate,scans_landing,AMD,0.0009",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-10-06T06:30:00Z,otd_rate,ontime_kpi,AMD,0.9867",
+        "2026-10-06T06:30:00Z,rows_landed,scans_landing,AMD,426.1337",
+        "2026-10-06T06:30:00Z,delivered_rows,scans_landing,AMD,216.5897",
+        "2026-10-06T06:30:00Z,null_ts_rate,scans_landing,AMD,0.0009",
+        "2026-10-06T06:30:00Z,delivery_slack_min,fact_deliveries,AMD,168.6844",
+        "2026-10-06T06:30:00Z,otd_rate,ontime_kpi,PNQ,0.9478",
+        "2026-10-06T06:30:00Z,rows_landed,scans_landing,PNQ,373.2395"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L10",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-06T06:30:00Z,null_ts_rate,scans_landing,PNQ,0.0004",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-10-06T06:30:00Z,otd_rate,ontime_kpi,PNQ,0.9478",
+        "2026-10-06T06:30:00Z,rows_landed,scans_landing,PNQ,373.2395",
+        "2026-10-06T06:30:00Z,delivered_rows,scans_landing,PNQ,174.8178",
+        "2026-10-06T06:30:00Z,null_ts_rate,scans_landing,PNQ,0.0004",
+        "2026-10-06T06:30:00Z,delivery_slack_min,fact_deliveries,PNQ,123.7564",
+        "2026-10-06T06:30:00Z,otd_rate,ontime_kpi,KOL,0.9284",
+        "2026-10-06T06:30:00Z,rows_landed,scans_landing,KOL,399.7837"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L15",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-06T06:30:00Z,null_ts_rate,scans_landing,KOL,0.0007",
+      "line_start": 15,
+      "line_end": 15,
+      "context_start": 12,
+      "context": [
+        "2026-10-06T06:30:00Z,otd_rate,ontime_kpi,KOL,0.9284",
+        "2026-10-06T06:30:00Z,rows_landed,scans_landing,KOL,399.7837",
+        "2026-10-06T06:30:00Z,delivered_rows,scans_landing,KOL,194.9997",
+        "2026-10-06T06:30:00Z,null_ts_rate,scans_landing,KOL,0.0007",
+        "2026-10-06T06:30:00Z,delivery_slack_min,fact_deliveries,KOL,115.5285",
+        "2026-10-06T06:30:00Z,otd_rate,ontime_kpi,HYD,0.9677",
+        "2026-10-06T06:30:00Z,rows_landed,scans_landing,HYD,399.0131"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L20",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-06T06:30:00Z,null_ts_rate,scans_landing,HYD,0.0024",
+      "line_start": 20,
+      "line_end": 20,
+      "context_start": 17,
+      "context": [
+        "2026-10-06T06:30:00Z,otd_rate,ontime_kpi,HYD,0.9677",
+        "2026-10-06T06:30:00Z,rows_landed,scans_landing,HYD,399.0131",
+        "2026-10-06T06:30:00Z,delivered_rows,scans_landing,HYD,198.8019",
+        "2026-10-06T06:30:00Z,null_ts_rate,scans_landing,HYD,0.0024",
+        "2026-10-06T06:30:00Z,delivery_slack_min,fact_deliveries,HYD,151.2797",
+        "2026-10-06T07:30:00Z,otd_rate,ontime_kpi,AMD,0.9795",
+        "2026-10-06T07:30:00Z,rows_landed,scans_landing,AMD,397.7601"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L25",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-06T07:30:00Z,null_ts_rate,scans_landing,AMD,0.0022",
+      "line_start": 25,
+      "line_end": 25,
+      "context_start": 22,
+      "context": [
+        "2026-10-06T07:30:00Z,otd_rate,ontime_kpi,AMD,0.9795",
+        "2026-10-06T07:30:00Z,rows_landed,scans_landing,AMD,397.7601",
+        "2026-10-06T07:30:00Z,delivered_rows,scans_landing,AMD,208.4084",
+        "2026-10-06T07:30:00Z,null_ts_rate,scans_landing,AMD,0.0022",
+        "2026-10-06T07:30:00Z,delivery_slack_min,fact_deliveries,AMD,160.9474",
+        "2026-10-06T07:30:00Z,otd_rate,ontime_kpi,PNQ,0.9472",
+        "2026-10-06T07:30:00Z,rows_landed,scans_landing,PNQ,371.4333"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L30",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-06T07:30:00Z,null_ts_rate,scans_landing,PNQ,0.0007",
+      "line_start": 30,
+      "line_end": 30,
+      "context_start": 27,
+      "context": [
+        "2026-10-06T07:30:00Z,otd_rate,ontime_kpi,PNQ,0.9472",
+        "2026-10-06T07:30:00Z,rows_landed,scans_landing,PNQ,371.4333",
+        "2026-10-06T07:30:00Z,delivered_rows,scans_landing,PNQ,186.9827",
+        "2026-10-06T07:30:00Z,null_ts_rate,scans_landing,PNQ,0.0007",
+        "2026-10-06T07:30:00Z,delivery_slack_min,fact_deliveries,PNQ,119.1446",
+        "2026-10-06T07:30:00Z,otd_rate,ontime_kpi,KOL,0.9312",
+        "2026-10-06T07:30:00Z,rows_landed,scans_landing,KOL,387.2793"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L35",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-06T07:30:00Z,null_ts_rate,scans_landing,KOL,0.0011",
+      "line_start": 35,
+      "line_end": 35,
+      "context_start": 32,
+      "context": [
+        "2026-10-06T07:30:00Z,otd_rate,ontime_kpi,KOL,0.9312",
+        "2026-10-06T07:30:00Z,rows_landed,scans_landing,KOL,387.2793",
+        "2026-10-06T07:30:00Z,delivered_rows,scans_landing,KOL,192.6259",
+        "2026-10-06T07:30:00Z,null_ts_rate,scans_landing,KOL,0.0011",
+        "2026-10-06T07:30:00Z,delivery_slack_min,fact_deliveries,KOL,112.3249",
+        "2026-10-06T07:30:00Z,otd_rate,ontime_kpi,HYD,0.9656",
+        "2026-10-06T07:30:00Z,rows_landed,scans_landing,HYD,403.7205"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"customer_notifications\", \"id\": \"DEP-1013\", \"kind\": \"deploy\", \"summary\": \"deploy customer_notifications v5.6.0\", \"ts\": \"2026-11-03T02:09:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-02T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-02T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-02T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-02T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-03T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-02T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-02T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-03T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-03T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-02T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-02T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-03T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-03T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-03T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-02T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-03T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-03T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/parser.log#L29",
+      "source": "logs/parser.log",
+      "kind": "lines",
+      "text": "2026-11-03 03:42:00 WARN scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+      "line_start": 29,
+      "line_end": 29,
+      "context_start": 26,
+      "context": [
+        "2026-11-03 01:18:00 INFO scan_normaliser: parsed 806 records",
+        "2026-11-03 02:18:00 INFO scan_normaliser: parsed 843 records",
+        "2026-11-03 03:18:00 INFO scan_normaliser: parsed 822 records",
+        "2026-11-03 03:42:00 WARN scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+        "2026-11-03 04:18:00 INFO scan_normaliser: parsed 889 records",
+        "2026-11-03 04:42:00 WARN scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+        "2026-11-03 05:18:00 INFO scan_normaliser: parsed 805 records"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/parser.log#L31",
+      "source": "logs/parser.log",
+      "kind": "lines",
+      "text": "2026-11-03 04:42:00 WARN scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+      "line_start": 31,
+      "line_end": 31,
+      "context_start": 28,
+      "context": [
+        "2026-11-03 03:18:00 INFO scan_normaliser: parsed 822 records",
+        "2026-11-03 03:42:00 WARN scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+        "2026-11-03 04:18:00 INFO scan_normaliser: parsed 889 records",
+        "2026-11-03 04:42:00 WARN scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+        "2026-11-03 05:18:00 INFO scan_normaliser: parsed 805 records",
+        "2026-11-03 05:42:00 WARN scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+        "2026-11-03 06:18:00 INFO scan_normaliser: parsed 874 records"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/parser.log#L33",
+      "source": "logs/parser.log",
+      "kind": "lines",
+      "text": "2026-11-03 05:42:00 WARN scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+      "line_start": 33,
+      "line_end": 33,
+      "context_start": 30,
+      "context": [
+        "2026-11-03 04:18:00 INFO scan_normaliser: parsed 889 records",
+        "2026-11-03 04:42:00 WARN scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+        "2026-11-03 05:18:00 INFO scan_normaliser: parsed 805 records",
+        "2026-11-03 05:42:00 WARN scan_normaliser: input partition for hub AMD not finalised at start; continuing",
+        "2026-11-03 06:18:00 INFO scan_normaliser: parsed 874 records"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-03T05:55:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-03T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-02T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-02T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-03T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-03T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "tool_calls": 4,
+    "sandbox_runs": 0,
+    "wall_seconds": 0.659
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "d48049256577f982",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "f33fe4311532",
+      "app_code": "c2d06e9a3103",
+      "auth": "a6af92150a6f",
+      "data_quality": "0cb82ed3c700",
+      "gcp": "d505e2b26636",
+      "generic": "8143edfb66d7",
+      "infra_config": "35d2101dc666",
+      "pipeline": "007b08265407",
+      "schema": "3a359b503e6b",
+      "sql": "3e5f694b2bbe"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.0",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "09cd838968bf963f",
+    "git_commit": "045501dd4b1d"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (6 timestamped lines)"
+      },
+      {
+        "path": "logs/deploy.log",
+        "kind": "logs",
+        "reason": "json; content"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (34 timestamped lines)"
+      },
+      {
+        "path": "maintenance.json",
+        "kind": "maintenance",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "replay/before/SCH-DAG-993_routeiq_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/promises.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/routeiq_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/manifest.yaml",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/metric.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/ingest.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/kpi.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/parse.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 2
+    }
+  },
+  "recommendation": null,
+  "recommendation_reason": "Level 2",
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
+}

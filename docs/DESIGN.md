@@ -34,7 +34,7 @@ injection             tools           (no LLM)   citation check
 | Investigate | `investigate/` | Builds the lineage graph and a single timeline, then extracts suspects. Suspects are recorded changes and events, plus derived ones: output shifts at the first anomalous upstream node, error bursts, run failures. Checks: timing, lineage, output, control, runs. The LLM (if any) proposes hypotheses and asks for read-only tools. Code runs them under the budget. |
 | Replay | `replay/` | Isolated replay of the pipeline. Fidelity check: the broken replay must reproduce the observed value. Then undo and inject per suspect, and pairs if no single suspect passes. |
 | Diagnose | `diagnose/`, `llm/` | Code picks the leader in this order: replay pass, then pair, then check score. It sets the level and builds the causal chain and rejected suspects. Every claim must cite retrieved evidence IDs, and the citation checker removes those that fail. |
-| Report | `report/` | A Pydantic `Package` with a published JSON schema. The HTML is rendered only from the package, with autoescape and a strict CSP. |
+| Report | `report/` | A Pydantic `Package` with a published JSON schema. The HTML is rendered only from the package, with autoescape and a strict CSP. It opens with a one-screen summary and the human review gate; the detail sits below in collapsible sections, with evidence links throughout. |
 
 **Evidence IDs.** Every item the gateway returns gets a stable ID:
 
@@ -58,6 +58,20 @@ cited text.
 The 0.80 threshold and the 0.25 fidelity tolerance live in `config/alibi.yaml`. They were fixed before any
 evaluation. Loudness (error lines attached) is recorded for every suspect but **never scored**. Loud, minor
 contributors are the most common trap in on-call work.
+
+**Severity and the human gate.**
+
+- **Severity** (SEV1–SEV3) combines four inputs, and the reason names each one with its evidence:
+  - business impact, from an optional service catalog in the bundle (tier, customer-facing, SLA per component)
+  - SLA or threshold breach
+  - relative deviation
+  - downstream spread in the lineage
+
+  Without a catalog, business impact is listed as missing.
+- **Human gate.** Every package ends at a gate whose only state is `awaiting_review`, with the options approve, reject
+  and request more investigation. The Pydantic types make any other state impossible: `decision` can only be null
+  and `applied` can only be false. The agent therefore cannot pass the gate or mark anything as applied.
+- **Level 2.** The package has a `level2` block that says no Level 2 fields were produced.
 
 ## 4. The framework: playbooks
 
@@ -152,10 +166,12 @@ changes:
 
 ## 8. Known limits
 
-- **Evaluated only on our own simulator.** That is one parcel platform, so the held-out set reduces optimism but
-  does not remove it. On the held-out set, two of the three misses came from simulator ground truth that I believe is
-  wrong (a "red herring" that really moves the metric). The data was not changed after the fact; see
-  `docs/RESULTS.md`.
+- **Evaluated only on our own simulator.** That is one parcel platform, so held-out sets reduce optimism but do not
+  remove it.
+  - On the first held-out set, two misses came from an answer key that counted a metric-moving "red herring" as
+    innocent.
+  - Answer key v2 fixes the simulator only and was applied to a new frozen set. Both sets are reported in
+    `docs/RESULTS.md`.
 - **The hidden format may differ.** The loader is tolerant and logs every classification decision, but it has only
   seen our formats.
 - **Replay needs replay material.** Without SQL and data, the best possible level is SUPPORTED.

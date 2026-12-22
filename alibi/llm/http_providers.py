@@ -54,7 +54,8 @@ class AnthropicProvider:
             {
                 "model": self.model,
                 "max_tokens": max_tokens,
-                "temperature": temperature,
+                # No temperature: current Claude models reject sampling parameters (HTTP 400). Determinism in Alibi
+                # comes from code-set confidence and schema validation, not from sampling settings.
                 "system": system,
                 "messages": [{"role": "user", "content": user}],
             },

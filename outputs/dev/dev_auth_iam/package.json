@@ -1,0 +1,1252 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "id": "dev_auth_iam",
+    "bundle": "dev_auth_iam",
+    "signal": {
+      "kind": "job_failure",
+      "name": "JobFailed ingest_routeiq_hyd",
+      "component": "ingest_routeiq_hyd",
+      "metric": null,
+      "segment": null,
+      "value": null,
+      "threshold": null,
+      "observed_at_utc": "2026-12-04T04:30:00Z",
+      "observed_at_original": "2026-12-04T10:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-22T15:21:13.095044Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "2 of the last 6 runs of ingest_routeiq_hyd failed (historical failure rate 0%)",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:runs:ingest_routeiq_hyd",
+    "runs/job_runs.csv#L1004",
+    "runs/job_runs.csv#L1010"
+  ],
+  "domain": {
+    "id": "auth",
+    "name": "Authentication, permissions and connectivity",
+    "basis": "class of the root cause IAM-7787"
+  },
+  "severity": {
+    "level": "SEV2",
+    "reason": "deviation unknown; no threshold given; 6 downstream component(s); business impact: billing_extract (tier1, SLA hourly), customer_notifications (tier2, SLA hourly), delivery_events (tier3), ingest_routeiq (tier3), landing_scan_events (tier3), otd_kpi (tier2, SLA 99.5% by 09:00 IST), scan_normaliser (tier3); job failure",
+    "business_impact": [
+      {
+        "component": "billing_extract",
+        "tier": "tier1",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r0"
+      },
+      {
+        "component": "customer_notifications",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r1"
+      },
+      {
+        "component": "delivery_events",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r2"
+      },
+      {
+        "component": "ingest_routeiq",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r3"
+      },
+      {
+        "component": "landing_scan_events",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r5"
+      },
+      {
+        "component": "otd_kpi",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r6"
+      },
+      {
+        "component": "scan_normaliser",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r10"
+      }
+    ],
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L21",
+      "catalog/services.yaml#r0",
+      "catalog/services.yaml#r1",
+      "catalog/services.yaml#r2",
+      "catalog/services.yaml#r3",
+      "catalog/services.yaml#r5",
+      "catalog/services.yaml#r6",
+      "catalog/services.yaml#r10"
+    ]
+  },
+  "first_affected_component": {
+    "name": "ingest_routeiq",
+    "basis": "component of the root cause (SUPPORTED)"
+  },
+  "symptom": {
+    "text": "job ingest_routeiq_hyd failed at 2026-12-04T10:00:00+05:30: 403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData",
+    "series": null,
+    "onset_utc": "2026-12-04T03:05:00Z",
+    "baseline": null,
+    "relative_deviation": null
+  },
+  "root_cause": {
+    "suspect_id": "IAM-7787",
+    "kind": "permission",
+    "component": "ingest_routeiq",
+    "summary": "remove roles/bigquery.dataEditor from sa-ingest_routeiq_hyd",
+    "what": "remove roles/bigquery.dataEditor from sa-ingest_routeiq_hyd",
+    "where": "ingest_routeiq",
+    "why": "timing: 72 min before the symptom began (2026-12-04T03:05:00Z); lineage: ingest_routeiq is 0 step(s) upstream of ingest_routeiq; output: delivered_rows@landing_scan_events[HYD] turned abnormal at 2026-12-04T02:30:00Z (peak z 45.19); control: in-scope jobs failed 67% of runs; similar jobs outside scope failed 0%; runs: 2 failed runs of ingest_routeiq_hyd after this change (403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData). Confidence rule: no complete replay; control comparison backs it: in-scope jobs failed 67% of runs; similar jobs outside scope failed 0%",
+    "evidence_ids": [
+      "changes.json#r2"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-12-04T01:53:00Z: remove roles/bigquery.dataEditor from sa-ingest_routeiq_hyd",
+      "evidence_ids": [
+        "changes.json#r2"
+      ]
+    },
+    {
+      "text": "Output of ingest_routeiq changed: delivered_rows@landing_scan_events[HYD] turned abnormal at 2026-12-04T02:30:00Z (peak z 45.19)",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424"
+      ]
+    },
+    {
+      "text": "Symptom: job ingest_routeiq_hyd failed at 2026-12-04T10:00:00+05:30: 403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "SUPPORTED",
+    "rule": "no complete replay; control comparison backs it: in-scope jobs failed 67% of runs; similar jobs outside scope failed 0%",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "DEP-4591",
+      "summary": "deploy customer_notifications v3.15.0",
+      "reason": "lineage: customer_notifications is not upstream of ingest_routeiq",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L21"
+      ]
+    },
+    {
+      "suspect_id": "3d520d3",
+      "summary": "inventory report: stable sort by bin",
+      "reason": "lineage: warehouse_inventory is not upstream of ingest_routeiq",
+      "evidence_ids": [
+        "changes.json#r0",
+        "commits/3d520d3.diff#L1-L6",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "IAM-7787",
+      "kind": "permission",
+      "source": "change",
+      "component": "ingest_routeiq",
+      "ts_utc": "2026-12-04T01:53:00Z",
+      "ts_original": "2026-12-04T01:53:00Z",
+      "summary": "remove roles/bigquery.dataEditor from sa-ingest_routeiq_hyd",
+      "playbook": "auth",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "72 min before the symptom began (2026-12-04T03:05:00Z)",
+          "evidence_ids": [
+            "changes.json#r2"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_routeiq is 0 step(s) upstream of ingest_routeiq",
+          "evidence_ids": []
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@landing_scan_events[HYD] turned abnormal at 2026-12-04T02:30:00Z (peak z 45.19)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope jobs failed 67% of runs; similar jobs outside scope failed 0%",
+          "evidence_ids": [
+            "runs/job_runs.csv#L1004",
+            "runs/job_runs.csv#L1010",
+            "runs/job_runs.csv#L999"
+          ]
+        },
+        "runs": {
+          "result": "for",
+          "detail": "2 failed runs of ingest_routeiq_hyd after this change (403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData)",
+          "evidence_ids": [
+            "runs/job_runs.csv#L1004",
+            "runs/job_runs.csv#L1010"
+          ]
+        }
+      },
+      "score": 9.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "no complete replay; control comparison backs it: in-scope jobs failed 67% of runs; similar jobs outside scope failed 0%",
+      "evidence_ids": [
+        "changes.json#r2",
+        "logs/ingest.log#L117",
+        "logs/ingest.log#L122",
+        "logs/ingest.log#L127",
+        "changes.json#L24",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444"
+      ]
+    },
+    {
+      "id": "DEP-4591",
+      "kind": "deploy",
+      "source": "change",
+      "component": "customer_notifications",
+      "ts_utc": "2026-12-03T23:17:00Z",
+      "ts_original": "2026-12-03T23:17:00Z",
+      "summary": "deploy customer_notifications v3.15.0",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "228 min before the symptom began (2026-12-04T03:05:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "customer_notifications is not upstream of ingest_routeiq",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for customer_notifications",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: customer_notifications is not upstream of ingest_routeiq",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L21"
+      ]
+    },
+    {
+      "id": "3d520d3",
+      "kind": "commit",
+      "source": "change",
+      "component": "warehouse_inventory",
+      "ts_utc": "2026-12-03T21:09:00Z",
+      "ts_original": "2026-12-03T21:09:00Z",
+      "summary": "inventory report: stable sort by bin",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "356 min before the symptom began (2026-12-04T03:05:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "warehouse_inventory is not upstream of ingest_routeiq",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for warehouse_inventory",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: warehouse_inventory is not upstream of ingest_routeiq",
+      "evidence_ids": [
+        "changes.json#r0",
+        "commits/3d520d3.diff#L1-L6",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "IAM-7787",
+      "statement": "remove roles/bigquery.dataEditor from sa-ingest_routeiq_hyd (permission on ingest_routeiq) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "DEP-4591",
+      "statement": "deploy customer_notifications v3.15.0 (deploy on customer_notifications) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "3d520d3",
+      "statement": "inventory report: stable sort by bin (commit on warehouse_inventory) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "not_available",
+    "detail": "no replay material in the bundle",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "replay material",
+      "impact": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED."
+    },
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-12-02T22:00:00Z",
+      "ts_original": "2026-12-02T22:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-12-03T04:00:00Z",
+      "ts_original": "2026-12-03T04:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-12-03T10:00:00Z",
+      "ts_original": "2026-12-03T10:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-12-03T16:00:00Z",
+      "ts_original": "2026-12-03T16:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-12-03T21:09:00Z",
+      "ts_original": "2026-12-03T21:09:00Z",
+      "source": "changes",
+      "kind": "change:commit",
+      "component": "warehouse_inventory",
+      "text": "3d520d3: inventory report: stable sort by bin",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-12-03T22:00:00Z",
+      "ts_original": "2026-12-03T22:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-12-03T23:17:00Z",
+      "ts_original": "2026-12-03T23:17:00Z",
+      "source": "changes",
+      "kind": "change:deploy",
+      "component": "customer_notifications",
+      "text": "DEP-4591: deploy customer_notifications v3.15.0",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-12-04T01:53:00Z",
+      "ts_original": "2026-12-04T01:53:00Z",
+      "source": "changes",
+      "kind": "change:permission",
+      "component": "ingest_routeiq",
+      "text": "IAM-7787: remove roles/bigquery.dataEditor from sa-ingest_routeiq_hyd",
+      "evidence_id": "changes.json#r2"
+    },
+    {
+      "ts_utc": "2026-12-04T03:05:00Z",
+      "ts_original": "2026-12-04T08:35:00+05:30",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "ingest_routeiq_hyd",
+      "text": "[ingest_routeiq_hyd] 403 PERMISSION_DENIED on load job",
+      "evidence_id": "logs/ingest.log#L117"
+    },
+    {
+      "ts_utc": "2026-12-04T03:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_routeiq_hyd",
+      "text": "ingest_routeiq_hyd failed: 403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData",
+      "evidence_id": "runs/job_runs.csv#L1004"
+    },
+    {
+      "ts_utc": "2026-12-04T03:34:00Z",
+      "ts_original": "2026-12-04T03:34:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-12-04T04:00:00Z",
+      "ts_original": "2026-12-04T04:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-12-04T04:05:00Z",
+      "ts_original": "2026-12-04T09:35:00+05:30",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "ingest_routeiq_hyd",
+      "text": "[ingest_routeiq_hyd] 403 PERMISSION_DENIED on load job",
+      "evidence_id": "logs/ingest.log#L122"
+    },
+    {
+      "ts_utc": "2026-12-04T04:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_routeiq_hyd",
+      "text": "ingest_routeiq_hyd failed: 403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData",
+      "evidence_id": "runs/job_runs.csv#L1010"
+    },
+    {
+      "ts_utc": "2026-12-04T04:30:00Z",
+      "ts_original": "2026-12-04T10:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "ingest_routeiq_hyd",
+      "text": "JobFailed ingest_routeiq_hyd",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-12-04T04:37:00Z",
+      "ts_original": "2026-12-04T04:37:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "billing_extract",
+      "text": "FreshnessLag: billing_extract data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    },
+    {
+      "ts_utc": "2026-12-04T05:05:00Z",
+      "ts_original": "2026-12-04T10:35:00+05:30",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "ingest_routeiq_hyd",
+      "text": "[ingest_routeiq_hyd] 403 PERMISSION_DENIED on load job",
+      "evidence_id": "logs/ingest.log#L127"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "landing_scan_events",
+      "scan_normaliser",
+      "delivery_events",
+      "otd_kpi",
+      "billing_extract",
+      "customer_notifications"
+    ],
+    "count": 6,
+    "basis": "downstream of ingest_routeiq in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L21"
+    ]
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"id\": \"ALR-99f42d\", \"job\": \"ingest_routeiq_hyd\", \"message\": \"403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData\", \"name\": \"JobFailed ingest_routeiq_hyd\", \"observed_at\": \"2026-12-04T10:00:00+05:30\", \"status\": \"failed\", \"type\": \"job_failure\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:runs:ingest_routeiq_hyd",
+      "source": "derived",
+      "kind": "derived",
+      "text": "ingest_routeiq_hyd: 2 of last 6 runs failed; historical failure rate 0% over 145 runs",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "runs/job_runs.csv#L1004",
+        "runs/job_runs.csv#L1010"
+      ]
+    },
+    {
+      "id": "runs/job_runs.csv#L1004",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_routeiq_hyd,2026-12-04T03:05:00Z,2026-12-04T03:09:00Z,failed,0,\"403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData\",HYD",
+      "line_start": 1004,
+      "line_end": 1004,
+      "context_start": 1001,
+      "context": [
+        "ingest_routeiq_kol,2026-12-04T02:05:00Z,2026-12-04T02:11:00Z,success,431,,KOL",
+        "scan_normaliser,2026-12-04T02:17:00Z,2026-12-04T02:21:00Z,success,,,",
+        "otd_kpi,2026-12-04T02:25:00Z,2026-12-04T02:27:00Z,success,,,",
+        "ingest_routeiq_hyd,2026-12-04T03:05:00Z,2026-12-04T03:09:00Z,failed,0,\"403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData\",HYD",
+        "ingest_routeiq_mum,2026-12-04T03:05:00Z,2026-12-04T03:08:00Z,success,466,,MUM",
+        "ingest_routeiq_blr,2026-12-04T03:05:00Z,2026-12-04T03:10:00Z,success,428,,BLR",
+        "ingest_routeiq_kol,2026-12-04T03:05:00Z,2026-12-04T03:09:00Z,success,468,,KOL"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_routeiq_hyd,2026-12-04T04:05:00Z,2026-12-04T04:09:00Z,failed,0,\"403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData\",HYD",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_routeiq_kol,2026-12-04T03:05:00Z,2026-12-04T03:09:00Z,success,468,,KOL",
+        "scan_normaliser,2026-12-04T03:17:00Z,2026-12-04T03:21:00Z,success,,,",
+        "otd_kpi,2026-12-04T03:25:00Z,2026-12-04T03:29:00Z,success,,,",
+        "ingest_routeiq_hyd,2026-12-04T04:05:00Z,2026-12-04T04:09:00Z,failed,0,\"403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData\",HYD",
+        "ingest_routeiq_mum,2026-12-04T04:05:00Z,2026-12-04T04:08:00Z,success,466,,MUM",
+        "ingest_routeiq_blr,2026-12-04T04:05:00Z,2026-12-04T04:09:00Z,success,428,,BLR",
+        "ingest_routeiq_kol,2026-12-04T04:05:00Z,2026-12-04T04:10:00Z,success,468,,KOL"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r2",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_3>\", \"component\": \"ingest_routeiq\", \"id\": \"IAM-7787\", \"kind\": \"permission\", \"scope\": [\"HYD\"], \"summary\": \"remove roles/bigquery.dataEditor from sa-ingest_routeiq_hyd\", \"ts\": \"2026-12-04T01:53:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13404",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-04T02:30:00Z,delivered_rows,landing_scan_events,HYD,0.0000",
+      "line_start": 13404,
+      "line_end": 13404,
+      "context_start": 13401,
+      "context": [
+        "2026-12-04T01:30:00Z,delivery_slack_min,delivery_events,KOL,142.5620",
+        "2026-12-04T02:30:00Z,on_time_share,otd_kpi,HYD,0.0000",
+        "2026-12-04T02:30:00Z,rows_landed,landing_scan_events,HYD,0.0000",
+        "2026-12-04T02:30:00Z,delivered_rows,landing_scan_events,HYD,0.0000",
+        "2026-12-04T02:30:00Z,null_ts_rate,landing_scan_events,HYD,0.0011",
+        "2026-12-04T02:30:00Z,delivery_slack_min,delivery_events,HYD,0.3735",
+        "2026-12-04T02:30:00Z,on_time_share,otd_kpi,MUM,0.9621"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13424",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-04T03:30:00Z,delivered_rows,landing_scan_events,HYD,0.0000",
+      "line_start": 13424,
+      "line_end": 13424,
+      "context_start": 13421,
+      "context": [
+        "2026-12-04T02:30:00Z,delivery_slack_min,delivery_events,KOL,141.9251",
+        "2026-12-04T03:30:00Z,on_time_share,otd_kpi,HYD,0.0000",
+        "2026-12-04T03:30:00Z,rows_landed,landing_scan_events,HYD,0.0000",
+        "2026-12-04T03:30:00Z,delivered_rows,landing_scan_events,HYD,0.0000",
+        "2026-12-04T03:30:00Z,null_ts_rate,landing_scan_events,HYD,0.0032",
+        "2026-12-04T03:30:00Z,delivery_slack_min,delivery_events,HYD,2.9224",
+        "2026-12-04T03:30:00Z,on_time_share,otd_kpi,MUM,0.9677"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L117",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-12-04T08:35:00+05:30 ERROR [ingest_routeiq_hyd] 403 PERMISSION_DENIED on load job",
+      "line_start": 117,
+      "line_end": 117,
+      "context_start": 114,
+      "context": [
+        "2026-12-04T07:36:00+05:30 INFO [ingest_routeiq_mum] loaded batch rows=438 window=60m",
+        "2026-12-04T07:36:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=413 window=60m",
+        "2026-12-04T07:36:00+05:30 INFO [ingest_routeiq_kol] loaded batch rows=421 window=60m",
+        "2026-12-04T08:35:00+05:30 ERROR [ingest_routeiq_hyd] 403 PERMISSION_DENIED on load job",
+        "2026-12-04T08:36:00+05:30 INFO [ingest_routeiq_hyd] loaded batch rows=415 window=60m",
+        "2026-12-04T08:36:00+05:30 INFO [ingest_routeiq_mum] loaded batch rows=426 window=60m",
+        "2026-12-04T08:36:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=405 window=60m"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L122",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-12-04T09:35:00+05:30 ERROR [ingest_routeiq_hyd] 403 PERMISSION_DENIED on load job",
+      "line_start": 122,
+      "line_end": 122,
+      "context_start": 119,
+      "context": [
+        "2026-12-04T08:36:00+05:30 INFO [ingest_routeiq_mum] loaded batch rows=426 window=60m",
+        "2026-12-04T08:36:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=405 window=60m",
+        "2026-12-04T08:36:00+05:30 INFO [ingest_routeiq_kol] loaded batch rows=421 window=60m",
+        "2026-12-04T09:35:00+05:30 ERROR [ingest_routeiq_hyd] 403 PERMISSION_DENIED on load job",
+        "2026-12-04T09:36:00+05:30 INFO [ingest_routeiq_hyd] loaded batch rows=419 window=60m",
+        "2026-12-04T09:36:00+05:30 INFO [ingest_routeiq_mum] loaded batch rows=419 window=60m",
+        "2026-12-04T09:36:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=434 window=60m"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L127",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-12-04T10:35:00+05:30 ERROR [ingest_routeiq_hyd] 403 PERMISSION_DENIED on load job",
+      "line_start": 127,
+      "line_end": 127,
+      "context_start": 124,
+      "context": [
+        "2026-12-04T09:36:00+05:30 INFO [ingest_routeiq_mum] loaded batch rows=419 window=60m",
+        "2026-12-04T09:36:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=434 window=60m",
+        "2026-12-04T09:36:00+05:30 INFO [ingest_routeiq_kol] loaded batch rows=412 window=60m",
+        "2026-12-04T10:35:00+05:30 ERROR [ingest_routeiq_hyd] 403 PERMISSION_DENIED on load job"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#L24",
+      "source": "changes.json",
+      "kind": "lines",
+      "text": "    \"summary\": \"remove roles/bigquery.dataEditor from sa-ingest_routeiq_hyd\",",
+      "line_start": 24,
+      "line_end": 24,
+      "context_start": 21,
+      "context": [
+        "    \"ts\": \"2026-12-04T01:53:00Z\",",
+        "    \"kind\": \"permission\",",
+        "    \"component\": \"ingest_routeiq\",",
+        "    \"summary\": \"remove roles/bigquery.dataEditor from sa-ingest_routeiq_hyd\",",
+        "    \"author\": \"<EMAIL_3>\",",
+        "    \"scope\": [",
+        "      \"HYD\""
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-04T04:30:00Z,delivered_rows,landing_scan_events,HYD,0.0000",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-12-04T03:30:00Z,delivery_slack_min,delivery_events,KOL,143.0354",
+        "2026-12-04T04:30:00Z,on_time_share,otd_kpi,HYD,0.0000",
+        "2026-12-04T04:30:00Z,rows_landed,landing_scan_events,HYD,0.0000",
+        "2026-12-04T04:30:00Z,delivered_rows,landing_scan_events,HYD,0.0000",
+        "2026-12-04T04:30:00Z,null_ts_rate,landing_scan_events,HYD,0.0008",
+        "2026-12-04T04:30:00Z,delivery_slack_min,delivery_events,HYD,2.6696",
+        "2026-12-04T04:30:00Z,on_time_share,otd_kpi,MUM,0.9695"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L999",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_routeiq_mum,2026-12-04T02:05:00Z,2026-12-04T02:11:00Z,success,448,,MUM",
+      "line_start": 999,
+      "line_end": 999,
+      "context_start": 996,
+      "context": [
+        "scan_normaliser,2026-12-04T01:17:00Z,2026-12-04T01:21:00Z,success,,,",
+        "otd_kpi,2026-12-04T01:25:00Z,2026-12-04T01:27:00Z,success,,,",
+        "ingest_routeiq_hyd,2026-12-04T02:05:00Z,2026-12-04T02:11:00Z,success,424,,HYD",
+        "ingest_routeiq_mum,2026-12-04T02:05:00Z,2026-12-04T02:11:00Z,success,448,,MUM",
+        "ingest_routeiq_blr,2026-12-04T02:05:00Z,2026-12-04T02:09:00Z,success,433,,BLR",
+        "ingest_routeiq_kol,2026-12-04T02:05:00Z,2026-12-04T02:11:00Z,success,431,,KOL",
+        "scan_normaliser,2026-12-04T02:17:00Z,2026-12-04T02:21:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"customer_notifications\", \"id\": \"DEP-4591\", \"kind\": \"deploy\", \"summary\": \"deploy customer_notifications v3.15.0\", \"ts\": \"2026-12-03T23:17:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L21",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: routeiq_api\n  to: ingest_routeiq\n- from: ingest_routeiq\n  to: landing_scan_events\n- from: landing_scan_events\n  to: scan_normaliser\n- from: scan_normaliser\n  to: delivery_events\n- from: delivery_events\n  to: otd_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: otd_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: otd_kpi\n  to: billing_extract\n- from: otd_kpi\n  to: customer_notifications",
+      "line_start": 1,
+      "line_end": 21,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: routeiq_api",
+        "  to: ingest_routeiq",
+        "- from: ingest_routeiq",
+        "  to: landing_scan_events",
+        "- from: landing_scan_events",
+        "  to: scan_normaliser",
+        "- from: scan_normaliser",
+        "  to: delivery_events",
+        "- from: delivery_events",
+        "  to: otd_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: otd_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: otd_kpi",
+        "  to: billing_extract",
+        "- from: otd_kpi",
+        "  to: customer_notifications"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"warehouse_inventory\", \"diff_file\": \"commits/3d520d3.diff\", \"id\": \"3d520d3\", \"kind\": \"commit\", \"summary\": \"inventory report: stable sort by bin\", \"ts\": \"2026-12-03T21:09:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "commits/3d520d3.diff#L1-L6",
+      "source": "commits/3d520d3.diff",
+      "kind": "lines",
+      "text": "diff --git a/inventory/report.py b/inventory/report.py\n--- a/inventory/report.py\n+++ b/inventory/report.py\n@@ -10,7 +10,7 @@ def build_report(rows):\n-    rows = sorted(rows, key=lambda r: r.sku)\n+    rows = sorted(rows, key=lambda r: (r.sku, r.bin))",
+      "line_start": 1,
+      "line_end": 6,
+      "context_start": 1,
+      "context": [
+        "diff --git a/inventory/report.py b/inventory/report.py",
+        "--- a/inventory/report.py",
+        "+++ b/inventory/report.py",
+        "@@ -10,7 +10,7 @@ def build_report(rows):",
+        "-    rows = sorted(rows, key=lambda r: r.sku)",
+        "+    rows = sorted(rows, key=lambda r: (r.sku, r.bin))"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-02T22:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-12-02T22:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T04:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T10:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T16:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-03T04:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-12-02T22:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T04:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T10:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T16:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T22:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-03T10:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-12-02T22:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T04:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T10:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T16:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T22:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-04T04:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-03T16:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-12-02T22:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T04:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T10:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T16:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T22:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-04T04:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-03T22:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-12-03T04:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T10:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T16:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T22:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-04T04:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-12-04T03:34:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-04T04:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-12-03T10:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T16:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-03T22:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-04T04:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"billing_extract\", \"fired_at\": \"2026-12-04T04:37:00Z\", \"message\": \"billing_extract data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": false, \"owner\": \"team-billing\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": false, \"owner\": \"team-customer\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"delivery_events\", \"customer_facing\": false, \"owner\": \"team-delivery\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r3",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ingest_routeiq\", \"customer_facing\": false, \"owner\": \"team-ingest\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"landing_scan_events\", \"customer_facing\": false, \"owner\": \"team-landing\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r6",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"otd_kpi\", \"customer_facing\": false, \"owner\": \"team-otd\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r10",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"scan_normaliser\", \"customer_facing\": false, \"owner\": \"team-scan\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "tool_calls": 3,
+    "sandbox_runs": 0,
+    "wall_seconds": 0.577
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "d48049256577f982",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "f33fe4311532",
+      "app_code": "c2d06e9a3103",
+      "auth": "a6af92150a6f",
+      "data_quality": "0cb82ed3c700",
+      "gcp": "d505e2b26636",
+      "generic": "8143edfb66d7",
+      "infra_config": "35d2101dc666",
+      "pipeline": "007b08265407",
+      "schema": "3a359b503e6b",
+      "sql": "3e5f694b2bbe"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.0",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "c48db9c3ce9e8aab",
+    "git_commit": "045501dd4b1d"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "commits/3d520d3.diff",
+        "kind": "diff",
+        "reason": "unified diff content"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (6 timestamped lines)"
+      },
+      {
+        "path": "logs/deploy.log",
+        "kind": "logs",
+        "reason": "json; content"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (127 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 3
+    }
+  },
+  "recommendation": null,
+  "recommendation_reason": "Level 2",
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
+}

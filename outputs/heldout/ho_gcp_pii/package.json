@@ -1,0 +1,1579 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "id": "ho_gcp_pii",
+    "bundle": "ho_gcp_pii",
+    "signal": {
+      "kind": "metric",
+      "name": "on_time_share below threshold",
+      "component": "kpi_on_time",
+      "metric": "on_time_share",
+      "segment": "HYD",
+      "value": 0.0,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-17T05:30:00Z",
+      "observed_at_original": "2026-11-17T11:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-22T15:20:17.507792Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "value 0 vs baseline median 0.9729 (same hour of day, n=28), robust z=-168.3",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:on_time_share@kpi_on_time[HYD]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "gcp",
+    "name": "GCP service degradation or misconfiguration",
+    "basis": "class of the root cause GCP-89853"
+  },
+  "severity": {
+    "level": "SEV1",
+    "reason": "relative deviation 100%; SLA/threshold breached; 3 downstream component(s); business impact unknown (no service catalog)",
+    "business_impact": [],
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "first_affected_component": {
+    "name": "ingest_dockhand",
+    "basis": "component of the root cause (SUPPORTED)"
+  },
+  "symptom": {
+    "text": "on_time_share for HYD = 0 (threshold 0.9) at 2026-11-17T11:00:00+05:30",
+    "series": "on_time_share@kpi_on_time[HYD]",
+    "onset_utc": "2026-11-17T02:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.97295,
+      "scale": 0.005782,
+      "robust_z": -168.27,
+      "weekday": {
+        "n": 4,
+        "median": 0.9715,
+        "robust_z": -199.96
+      }
+    },
+    "relative_deviation": -1.0
+  },
+  "root_cause": {
+    "suspect_id": "GCP-89853",
+    "kind": "external",
+    "component": "ingest_dockhand",
+    "summary": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1",
+    "what": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1",
+    "where": "ingest_dockhand",
+    "why": "timing: 9 min before the symptom began (2026-11-17T02:30:00Z); lineage: ingest_dockhand is 4 step(s) upstream of kpi_on_time; output: delivered_rows@scans_landing[HYD] turned abnormal at 2026-11-17T02:30:00Z (peak z 41.9); control: in-scope HYD, PNQ broke; out-of-scope BLR, MUM stayed healthy; runs: 6 failed runs of ingest_dockhand_hyd after this change (DEADLINE_EXCEEDED: insertAll timed out after 600s). Confidence rule: no complete replay; control comparison backs it: in-scope HYD, PNQ broke; out-of-scope BLR, MUM stayed healthy",
+    "evidence_ids": [
+      "events.json#r1"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-11-17T02:21:00Z: Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1",
+      "evidence_ids": [
+        "events.json#r1"
+      ]
+    },
+    {
+      "text": "Output of ingest_dockhand changed: delivered_rows@scans_landing[HYD] turned abnormal at 2026-11-17T02:30:00Z (peak z 41.9)",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13384",
+        "metrics/metrics.csv#L13404"
+      ]
+    },
+    {
+      "text": "Lineage carries the change downstream: ingest_dockhand is 4 step(s) upstream of kpi_on_time",
+      "evidence_ids": [
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "text": "Symptom: on_time_share for HYD = 0 (threshold 0.9) at 2026-11-17T11:00:00+05:30",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "SUPPORTED",
+    "rule": "no complete replay; control comparison backs it: in-scope HYD, PNQ broke; out-of-scope BLR, MUM stayed healthy",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "EVT-767",
+      "summary": "dockhand partner API: dockhand enforcing new per-client rate limits",
+      "reason": "weaker evidence than GCP-89853 (score 5 vs 9); not ruled out",
+      "evidence_ids": [
+        "events.json#r0",
+        "logs/api_client.log#L7",
+        "logs/api_client.log#L82",
+        "logs/api_client.log#L156"
+      ]
+    },
+    {
+      "suspect_id": "data:scans_landing",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-17T02:30:00Z (peak z 41.9); rows_landed@scans_landing[HYD] abnormal since 2026-11-17T02:30:00Z (peak z 39.91)",
+      "reason": "this output shift is an effect of the root cause GCP-89853, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scans_landing",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "GCP-89853",
+      "kind": "external",
+      "source": "event",
+      "component": "ingest_dockhand",
+      "ts_utc": "2026-11-17T02:21:00Z",
+      "ts_original": "2026-11-17T02:21:00Z",
+      "summary": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1",
+      "playbook": "gcp",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "9 min before the symptom began (2026-11-17T02:30:00Z)",
+          "evidence_ids": [
+            "events.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_dockhand is 4 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scans_landing[HYD] turned abnormal at 2026-11-17T02:30:00Z (peak z 41.9)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13384",
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope HYD, PNQ broke; out-of-scope BLR, MUM stayed healthy",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13382",
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13457",
+            "metrics/metrics.csv#L13452"
+          ]
+        },
+        "runs": {
+          "result": "for",
+          "detail": "6 failed runs of ingest_dockhand_hyd after this change (DEADLINE_EXCEEDED: insertAll timed out after 600s)",
+          "evidence_ids": [
+            "runs/job_runs.csv#L998",
+            "runs/job_runs.csv#L999"
+          ]
+        }
+      },
+      "score": 9.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "no complete replay; control comparison backs it: in-scope HYD, PNQ broke; out-of-scope BLR, MUM stayed healthy",
+      "evidence_ids": [
+        "events.json#r1",
+        "runs/job_runs.csv#L998",
+        "runs/job_runs.csv#L999",
+        "runs/job_runs.csv#L1004",
+        "runs/job_runs.csv#L1005",
+        "runs/job_runs.csv#L1010",
+        "runs/job_runs.csv#L1011",
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "id": "EVT-767",
+      "kind": "external",
+      "source": "event",
+      "component": "dockhand_api",
+      "ts_utc": "2026-11-17T02:16:00Z",
+      "ts_original": "2026-11-17T02:16:00Z",
+      "summary": "dockhand partner API: dockhand enforcing new per-client rate limits",
+      "playbook": "api_dependency",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "14 min before the symptom began (2026-11-17T02:30:00Z)",
+          "evidence_ids": [
+            "events.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "dockhand_api is 5 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scans_landing[HYD] turned abnormal at 2026-11-17T02:30:00Z (peak z 41.9)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13384",
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "neutral",
+          "detail": "control comparison inconclusive",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13382",
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13457",
+            "metrics/metrics.csv#L13452"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 5.0,
+      "loudness": 150,
+      "status": "rejected",
+      "reason": "weaker evidence than GCP-89853 (score 5 vs 9); not ruled out",
+      "evidence_ids": [
+        "events.json#r0",
+        "logs/api_client.log#L7",
+        "logs/api_client.log#L82",
+        "logs/api_client.log#L156",
+        "logs/api_client.log#L8",
+        "logs/api_client.log#L9",
+        "logs/api_client.log#L10",
+        "logs/api_client.log#L11"
+      ]
+    },
+    {
+      "id": "data:scans_landing",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "scans_landing",
+      "ts_utc": "2026-11-17T02:30:00Z",
+      "ts_original": "2026-11-17T02:30:00Z",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-17T02:30:00Z (peak z 41.9); rows_landed@scans_landing[HYD] abnormal since 2026-11-17T02:30:00Z (peak z 39.91)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-11-17T02:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scans_landing is 3 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "this output shift is an effect of the root cause GCP-89853, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scans_landing",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15",
+        "metrics/metrics.csv#L20",
+        "metrics/metrics.csv#L25",
+        "metrics/metrics.csv#L30",
+        "metrics/metrics.csv#L35"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "GCP-89853",
+      "statement": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1 (external on ingest_dockhand) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "EVT-767",
+      "statement": "dockhand partner API: dockhand enforcing new per-client rate limits (external on dockhand_api) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "data:scans_landing",
+      "statement": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-17T02:30:00Z (peak z 41.9); rows_landed@scans_landing[HYD] abnormal since 2026-11-17T02:30:00Z (peak z 39.91) (data on scans_landing) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "not_available",
+    "detail": "no replay material in the bundle",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "changes",
+      "impact": "No change history: commits, config, schema and deploys before onset cannot be examined, so any root cause would be a guess."
+    },
+    {
+      "item": "replay material",
+      "impact": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED."
+    },
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    },
+    {
+      "item": "service catalog",
+      "impact": "No service catalog: business impact (tiers, customer-facing outputs, SLAs) is unknown; severity uses deviation, SLA breach and downstream spread only."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-15T23:00:00Z",
+      "ts_original": "2026-11-15T23:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-16T05:00:00Z",
+      "ts_original": "2026-11-16T05:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-16T11:00:00Z",
+      "ts_original": "2026-11-16T11:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-16T17:00:00Z",
+      "ts_original": "2026-11-16T17:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-16T23:00:00Z",
+      "ts_original": "2026-11-16T23:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-17T01:40:00Z",
+      "ts_original": "2026-11-17T07:10:00+05:30",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "ingest_dockhand_hyd",
+      "text": "[ingest_dockhand_hyd] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_dockhand_hyd] loaded batch rows=419 window=60m",
+      "evidence_id": "logs/ingest.log#L109"
+    },
+    {
+      "ts_utc": "2026-11-17T02:16:00Z",
+      "ts_original": "2026-11-17T02:16:00Z",
+      "source": "events",
+      "kind": "external_event",
+      "component": "dockhand_api",
+      "text": "dockhand partner API: dockhand enforcing new per-client rate limits (degraded)",
+      "evidence_id": "events.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-17T02:16:00Z",
+      "ts_original": "2026-11-17T02:16:00Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "dockhand_api",
+      "text": "83x ERROR: [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L7"
+    },
+    {
+      "ts_utc": "2026-11-17T02:21:00Z",
+      "ts_original": "2026-11-17T02:21:00Z",
+      "source": "events",
+      "kind": "external_event",
+      "component": "ingest_dockhand",
+      "text": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1 (degraded)",
+      "evidence_id": "events.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-17T02:30:00Z",
+      "ts_original": "2026-11-17T02:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "scans_landing",
+      "text": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-17T02:30:00Z (peak z 41.9); rows_landed@scans_landing[HYD] abnormal since 2026-11-17T02:30:00Z (peak z 39.91)",
+      "evidence_id": "derived:shift:scans_landing"
+    },
+    {
+      "ts_utc": "2026-11-17T02:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "kpi_on_time",
+      "text": "on_time_share@kpi_on_time[HYD] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-17T03:00:06Z",
+      "ts_original": "2026-11-17T03:00:06Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "dockhand_api",
+      "text": "66x ERROR: [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L90"
+    },
+    {
+      "ts_utc": "2026-11-17T03:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_dockhand_hyd",
+      "text": "ingest_dockhand_hyd failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L998"
+    },
+    {
+      "ts_utc": "2026-11-17T03:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_dockhand_pnq",
+      "text": "ingest_dockhand_pnq failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L999"
+    },
+    {
+      "ts_utc": "2026-11-17T04:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_dockhand_hyd",
+      "text": "ingest_dockhand_hyd failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L1004"
+    },
+    {
+      "ts_utc": "2026-11-17T04:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_dockhand_pnq",
+      "text": "ingest_dockhand_pnq failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L1005"
+    },
+    {
+      "ts_utc": "2026-11-17T04:12:00Z",
+      "ts_original": "2026-11-17T04:12:00Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+      "evidence_id": "logs/api_client.log#L156"
+    },
+    {
+      "ts_utc": "2026-11-17T04:20:00Z",
+      "ts_original": "2026-11-17T04:20:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-17T05:00:00Z",
+      "ts_original": "2026-11-17T05:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L157"
+    },
+    {
+      "ts_utc": "2026-11-17T05:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_dockhand_hyd",
+      "text": "ingest_dockhand_hyd failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L1010"
+    },
+    {
+      "ts_utc": "2026-11-17T05:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_dockhand_pnq",
+      "text": "ingest_dockhand_pnq failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L1011"
+    },
+    {
+      "ts_utc": "2026-11-17T05:30:00Z",
+      "ts_original": "2026-11-17T11:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "kpi_on_time",
+      "text": "on_time_share below threshold",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-17T05:37:00Z",
+      "ts_original": "2026-11-17T05:37:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "eta_dashboard",
+      "text": "FreshnessLag: eta_dashboard data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "eta_dashboard",
+      "ops_weekly",
+      "sla_report"
+    ],
+    "count": 3,
+    "basis": "downstream of kpi_on_time in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"condition\": \"below\", \"id\": \"ALR-af36d7\", \"metric\": \"on_time_share\", \"name\": \"on_time_share below threshold\", \"observed_at\": \"2026-11-17T11:00:00+05:30\", \"segment\": \"HYD\", \"threshold\": 0.9, \"value\": 0.0}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:on_time_share@kpi_on_time[HYD]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for on_time_share@kpi_on_time[HYD] at 2026-11-17T05:30:00Z: same hour of day median=0.9729 scale=0.00578 n=28; observed=0; same weekday median=0.9715 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T05:30:00Z,on_time_share,kpi_on_time,HYD,0.0000",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-17T04:30:00Z,delivered_rows,scans_landing,BLR,249.7739",
+        "2026-11-17T04:30:00Z,null_ts_rate,scans_landing,BLR,0.0008",
+        "2026-11-17T04:30:00Z,delivery_slack_min,fact_deliveries,BLR,158.7873",
+        "2026-11-17T05:30:00Z,on_time_share,kpi_on_time,HYD,0.0000",
+        "2026-11-17T05:30:00Z,rows_landed,scans_landing,HYD,0.0000",
+        "2026-11-17T05:30:00Z,delivered_rows,scans_landing,HYD,0.0000",
+        "2026-11-17T05:30:00Z,null_ts_rate,scans_landing,HYD,0.0012"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "events.json#r1",
+      "source": "events.json",
+      "kind": "record",
+      "text": "{\"component\": \"ingest_dockhand\", \"end\": null, \"id\": \"GCP-89853\", \"scope\": [\"HYD\", \"PNQ\"], \"service\": \"Google Cloud BigQuery\", \"start\": \"2026-11-17T02:21:00Z\", \"status\": \"degraded\", \"summary\": \"Elevated error rates for streaming inserts in asia-south1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13384",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T02:30:00Z,delivered_rows,scans_landing,HYD,0.0000",
+      "line_start": 13384,
+      "line_end": 13384,
+      "context_start": 13381,
+      "context": [
+        "2026-11-17T01:30:00Z,delivery_slack_min,fact_deliveries,BLR,155.7422",
+        "2026-11-17T02:30:00Z,on_time_share,kpi_on_time,HYD,0.0000",
+        "2026-11-17T02:30:00Z,rows_landed,scans_landing,HYD,0.0000",
+        "2026-11-17T02:30:00Z,delivered_rows,scans_landing,HYD,0.0000",
+        "2026-11-17T02:30:00Z,null_ts_rate,scans_landing,HYD,0.0029",
+        "2026-11-17T02:30:00Z,delivery_slack_min,fact_deliveries,HYD,4.8316",
+        "2026-11-17T02:30:00Z,on_time_share,kpi_on_time,PNQ,0.0058"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13404",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T03:30:00Z,delivered_rows,scans_landing,HYD,0.0000",
+      "line_start": 13404,
+      "line_end": 13404,
+      "context_start": 13401,
+      "context": [
+        "2026-11-17T02:30:00Z,delivery_slack_min,fact_deliveries,BLR,156.7214",
+        "2026-11-17T03:30:00Z,on_time_share,kpi_on_time,HYD,0.0053",
+        "2026-11-17T03:30:00Z,rows_landed,scans_landing,HYD,0.0000",
+        "2026-11-17T03:30:00Z,delivered_rows,scans_landing,HYD,0.0000",
+        "2026-11-17T03:30:00Z,null_ts_rate,scans_landing,HYD,0.0028",
+        "2026-11-17T03:30:00Z,delivery_slack_min,fact_deliveries,HYD,-3.1706",
+        "2026-11-17T03:30:00Z,on_time_share,kpi_on_time,PNQ,0.0000"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L23",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: dockhand_api\n  to: ingest_dockhand\n- from: ingest_dockhand\n  to: scans_landing\n- from: scans_landing\n  to: scan_normaliser\n- from: scan_normaliser\n  to: fact_deliveries\n- from: fact_deliveries\n  to: kpi_on_time\n- from: promise_service\n  to: promises\n- from: promises\n  to: kpi_on_time\n- from: warehouse_inventory\n  to: inventory_report\n- from: kpi_on_time\n  to: eta_dashboard\n- from: kpi_on_time\n  to: ops_weekly\n- from: kpi_on_time\n  to: sla_report",
+      "line_start": 1,
+      "line_end": 23,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: dockhand_api",
+        "  to: ingest_dockhand",
+        "- from: ingest_dockhand",
+        "  to: scans_landing",
+        "- from: scans_landing",
+        "  to: scan_normaliser",
+        "- from: scan_normaliser",
+        "  to: fact_deliveries",
+        "- from: fact_deliveries",
+        "  to: kpi_on_time",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: kpi_on_time",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: kpi_on_time",
+        "  to: eta_dashboard",
+        "- from: kpi_on_time",
+        "  to: ops_weekly",
+        "- from: kpi_on_time",
+        "  to: sla_report"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L998",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_dockhand_hyd,2026-11-17T03:05:00Z,2026-11-17T03:12:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",HYD",
+      "line_start": 998,
+      "line_end": 998,
+      "context_start": 995,
+      "context": [
+        "ingest_dockhand_blr,2026-11-17T02:05:00Z,2026-11-17T02:10:00Z,success,441,,BLR",
+        "scan_normaliser,2026-11-17T02:17:00Z,2026-11-17T02:18:00Z,success,,,",
+        "kpi_on_time,2026-11-17T02:25:00Z,2026-11-17T02:27:00Z,success,,,",
+        "ingest_dockhand_hyd,2026-11-17T03:05:00Z,2026-11-17T03:12:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",HYD",
+        "ingest_dockhand_pnq,2026-11-17T03:05:00Z,2026-11-17T03:07:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",PNQ",
+        "ingest_dockhand_mum,2026-11-17T03:05:00Z,2026-11-17T03:08:00Z,success,450,,MUM",
+        "ingest_dockhand_blr,2026-11-17T03:05:00Z,2026-11-17T03:10:00Z,success,506,,BLR"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L999",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_dockhand_pnq,2026-11-17T03:05:00Z,2026-11-17T03:07:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",PNQ",
+      "line_start": 999,
+      "line_end": 999,
+      "context_start": 996,
+      "context": [
+        "scan_normaliser,2026-11-17T02:17:00Z,2026-11-17T02:18:00Z,success,,,",
+        "kpi_on_time,2026-11-17T02:25:00Z,2026-11-17T02:27:00Z,success,,,",
+        "ingest_dockhand_hyd,2026-11-17T03:05:00Z,2026-11-17T03:12:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",HYD",
+        "ingest_dockhand_pnq,2026-11-17T03:05:00Z,2026-11-17T03:07:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",PNQ",
+        "ingest_dockhand_mum,2026-11-17T03:05:00Z,2026-11-17T03:08:00Z,success,450,,MUM",
+        "ingest_dockhand_blr,2026-11-17T03:05:00Z,2026-11-17T03:10:00Z,success,506,,BLR",
+        "scan_normaliser,2026-11-17T03:17:00Z,2026-11-17T03:21:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1004",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_dockhand_hyd,2026-11-17T04:05:00Z,2026-11-17T04:13:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",HYD",
+      "line_start": 1004,
+      "line_end": 1004,
+      "context_start": 1001,
+      "context": [
+        "ingest_dockhand_blr,2026-11-17T03:05:00Z,2026-11-17T03:10:00Z,success,506,,BLR",
+        "scan_normaliser,2026-11-17T03:17:00Z,2026-11-17T03:21:00Z,success,,,",
+        "kpi_on_time,2026-11-17T03:25:00Z,2026-11-17T03:29:00Z,success,,,",
+        "ingest_dockhand_hyd,2026-11-17T04:05:00Z,2026-11-17T04:13:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",HYD",
+        "ingest_dockhand_pnq,2026-11-17T04:05:00Z,2026-11-17T04:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",PNQ",
+        "ingest_dockhand_mum,2026-11-17T04:05:00Z,2026-11-17T04:11:00Z,success,450,,MUM",
+        "ingest_dockhand_blr,2026-11-17T04:05:00Z,2026-11-17T04:11:00Z,success,506,,BLR"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1005",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_dockhand_pnq,2026-11-17T04:05:00Z,2026-11-17T04:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",PNQ",
+      "line_start": 1005,
+      "line_end": 1005,
+      "context_start": 1002,
+      "context": [
+        "scan_normaliser,2026-11-17T03:17:00Z,2026-11-17T03:21:00Z,success,,,",
+        "kpi_on_time,2026-11-17T03:25:00Z,2026-11-17T03:29:00Z,success,,,",
+        "ingest_dockhand_hyd,2026-11-17T04:05:00Z,2026-11-17T04:13:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",HYD",
+        "ingest_dockhand_pnq,2026-11-17T04:05:00Z,2026-11-17T04:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",PNQ",
+        "ingest_dockhand_mum,2026-11-17T04:05:00Z,2026-11-17T04:11:00Z,success,450,,MUM",
+        "ingest_dockhand_blr,2026-11-17T04:05:00Z,2026-11-17T04:11:00Z,success,506,,BLR",
+        "scan_normaliser,2026-11-17T04:17:00Z,2026-11-17T04:19:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_dockhand_hyd,2026-11-17T05:05:00Z,2026-11-17T05:13:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",HYD",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_dockhand_blr,2026-11-17T04:05:00Z,2026-11-17T04:11:00Z,success,506,,BLR",
+        "scan_normaliser,2026-11-17T04:17:00Z,2026-11-17T04:19:00Z,success,,,",
+        "kpi_on_time,2026-11-17T04:25:00Z,2026-11-17T04:29:00Z,success,,,",
+        "ingest_dockhand_hyd,2026-11-17T05:05:00Z,2026-11-17T05:13:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",HYD",
+        "ingest_dockhand_pnq,2026-11-17T05:05:00Z,2026-11-17T05:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",PNQ",
+        "ingest_dockhand_mum,2026-11-17T05:05:00Z,2026-11-17T05:10:00Z,success,450,,MUM",
+        "ingest_dockhand_blr,2026-11-17T05:05:00Z,2026-11-17T05:11:00Z,success,506,,BLR"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1011",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_dockhand_pnq,2026-11-17T05:05:00Z,2026-11-17T05:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",PNQ",
+      "line_start": 1011,
+      "line_end": 1011,
+      "context_start": 1008,
+      "context": [
+        "scan_normaliser,2026-11-17T04:17:00Z,2026-11-17T04:19:00Z,success,,,",
+        "kpi_on_time,2026-11-17T04:25:00Z,2026-11-17T04:29:00Z,success,,,",
+        "ingest_dockhand_hyd,2026-11-17T05:05:00Z,2026-11-17T05:13:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",HYD",
+        "ingest_dockhand_pnq,2026-11-17T05:05:00Z,2026-11-17T05:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",PNQ",
+        "ingest_dockhand_mum,2026-11-17T05:05:00Z,2026-11-17T05:10:00Z,success,450,,MUM",
+        "ingest_dockhand_blr,2026-11-17T05:05:00Z,2026-11-17T05:11:00Z,success,506,,BLR",
+        "scan_normaliser,2026-11-17T05:17:00Z,2026-11-17T05:21:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T05:30:00Z,delivered_rows,scans_landing,HYD,0.0000",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-11-17T04:30:00Z,delivery_slack_min,fact_deliveries,BLR,158.7873",
+        "2026-11-17T05:30:00Z,on_time_share,kpi_on_time,HYD,0.0000",
+        "2026-11-17T05:30:00Z,rows_landed,scans_landing,HYD,0.0000",
+        "2026-11-17T05:30:00Z,delivered_rows,scans_landing,HYD,0.0000",
+        "2026-11-17T05:30:00Z,null_ts_rate,scans_landing,HYD,0.0012",
+        "2026-11-17T05:30:00Z,delivery_slack_min,fact_deliveries,HYD,1.6891",
+        "2026-11-17T05:30:00Z,on_time_share,kpi_on_time,PNQ,0.0000"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13382",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T02:30:00Z,on_time_share,kpi_on_time,HYD,0.0000",
+      "line_start": 13382,
+      "line_end": 13382,
+      "context_start": 13379,
+      "context": [
+        "2026-11-17T01:30:00Z,delivered_rows,scans_landing,BLR,256.2312",
+        "2026-11-17T01:30:00Z,null_ts_rate,scans_landing,BLR,0.0015",
+        "2026-11-17T01:30:00Z,delivery_slack_min,fact_deliveries,BLR,155.7422",
+        "2026-11-17T02:30:00Z,on_time_share,kpi_on_time,HYD,0.0000",
+        "2026-11-17T02:30:00Z,rows_landed,scans_landing,HYD,0.0000",
+        "2026-11-17T02:30:00Z,delivered_rows,scans_landing,HYD,0.0000",
+        "2026-11-17T02:30:00Z,null_ts_rate,scans_landing,HYD,0.0029"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13402",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T03:30:00Z,on_time_share,kpi_on_time,HYD,0.0053",
+      "line_start": 13402,
+      "line_end": 13402,
+      "context_start": 13399,
+      "context": [
+        "2026-11-17T02:30:00Z,delivered_rows,scans_landing,BLR,250.5023",
+        "2026-11-17T02:30:00Z,null_ts_rate,scans_landing,BLR,0.0037",
+        "2026-11-17T02:30:00Z,delivery_slack_min,fact_deliveries,BLR,156.7214",
+        "2026-11-17T03:30:00Z,on_time_share,kpi_on_time,HYD,0.0053",
+        "2026-11-17T03:30:00Z,rows_landed,scans_landing,HYD,0.0000",
+        "2026-11-17T03:30:00Z,delivered_rows,scans_landing,HYD,0.0000",
+        "2026-11-17T03:30:00Z,null_ts_rate,scans_landing,HYD,0.0028"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13457",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T05:30:00Z,on_time_share,kpi_on_time,BLR,0.9743",
+      "line_start": 13457,
+      "line_end": 13457,
+      "context_start": 13454,
+      "context": [
+        "2026-11-17T05:30:00Z,delivered_rows,scans_landing,MUM,229.4445",
+        "2026-11-17T05:30:00Z,null_ts_rate,scans_landing,MUM,0.0033",
+        "2026-11-17T05:30:00Z,delivery_slack_min,fact_deliveries,MUM,137.3298",
+        "2026-11-17T05:30:00Z,on_time_share,kpi_on_time,BLR,0.9743",
+        "2026-11-17T05:30:00Z,rows_landed,scans_landing,BLR,511.3859",
+        "2026-11-17T05:30:00Z,delivered_rows,scans_landing,BLR,248.3734",
+        "2026-11-17T05:30:00Z,null_ts_rate,scans_landing,BLR,0.0029"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13452",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T05:30:00Z,on_time_share,kpi_on_time,MUM,0.9493",
+      "line_start": 13452,
+      "line_end": 13452,
+      "context_start": 13449,
+      "context": [
+        "2026-11-17T05:30:00Z,delivered_rows,scans_landing,PNQ,0.0000",
+        "2026-11-17T05:30:00Z,null_ts_rate,scans_landing,PNQ,0.0017",
+        "2026-11-17T05:30:00Z,delivery_slack_min,fact_deliveries,PNQ,-2.6997",
+        "2026-11-17T05:30:00Z,on_time_share,kpi_on_time,MUM,0.9493",
+        "2026-11-17T05:30:00Z,rows_landed,scans_landing,MUM,458.6069",
+        "2026-11-17T05:30:00Z,delivered_rows,scans_landing,MUM,229.4445",
+        "2026-11-17T05:30:00Z,null_ts_rate,scans_landing,MUM,0.0033"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "events.json#r0",
+      "source": "events.json",
+      "kind": "record",
+      "text": "{\"component\": \"dockhand_api\", \"end\": null, \"id\": \"EVT-767\", \"scope\": [\"HYD\"], \"service\": \"dockhand partner API\", \"start\": \"2026-11-17T02:16:00Z\", \"status\": \"degraded\", \"summary\": \"dockhand enforcing new per-client rate limits\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L7",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-17T02:16:00Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "2026-11-16T17:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-17T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-17T02:16:00Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T02:16:48Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:17:34Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)",
+        "2026-11-17T02:18:12Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L82",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-17T02:54:57Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+      "line_start": 82,
+      "line_end": 82,
+      "context_start": 79,
+      "context": [
+        "2026-11-17T02:53:34Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:53:40Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)",
+        "2026-11-17T02:53:43Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:54:57Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T02:55:36Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T02:56:00Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T02:57:56Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L156",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-17T04:12:00Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+      "line_start": 156,
+      "line_end": 156,
+      "context_start": 153,
+      "context": [
+        "2026-11-17T03:52:36Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T03:54:15Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)",
+        "2026-11-17T03:56:50Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T04:12:00Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T05:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L8",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-17T02:16:48Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+      "line_start": 8,
+      "line_end": 8,
+      "context_start": 5,
+      "context": [
+        "2026-11-16T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-17T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-17T02:16:00Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T02:16:48Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:17:34Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)",
+        "2026-11-17T02:18:12Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:18:20Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L9",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-17T02:17:34Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)",
+      "line_start": 9,
+      "line_end": 9,
+      "context_start": 6,
+      "context": [
+        "2026-11-17T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-17T02:16:00Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T02:16:48Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:17:34Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)",
+        "2026-11-17T02:18:12Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:18:20Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:18:27Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L10",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-17T02:18:12Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-11-17T02:16:00Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T02:16:48Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:17:34Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)",
+        "2026-11-17T02:18:12Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:18:20Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:18:27Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T02:18:56Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L11",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-17T02:18:20Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+      "line_start": 11,
+      "line_end": 11,
+      "context_start": 8,
+      "context": [
+        "2026-11-17T02:16:48Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:17:34Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)",
+        "2026-11-17T02:18:12Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:18:20Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T02:18:27Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T02:18:56Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)",
+        "2026-11-17T02:19:12Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:scans_landing",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of scans_landing changed: delivered_rows@scans_landing[HYD] abnormal since 2026-11-17T02:30:00Z (peak z 41.9); rows_landed@scans_landing[HYD] abnormal since 2026-11-17T02:30:00Z (peak z 39.91)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13384",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13383",
+        "metrics/metrics.csv#L13403",
+        "metrics/metrics.csv#L13443"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L5",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-20T05:30:00Z,null_ts_rate,scans_landing,HYD,0.0001",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-10-20T05:30:00Z,on_time_share,kpi_on_time,HYD,0.9711",
+        "2026-10-20T05:30:00Z,rows_landed,scans_landing,HYD,461.9011",
+        "2026-10-20T05:30:00Z,delivered_rows,scans_landing,HYD,233.0610",
+        "2026-10-20T05:30:00Z,null_ts_rate,scans_landing,HYD,0.0001",
+        "2026-10-20T05:30:00Z,delivery_slack_min,fact_deliveries,HYD,126.6418",
+        "2026-10-20T05:30:00Z,on_time_share,kpi_on_time,PNQ,0.9827",
+        "2026-10-20T05:30:00Z,rows_landed,scans_landing,PNQ,484.4851"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L10",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-20T05:30:00Z,null_ts_rate,scans_landing,PNQ,0.0015",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-10-20T05:30:00Z,on_time_share,kpi_on_time,PNQ,0.9827",
+        "2026-10-20T05:30:00Z,rows_landed,scans_landing,PNQ,484.4851",
+        "2026-10-20T05:30:00Z,delivered_rows,scans_landing,PNQ,244.2556",
+        "2026-10-20T05:30:00Z,null_ts_rate,scans_landing,PNQ,0.0015",
+        "2026-10-20T05:30:00Z,delivery_slack_min,fact_deliveries,PNQ,156.0628",
+        "2026-10-20T05:30:00Z,on_time_share,kpi_on_time,MUM,0.9490",
+        "2026-10-20T05:30:00Z,rows_landed,scans_landing,MUM,446.0976"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L15",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-20T05:30:00Z,null_ts_rate,scans_landing,MUM,0.0004",
+      "line_start": 15,
+      "line_end": 15,
+      "context_start": 12,
+      "context": [
+        "2026-10-20T05:30:00Z,on_time_share,kpi_on_time,MUM,0.9490",
+        "2026-10-20T05:30:00Z,rows_landed,scans_landing,MUM,446.0976",
+        "2026-10-20T05:30:00Z,delivered_rows,scans_landing,MUM,214.4416",
+        "2026-10-20T05:30:00Z,null_ts_rate,scans_landing,MUM,0.0004",
+        "2026-10-20T05:30:00Z,delivery_slack_min,fact_deliveries,MUM,137.6229",
+        "2026-10-20T05:30:00Z,on_time_share,kpi_on_time,BLR,0.9852",
+        "2026-10-20T05:30:00Z,rows_landed,scans_landing,BLR,505.0097"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L20",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-20T05:30:00Z,null_ts_rate,scans_landing,BLR,0.0006",
+      "line_start": 20,
+      "line_end": 20,
+      "context_start": 17,
+      "context": [
+        "2026-10-20T05:30:00Z,on_time_share,kpi_on_time,BLR,0.9852",
+        "2026-10-20T05:30:00Z,rows_landed,scans_landing,BLR,505.0097",
+        "2026-10-20T05:30:00Z,delivered_rows,scans_landing,BLR,246.5556",
+        "2026-10-20T05:30:00Z,null_ts_rate,scans_landing,BLR,0.0006",
+        "2026-10-20T05:30:00Z,delivery_slack_min,fact_deliveries,BLR,153.9202",
+        "2026-10-20T06:30:00Z,on_time_share,kpi_on_time,HYD,0.9751",
+        "2026-10-20T06:30:00Z,rows_landed,scans_landing,HYD,476.7305"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L25",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-20T06:30:00Z,null_ts_rate,scans_landing,HYD,0.0022",
+      "line_start": 25,
+      "line_end": 25,
+      "context_start": 22,
+      "context": [
+        "2026-10-20T06:30:00Z,on_time_share,kpi_on_time,HYD,0.9751",
+        "2026-10-20T06:30:00Z,rows_landed,scans_landing,HYD,476.7305",
+        "2026-10-20T06:30:00Z,delivered_rows,scans_landing,HYD,218.9052",
+        "2026-10-20T06:30:00Z,null_ts_rate,scans_landing,HYD,0.0022",
+        "2026-10-20T06:30:00Z,delivery_slack_min,fact_deliveries,HYD,127.6243",
+        "2026-10-20T06:30:00Z,on_time_share,kpi_on_time,PNQ,0.9742",
+        "2026-10-20T06:30:00Z,rows_landed,scans_landing,PNQ,478.0962"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L30",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-20T06:30:00Z,null_ts_rate,scans_landing,PNQ,0.0037",
+      "line_start": 30,
+      "line_end": 30,
+      "context_start": 27,
+      "context": [
+        "2026-10-20T06:30:00Z,on_time_share,kpi_on_time,PNQ,0.9742",
+        "2026-10-20T06:30:00Z,rows_landed,scans_landing,PNQ,478.0962",
+        "2026-10-20T06:30:00Z,delivered_rows,scans_landing,PNQ,228.2713",
+        "2026-10-20T06:30:00Z,null_ts_rate,scans_landing,PNQ,0.0037",
+        "2026-10-20T06:30:00Z,delivery_slack_min,fact_deliveries,PNQ,154.0731",
+        "2026-10-20T06:30:00Z,on_time_share,kpi_on_time,MUM,0.9532",
+        "2026-10-20T06:30:00Z,rows_landed,scans_landing,MUM,458.3975"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L35",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-20T06:30:00Z,null_ts_rate,scans_landing,MUM,0.0001",
+      "line_start": 35,
+      "line_end": 35,
+      "context_start": 32,
+      "context": [
+        "2026-10-20T06:30:00Z,on_time_share,kpi_on_time,MUM,0.9532",
+        "2026-10-20T06:30:00Z,rows_landed,scans_landing,MUM,458.3975",
+        "2026-10-20T06:30:00Z,delivered_rows,scans_landing,MUM,226.7412",
+        "2026-10-20T06:30:00Z,null_ts_rate,scans_landing,MUM,0.0001",
+        "2026-10-20T06:30:00Z,delivery_slack_min,fact_deliveries,MUM,141.4262",
+        "2026-10-20T06:30:00Z,on_time_share,kpi_on_time,BLR,0.9677",
+        "2026-10-20T06:30:00Z,rows_landed,scans_landing,BLR,490.0180"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-15T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-15T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T05:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T11:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T17:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T05:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-15T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T05:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T11:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T17:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T11:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-15T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T05:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T11:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T17:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-17T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T17:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-15T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T05:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T11:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T17:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-17T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-17T02:16:00Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-16T05:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T11:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T17:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T23:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-17T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-17T02:16:00Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T02:16:48Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L109",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-17T07:10:00+05:30 WARN [ingest_dockhand_hyd] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_dockhand_hyd] loaded batch rows=419 window=60m",
+      "line_start": 109,
+      "line_end": 109,
+      "context_start": 106,
+      "context": [
+        "2026-11-17T06:36:00+05:30 INFO [ingest_dockhand_pnq] loaded batch rows=443 window=60m",
+        "2026-11-17T06:36:00+05:30 INFO [ingest_dockhand_mum] loaded batch rows=420 window=60m",
+        "2026-11-17T06:36:00+05:30 INFO [ingest_dockhand_blr] loaded batch rows=445 window=60m",
+        "2026-11-17T07:10:00+05:30 WARN [ingest_dockhand_hyd] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_dockhand_hyd] loaded batch rows=419 window=60m",
+        "2026-11-17T07:36:00+05:30 INFO [ingest_dockhand_pnq] loaded batch rows=414 window=60m",
+        "2026-11-17T07:36:00+05:30 INFO [ingest_dockhand_mum] loaded batch rows=436 window=60m",
+        "2026-11-17T07:36:00+05:30 INFO [ingest_dockhand_blr] loaded batch rows=427 window=60m"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L90",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-17T03:00:06Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+      "line_start": 90,
+      "line_end": 90,
+      "context_start": 87,
+      "context": [
+        "2026-11-17T02:58:36Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)",
+        "2026-11-17T02:58:54Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T02:59:12Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T03:00:06Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 1/3)",
+        "2026-11-17T03:01:25Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T03:01:30Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T03:01:36Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-17T04:20:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L157",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-17T05:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 157,
+      "line_end": 157,
+      "context_start": 154,
+      "context": [
+        "2026-11-17T03:54:15Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 3/3)",
+        "2026-11-17T03:56:50Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T04:12:00Z ERROR [dockhand_api] HTTP 429 Too Many Requests for hub=HYD (retry 2/3)",
+        "2026-11-17T05:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"eta_dashboard\", \"fired_at\": \"2026-11-17T05:37:00Z\", \"message\": \"eta_dashboard data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "tool_calls": 5,
+    "sandbox_runs": 0,
+    "wall_seconds": 0.581
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "d48049256577f982",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "f33fe4311532",
+      "app_code": "c2d06e9a3103",
+      "auth": "a6af92150a6f",
+      "data_quality": "0cb82ed3c700",
+      "gcp": "d505e2b26636",
+      "generic": "8143edfb66d7",
+      "infra_config": "35d2101dc666",
+      "pipeline": "007b08265407",
+      "schema": "3a359b503e6b",
+      "sql": "3e5f694b2bbe"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.0",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "c1fac02081586480",
+    "git_commit": "045501dd4b1d"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "config/credentials.env",
+        "kind": "config",
+        "reason": "name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "events.json",
+        "kind": "events",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (157 timestamped lines)"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 1,
+      "PERSON": 1,
+      "PHONE": 1,
+      "SECRET": 1,
+      "TOKEN": 1
+    }
+  },
+  "recommendation": null,
+  "recommendation_reason": "Level 2",
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
+}

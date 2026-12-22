@@ -1,0 +1,1269 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "id": "h2_two_faults",
+    "bundle": "h2_two_faults",
+    "signal": {
+      "kind": "metric",
+      "name": "otd_rate below threshold",
+      "component": "kpi_on_time",
+      "metric": "otd_rate",
+      "segment": "BLR",
+      "value": 0.5879,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-25T04:30:00Z",
+      "observed_at_original": "2026-11-25T10:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-22T15:19:37.456281Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "value 0.5879 vs baseline median 0.9672 (same hour of day, n=28), robust z=-56.2",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:otd_rate@kpi_on_time[BLR]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "data_quality",
+    "name": "Data quality or unexpected source data",
+    "basis": "class of the root cause data:scans_landing"
+  },
+  "severity": {
+    "level": "SEV1",
+    "reason": "relative deviation 39%; SLA/threshold breached; 3 downstream component(s); business impact: billing_extract (tier1, SLA hourly), eta_dashboard (tier1, SLA daily 06:00 IST), kpi_on_time (tier2, SLA hourly), sla_report (tier2, SLA daily 06:00 IST)",
+    "business_impact": [
+      {
+        "component": "billing_extract",
+        "tier": "tier1",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r0"
+      },
+      {
+        "component": "eta_dashboard",
+        "tier": "tier1",
+        "customer_facing": false,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r2"
+      },
+      {
+        "component": "kpi_on_time",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r7"
+      },
+      {
+        "component": "sla_report",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r11"
+      }
+    ],
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L23",
+      "catalog/services.yaml#r0",
+      "catalog/services.yaml#r2",
+      "catalog/services.yaml#r7",
+      "catalog/services.yaml#r11"
+    ]
+  },
+  "first_affected_component": {
+    "name": "scans_landing",
+    "basis": "component of the root cause (PROVEN)"
+  },
+  "symptom": {
+    "text": "otd_rate for BLR = 0.5879 (threshold 0.9) at 2026-11-25T10:00:00+05:30",
+    "series": "otd_rate@kpi_on_time[BLR]",
+    "onset_utc": "2026-11-25T02:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.96725,
+      "scale": 0.006746,
+      "robust_z": -56.23,
+      "weekday": {
+        "n": 4,
+        "median": 0.9675,
+        "robust_z": -28.14
+      }
+    },
+    "relative_deviation": -0.3922
+  },
+  "root_cause": {
+    "suspect_id": "data:scans_landing",
+    "kind": "data",
+    "component": "scans_landing",
+    "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-25T02:30:00Z (peak z 14.82)",
+    "what": "output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-25T02:30:00Z (peak z 14.82)",
+    "where": "scans_landing",
+    "why": "timing: 0 min before the symptom began (2026-11-25T02:30:00Z); lineage: scans_landing is 3 step(s) upstream of kpi_on_time; output: this suspect is the observed output shift itself. Confidence rule: pair replay: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+    "evidence_ids": [
+      "derived:shift:scans_landing"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-11-25T02:30:00Z: output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-25T02:30:00Z (peak z 14.82)",
+      "evidence_ids": [
+        "derived:shift:scans_landing"
+      ]
+    },
+    {
+      "text": "Output of scans_landing changed: this suspect is the observed output shift itself",
+      "evidence_ids": [
+        "derived:shift:scans_landing"
+      ]
+    },
+    {
+      "text": "Lineage carries the change downstream: scans_landing is 3 step(s) upstream of kpi_on_time",
+      "evidence_ids": [
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "text": "Symptom: otd_rate for BLR = 0.5879 (threshold 0.9) at 2026-11-25T10:00:00+05:30",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "PROVEN",
+    "rule": "pair replay: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": [
+      "f4baa96"
+    ]
+  },
+  "contributors": [
+    {
+      "suspect_id": "f4baa96",
+      "summary": "kpi: use second precision for comparisons",
+      "reason": "jointly proven with the root cause by pair replay"
+    }
+  ],
+  "rejected_suspects": [
+    {
+      "suspect_id": "DEP-1718",
+      "summary": "deploy sla_report v8.3.0",
+      "reason": "lineage: sla_report is not upstream of kpi_on_time",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "f4baa96",
+      "kind": "commit",
+      "source": "change",
+      "component": "kpi_on_time",
+      "ts_utc": "2026-11-25T02:14:00Z",
+      "ts_original": "2026-11-25T02:14:00Z",
+      "summary": "kpi: use second precision for comparisons",
+      "playbook": "sql",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "16 min before the symptom began (2026-11-25T02:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "kpi_on_time is 0 step(s) upstream of kpi_on_time",
+          "evidence_ids": []
+        },
+        "output": {
+          "result": "for",
+          "detail": "otd_rate@kpi_on_time[BLR] turned abnormal at 2026-11-25T02:30:00Z (peak z 59.04)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13422",
+            "metrics/metrics.csv#L13442"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 5.0,
+      "loudness": 0,
+      "status": "contributor",
+      "reason": "jointly proven with the root cause by pair replay",
+      "evidence_ids": [
+        "changes.json#r1",
+        "commits/f4baa96.diff#L1-L6",
+        "replay/metric.sql#L1",
+        "metrics/metrics.csv#L13402",
+        "metrics/metrics.csv#L13422",
+        "metrics/metrics.csv#L13442"
+      ]
+    },
+    {
+      "id": "data:scans_landing",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "scans_landing",
+      "ts_utc": "2026-11-25T02:30:00Z",
+      "ts_original": "2026-11-25T02:30:00Z",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-25T02:30:00Z (peak z 14.82)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-11-25T02:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scans_landing is 3 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "pair replay: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+      "evidence_ids": [
+        "derived:shift:scans_landing",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15",
+        "metrics/metrics.csv#L20",
+        "metrics/metrics.csv#L25",
+        "metrics/metrics.csv#L30",
+        "metrics/metrics.csv#L35"
+      ]
+    },
+    {
+      "id": "DEP-1718",
+      "kind": "deploy",
+      "source": "change",
+      "component": "sla_report",
+      "ts_utc": "2026-11-25T00:47:00Z",
+      "ts_original": "2026-11-25T00:47:00Z",
+      "summary": "deploy sla_report v8.3.0",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "103 min before the symptom began (2026-11-25T02:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "sla_report is not upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for sla_report",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: sla_report is not upstream of kpi_on_time",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "f4baa96",
+      "statement": "kpi: use second precision for comparisons (commit on kpi_on_time) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "data:scans_landing",
+      "statement": "output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-25T02:30:00Z (peak z 14.82) (data on scans_landing) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "DEP-1718",
+      "statement": "deploy sla_report v8.3.0 (deploy on sla_report) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "complete",
+    "detail": "2 suspect(s) replayed, 8 sandbox runs",
+    "threshold": 0.8,
+    "broken_value": 0.5879120879120879,
+    "healthy_value": 0.967032967032967,
+    "observed_value": 0.5879,
+    "faithful": true,
+    "per_suspect": [
+      {
+        "suspect_id": "f4baa96",
+        "action": "revert_sql",
+        "target": "sql/kpi.sql",
+        "undo_value": 0.6428571428571429,
+        "inject_value": 0.8846153846153846,
+        "undo_recovery": 0.1449,
+        "inject_recreation": 0.2174,
+        "passes": false
+      },
+      {
+        "suspect_id": "data:scans_landing",
+        "action": "replace_partition",
+        "target": "dockhand_feed",
+        "undo_value": 0.8846153846153846,
+        "inject_value": 0.6428571428571429,
+        "undo_recovery": 0.7826,
+        "inject_recreation": 0.8551,
+        "passes": false
+      }
+    ],
+    "pairs": [
+      {
+        "suspects": [
+          "data:scans_landing",
+          "f4baa96"
+        ],
+        "undo_recovery": 1.0,
+        "inject_recreation": 1.0,
+        "passes": true
+      }
+    ],
+    "not_replayable": [
+      "DEP-1718"
+    ],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 8
+  },
+  "missing_evidence": [
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-23T22:00:00Z",
+      "ts_original": "2026-11-23T22:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-24T04:00:00Z",
+      "ts_original": "2026-11-24T04:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-24T10:00:00Z",
+      "ts_original": "2026-11-24T10:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-24T16:00:00Z",
+      "ts_original": "2026-11-24T16:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-24T22:00:00Z",
+      "ts_original": "2026-11-24T22:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-25T00:47:00Z",
+      "ts_original": "2026-11-25T00:47:00Z",
+      "source": "changes",
+      "kind": "change:deploy",
+      "component": "sla_report",
+      "text": "DEP-1718: deploy sla_report v8.3.0",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-25T02:14:00Z",
+      "ts_original": "2026-11-25T02:14:00Z",
+      "source": "changes",
+      "kind": "change:commit",
+      "component": "kpi_on_time",
+      "text": "f4baa96: kpi: use second precision for comparisons",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-25T02:30:00Z",
+      "ts_original": "2026-11-25T02:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "scans_landing",
+      "text": "output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-25T02:30:00Z (peak z 14.82)",
+      "evidence_id": "derived:shift:scans_landing"
+    },
+    {
+      "ts_utc": "2026-11-25T02:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "kpi_on_time",
+      "text": "otd_rate@kpi_on_time[BLR] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-25T04:00:00Z",
+      "ts_original": "2026-11-25T04:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-11-25T04:04:00Z",
+      "ts_original": "2026-11-25T04:04:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-25T04:30:00Z",
+      "ts_original": "2026-11-25T10:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "kpi_on_time",
+      "text": "otd_rate below threshold",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-25T04:38:00Z",
+      "ts_original": "2026-11-25T04:38:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "eta_dashboard",
+      "text": "FreshnessLag: eta_dashboard data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "billing_extract",
+      "eta_dashboard",
+      "sla_report"
+    ],
+    "count": 3,
+    "basis": "downstream of kpi_on_time in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"condition\": \"below\", \"id\": \"ALR-46e081\", \"metric\": \"otd_rate\", \"name\": \"otd_rate below threshold\", \"observed_at\": \"2026-11-25T10:00:00+05:30\", \"segment\": \"BLR\", \"threshold\": 0.9, \"value\": 0.5879}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:otd_rate@kpi_on_time[BLR]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for otd_rate@kpi_on_time[BLR] at 2026-11-25T04:30:00Z: same hour of day median=0.9672 scale=0.00675 n=28; observed=0.5879; same weekday median=0.9675 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T04:30:00Z,otd_rate,kpi_on_time,BLR,0.5879",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-25T03:30:00Z,delivered_rows,scans_landing,AMD,202.5114",
+        "2026-11-25T03:30:00Z,null_ts_rate,scans_landing,AMD,0.0001",
+        "2026-11-25T03:30:00Z,delivery_slack_min,fact_deliveries,AMD,149.5437",
+        "2026-11-25T04:30:00Z,otd_rate,kpi_on_time,BLR,0.5879",
+        "2026-11-25T04:30:00Z,rows_landed,scans_landing,BLR,369.4284",
+        "2026-11-25T04:30:00Z,delivered_rows,scans_landing,BLR,122.6875",
+        "2026-11-25T04:30:00Z,null_ts_rate,scans_landing,BLR,0.0027"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:scans_landing",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of scans_landing changed: delivered_rows@scans_landing[BLR] abnormal since 2026-11-25T02:30:00Z (peak z 14.82)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444"
+      ]
+    },
+    {
+      "id": "lineage.yaml#L1-L23",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: dockhand_api\n  to: ingest_dockhand\n- from: ingest_dockhand\n  to: scans_landing\n- from: scans_landing\n  to: event_normalizer\n- from: event_normalizer\n  to: fact_deliveries\n- from: fact_deliveries\n  to: kpi_on_time\n- from: promise_service\n  to: promises\n- from: promises\n  to: kpi_on_time\n- from: warehouse_inventory\n  to: inventory_report\n- from: kpi_on_time\n  to: eta_dashboard\n- from: kpi_on_time\n  to: billing_extract\n- from: kpi_on_time\n  to: sla_report",
+      "line_start": 1,
+      "line_end": 23,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: dockhand_api",
+        "  to: ingest_dockhand",
+        "- from: ingest_dockhand",
+        "  to: scans_landing",
+        "- from: scans_landing",
+        "  to: event_normalizer",
+        "- from: event_normalizer",
+        "  to: fact_deliveries",
+        "- from: fact_deliveries",
+        "  to: kpi_on_time",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: kpi_on_time",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: kpi_on_time",
+        "  to: eta_dashboard",
+        "- from: kpi_on_time",
+        "  to: billing_extract",
+        "- from: kpi_on_time",
+        "  to: sla_report"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"kpi_on_time\", \"diff_file\": \"commits/f4baa96.diff\", \"id\": \"f4baa96\", \"kind\": \"commit\", \"summary\": \"kpi: use second precision for comparisons\", \"ts\": \"2026-11-25T02:14:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "commits/f4baa96.diff#L1-L6",
+      "source": "commits/f4baa96.diff",
+      "kind": "lines",
+      "text": "diff --git a/sql/kpi.sql b/sql/kpi.sql\n--- a/sql/kpi.sql\n+++ b/sql/kpi.sql\n@@ -4,1 +4,1 @@\n-                     + to_minutes(grace)\n+                     + to_seconds(grace)",
+      "line_start": 1,
+      "line_end": 6,
+      "context_start": 1,
+      "context": [
+        "diff --git a/sql/kpi.sql b/sql/kpi.sql",
+        "--- a/sql/kpi.sql",
+        "+++ b/sql/kpi.sql",
+        "@@ -4,1 +4,1 @@",
+        "-                     + to_minutes(grace)",
+        "+                     + to_seconds(grace)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "replay/metric.sql#L1",
+      "source": "replay/metric.sql",
+      "kind": "lines",
+      "text": "SELECT otd_rate AS value FROM kpi_on_time WHERE hub = 'BLR'",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "SELECT otd_rate AS value FROM kpi_on_time WHERE hub = 'BLR'"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13402",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T02:30:00Z,otd_rate,kpi_on_time,BLR,0.5885",
+      "line_start": 13402,
+      "line_end": 13402,
+      "context_start": 13399,
+      "context": [
+        "2026-11-25T01:30:00Z,delivered_rows,scans_landing,AMD,205.4488",
+        "2026-11-25T01:30:00Z,null_ts_rate,scans_landing,AMD,0.0002",
+        "2026-11-25T01:30:00Z,delivery_slack_min,fact_deliveries,AMD,149.6630",
+        "2026-11-25T02:30:00Z,otd_rate,kpi_on_time,BLR,0.5885",
+        "2026-11-25T02:30:00Z,rows_landed,scans_landing,BLR,370.5563",
+        "2026-11-25T02:30:00Z,delivered_rows,scans_landing,BLR,127.3990",
+        "2026-11-25T02:30:00Z,null_ts_rate,scans_landing,BLR,0.0026"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13422",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T03:30:00Z,otd_rate,kpi_on_time,BLR,0.5729",
+      "line_start": 13422,
+      "line_end": 13422,
+      "context_start": 13419,
+      "context": [
+        "2026-11-25T02:30:00Z,delivered_rows,scans_landing,AMD,198.9657",
+        "2026-11-25T02:30:00Z,null_ts_rate,scans_landing,AMD,0.0000",
+        "2026-11-25T02:30:00Z,delivery_slack_min,fact_deliveries,AMD,148.4292",
+        "2026-11-25T03:30:00Z,otd_rate,kpi_on_time,BLR,0.5729",
+        "2026-11-25T03:30:00Z,rows_landed,scans_landing,BLR,374.1602",
+        "2026-11-25T03:30:00Z,delivered_rows,scans_landing,BLR,117.0278",
+        "2026-11-25T03:30:00Z,null_ts_rate,scans_landing,BLR,0.0010"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L5",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T04:30:00Z,null_ts_rate,scans_landing,BLR,0.0010",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-10-28T04:30:00Z,otd_rate,kpi_on_time,BLR,0.9819",
+        "2026-10-28T04:30:00Z,rows_landed,scans_landing,BLR,365.6063",
+        "2026-10-28T04:30:00Z,delivered_rows,scans_landing,BLR,183.0419",
+        "2026-10-28T04:30:00Z,null_ts_rate,scans_landing,BLR,0.0010",
+        "2026-10-28T04:30:00Z,delivery_slack_min,fact_deliveries,BLR,142.5271",
+        "2026-10-28T04:30:00Z,otd_rate,kpi_on_time,CHN,0.9687",
+        "2026-10-28T04:30:00Z,rows_landed,scans_landing,CHN,357.2371"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L10",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T04:30:00Z,null_ts_rate,scans_landing,CHN,0.0025",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-10-28T04:30:00Z,otd_rate,kpi_on_time,CHN,0.9687",
+        "2026-10-28T04:30:00Z,rows_landed,scans_landing,CHN,357.2371",
+        "2026-10-28T04:30:00Z,delivered_rows,scans_landing,CHN,183.5694",
+        "2026-10-28T04:30:00Z,null_ts_rate,scans_landing,CHN,0.0025",
+        "2026-10-28T04:30:00Z,delivery_slack_min,fact_deliveries,CHN,179.1299",
+        "2026-10-28T04:30:00Z,otd_rate,kpi_on_time,PNQ,0.9646",
+        "2026-10-28T04:30:00Z,rows_landed,scans_landing,PNQ,528.4516"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L15",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T04:30:00Z,null_ts_rate,scans_landing,PNQ,0.0027",
+      "line_start": 15,
+      "line_end": 15,
+      "context_start": 12,
+      "context": [
+        "2026-10-28T04:30:00Z,otd_rate,kpi_on_time,PNQ,0.9646",
+        "2026-10-28T04:30:00Z,rows_landed,scans_landing,PNQ,528.4516",
+        "2026-10-28T04:30:00Z,delivered_rows,scans_landing,PNQ,249.3181",
+        "2026-10-28T04:30:00Z,null_ts_rate,scans_landing,PNQ,0.0027",
+        "2026-10-28T04:30:00Z,delivery_slack_min,fact_deliveries,PNQ,138.8065",
+        "2026-10-28T04:30:00Z,otd_rate,kpi_on_time,AMD,0.9532",
+        "2026-10-28T04:30:00Z,rows_landed,scans_landing,AMD,388.9938"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L20",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T04:30:00Z,null_ts_rate,scans_landing,AMD,0.0012",
+      "line_start": 20,
+      "line_end": 20,
+      "context_start": 17,
+      "context": [
+        "2026-10-28T04:30:00Z,otd_rate,kpi_on_time,AMD,0.9532",
+        "2026-10-28T04:30:00Z,rows_landed,scans_landing,AMD,388.9938",
+        "2026-10-28T04:30:00Z,delivered_rows,scans_landing,AMD,199.5495",
+        "2026-10-28T04:30:00Z,null_ts_rate,scans_landing,AMD,0.0012",
+        "2026-10-28T04:30:00Z,delivery_slack_min,fact_deliveries,AMD,148.5046",
+        "2026-10-28T05:30:00Z,otd_rate,kpi_on_time,BLR,0.9660",
+        "2026-10-28T05:30:00Z,rows_landed,scans_landing,BLR,374.1800"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L25",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T05:30:00Z,null_ts_rate,scans_landing,BLR,0.0006",
+      "line_start": 25,
+      "line_end": 25,
+      "context_start": 22,
+      "context": [
+        "2026-10-28T05:30:00Z,otd_rate,kpi_on_time,BLR,0.9660",
+        "2026-10-28T05:30:00Z,rows_landed,scans_landing,BLR,374.1800",
+        "2026-10-28T05:30:00Z,delivered_rows,scans_landing,BLR,181.3050",
+        "2026-10-28T05:30:00Z,null_ts_rate,scans_landing,BLR,0.0006",
+        "2026-10-28T05:30:00Z,delivery_slack_min,fact_deliveries,BLR,144.3539",
+        "2026-10-28T05:30:00Z,otd_rate,kpi_on_time,CHN,0.9720",
+        "2026-10-28T05:30:00Z,rows_landed,scans_landing,CHN,382.4472"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L30",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T05:30:00Z,null_ts_rate,scans_landing,CHN,0.0030",
+      "line_start": 30,
+      "line_end": 30,
+      "context_start": 27,
+      "context": [
+        "2026-10-28T05:30:00Z,otd_rate,kpi_on_time,CHN,0.9720",
+        "2026-10-28T05:30:00Z,rows_landed,scans_landing,CHN,382.4472",
+        "2026-10-28T05:30:00Z,delivered_rows,scans_landing,CHN,183.7062",
+        "2026-10-28T05:30:00Z,null_ts_rate,scans_landing,CHN,0.0030",
+        "2026-10-28T05:30:00Z,delivery_slack_min,fact_deliveries,CHN,183.8337",
+        "2026-10-28T05:30:00Z,otd_rate,kpi_on_time,PNQ,0.9574",
+        "2026-10-28T05:30:00Z,rows_landed,scans_landing,PNQ,519.0908"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L35",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T05:30:00Z,null_ts_rate,scans_landing,PNQ,0.0026",
+      "line_start": 35,
+      "line_end": 35,
+      "context_start": 32,
+      "context": [
+        "2026-10-28T05:30:00Z,otd_rate,kpi_on_time,PNQ,0.9574",
+        "2026-10-28T05:30:00Z,rows_landed,scans_landing,PNQ,519.0908",
+        "2026-10-28T05:30:00Z,delivered_rows,scans_landing,PNQ,257.2849",
+        "2026-10-28T05:30:00Z,null_ts_rate,scans_landing,PNQ,0.0026",
+        "2026-10-28T05:30:00Z,delivery_slack_min,fact_deliveries,PNQ,140.5453",
+        "2026-10-28T05:30:00Z,otd_rate,kpi_on_time,AMD,0.9520",
+        "2026-10-28T05:30:00Z,rows_landed,scans_landing,AMD,389.9066"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"sla_report\", \"id\": \"DEP-1718\", \"kind\": \"deploy\", \"summary\": \"deploy sla_report v8.3.0\", \"ts\": \"2026-11-25T00:47:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-23T22:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-23T22:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T04:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T10:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T16:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-24T04:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-23T22:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T04:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T10:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T16:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T22:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-24T10:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-23T22:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T04:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T10:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T16:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T22:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-25T04:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-24T16:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-23T22:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T04:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T10:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T16:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T22:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-25T04:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-24T22:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-24T04:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T10:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T16:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T22:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-25T04:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-25T04:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-24T10:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T16:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T22:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-25T04:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-25T04:04:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"eta_dashboard\", \"fired_at\": \"2026-11-25T04:38:00Z\", \"message\": \"eta_dashboard data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:replay",
+      "source": "derived",
+      "kind": "derived",
+      "text": "replay broken=0.5879 healthy=0.967 observed=0.5879\nf4baa96: undo=0.6429 (14%) inject=0.8846 (22%)\ndata:scans_landing: undo=0.8846 (78%) inject=0.6429 (86%)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": false, \"owner\": \"team-billing\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"eta_dashboard\", \"customer_facing\": false, \"owner\": \"team-eta\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r7",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"customer_facing\": false, \"owner\": \"team-kpi\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r11",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"sla_report\", \"customer_facing\": false, \"owner\": \"team-sla\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "tool_calls": 3,
+    "sandbox_runs": 8,
+    "wall_seconds": 1.135
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "d48049256577f982",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "f33fe4311532",
+      "app_code": "c2d06e9a3103",
+      "auth": "a6af92150a6f",
+      "data_quality": "0cb82ed3c700",
+      "gcp": "d505e2b26636",
+      "generic": "8143edfb66d7",
+      "infra_config": "35d2101dc666",
+      "pipeline": "007b08265407",
+      "schema": "3a359b503e6b",
+      "sql": "3e5f694b2bbe"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.0",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "3f06dbb7a92805bb",
+    "git_commit": "045501dd4b1d"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "commits/f4baa96.diff",
+        "kind": "diff",
+        "reason": "unified diff content"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (6 timestamped lines)"
+      },
+      {
+        "path": "logs/deploy.log",
+        "kind": "logs",
+        "reason": "json; content"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "replay/before/data-shift_dockhand_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/before/f4baa96_kpi.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/dockhand_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/promises.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/manifest.yaml",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/metric.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/ingest.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/kpi.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/parse.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 2
+    }
+  },
+  "recommendation": null,
+  "recommendation_reason": "Level 2",
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
+}

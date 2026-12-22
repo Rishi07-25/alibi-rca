@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>Alibi report: dev_gcp</title>
+<style>
+:root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa;
+        --proven:#1a7f37; --supported:#0969da; --suspected:#9a6700; --unknown:#57606a; --bad:#cf222e; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width:1080px; margin:0 auto; padding:24px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:32px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.meta { color:var(--muted); font-size:13px; }
+.mode { border:1px solid var(--suspected); color:var(--suspected); padding:6px 10px; border-radius:4px; margin:12px 0; font-size:13px; }
+.summary { display:grid; grid-template-columns: 160px 1fr; gap:8px 16px; background:var(--panel); border:1px solid var(--line);
+           border-radius:6px; padding:16px; margin-top:16px; }
+.summary dt { color:var(--muted); font-weight:600; } .summary dd { margin:0; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; font-size:13px; }
+.PROVEN { background:var(--proven); } .SUPPORTED { background:var(--supported); } .SUSPECTED { background:var(--suspected); }
+.UNKNOWN, .NOT_APPLICABLE { background:var(--unknown); }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+a { color:var(--supported); }
+details { border:1px solid var(--line); border-radius:4px; margin:4px 0; padding:4px 8px; }
+summary { cursor:pointer; }
+pre { background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white-space:pre-wrap; word-break:break-all; }
+.hl { background:#fff8c5; display:block; }
+.against { color:var(--bad); } .for { color:var(--proven); } .muted { color:var(--muted); }
+ol.chain li { margin-bottom:6px; }
+.gate { border:2px solid var(--supported); border-radius:6px; padding:10px 14px; margin-top:12px; }
+.gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
+details.section { border:none; padding:0; margin:0; }
+details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<h1>dev_gcp: on_time_rate for DEL = 0 (threshold 0.9) at 2026-11-09T09:00:00+05:30</h1>
+<div class="meta">Generated 2026-12-22T15:21:39.563932Z · Alibi 0.1.0 · mode reduced_no_llm ·
+  review state: awaiting_human_review</div>
+<div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
+<dl class="summary" aria-label="Summary">
+  <dt>Verdict</dt><dd><strong>incident</strong>: value 0 vs baseline median 0.9601 (same hour of day, n=28), robust z=-110.7</dd>
+  <dt>What broke</dt><dd>Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1</dd>
+  <dt>Where</dt><dd>ingest_dockhand
+    <span class="muted">(first affected: ingest_dockhand, component of the root cause (SUPPORTED))</span></dd>
+  <dt>Why</dt><dd>timing: 7 min before the symptom began (2026-11-09T02:30:00Z); lineage: ingest_dockhand is 4 step(s) upstream of ontime_kpi; output: delivered_rows@landing_scan_events[DEL] turned abnormal at 2026-11-09T02:30:00Z (peak z 44.46); control: in-scope DEL, KOL broke; out-of-scope BLR, CHN stayed healthy; runs: 2 failed runs of ingest_dockhand_del after this change (DEADLINE_EXCEEDED: insertAll timed out after 600s). Confidence rule: no complete replay; control comparison backs it: in-scope DEL, KOL broke; out-of-scope BLR, CHN stayed healthy</dd>
+  <dt>Confidence</dt><dd><span class="badge SUPPORTED">SUPPORTED</span> no complete replay; control comparison backs it: in-scope DEL, KOL broke; out-of-scope BLR, CHN stayed healthy
+    <span class="muted">(set by code)</span></dd>
+  <dt>Domain / severity</dt><dd>GCP service degradation or misconfiguration · <strong>SEV1</strong> <span class="muted">(relative deviation 100%; SLA/threshold breached; 2 downstream component(s); business impact: billing_extract (tier2, customer-facing, SLA 99.5% by 09:00 IST), ontime_kpi (tier2, SLA 99.5% by 09:00 IST), sla_report (tier2, SLA daily 06:00 IST))</span>
+<a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a> <a class="mono" href="#ev-catalog-services-yaml-r0-8bf907">[catalog/services.yaml#r0]</a> <a class="mono" href="#ev-catalog-services-yaml-r6-769157">[catalog/services.yaml#r6]</a> <a class="mono" href="#ev-catalog-services-yaml-r10-acbf7f">[catalog/services.yaml#r10]</a> </dd>
+  <dt>Alerts</dt><dd>1 grouped into this incident, 1 judged unrelated<a class="mono" href="#ev-alerts-json-r1-2ffca8">[alerts.json#r1]</a> </dd>
+  <dt>Investigation</dt><dd>0 loop-back(s)</dd>
+  <dt>Missing</dt><dd><ul><li><strong>replay material</strong>: No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED.</li><li><strong>maintenance calendar</strong>: No maintenance calendar: planned work cannot be ruled out as the reason for the signal.</li></ul></dd>
+</dl>
+
+<div class="gate" aria-label="Human review gate">
+  <strong>Human review: awaiting review.</strong>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi cannot pass this gate or record a decision; a human reviewer decides. Applied: no.
+  Level 2 not produced (remediation_plan, rollback_plan, approval_package, applied_changes): Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied.</div>
+</div>
+
+<h2>Causal chain</h2>
+<ol class="chain">
+<li>2026-11-09T02:23:00Z: Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1 <a class="mono" href="#ev-events-json-r0-5d2ff8">[events.json#r0]</a> </li><li>Output of ingest_dockhand changed: delivered_rows@landing_scan_events[DEL] turned abnormal at 2026-11-09T02:30:00Z (peak z 44.46) <a class="mono" href="#ev-metrics-metrics-csv-L13424-91c6fc">[metrics/metrics.csv#L13424]</a> <a class="mono" href="#ev-metrics-metrics-csv-L13444-a25088">[metrics/metrics.csv#L13444]</a> </li><li>Lineage carries the change downstream: ingest_dockhand is 4 step(s) upstream of ontime_kpi <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a> </li><li>Symptom: on_time_rate for DEL = 0 (threshold 0.9) at 2026-11-09T09:00:00+05:30 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> </li></ol>
+
+
+<details class="section" open><summary>Replay</summary>
+<p>not available: no replay material in the bundle</p>
+</details>
+
+<details class="section"><summary>Suspects</summary>
+<table>
+<tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
+<tr><td><span class="mono">GCP-19130</span><br>Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1<br><span class="muted">external · ingest_dockhand · playbook gcp</span></td>
+<td class="mono">2026-11-09T02:23:00Z</td><td>root cause</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="for">control: for</div><div class="for">runs: for</div></td>
+<td>no complete replay; control comparison backs it: in-scope DEL, KOL broke; out-of-scope BLR, CHN stayed healthy</td></tr>
+<tr><td><span class="mono">data:landing_scan_events</span><br>output data of landing_scan_events shifted: delivered_rows@landing_scan_events[DEL] abnormal since 2026-11-09T02:30:00Z (peak z 44.46); rows_landed@landing_scan_events[DEL] abnormal since 2026-11-09T02:30:00Z (peak z 34.53)<br><span class="muted">data · landing_scan_events · playbook data_quality</span></td>
+<td class="mono">2026-11-09T02:30:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>this output shift is an effect of the root cause GCP-19130, which is upstream of it</td></tr>
+<tr><td><span class="mono">CFG-4187</span><br>ingestion batch window changed from 60 to 45 minutes<br><span class="muted">config · ingest_dockhand · playbook infra_config</span></td>
+<td class="mono">2026-11-08T23:08:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="against">output: against</div><div class="unknown">control: unknown</div><div class="for">runs: for</div></td>
+<td>output: delivered_rows@landing_scan_events[DEL] stayed normal for 3.4 h after this change before turning abnormal</td></tr>
+<tr><td><span class="mono">DEP-5389</span><br>deploy billing_extract v6.1.0<br><span class="muted">deploy · billing_extract · playbook app_code</span></td>
+<td class="mono">2026-11-09T01:25:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="against">lineage: against</div><div class="unknown">output: unknown</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>lineage: billing_extract is not upstream of ontime_kpi</td></tr>
+</table>
+</details>
+
+<details class="section"><summary>Hypotheses</summary>
+<table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
+<tr><td class="mono">GCP-19130</td><td>Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1 (external on ingest_dockhand) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>confirmed</td></tr><tr><td class="mono">data:landing_scan_events</td><td>output data of landing_scan_events shifted: delivered_rows@landing_scan_events[DEL] abnormal since 2026-11-09T02:30:00Z (peak z 44.46); rows_landed@landing_scan_events[DEL] abnormal since 2026-11-09T02:30:00Z (peak z 34.53) (data on landing_scan_events) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr><tr><td class="mono">CFG-4187</td><td>ingestion batch window changed from 60 to 45 minutes (config on ingest_dockhand) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr><tr><td class="mono">DEP-5389</td><td>deploy billing_extract v6.1.0 (deploy on billing_extract) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: output, control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr></table></details>
+
+<details class="section"><summary>Timeline (UTC, original timestamps kept)</summary>
+<table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
+<tr><td class="mono">2026-11-07T21:00:00Z</td><td class="mono muted">2026-11-07T21:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-11-08T03:00:00Z</td><td class="mono muted">2026-11-08T03:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-11-08T09:00:00Z</td><td class="mono muted">2026-11-08T09:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-11-08T15:00:00Z</td><td class="mono muted">2026-11-08T15:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-11-08T21:00:00Z</td><td class="mono muted">2026-11-08T21:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-11-08T23:08:00Z</td><td class="mono muted">2026-11-08T23:08:00Z</td><td>change:config</td><td>ingest_dockhand</td><td>CFG-4187: ingestion batch window changed from 60 to 45 minutes <span class="mono muted">changes.json#r0</span></td></tr><tr><td class="mono">2026-11-09T01:25:00Z</td><td class="mono muted">2026-11-09T01:25:00Z</td><td>change:deploy</td><td>billing_extract</td><td>DEP-5389: deploy billing_extract v6.1.0 <span class="mono muted">changes.json#r1</span></td></tr><tr><td class="mono">2026-11-09T02:23:00Z</td><td class="mono muted">2026-11-09T02:23:00Z</td><td>external_event</td><td>ingest_dockhand</td><td>Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1 (degraded) <span class="mono muted">events.json#r0</span></td></tr><tr><td class="mono">2026-11-09T02:30:00Z</td><td class="mono muted">2026-11-09T02:30:00Z</td><td>metric_shift</td><td>landing_scan_events</td><td>output data of landing_scan_events shifted: delivered_rows@landing_scan_events[DEL] abnormal since 2026-11-09T02:30:00Z (peak z 44.46); rows_landed@landing_scan_events[DEL] abnormal since 2026-11-09T02:30:00Z (peak z 34.53) <span class="mono muted">derived:shift:landing_scan_events</span></td></tr><tr><td class="mono">2026-11-09T02:30:00Z</td><td class="mono muted"></td><td>symptom_onset</td><td>ontime_kpi</td><td>on_time_rate@ontime_kpi[DEL] abnormal from here <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-11-09T02:48:00Z</td><td class="mono muted">2026-11-09T02:48:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-11-09T03:00:00Z</td><td class="mono muted">2026-11-09T03:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L6</span></td></tr><tr><td class="mono">2026-11-09T03:05:00Z</td><td class="mono muted"></td><td>run_failure</td><td>ingest_dockhand_del</td><td>ingest_dockhand_del failed: DEADLINE_EXCEEDED: insertAll timed out after 600s <span class="mono muted">runs/job_runs.csv#L1010</span></td></tr><tr><td class="mono">2026-11-09T03:05:00Z</td><td class="mono muted"></td><td>run_failure</td><td>ingest_dockhand_kol</td><td>ingest_dockhand_kol failed: DEADLINE_EXCEEDED: insertAll timed out after 600s <span class="mono muted">runs/job_runs.csv#L1011</span></td></tr><tr><td class="mono">2026-11-09T03:30:00Z</td><td class="mono muted">2026-11-09T09:00:00+05:30</td><td>signal</td><td>ontime_kpi</td><td>on_time_rate below threshold <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-11-09T03:48:00Z</td><td class="mono muted">2026-11-09T03:48:00Z</td><td>alert</td><td>sla_report</td><td>FreshnessLag: sla_report data older than SLA <span class="mono muted">alerts.json#r1</span></td></tr></table>
+</details>
+
+<details class="section"><summary>Blast radius</summary>
+<p>2 downstream component(s): billing_extract, sla_report. <span class="muted">downstream of ontime_kpi in the lineage</span></p>
+</details>
+
+
+
+<details class="section" open><summary>Evidence (33 items; click an ID anywhere above to jump here)</summary>
+<p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
+<details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;condition&#34;: &#34;below&#34;, &#34;id&#34;: &#34;ALR-986e7e&#34;, &#34;metric&#34;: &#34;on_time_rate&#34;, &#34;name&#34;: &#34;on_time_rate below threshold&#34;, &#34;observed_at&#34;: &#34;2026-11-09T09:00:00+05:30&#34;, &#34;segment&#34;: &#34;DEL&#34;, &#34;threshold&#34;: 0.9, &#34;value&#34;: 0.0}</pre></details>
+<details id="ev-derived-baseline-on-time-rate-ontime-kpi-DEL--40a001"><summary><span class="mono">derived:baseline:on_time_rate@ontime_kpi[DEL]</span> <span class="muted">derived</span></summary>
+<pre>baseline for on_time_rate@ontime_kpi[DEL] at 2026-11-09T03:30:00Z: same hour of day median=0.9601 scale=0.00867 n=28; observed=0; same weekday median=0.9597 n=4</pre><div class="muted">derived from: metrics/metrics.csv#L12002, metrics/metrics.csv#L12482, metrics/metrics.csv#L12962</div></details>
+<details id="ev-metrics-metrics-csv-L13442-0c1f9d"><summary><span class="mono">metrics/metrics.csv#L13442</span> <span class="muted">lines</span></summary>
+<pre><span class="">13439  2026-11-09T02:30:00Z,delivered_rows,landing_scan_events,BLR,257.2988</span>
+<span class="">13440  2026-11-09T02:30:00Z,null_ts_rate,landing_scan_events,BLR,0.0011</span>
+<span class="">13441  2026-11-09T02:30:00Z,delivery_slack_min,delivery_events,BLR,136.5289</span>
+<span class="hl">13442  2026-11-09T03:30:00Z,on_time_rate,ontime_kpi,DEL,0.0000</span>
+<span class="">13443  2026-11-09T03:30:00Z,rows_landed,landing_scan_events,DEL,0.0000</span>
+<span class="">13444  2026-11-09T03:30:00Z,delivered_rows,landing_scan_events,DEL,0.0000</span>
+<span class="">13445  2026-11-09T03:30:00Z,null_ts_rate,landing_scan_events,DEL,0.0010</span>
+</pre></details>
+<details id="ev-events-json-r0-5d2ff8"><summary><span class="mono">events.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ingest_dockhand&#34;, &#34;end&#34;: null, &#34;id&#34;: &#34;GCP-19130&#34;, &#34;scope&#34;: [&#34;DEL&#34;, &#34;KOL&#34;], &#34;service&#34;: &#34;Google Cloud BigQuery&#34;, &#34;start&#34;: &#34;2026-11-09T02:23:00Z&#34;, &#34;status&#34;: &#34;degraded&#34;, &#34;summary&#34;: &#34;Elevated error rates for streaming inserts in asia-south1&#34;}</pre></details>
+<details id="ev-metrics-metrics-csv-L13424-91c6fc"><summary><span class="mono">metrics/metrics.csv#L13424</span> <span class="muted">lines</span></summary>
+<pre><span class="">13421  2026-11-09T01:30:00Z,delivery_slack_min,delivery_events,BLR,136.1472</span>
+<span class="">13422  2026-11-09T02:30:00Z,on_time_rate,ontime_kpi,DEL,0.0012</span>
+<span class="">13423  2026-11-09T02:30:00Z,rows_landed,landing_scan_events,DEL,0.0000</span>
+<span class="hl">13424  2026-11-09T02:30:00Z,delivered_rows,landing_scan_events,DEL,0.0000</span>
+<span class="">13425  2026-11-09T02:30:00Z,null_ts_rate,landing_scan_events,DEL,0.0020</span>
+<span class="">13426  2026-11-09T02:30:00Z,delivery_slack_min,delivery_events,DEL,-0.7278</span>
+<span class="">13427  2026-11-09T02:30:00Z,on_time_rate,ontime_kpi,KOL,0.0000</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13444-a25088"><summary><span class="mono">metrics/metrics.csv#L13444</span> <span class="muted">lines</span></summary>
+<pre><span class="">13441  2026-11-09T02:30:00Z,delivery_slack_min,delivery_events,BLR,136.5289</span>
+<span class="">13442  2026-11-09T03:30:00Z,on_time_rate,ontime_kpi,DEL,0.0000</span>
+<span class="">13443  2026-11-09T03:30:00Z,rows_landed,landing_scan_events,DEL,0.0000</span>
+<span class="hl">13444  2026-11-09T03:30:00Z,delivered_rows,landing_scan_events,DEL,0.0000</span>
+<span class="">13445  2026-11-09T03:30:00Z,null_ts_rate,landing_scan_events,DEL,0.0010</span>
+<span class="">13446  2026-11-09T03:30:00Z,delivery_slack_min,delivery_events,DEL,-2.4168</span>
+<span class="">13447  2026-11-09T03:30:00Z,on_time_rate,ontime_kpi,KOL,0.0033</span>
+</pre></details>
+<details id="ev-lineage-yaml-L1-L21-b423ef"><summary><span class="mono">lineage.yaml#L1-L21</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  edges:</span>
+<span class="hl">    2  - from: dockhand_api</span>
+<span class="hl">    3    to: ingest_dockhand</span>
+<span class="hl">    4  - from: ingest_dockhand</span>
+<span class="hl">    5    to: landing_scan_events</span>
+<span class="hl">    6  - from: landing_scan_events</span>
+<span class="hl">    7    to: scan_parser</span>
+<span class="hl">    8  - from: scan_parser</span>
+<span class="hl">    9    to: delivery_events</span>
+<span class="hl">   10  - from: delivery_events</span>
+<span class="hl">   11    to: ontime_kpi</span>
+<span class="hl">   12  - from: promise_service</span>
+<span class="hl">   13    to: promises</span>
+<span class="hl">   14  - from: promises</span>
+<span class="hl">   15    to: ontime_kpi</span>
+<span class="hl">   16  - from: warehouse_inventory</span>
+<span class="hl">   17    to: inventory_report</span>
+<span class="hl">   18  - from: ontime_kpi</span>
+<span class="hl">   19    to: sla_report</span>
+<span class="hl">   20  - from: ontime_kpi</span>
+<span class="hl">   21    to: billing_extract</span>
+</pre></details>
+<details id="ev-runs-job-runs-csv-L1010-d63b5e"><summary><span class="mono">runs/job_runs.csv#L1010</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1007  ingest_dockhand_blr,2026-11-09T02:05:00Z,2026-11-09T02:09:00Z,success,436,,BLR</span>
+<span class=""> 1008  scan_parser,2026-11-09T02:17:00Z,2026-11-09T02:21:00Z,success,,,</span>
+<span class=""> 1009  ontime_kpi,2026-11-09T02:25:00Z,2026-11-09T02:27:00Z,success,,,</span>
+<span class="hl"> 1010  ingest_dockhand_del,2026-11-09T03:05:00Z,2026-11-09T03:13:00Z,failed,0,&#34;DEADLINE_EXCEEDED: insertAll timed out after 600s&#34;,DEL</span>
+<span class=""> 1011  ingest_dockhand_kol,2026-11-09T03:05:00Z,2026-11-09T03:10:00Z,failed,0,&#34;DEADLINE_EXCEEDED: insertAll timed out after 600s&#34;,KOL</span>
+<span class=""> 1012  ingest_dockhand_chn,2026-11-09T03:05:00Z,2026-11-09T03:11:00Z,success,474,,CHN</span>
+<span class=""> 1013  ingest_dockhand_blr,2026-11-09T03:05:00Z,2026-11-09T03:09:00Z,success,520,,BLR</span>
+</pre></details>
+<details id="ev-runs-job-runs-csv-L1011-26af51"><summary><span class="mono">runs/job_runs.csv#L1011</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1008  scan_parser,2026-11-09T02:17:00Z,2026-11-09T02:21:00Z,success,,,</span>
+<span class=""> 1009  ontime_kpi,2026-11-09T02:25:00Z,2026-11-09T02:27:00Z,success,,,</span>
+<span class=""> 1010  ingest_dockhand_del,2026-11-09T03:05:00Z,2026-11-09T03:13:00Z,failed,0,&#34;DEADLINE_EXCEEDED: insertAll timed out after 600s&#34;,DEL</span>
+<span class="hl"> 1011  ingest_dockhand_kol,2026-11-09T03:05:00Z,2026-11-09T03:10:00Z,failed,0,&#34;DEADLINE_EXCEEDED: insertAll timed out after 600s&#34;,KOL</span>
+<span class=""> 1012  ingest_dockhand_chn,2026-11-09T03:05:00Z,2026-11-09T03:11:00Z,success,474,,CHN</span>
+<span class=""> 1013  ingest_dockhand_blr,2026-11-09T03:05:00Z,2026-11-09T03:09:00Z,success,520,,BLR</span>
+<span class=""> 1014  scan_parser,2026-11-09T03:17:00Z,2026-11-09T03:21:00Z,success,,,</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13422-a5bf60"><summary><span class="mono">metrics/metrics.csv#L13422</span> <span class="muted">lines</span></summary>
+<pre><span class="">13419  2026-11-09T01:30:00Z,delivered_rows,landing_scan_events,BLR,262.7988</span>
+<span class="">13420  2026-11-09T01:30:00Z,null_ts_rate,landing_scan_events,BLR,0.0017</span>
+<span class="">13421  2026-11-09T01:30:00Z,delivery_slack_min,delivery_events,BLR,136.1472</span>
+<span class="hl">13422  2026-11-09T02:30:00Z,on_time_rate,ontime_kpi,DEL,0.0012</span>
+<span class="">13423  2026-11-09T02:30:00Z,rows_landed,landing_scan_events,DEL,0.0000</span>
+<span class="">13424  2026-11-09T02:30:00Z,delivered_rows,landing_scan_events,DEL,0.0000</span>
+<span class="">13425  2026-11-09T02:30:00Z,null_ts_rate,landing_scan_events,DEL,0.0020</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13457-3a3556"><summary><span class="mono">metrics/metrics.csv#L13457</span> <span class="muted">lines</span></summary>
+<pre><span class="">13454  2026-11-09T03:30:00Z,delivered_rows,landing_scan_events,CHN,236.0948</span>
+<span class="">13455  2026-11-09T03:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0002</span>
+<span class="">13456  2026-11-09T03:30:00Z,delivery_slack_min,delivery_events,CHN,163.6527</span>
+<span class="hl">13457  2026-11-09T03:30:00Z,on_time_rate,ontime_kpi,BLR,0.9695</span>
+<span class="">13458  2026-11-09T03:30:00Z,rows_landed,landing_scan_events,BLR,499.9570</span>
+<span class="">13459  2026-11-09T03:30:00Z,delivered_rows,landing_scan_events,BLR,252.5625</span>
+<span class="">13460  2026-11-09T03:30:00Z,null_ts_rate,landing_scan_events,BLR,0.0001</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13452-c35318"><summary><span class="mono">metrics/metrics.csv#L13452</span> <span class="muted">lines</span></summary>
+<pre><span class="">13449  2026-11-09T03:30:00Z,delivered_rows,landing_scan_events,KOL,0.0000</span>
+<span class="">13450  2026-11-09T03:30:00Z,null_ts_rate,landing_scan_events,KOL,0.0001</span>
+<span class="">13451  2026-11-09T03:30:00Z,delivery_slack_min,delivery_events,KOL,-3.8797</span>
+<span class="hl">13452  2026-11-09T03:30:00Z,on_time_rate,ontime_kpi,CHN,0.9602</span>
+<span class="">13453  2026-11-09T03:30:00Z,rows_landed,landing_scan_events,CHN,472.6274</span>
+<span class="">13454  2026-11-09T03:30:00Z,delivered_rows,landing_scan_events,CHN,236.0948</span>
+<span class="">13455  2026-11-09T03:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0002</span>
+</pre></details>
+<details id="ev-derived-shift-landing-scan-events-4c2c65"><summary><span class="mono">derived:shift:landing_scan_events</span> <span class="muted">derived</span></summary>
+<pre>output of landing_scan_events changed: delivered_rows@landing_scan_events[DEL] abnormal since 2026-11-09T02:30:00Z (peak z 44.46); rows_landed@landing_scan_events[DEL] abnormal since 2026-11-09T02:30:00Z (peak z 34.53)</pre><div class="muted">derived from: metrics/metrics.csv#L13424, metrics/metrics.csv#L13444, metrics/metrics.csv#L13423, metrics/metrics.csv#L13443</div></details>
+<details id="ev-metrics-metrics-csv-L5-1fed77"><summary><span class="mono">metrics/metrics.csv#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-10-12T03:30:00Z,on_time_rate,ontime_kpi,DEL,0.9590</span>
+<span class="">    3  2026-10-12T03:30:00Z,rows_landed,landing_scan_events,DEL,505.3372</span>
+<span class="">    4  2026-10-12T03:30:00Z,delivered_rows,landing_scan_events,DEL,257.4342</span>
+<span class="hl">    5  2026-10-12T03:30:00Z,null_ts_rate,landing_scan_events,DEL,0.0020</span>
+<span class="">    6  2026-10-12T03:30:00Z,delivery_slack_min,delivery_events,DEL,153.0368</span>
+<span class="">    7  2026-10-12T03:30:00Z,on_time_rate,ontime_kpi,KOL,0.9652</span>
+<span class="">    8  2026-10-12T03:30:00Z,rows_landed,landing_scan_events,KOL,490.9552</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L10-317ae9"><summary><span class="mono">metrics/metrics.csv#L10</span> <span class="muted">lines</span></summary>
+<pre><span class="">    7  2026-10-12T03:30:00Z,on_time_rate,ontime_kpi,KOL,0.9652</span>
+<span class="">    8  2026-10-12T03:30:00Z,rows_landed,landing_scan_events,KOL,490.9552</span>
+<span class="">    9  2026-10-12T03:30:00Z,delivered_rows,landing_scan_events,KOL,255.2938</span>
+<span class="hl">   10  2026-10-12T03:30:00Z,null_ts_rate,landing_scan_events,KOL,0.0001</span>
+<span class="">   11  2026-10-12T03:30:00Z,delivery_slack_min,delivery_events,KOL,134.3325</span>
+<span class="">   12  2026-10-12T03:30:00Z,on_time_rate,ontime_kpi,CHN,0.9635</span>
+<span class="">   13  2026-10-12T03:30:00Z,rows_landed,landing_scan_events,CHN,486.0930</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L15-26ea6f"><summary><span class="mono">metrics/metrics.csv#L15</span> <span class="muted">lines</span></summary>
+<pre><span class="">   12  2026-10-12T03:30:00Z,on_time_rate,ontime_kpi,CHN,0.9635</span>
+<span class="">   13  2026-10-12T03:30:00Z,rows_landed,landing_scan_events,CHN,486.0930</span>
+<span class="">   14  2026-10-12T03:30:00Z,delivered_rows,landing_scan_events,CHN,239.7328</span>
+<span class="hl">   15  2026-10-12T03:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0047</span>
+<span class="">   16  2026-10-12T03:30:00Z,delivery_slack_min,delivery_events,CHN,164.4478</span>
+<span class="">   17  2026-10-12T03:30:00Z,on_time_rate,ontime_kpi,BLR,0.9605</span>
+<span class="">   18  2026-10-12T03:30:00Z,rows_landed,landing_scan_events,BLR,522.2608</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L20-9d0197"><summary><span class="mono">metrics/metrics.csv#L20</span> <span class="muted">lines</span></summary>
+<pre><span class="">   17  2026-10-12T03:30:00Z,on_time_rate,ontime_kpi,BLR,0.9605</span>
+<span class="">   18  2026-10-12T03:30:00Z,rows_landed,landing_scan_events,BLR,522.2608</span>
+<span class="">   19  2026-10-12T03:30:00Z,delivered_rows,landing_scan_events,BLR,249.3571</span>
+<span class="hl">   20  2026-10-12T03:30:00Z,null_ts_rate,landing_scan_events,BLR,0.0011</span>
+<span class="">   21  2026-10-12T03:30:00Z,delivery_slack_min,delivery_events,BLR,136.7299</span>
+<span class="">   22  2026-10-12T04:30:00Z,on_time_rate,ontime_kpi,DEL,0.9566</span>
+<span class="">   23  2026-10-12T04:30:00Z,rows_landed,landing_scan_events,DEL,497.8492</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L25-3777f0"><summary><span class="mono">metrics/metrics.csv#L25</span> <span class="muted">lines</span></summary>
+<pre><span class="">   22  2026-10-12T04:30:00Z,on_time_rate,ontime_kpi,DEL,0.9566</span>
+<span class="">   23  2026-10-12T04:30:00Z,rows_landed,landing_scan_events,DEL,497.8492</span>
+<span class="">   24  2026-10-12T04:30:00Z,delivered_rows,landing_scan_events,DEL,263.1783</span>
+<span class="hl">   25  2026-10-12T04:30:00Z,null_ts_rate,landing_scan_events,DEL,0.0018</span>
+<span class="">   26  2026-10-12T04:30:00Z,delivery_slack_min,delivery_events,DEL,158.9740</span>
+<span class="">   27  2026-10-12T04:30:00Z,on_time_rate,ontime_kpi,KOL,0.9558</span>
+<span class="">   28  2026-10-12T04:30:00Z,rows_landed,landing_scan_events,KOL,515.1580</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L30-d44d14"><summary><span class="mono">metrics/metrics.csv#L30</span> <span class="muted">lines</span></summary>
+<pre><span class="">   27  2026-10-12T04:30:00Z,on_time_rate,ontime_kpi,KOL,0.9558</span>
+<span class="">   28  2026-10-12T04:30:00Z,rows_landed,landing_scan_events,KOL,515.1580</span>
+<span class="">   29  2026-10-12T04:30:00Z,delivered_rows,landing_scan_events,KOL,246.8138</span>
+<span class="hl">   30  2026-10-12T04:30:00Z,null_ts_rate,landing_scan_events,KOL,0.0005</span>
+<span class="">   31  2026-10-12T04:30:00Z,delivery_slack_min,delivery_events,KOL,137.9843</span>
+<span class="">   32  2026-10-12T04:30:00Z,on_time_rate,ontime_kpi,CHN,0.9656</span>
+<span class="">   33  2026-10-12T04:30:00Z,rows_landed,landing_scan_events,CHN,471.2450</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L35-105a6f"><summary><span class="mono">metrics/metrics.csv#L35</span> <span class="muted">lines</span></summary>
+<pre><span class="">   32  2026-10-12T04:30:00Z,on_time_rate,ontime_kpi,CHN,0.9656</span>
+<span class="">   33  2026-10-12T04:30:00Z,rows_landed,landing_scan_events,CHN,471.2450</span>
+<span class="">   34  2026-10-12T04:30:00Z,delivered_rows,landing_scan_events,CHN,242.4910</span>
+<span class="hl">   35  2026-10-12T04:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0001</span>
+<span class="">   36  2026-10-12T04:30:00Z,delivery_slack_min,delivery_events,CHN,163.4705</span>
+<span class="">   37  2026-10-12T04:30:00Z,on_time_rate,ontime_kpi,BLR,0.9683</span>
+<span class="">   38  2026-10-12T04:30:00Z,rows_landed,landing_scan_events,BLR,521.7443</span>
+</pre></details>
+<details id="ev-changes-json-r0-ec1ad8"><summary><span class="mono">changes.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_1&gt;&#34;, &#34;component&#34;: &#34;ingest_dockhand&#34;, &#34;id&#34;: &#34;CFG-4187&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;new_value&#34;: &#34;45&#34;, &#34;old_value&#34;: &#34;60&#34;, &#34;summary&#34;: &#34;ingestion batch window changed from 60 to 45 minutes&#34;, &#34;ts&#34;: &#34;2026-11-08T23:08:00Z&#34;}</pre></details>
+<details id="ev-changes-json-r1-165a84"><summary><span class="mono">changes.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_2&gt;&#34;, &#34;component&#34;: &#34;billing_extract&#34;, &#34;id&#34;: &#34;DEP-5389&#34;, &#34;kind&#34;: &#34;deploy&#34;, &#34;summary&#34;: &#34;deploy billing_extract v6.1.0&#34;, &#34;ts&#34;: &#34;2026-11-09T01:25:00Z&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L1-1905b4"><summary><span class="mono">logs/api_client.log#L1</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  2026-11-07T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-08T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-08T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-08T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L2-5c2160"><summary><span class="mono">logs/api_client.log#L2</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-07T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    2  2026-11-08T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-08T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-08T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-08T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L3-f61f2a"><summary><span class="mono">logs/api_client.log#L3</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-07T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-08T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    3  2026-11-08T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-08T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-08T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-09T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L4-4cdf30"><summary><span class="mono">logs/api_client.log#L4</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-07T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-08T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-08T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    4  2026-11-08T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-08T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-09T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L5-b2997e"><summary><span class="mono">logs/api_client.log#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-11-08T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-08T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-08T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    5  2026-11-08T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-09T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-alerts-json-r0-724859"><summary><span class="mono">alerts.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;DiskUsageHigh&#34;, &#34;component&#34;: &#34;warehouse_inventory&#34;, &#34;fired_at&#34;: &#34;2026-11-09T02:48:00Z&#34;, &#34;message&#34;: &#34;disk usage 81%&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L6-139022"><summary><span class="mono">logs/api_client.log#L6</span> <span class="muted">lines</span></summary>
+<pre><span class="">    3  2026-11-08T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-08T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-08T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    6  2026-11-09T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-alerts-json-r1-2ffca8"><summary><span class="mono">alerts.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;FreshnessLag&#34;, &#34;component&#34;: &#34;sla_report&#34;, &#34;fired_at&#34;: &#34;2026-11-09T03:48:00Z&#34;, &#34;message&#34;: &#34;sla_report data older than SLA&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;billing_extract&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-billing&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r6-769157"><summary><span class="mono">catalog/services.yaml#r6</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-ontime&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r10-acbf7f"><summary><span class="mono">catalog/services.yaml#r10</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;sla_report&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-sla&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+</details>
+
+<details class="section"><summary>Run</summary>
+<table>
+<tr><th>Usage</th><td class="mono">{"llm_calls": 0, "mode": "reduced_no_llm", "model": null, "provider": "none", "sandbox_runs": 0, "tokens_in": 0, "tokens_out": 0, "tool_calls": 5, "wall_seconds": 0.603}</td></tr>
+<tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "5abede66d63483f2", "config_digest": "d48049256577f982", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "045501dd4b1d", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "f33fe4311532", "app_code": "c2d06e9a3103", "auth": "a6af92150a6f", "data_quality": "0cb82ed3c700", "gcp": "d505e2b26636", "generic": "8143edfb66d7", "infra_config": "35d2101dc666", "pipeline": "007b08265407", "schema": "3a359b503e6b", "sql": "3e5f694b2bbe"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.0", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Loops</th><td>none</td></tr>
+<tr><th>Bundle problems</th><td>none</td></tr>
+<tr><th>Recommendation</th><td>none (Level 2)</td></tr>
+<tr><th>Severity business impact</th><td class="mono">[{"component": "billing_extract", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r0", "impact": null, "sla": "99.5% by 09:00 IST", "tier": "tier2"}, {"component": "ontime_kpi", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r6", "impact": null, "sla": "99.5% by 09:00 IST", "tier": "tier2"}, {"component": "sla_report", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r10", "impact": null, "sla": "daily 06:00 IST", "tier": "tier2"}]</td></tr>
+</table>
+</details>
+
+</main>
+</body>
+</html>

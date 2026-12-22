@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-11T08:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-21T17:45:52.059356Z"
+    "generated_at_utc": "2026-12-22T15:23:01.793100Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -33,7 +33,53 @@
   },
   "severity": {
     "level": "SEV1",
-    "reason": "relative deviation 75%; SLA/threshold breached; 3 downstream component(s)"
+    "reason": "relative deviation 75%; SLA/threshold breached; 3 downstream component(s); business impact: billing_extract (tier1, SLA hourly), customer_notifications (tier1, SLA 99.5% by 09:00 IST), eta_dashboard (tier1, customer-facing, SLA daily 06:00 IST), ontime_kpi (tier2, SLA hourly)",
+    "business_impact": [
+      {
+        "component": "billing_extract",
+        "tier": "tier1",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r0"
+      },
+      {
+        "component": "customer_notifications",
+        "tier": "tier1",
+        "customer_facing": false,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r1"
+      },
+      {
+        "component": "eta_dashboard",
+        "tier": "tier1",
+        "customer_facing": true,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r2"
+      },
+      {
+        "component": "ontime_kpi",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r8"
+      }
+    ],
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L23",
+      "catalog/services.yaml#r0",
+      "catalog/services.yaml#r1",
+      "catalog/services.yaml#r2",
+      "catalog/services.yaml#r8"
+    ]
   },
   "first_affected_component": {
     "name": "event_normalizer",
@@ -1343,6 +1389,50 @@
       "context_start": null,
       "context": [],
       "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": false, \"owner\": \"team-billing\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": false, \"owner\": \"team-customer\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"eta_dashboard\", \"customer_facing\": true, \"owner\": \"team-eta\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r8",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"customer_facing\": false, \"owner\": \"team-ontime\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -1363,7 +1453,7 @@
     "llm_calls": 0,
     "tool_calls": 4,
     "sandbox_runs": 8,
-    "wall_seconds": 1.28
+    "wall_seconds": 1.218
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
@@ -1402,8 +1492,8 @@
       "jinja2": "3.1.5",
       "pyyaml": "6.0.2"
     },
-    "bundle_digest": "83ac46d683a319df",
-    "git_commit": "1fef92834398"
+    "bundle_digest": "8340ed1a22568bc9",
+    "git_commit": "045501dd4b1d"
   },
   "bundle_notes": {
     "files": [
@@ -1411,6 +1501,11 @@
         "path": "alerts.json",
         "kind": "alerts",
         "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
       },
       {
         "path": "changes.json",
@@ -1538,5 +1633,28 @@
   },
   "recommendation": null,
   "recommendation_reason": "Level 2",
-  "review_state": "awaiting_human_review"
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
 }

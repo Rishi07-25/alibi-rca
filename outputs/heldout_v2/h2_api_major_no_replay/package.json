@@ -1,0 +1,1495 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "id": "h2_api_major_no_replay",
+    "bundle": "h2_api_major_no_replay",
+    "signal": {
+      "kind": "metric",
+      "name": "on_time_rate below threshold",
+      "component": "kpi_on_time",
+      "metric": "on_time_rate",
+      "segment": "MUM",
+      "value": 0.5263,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-16T03:30:00Z",
+      "observed_at_original": "2026-11-16T09:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-22T15:18:39.414641Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "value 0.5263 vs baseline median 0.9467 (same hour of day, n=28), robust z=-88.8",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:on_time_rate@kpi_on_time[MUM]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "api_dependency",
+    "name": "API failures, rate limits and dependency issues",
+    "basis": "class of the root cause EVT-272"
+  },
+  "severity": {
+    "level": "SEV1",
+    "reason": "relative deviation 44%; SLA/threshold breached; 3 downstream component(s); business impact: billing_extract (tier2, customer-facing, SLA hourly), customer_notifications (tier1, customer-facing, SLA hourly), kpi_on_time (tier2, SLA 99.5% by 09:00 IST), sla_report (tier1, SLA 99.5% by 09:00 IST)",
+    "business_impact": [
+      {
+        "component": "billing_extract",
+        "tier": "tier2",
+        "customer_facing": true,
+        "sla": "hourly",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r0"
+      },
+      {
+        "component": "customer_notifications",
+        "tier": "tier1",
+        "customer_facing": true,
+        "sla": "hourly",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r1"
+      },
+      {
+        "component": "kpi_on_time",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r5"
+      },
+      {
+        "component": "sla_report",
+        "tier": "tier1",
+        "customer_facing": false,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r11"
+      }
+    ],
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L23",
+      "catalog/services.yaml#r0",
+      "catalog/services.yaml#r1",
+      "catalog/services.yaml#r5",
+      "catalog/services.yaml#r11"
+    ]
+  },
+  "first_affected_component": {
+    "name": "scanlink_api",
+    "basis": "component of the root cause (SUPPORTED)"
+  },
+  "symptom": {
+    "text": "on_time_rate for MUM = 0.5263 (threshold 0.9) at 2026-11-16T09:00:00+05:30",
+    "series": "on_time_rate@kpi_on_time[MUM]",
+    "onset_utc": "2026-11-16T01:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.94675,
+      "scale": 0.004735,
+      "robust_z": -88.8,
+      "weekday": {
+        "n": 4,
+        "median": 0.942,
+        "robust_z": -88.24
+      }
+    },
+    "relative_deviation": -0.4441
+  },
+  "root_cause": {
+    "suspect_id": "EVT-272",
+    "kind": "external",
+    "component": "scanlink_api",
+    "summary": "scanlink partner API: scanlink enforcing new per-client rate limits",
+    "what": "scanlink partner API: scanlink enforcing new per-client rate limits",
+    "where": "scanlink_api",
+    "why": "timing: 45 min before the symptom began (2026-11-16T01:30:00Z); lineage: scanlink_api is 5 step(s) upstream of kpi_on_time; output: delivered_rows@scans_landing[MUM] turned abnormal at 2026-11-16T01:30:00Z (peak z 20.91); control: in-scope MUM broke; out-of-scope AMD, HYD, PNQ stayed healthy. Confidence rule: no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope AMD, HYD, PNQ stayed healthy",
+    "evidence_ids": [
+      "events.json#r0"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-11-16T00:45:00Z: scanlink partner API: scanlink enforcing new per-client rate limits",
+      "evidence_ids": [
+        "events.json#r0"
+      ]
+    },
+    {
+      "text": "Output of scanlink_api changed: delivered_rows@scans_landing[MUM] turned abnormal at 2026-11-16T01:30:00Z (peak z 20.91)",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424"
+      ]
+    },
+    {
+      "text": "Lineage carries the change downstream: scanlink_api is 5 step(s) upstream of kpi_on_time",
+      "evidence_ids": [
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "text": "Symptom: on_time_rate for MUM = 0.5263 (threshold 0.9) at 2026-11-16T09:00:00+05:30",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "SUPPORTED",
+    "rule": "no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope AMD, HYD, PNQ stayed healthy",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "data:scans_landing",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[MUM] abnormal since 2026-11-16T01:30:00Z (peak z 20.91); rows_landed@scans_landing[MUM] abnormal since 2026-11-16T01:30:00Z (peak z 7.19)",
+      "reason": "this output shift is an effect of the root cause EVT-272, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scans_landing",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15"
+      ]
+    },
+    {
+      "suspect_id": "CFG-7615",
+      "summary": "ingestion batch window changed from 60 to 30 minutes",
+      "reason": "output: delivered_rows@scans_landing[MUM] stayed normal for 2.8 h after this change before turning abnormal",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "EVT-272",
+      "kind": "external",
+      "source": "event",
+      "component": "scanlink_api",
+      "ts_utc": "2026-11-16T00:45:00Z",
+      "ts_original": "2026-11-16T00:45:00Z",
+      "summary": "scanlink partner API: scanlink enforcing new per-client rate limits",
+      "playbook": "api_dependency",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "45 min before the symptom began (2026-11-16T01:30:00Z)",
+          "evidence_ids": [
+            "events.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scanlink_api is 5 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scans_landing[MUM] turned abnormal at 2026-11-16T01:30:00Z (peak z 20.91)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope MUM broke; out-of-scope AMD, HYD, PNQ stayed healthy",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13422",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13447",
+            "metrics/metrics.csv#L13452"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 8.0,
+      "loudness": 171,
+      "status": "root_cause",
+      "reason": "no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope AMD, HYD, PNQ stayed healthy",
+      "evidence_ids": [
+        "events.json#r0",
+        "logs/api_client.log#L6",
+        "logs/api_client.log#L91",
+        "logs/api_client.log#L177",
+        "logs/api_client.log#L7",
+        "logs/api_client.log#L8",
+        "logs/api_client.log#L9",
+        "logs/api_client.log#L10"
+      ]
+    },
+    {
+      "id": "data:scans_landing",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "scans_landing",
+      "ts_utc": "2026-11-16T01:30:00Z",
+      "ts_original": "2026-11-16T01:30:00Z",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[MUM] abnormal since 2026-11-16T01:30:00Z (peak z 20.91); rows_landed@scans_landing[MUM] abnormal since 2026-11-16T01:30:00Z (peak z 7.19)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-11-16T01:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scans_landing is 3 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "this output shift is an effect of the root cause EVT-272, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scans_landing",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15",
+        "metrics/metrics.csv#L20",
+        "metrics/metrics.csv#L25",
+        "metrics/metrics.csv#L30",
+        "metrics/metrics.csv#L35"
+      ]
+    },
+    {
+      "id": "CFG-7615",
+      "kind": "config",
+      "source": "change",
+      "component": "ingest_scanlink",
+      "ts_utc": "2026-11-15T22:40:00Z",
+      "ts_original": "2026-11-15T22:40:00Z",
+      "summary": "ingestion batch window changed from 60 to 30 minutes",
+      "playbook": "infra_config",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "170 min before the symptom began (2026-11-16T01:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_scanlink is 4 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "against",
+          "detail": "delivered_rows@scans_landing[MUM] stayed normal for 2.8 h after this change before turning abnormal",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 1.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "output: delivered_rows@scans_landing[MUM] stayed normal for 2.8 h after this change before turning abnormal",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "EVT-272",
+      "statement": "scanlink partner API: scanlink enforcing new per-client rate limits (external on scanlink_api) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "data:scans_landing",
+      "statement": "output data of scans_landing shifted: delivered_rows@scans_landing[MUM] abnormal since 2026-11-16T01:30:00Z (peak z 20.91); rows_landed@scans_landing[MUM] abnormal since 2026-11-16T01:30:00Z (peak z 7.19) (data on scans_landing) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "CFG-7615",
+      "statement": "ingestion batch window changed from 60 to 30 minutes (config on ingest_scanlink) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "not_available",
+    "detail": "no replay material in the bundle",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "replay material",
+      "impact": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED."
+    },
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-14T21:00:00Z",
+      "ts_original": "2026-11-14T21:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-15T03:00:00Z",
+      "ts_original": "2026-11-15T03:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-15T09:00:00Z",
+      "ts_original": "2026-11-15T09:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-15T15:00:00Z",
+      "ts_original": "2026-11-15T15:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-15T21:00:00Z",
+      "ts_original": "2026-11-15T21:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-15T22:40:00Z",
+      "ts_original": "2026-11-15T22:40:00Z",
+      "source": "changes",
+      "kind": "change:config",
+      "component": "ingest_scanlink",
+      "text": "CFG-7615: ingestion batch window changed from 60 to 30 minutes",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-16T00:45:00Z",
+      "ts_original": "2026-11-16T00:45:00Z",
+      "source": "events",
+      "kind": "external_event",
+      "component": "scanlink_api",
+      "text": "scanlink partner API: scanlink enforcing new per-client rate limits (degraded)",
+      "evidence_id": "events.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-16T00:45:00Z",
+      "ts_original": "2026-11-16T00:45:00Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "scanlink_api",
+      "text": "28x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-11-16T01:00:24Z",
+      "ts_original": "2026-11-16T01:00:24Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "scanlink_api",
+      "text": "105x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L34"
+    },
+    {
+      "ts_utc": "2026-11-16T01:30:00Z",
+      "ts_original": "2026-11-16T01:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "scans_landing",
+      "text": "output data of scans_landing shifted: delivered_rows@scans_landing[MUM] abnormal since 2026-11-16T01:30:00Z (peak z 20.91); rows_landed@scans_landing[MUM] abnormal since 2026-11-16T01:30:00Z (peak z 7.19)",
+      "evidence_id": "derived:shift:scans_landing"
+    },
+    {
+      "ts_utc": "2026-11-16T01:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "kpi_on_time",
+      "text": "on_time_rate@kpi_on_time[MUM] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-16T02:01:18Z",
+      "ts_original": "2026-11-16T02:01:18Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "scanlink_api",
+      "text": "36x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+      "evidence_id": "logs/api_client.log#L139"
+    },
+    {
+      "ts_utc": "2026-11-16T02:54:00Z",
+      "ts_original": "2026-11-16T02:54:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-16T03:00:00Z",
+      "ts_original": "2026-11-16T03:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L175"
+    },
+    {
+      "ts_utc": "2026-11-16T03:00:50Z",
+      "ts_original": "2026-11-16T03:00:50Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "scanlink_api",
+      "text": "2x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+      "evidence_id": "logs/api_client.log#L176"
+    },
+    {
+      "ts_utc": "2026-11-16T03:30:00Z",
+      "ts_original": "2026-11-16T09:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "kpi_on_time",
+      "text": "on_time_rate below threshold",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-16T03:42:00Z",
+      "ts_original": "2026-11-16T03:42:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "billing_extract",
+      "text": "FreshnessLag: billing_extract data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "billing_extract",
+      "customer_notifications",
+      "sla_report"
+    ],
+    "count": 3,
+    "basis": "downstream of kpi_on_time in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"condition\": \"below\", \"id\": \"ALR-8a596d\", \"metric\": \"on_time_rate\", \"name\": \"on_time_rate below threshold\", \"observed_at\": \"2026-11-16T09:00:00+05:30\", \"segment\": \"MUM\", \"threshold\": 0.9, \"value\": 0.5263}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:on_time_rate@kpi_on_time[MUM]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for on_time_rate@kpi_on_time[MUM] at 2026-11-16T03:30:00Z: same hour of day median=0.9467 scale=0.00473 n=28; observed=0.5263; same weekday median=0.942 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-16T03:30:00Z,on_time_rate,kpi_on_time,MUM,0.5263",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-16T02:30:00Z,delivered_rows,scans_landing,PNQ,182.2118",
+        "2026-11-16T02:30:00Z,null_ts_rate,scans_landing,PNQ,0.0027",
+        "2026-11-16T02:30:00Z,delivery_slack_min,delivery_events,PNQ,163.6271",
+        "2026-11-16T03:30:00Z,on_time_rate,kpi_on_time,MUM,0.5263",
+        "2026-11-16T03:30:00Z,rows_landed,scans_landing,MUM,372.5191",
+        "2026-11-16T03:30:00Z,delivered_rows,scans_landing,MUM,134.7344",
+        "2026-11-16T03:30:00Z,null_ts_rate,scans_landing,MUM,0.0005"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "events.json#r0",
+      "source": "events.json",
+      "kind": "record",
+      "text": "{\"component\": \"scanlink_api\", \"end\": null, \"id\": \"EVT-272\", \"scope\": [\"MUM\"], \"service\": \"scanlink partner API\", \"start\": \"2026-11-16T00:45:00Z\", \"status\": \"degraded\", \"summary\": \"scanlink enforcing new per-client rate limits\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13404",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-16T01:30:00Z,delivered_rows,scans_landing,MUM,131.6508",
+      "line_start": 13404,
+      "line_end": 13404,
+      "context_start": 13401,
+      "context": [
+        "2026-11-16T00:30:00Z,delivery_slack_min,delivery_events,PNQ,161.7840",
+        "2026-11-16T01:30:00Z,on_time_rate,kpi_on_time,MUM,0.5229",
+        "2026-11-16T01:30:00Z,rows_landed,scans_landing,MUM,369.1930",
+        "2026-11-16T01:30:00Z,delivered_rows,scans_landing,MUM,131.6508",
+        "2026-11-16T01:30:00Z,null_ts_rate,scans_landing,MUM,0.0018",
+        "2026-11-16T01:30:00Z,delivery_slack_min,delivery_events,MUM,158.2889",
+        "2026-11-16T01:30:00Z,on_time_rate,kpi_on_time,AMD,0.9779"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13424",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-16T02:30:00Z,delivered_rows,scans_landing,MUM,138.0560",
+      "line_start": 13424,
+      "line_end": 13424,
+      "context_start": 13421,
+      "context": [
+        "2026-11-16T01:30:00Z,delivery_slack_min,delivery_events,PNQ,163.4423",
+        "2026-11-16T02:30:00Z,on_time_rate,kpi_on_time,MUM,0.5244",
+        "2026-11-16T02:30:00Z,rows_landed,scans_landing,MUM,378.6343",
+        "2026-11-16T02:30:00Z,delivered_rows,scans_landing,MUM,138.0560",
+        "2026-11-16T02:30:00Z,null_ts_rate,scans_landing,MUM,0.0021",
+        "2026-11-16T02:30:00Z,delivery_slack_min,delivery_events,MUM,158.2199",
+        "2026-11-16T02:30:00Z,on_time_rate,kpi_on_time,AMD,0.9794"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L23",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: scanlink_api\n  to: ingest_scanlink\n- from: ingest_scanlink\n  to: scans_landing\n- from: scans_landing\n  to: parse_scans\n- from: parse_scans\n  to: delivery_events\n- from: delivery_events\n  to: kpi_on_time\n- from: promise_service\n  to: promises\n- from: promises\n  to: kpi_on_time\n- from: warehouse_inventory\n  to: inventory_report\n- from: kpi_on_time\n  to: billing_extract\n- from: kpi_on_time\n  to: sla_report\n- from: kpi_on_time\n  to: customer_notifications",
+      "line_start": 1,
+      "line_end": 23,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: scanlink_api",
+        "  to: ingest_scanlink",
+        "- from: ingest_scanlink",
+        "  to: scans_landing",
+        "- from: scans_landing",
+        "  to: parse_scans",
+        "- from: parse_scans",
+        "  to: delivery_events",
+        "- from: delivery_events",
+        "  to: kpi_on_time",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: kpi_on_time",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: kpi_on_time",
+        "  to: billing_extract",
+        "- from: kpi_on_time",
+        "  to: sla_report",
+        "- from: kpi_on_time",
+        "  to: customer_notifications"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T00:45:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-15T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T00:45:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:45:25Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T00:46:27Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:46:28Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L91",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T01:29:12Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+      "line_start": 91,
+      "line_end": 91,
+      "context_start": 88,
+      "context": [
+        "2026-11-16T01:28:45Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T01:28:45Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T01:29:12Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T01:29:12Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T01:29:15Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T01:29:26Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T01:29:27Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L177",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T03:01:40Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+      "line_start": 177,
+      "line_end": 177,
+      "context_start": 174,
+      "context": [
+        "2026-11-16T02:53:48Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T03:00:50Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T03:01:40Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L7",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T00:45:25Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "2026-11-15T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T00:45:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:45:25Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T00:46:27Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:46:28Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T00:47:20Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L8",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T00:46:27Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+      "line_start": 8,
+      "line_end": 8,
+      "context_start": 5,
+      "context": [
+        "2026-11-15T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T00:45:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:45:25Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T00:46:27Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:46:28Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T00:47:20Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T00:47:36Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L9",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T00:46:28Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+      "line_start": 9,
+      "line_end": 9,
+      "context_start": 6,
+      "context": [
+        "2026-11-16T00:45:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:45:25Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T00:46:27Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:46:28Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T00:47:20Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T00:47:36Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:48:30Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L10",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T00:47:20Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-11-16T00:45:25Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T00:46:27Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:46:28Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T00:47:20Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T00:47:36Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:48:30Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T00:49:12Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-16T03:30:00Z,delivered_rows,scans_landing,MUM,134.7344",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-11-16T02:30:00Z,delivery_slack_min,delivery_events,PNQ,163.6271",
+        "2026-11-16T03:30:00Z,on_time_rate,kpi_on_time,MUM,0.5263",
+        "2026-11-16T03:30:00Z,rows_landed,scans_landing,MUM,372.5191",
+        "2026-11-16T03:30:00Z,delivered_rows,scans_landing,MUM,134.7344",
+        "2026-11-16T03:30:00Z,null_ts_rate,scans_landing,MUM,0.0005",
+        "2026-11-16T03:30:00Z,delivery_slack_min,delivery_events,MUM,152.9884",
+        "2026-11-16T03:30:00Z,on_time_rate,kpi_on_time,AMD,0.9747"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13402",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-16T01:30:00Z,on_time_rate,kpi_on_time,MUM,0.5229",
+      "line_start": 13402,
+      "line_end": 13402,
+      "context_start": 13399,
+      "context": [
+        "2026-11-16T00:30:00Z,delivered_rows,scans_landing,PNQ,180.4021",
+        "2026-11-16T00:30:00Z,null_ts_rate,scans_landing,PNQ,0.0036",
+        "2026-11-16T00:30:00Z,delivery_slack_min,delivery_events,PNQ,161.7840",
+        "2026-11-16T01:30:00Z,on_time_rate,kpi_on_time,MUM,0.5229",
+        "2026-11-16T01:30:00Z,rows_landed,scans_landing,MUM,369.1930",
+        "2026-11-16T01:30:00Z,delivered_rows,scans_landing,MUM,131.6508",
+        "2026-11-16T01:30:00Z,null_ts_rate,scans_landing,MUM,0.0018"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13422",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-16T02:30:00Z,on_time_rate,kpi_on_time,MUM,0.5244",
+      "line_start": 13422,
+      "line_end": 13422,
+      "context_start": 13419,
+      "context": [
+        "2026-11-16T01:30:00Z,delivered_rows,scans_landing,PNQ,189.0730",
+        "2026-11-16T01:30:00Z,null_ts_rate,scans_landing,PNQ,0.0018",
+        "2026-11-16T01:30:00Z,delivery_slack_min,delivery_events,PNQ,163.4423",
+        "2026-11-16T02:30:00Z,on_time_rate,kpi_on_time,MUM,0.5244",
+        "2026-11-16T02:30:00Z,rows_landed,scans_landing,MUM,378.6343",
+        "2026-11-16T02:30:00Z,delivered_rows,scans_landing,MUM,138.0560",
+        "2026-11-16T02:30:00Z,null_ts_rate,scans_landing,MUM,0.0021"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13447",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-16T03:30:00Z,on_time_rate,kpi_on_time,AMD,0.9747",
+      "line_start": 13447,
+      "line_end": 13447,
+      "context_start": 13444,
+      "context": [
+        "2026-11-16T03:30:00Z,delivered_rows,scans_landing,MUM,134.7344",
+        "2026-11-16T03:30:00Z,null_ts_rate,scans_landing,MUM,0.0005",
+        "2026-11-16T03:30:00Z,delivery_slack_min,delivery_events,MUM,152.9884",
+        "2026-11-16T03:30:00Z,on_time_rate,kpi_on_time,AMD,0.9747",
+        "2026-11-16T03:30:00Z,rows_landed,scans_landing,AMD,444.9611",
+        "2026-11-16T03:30:00Z,delivered_rows,scans_landing,AMD,231.1847",
+        "2026-11-16T03:30:00Z,null_ts_rate,scans_landing,AMD,0.0012"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13452",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-16T03:30:00Z,on_time_rate,kpi_on_time,HYD,0.9779",
+      "line_start": 13452,
+      "line_end": 13452,
+      "context_start": 13449,
+      "context": [
+        "2026-11-16T03:30:00Z,delivered_rows,scans_landing,AMD,231.1847",
+        "2026-11-16T03:30:00Z,null_ts_rate,scans_landing,AMD,0.0012",
+        "2026-11-16T03:30:00Z,delivery_slack_min,delivery_events,AMD,143.6804",
+        "2026-11-16T03:30:00Z,on_time_rate,kpi_on_time,HYD,0.9779",
+        "2026-11-16T03:30:00Z,rows_landed,scans_landing,HYD,440.6863",
+        "2026-11-16T03:30:00Z,delivered_rows,scans_landing,HYD,227.8980",
+        "2026-11-16T03:30:00Z,null_ts_rate,scans_landing,HYD,0.0014"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:scans_landing",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of scans_landing changed: delivered_rows@scans_landing[MUM] abnormal since 2026-11-16T01:30:00Z (peak z 20.91); rows_landed@scans_landing[MUM] abnormal since 2026-11-16T01:30:00Z (peak z 7.19)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13403",
+        "metrics/metrics.csv#L13423",
+        "metrics/metrics.csv#L13443"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L5",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-19T03:30:00Z,null_ts_rate,scans_landing,MUM,0.0011",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-10-19T03:30:00Z,on_time_rate,kpi_on_time,MUM,0.9393",
+        "2026-10-19T03:30:00Z,rows_landed,scans_landing,MUM,488.8293",
+        "2026-10-19T03:30:00Z,delivered_rows,scans_landing,MUM,241.6120",
+        "2026-10-19T03:30:00Z,null_ts_rate,scans_landing,MUM,0.0011",
+        "2026-10-19T03:30:00Z,delivery_slack_min,delivery_events,MUM,145.2309",
+        "2026-10-19T03:30:00Z,on_time_rate,kpi_on_time,AMD,0.9732",
+        "2026-10-19T03:30:00Z,rows_landed,scans_landing,AMD,449.3350"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L10",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-19T03:30:00Z,null_ts_rate,scans_landing,AMD,0.0029",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-10-19T03:30:00Z,on_time_rate,kpi_on_time,AMD,0.9732",
+        "2026-10-19T03:30:00Z,rows_landed,scans_landing,AMD,449.3350",
+        "2026-10-19T03:30:00Z,delivered_rows,scans_landing,AMD,217.2754",
+        "2026-10-19T03:30:00Z,null_ts_rate,scans_landing,AMD,0.0029",
+        "2026-10-19T03:30:00Z,delivery_slack_min,delivery_events,AMD,149.7341",
+        "2026-10-19T03:30:00Z,on_time_rate,kpi_on_time,HYD,0.9899",
+        "2026-10-19T03:30:00Z,rows_landed,scans_landing,HYD,436.4609"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L15",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-19T03:30:00Z,null_ts_rate,scans_landing,HYD,0.0028",
+      "line_start": 15,
+      "line_end": 15,
+      "context_start": 12,
+      "context": [
+        "2026-10-19T03:30:00Z,on_time_rate,kpi_on_time,HYD,0.9899",
+        "2026-10-19T03:30:00Z,rows_landed,scans_landing,HYD,436.4609",
+        "2026-10-19T03:30:00Z,delivered_rows,scans_landing,HYD,219.9963",
+        "2026-10-19T03:30:00Z,null_ts_rate,scans_landing,HYD,0.0028",
+        "2026-10-19T03:30:00Z,delivery_slack_min,delivery_events,HYD,168.9312",
+        "2026-10-19T03:30:00Z,on_time_rate,kpi_on_time,PNQ,0.9682",
+        "2026-10-19T03:30:00Z,rows_landed,scans_landing,PNQ,366.8704"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L20",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-19T03:30:00Z,null_ts_rate,scans_landing,PNQ,0.0004",
+      "line_start": 20,
+      "line_end": 20,
+      "context_start": 17,
+      "context": [
+        "2026-10-19T03:30:00Z,on_time_rate,kpi_on_time,PNQ,0.9682",
+        "2026-10-19T03:30:00Z,rows_landed,scans_landing,PNQ,366.8704",
+        "2026-10-19T03:30:00Z,delivered_rows,scans_landing,PNQ,181.7151",
+        "2026-10-19T03:30:00Z,null_ts_rate,scans_landing,PNQ,0.0004",
+        "2026-10-19T03:30:00Z,delivery_slack_min,delivery_events,PNQ,162.3413",
+        "2026-10-19T04:30:00Z,on_time_rate,kpi_on_time,MUM,0.9497",
+        "2026-10-19T04:30:00Z,rows_landed,scans_landing,MUM,515.0057"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L25",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-19T04:30:00Z,null_ts_rate,scans_landing,MUM,0.0035",
+      "line_start": 25,
+      "line_end": 25,
+      "context_start": 22,
+      "context": [
+        "2026-10-19T04:30:00Z,on_time_rate,kpi_on_time,MUM,0.9497",
+        "2026-10-19T04:30:00Z,rows_landed,scans_landing,MUM,515.0057",
+        "2026-10-19T04:30:00Z,delivered_rows,scans_landing,MUM,242.7535",
+        "2026-10-19T04:30:00Z,null_ts_rate,scans_landing,MUM,0.0035",
+        "2026-10-19T04:30:00Z,delivery_slack_min,delivery_events,MUM,141.5160",
+        "2026-10-19T04:30:00Z,on_time_rate,kpi_on_time,AMD,0.9700",
+        "2026-10-19T04:30:00Z,rows_landed,scans_landing,AMD,445.4182"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L30",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-19T04:30:00Z,null_ts_rate,scans_landing,AMD,0.0005",
+      "line_start": 30,
+      "line_end": 30,
+      "context_start": 27,
+      "context": [
+        "2026-10-19T04:30:00Z,on_time_rate,kpi_on_time,AMD,0.9700",
+        "2026-10-19T04:30:00Z,rows_landed,scans_landing,AMD,445.4182",
+        "2026-10-19T04:30:00Z,delivered_rows,scans_landing,AMD,223.7656",
+        "2026-10-19T04:30:00Z,null_ts_rate,scans_landing,AMD,0.0005",
+        "2026-10-19T04:30:00Z,delivery_slack_min,delivery_events,AMD,144.8291",
+        "2026-10-19T04:30:00Z,on_time_rate,kpi_on_time,HYD,0.9779",
+        "2026-10-19T04:30:00Z,rows_landed,scans_landing,HYD,453.8952"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L35",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-19T04:30:00Z,null_ts_rate,scans_landing,HYD,0.0004",
+      "line_start": 35,
+      "line_end": 35,
+      "context_start": 32,
+      "context": [
+        "2026-10-19T04:30:00Z,on_time_rate,kpi_on_time,HYD,0.9779",
+        "2026-10-19T04:30:00Z,rows_landed,scans_landing,HYD,453.8952",
+        "2026-10-19T04:30:00Z,delivered_rows,scans_landing,HYD,241.3783",
+        "2026-10-19T04:30:00Z,null_ts_rate,scans_landing,HYD,0.0004",
+        "2026-10-19T04:30:00Z,delivery_slack_min,delivery_events,HYD,166.8754",
+        "2026-10-19T04:30:00Z,on_time_rate,kpi_on_time,PNQ,0.9671",
+        "2026-10-19T04:30:00Z,rows_landed,scans_landing,PNQ,384.7715"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"ingest_scanlink\", \"id\": \"CFG-7615\", \"kind\": \"config\", \"new_value\": \"30\", \"old_value\": \"60\", \"summary\": \"ingestion batch window changed from 60 to 30 minutes\", \"ts\": \"2026-11-15T22:40:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-14T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-14T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-15T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-14T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-15T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-14T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T00:45:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-15T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-14T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T00:45:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:45:25Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-15T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-15T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-15T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T00:45:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:45:25Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T00:46:27Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L34",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T01:00:24Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+      "line_start": 34,
+      "line_end": 34,
+      "context_start": 31,
+      "context": [
+        "2026-11-16T00:59:21Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T00:59:48Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T00:59:59Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T01:00:24Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T01:00:30Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T01:01:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T01:01:20Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L139",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T02:01:18Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+      "line_start": 139,
+      "line_end": 139,
+      "context_start": 136,
+      "context": [
+        "2026-11-16T01:57:41Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T01:57:46Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T01:58:40Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T02:01:18Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T02:02:42Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T02:03:12Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T02:04:12Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-16T02:54:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L175",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 175,
+      "line_end": 175,
+      "context_start": 172,
+      "context": [
+        "2026-11-16T02:47:30Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T02:51:07Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T02:53:48Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T03:00:50Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T03:01:40Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L176",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T03:00:50Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+      "line_start": 176,
+      "line_end": 176,
+      "context_start": 173,
+      "context": [
+        "2026-11-16T02:51:07Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)",
+        "2026-11-16T02:53:48Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)",
+        "2026-11-16T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T03:00:50Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)",
+        "2026-11-16T03:01:40Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"billing_extract\", \"fired_at\": \"2026-11-16T03:42:00Z\", \"message\": \"billing_extract data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": true, \"owner\": \"team-billing\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"customer_facing\": false, \"owner\": \"team-kpi\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r11",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"sla_report\", \"customer_facing\": false, \"owner\": \"team-sla\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "tool_calls": 5,
+    "sandbox_runs": 0,
+    "wall_seconds": 0.584
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "d48049256577f982",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "f33fe4311532",
+      "app_code": "c2d06e9a3103",
+      "auth": "a6af92150a6f",
+      "data_quality": "0cb82ed3c700",
+      "gcp": "d505e2b26636",
+      "generic": "8143edfb66d7",
+      "infra_config": "35d2101dc666",
+      "pipeline": "007b08265407",
+      "schema": "3a359b503e6b",
+      "sql": "3e5f694b2bbe"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.0",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "8b05d6d609576230",
+    "git_commit": "045501dd4b1d"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "events.json",
+        "kind": "events",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (177 timestamped lines)"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 1
+    }
+  },
+  "recommendation": null,
+  "recommendation_reason": "Level 2",
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
+}

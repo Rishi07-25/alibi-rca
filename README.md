@@ -44,7 +44,7 @@ Reduced mode is labelled in every output.
 .venv/bin/alibi investigate path/to/bundle --out out/x   # any folder of evidence
 .venv/bin/alibi investigate path/to/bundle --out out/x --no-replay
 .venv/bin/alibi generate --set all                       # simulated dev and held-out sets
-.venv/bin/alibi evaluate --set heldout --no-llm          # scored comparison against ground truth
+.venv/bin/alibi evaluate --set heldout_v2 --no-llm       # scored comparison against ground truth (also: heldout, dev)
 ```
 
 A bundle is just a folder. Files are recognised by content first and by name second: JSON, JSONL, CSV, YAML, plain
@@ -76,17 +76,22 @@ The loud API errors are a real but minor contributor. The silent parser commit i
 
 ## Results (simulated incidents only)
 
-On a held-out set frozen before the first run, in reduced mode:
+There are two held-out sets, each frozen before its only run, both scored in reduced mode. Set 2 uses a corrected
+answer key: the simulator now measures whether a "red herring" really moves the metric.
 
-| version | correct | wrong at high confidence |
-|---|---|---|
-| Alibi | 12/15 | 2/15 |
-| Alibi without replay | 13/15 | 0/15 |
-| Blame the loudest error | 8/15 | 6/15 |
+| version | set 1: correct | set 1: wrong at high confidence | set 2: correct | set 2: wrong at high confidence |
+|---|---|---|---|---|
+| Alibi | 12/15 | 2/15 | 15/15 | 0/15 |
+| Alibi without replay | 13/15 | 0/15 | 11/15 | 1/15 |
+| Blame the loudest error | 8/15 | 6/15 | 7/15 | 7/15 |
 
-Replay mainly buys calibration: confidence levels matched the expected level 13/13 with replay and 6/13 without. All
-three of Alibi's misses trace back to the simulator's ground truth. [docs/RESULTS.md](docs/RESULTS.md) has the
-details and what was not measured.
+Replay mainly buys calibration. Confidence levels matched the expected level 13/13 and 12/13 with replay, against
+6/13 and 5/13 without it. On set 1, replay cost one incident; on set 2, it gained four. With 15 incidents per set,
+treat these differences as small. [docs/RESULTS.md](docs/RESULTS.md) has both sets, why set 2 exists, and what was
+not measured. The package, report and trace of every incident are in [outputs/](outputs/INDEX.md).
+
+Every package ends at a human review gate (approve, reject or request more investigation). The agent cannot pass the
+gate or mark anything as applied, and Level 2 fields are marked as not produced.
 
 ## Limits
 

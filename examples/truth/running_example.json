@@ -25,5 +25,20 @@
   ],
   "observed_value": 0.2431,
   "healthy_value": 0.9679,
-  "notes": []
+  "notes": [],
+  "answer_key": 2,
+  "measured_shares": {
+    "EVT-782": {
+      "inject_share": 0.057,
+      "undo_share": 0.0127
+    },
+    "CFG-2618": {
+      "inject_share": 0.0,
+      "undo_share": 0.0
+    },
+    "f240528": {
+      "inject_share": 0.9873,
+      "undo_share": 0.943
+    }
+  }
 }

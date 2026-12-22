@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>Alibi report: h2_auth_key</title>
+<style>
+:root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa;
+        --proven:#1a7f37; --supported:#0969da; --suspected:#9a6700; --unknown:#57606a; --bad:#cf222e; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width:1080px; margin:0 auto; padding:24px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:32px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.meta { color:var(--muted); font-size:13px; }
+.mode { border:1px solid var(--suspected); color:var(--suspected); padding:6px 10px; border-radius:4px; margin:12px 0; font-size:13px; }
+.summary { display:grid; grid-template-columns: 160px 1fr; gap:8px 16px; background:var(--panel); border:1px solid var(--line);
+           border-radius:6px; padding:16px; margin-top:16px; }
+.summary dt { color:var(--muted); font-weight:600; } .summary dd { margin:0; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; font-size:13px; }
+.PROVEN { background:var(--proven); } .SUPPORTED { background:var(--supported); } .SUSPECTED { background:var(--suspected); }
+.UNKNOWN, .NOT_APPLICABLE { background:var(--unknown); }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+a { color:var(--supported); }
+details { border:1px solid var(--line); border-radius:4px; margin:4px 0; padding:4px 8px; }
+summary { cursor:pointer; }
+pre { background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white-space:pre-wrap; word-break:break-all; }
+.hl { background:#fff8c5; display:block; }
+.against { color:var(--bad); } .for { color:var(--proven); } .muted { color:var(--muted); }
+ol.chain li { margin-bottom:6px; }
+.gate { border:2px solid var(--supported); border-radius:6px; padding:10px 14px; margin-top:12px; }
+.gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
+details.section { border:none; padding:0; margin:0; }
+details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<h1>h2_auth_key: job ingest_scanlink_blr failed at 2026-12-08T08:00:00+05:30: 401 Unauthorized: invalid API credential</h1>
+<div class="meta">Generated 2026-12-22T15:18:42.985181Z · Alibi 0.1.0 · mode reduced_no_llm ·
+  review state: awaiting_human_review</div>
+<div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
+<dl class="summary" aria-label="Summary">
+  <dt>Verdict</dt><dd><strong>incident</strong>: 2 of the last 6 runs of ingest_scanlink_blr failed (historical failure rate 0%)</dd>
+  <dt>What broke</dt><dd>rotated partner API credential for ingest_scanlink_blr; old key revoked</dd>
+  <dt>Where</dt><dd>scanlink_api
+    <span class="muted">(first affected: scanlink_api, component of the root cause (SUPPORTED))</span></dd>
+  <dt>Why</dt><dd>timing: 64 min before the symptom began (2026-12-08T01:05:00Z); lineage: scanlink_api is 1 step(s) upstream of ingest_scanlink; output: delivered_rows@raw_scans[BLR] turned abnormal at 2026-12-08T00:30:00Z (peak z 38.8); control: in-scope jobs failed 67% of runs; similar jobs outside scope failed 0%. Confidence rule: no complete replay; control comparison backs it: in-scope jobs failed 67% of runs; similar jobs outside scope failed 0%</dd>
+  <dt>Confidence</dt><dd><span class="badge SUPPORTED">SUPPORTED</span> no complete replay; control comparison backs it: in-scope jobs failed 67% of runs; similar jobs outside scope failed 0%
+    <span class="muted">(set by code)</span></dd>
+  <dt>Domain / severity</dt><dd>Authentication, permissions and connectivity · <strong>SEV2</strong> <span class="muted">(deviation unknown; no threshold given; 6 downstream component(s); business impact: billing_extract (tier2, SLA daily 06:00 IST), deliveries (tier3), ingest_scanlink (tier3), otd_kpi (tier2, SLA 99.5% by 09:00 IST), raw_scans (tier3), scan_normaliser (tier3), sla_report (tier2, customer-facing, SLA hourly); job failure)</span>
+<a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a> <a class="mono" href="#ev-catalog-services-yaml-r0-8bf907">[catalog/services.yaml#r0]</a> <a class="mono" href="#ev-catalog-services-yaml-r1-c716b0">[catalog/services.yaml#r1]</a> <a class="mono" href="#ev-catalog-services-yaml-r2-46e919">[catalog/services.yaml#r2]</a> <a class="mono" href="#ev-catalog-services-yaml-r4-4ea57a">[catalog/services.yaml#r4]</a> <a class="mono" href="#ev-catalog-services-yaml-r7-62a024">[catalog/services.yaml#r7]</a> <a class="mono" href="#ev-catalog-services-yaml-r8-ed4d29">[catalog/services.yaml#r8]</a> <a class="mono" href="#ev-catalog-services-yaml-r10-acbf7f">[catalog/services.yaml#r10]</a> </dd>
+  <dt>Alerts</dt><dd>1 grouped into this incident, 1 judged unrelated<a class="mono" href="#ev-alerts-json-r1-2ffca8">[alerts.json#r1]</a> </dd>
+  <dt>Investigation</dt><dd>0 loop-back(s)</dd>
+  <dt>Missing</dt><dd><ul><li><strong>replay material</strong>: No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED.</li><li><strong>maintenance calendar</strong>: No maintenance calendar: planned work cannot be ruled out as the reason for the signal.</li></ul></dd>
+</dl>
+
+<div class="gate" aria-label="Human review gate">
+  <strong>Human review: awaiting review.</strong>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi cannot pass this gate or record a decision; a human reviewer decides. Applied: no.
+  Level 2 not produced (remediation_plan, rollback_plan, approval_package, applied_changes): Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied.</div>
+</div>
+
+<h2>Causal chain</h2>
+<ol class="chain">
+<li>2026-12-08T00:01:00Z: rotated partner API credential for ingest_scanlink_blr; old key revoked <a class="mono" href="#ev-changes-json-r1-165a84">[changes.json#r1]</a> </li><li>Output of scanlink_api changed: delivered_rows@raw_scans[BLR] turned abnormal at 2026-12-08T00:30:00Z (peak z 38.8) <a class="mono" href="#ev-metrics-metrics-csv-L13404-308139">[metrics/metrics.csv#L13404]</a> <a class="mono" href="#ev-metrics-metrics-csv-L13424-91c6fc">[metrics/metrics.csv#L13424]</a> </li><li>Lineage carries the change downstream: scanlink_api is 1 step(s) upstream of ingest_scanlink <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a> </li><li>Symptom: job ingest_scanlink_blr failed at 2026-12-08T08:00:00+05:30: 401 Unauthorized: invalid API credential <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> </li></ol>
+
+
+<details class="section" open><summary>Replay</summary>
+<p>not available: no replay material in the bundle</p>
+</details>
+
+<details class="section"><summary>Suspects</summary>
+<table>
+<tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
+<tr><td><span class="mono">SEC-2893</span><br>rotated partner API credential for ingest_scanlink_blr; old key revoked<br><span class="muted">permission · scanlink_api · playbook auth</span></td>
+<td class="mono">2026-12-08T00:01:00Z</td><td>root cause</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="for">control: for</div><div class="neutral">runs: neutral</div></td>
+<td>no complete replay; control comparison backs it: in-scope jobs failed 67% of runs; similar jobs outside scope failed 0%</td></tr>
+<tr><td><span class="mono">runs:ingest_scanlink_blr</span><br>2 failed runs of ingest_scanlink_blr: 401 Unauthorized: invalid API credential<br><span class="muted">run_failure · ingest_scanlink_blr · playbook pipeline</span></td>
+<td class="mono">2026-12-08T01:05:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="against">output: against</div><div class="unknown">control: unknown</div><div class="for">runs: for</div></td>
+<td>output: delivered_rows@raw_scans[BLR] was already abnormal at 2026-12-08T00:30:00Z, before this change</td></tr>
+<tr><td><span class="mono">DEP-4669</span><br>deploy sla_report v7.10.0<br><span class="muted">deploy · sla_report · playbook app_code</span></td>
+<td class="mono">2026-12-07T22:18:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="against">lineage: against</div><div class="unknown">output: unknown</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>lineage: sla_report is not upstream of ingest_scanlink</td></tr>
+</table>
+</details>
+
+<details class="section"><summary>Hypotheses</summary>
+<table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
+<tr><td class="mono">SEC-2893</td><td>rotated partner API credential for ingest_scanlink_blr; old key revoked (permission on scanlink_api) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>confirmed</td></tr><tr><td class="mono">runs:ingest_scanlink_blr</td><td>2 failed runs of ingest_scanlink_blr: 401 Unauthorized: invalid API credential (run_failure on ingest_scanlink_blr) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr><tr><td class="mono">DEP-4669</td><td>deploy sla_report v7.10.0 (deploy on sla_report) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: output, control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr></table></details>
+
+<details class="section"><summary>Timeline (UTC, original timestamps kept)</summary>
+<table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
+<tr><td class="mono">2026-12-06T20:00:00Z</td><td class="mono muted">2026-12-06T20:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-12-07T02:00:00Z</td><td class="mono muted">2026-12-07T02:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-12-07T08:00:00Z</td><td class="mono muted">2026-12-07T08:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-12-07T14:00:00Z</td><td class="mono muted">2026-12-07T14:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-12-07T20:00:00Z</td><td class="mono muted">2026-12-07T20:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-12-07T22:18:00Z</td><td class="mono muted">2026-12-07T22:18:00Z</td><td>change:deploy</td><td>sla_report</td><td>DEP-4669: deploy sla_report v7.10.0 <span class="mono muted">changes.json#r0</span></td></tr><tr><td class="mono">2026-12-08T00:01:00Z</td><td class="mono muted">2026-12-08T00:01:00Z</td><td>change:permission</td><td>scanlink_api</td><td>SEC-2893: rotated partner API credential for ingest_scanlink_blr; old key revoked <span class="mono muted">changes.json#r1</span></td></tr><tr><td class="mono">2026-12-08T01:05:00Z</td><td class="mono muted"></td><td>run_failure</td><td>ingest_scanlink_blr</td><td>ingest_scanlink_blr failed: 401 Unauthorized: invalid API credential <span class="mono muted">runs/job_runs.csv#L1004</span></td></tr><tr><td class="mono">2026-12-08T01:53:00Z</td><td class="mono muted">2026-12-08T01:53:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-12-08T02:00:00Z</td><td class="mono muted">2026-12-08T02:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L6</span></td></tr><tr><td class="mono">2026-12-08T02:05:00Z</td><td class="mono muted"></td><td>run_failure</td><td>ingest_scanlink_blr</td><td>ingest_scanlink_blr failed: 401 Unauthorized: invalid API credential <span class="mono muted">runs/job_runs.csv#L1010</span></td></tr><tr><td class="mono">2026-12-08T02:30:00Z</td><td class="mono muted">2026-12-08T08:00:00+05:30</td><td>signal</td><td>ingest_scanlink_blr</td><td>JobFailed ingest_scanlink_blr <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-12-08T02:35:00Z</td><td class="mono muted">2026-12-08T02:35:00Z</td><td>alert</td><td>billing_extract</td><td>FreshnessLag: billing_extract data older than SLA <span class="mono muted">alerts.json#r1</span></td></tr></table>
+</details>
+
+<details class="section"><summary>Blast radius</summary>
+<p>6 downstream component(s): raw_scans, scan_normaliser, deliveries, otd_kpi, billing_extract, sla_report. <span class="muted">downstream of ingest_scanlink in the lineage</span></p>
+</details>
+
+
+
+<details class="section" open><summary>Evidence (26 items; click an ID anywhere above to jump here)</summary>
+<p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
+<details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;id&#34;: &#34;ALR-793129&#34;, &#34;job&#34;: &#34;ingest_scanlink_blr&#34;, &#34;message&#34;: &#34;401 Unauthorized: invalid API credential&#34;, &#34;name&#34;: &#34;JobFailed ingest_scanlink_blr&#34;, &#34;observed_at&#34;: &#34;2026-12-08T08:00:00+05:30&#34;, &#34;status&#34;: &#34;failed&#34;, &#34;type&#34;: &#34;job_failure&#34;}</pre></details>
+<details id="ev-derived-runs-ingest-scanlink-blr-ba5f6e"><summary><span class="mono">derived:runs:ingest_scanlink_blr</span> <span class="muted">derived</span></summary>
+<pre>ingest_scanlink_blr: 2 of last 6 runs failed; historical failure rate 0% over 145 runs</pre><div class="muted">derived from: runs/job_runs.csv#L1004, runs/job_runs.csv#L1010</div></details>
+<details id="ev-runs-job-runs-csv-L1004-0d6058"><summary><span class="mono">runs/job_runs.csv#L1004</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1001  ingest_scanlink_kol,2026-12-08T00:05:00Z,2026-12-08T00:11:00Z,success,447,,KOL</span>
+<span class=""> 1002  scan_normaliser,2026-12-08T00:17:00Z,2026-12-08T00:21:00Z,success,,,</span>
+<span class=""> 1003  otd_kpi,2026-12-08T00:25:00Z,2026-12-08T00:28:00Z,success,,,</span>
+<span class="hl"> 1004  ingest_scanlink_blr,2026-12-08T01:05:00Z,2026-12-08T01:10:00Z,failed,0,&#34;401 Unauthorized: invalid API credential&#34;,BLR</span>
+<span class=""> 1005  ingest_scanlink_chn,2026-12-08T01:05:00Z,2026-12-08T01:10:00Z,success,376,,CHN</span>
+<span class=""> 1006  ingest_scanlink_hyd,2026-12-08T01:05:00Z,2026-12-08T01:08:00Z,success,436,,HYD</span>
+<span class=""> 1007  ingest_scanlink_kol,2026-12-08T01:05:00Z,2026-12-08T01:09:00Z,success,504,,KOL</span>
+</pre></details>
+<details id="ev-runs-job-runs-csv-L1010-d63b5e"><summary><span class="mono">runs/job_runs.csv#L1010</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1007  ingest_scanlink_kol,2026-12-08T01:05:00Z,2026-12-08T01:09:00Z,success,504,,KOL</span>
+<span class=""> 1008  scan_normaliser,2026-12-08T01:17:00Z,2026-12-08T01:20:00Z,success,,,</span>
+<span class=""> 1009  otd_kpi,2026-12-08T01:25:00Z,2026-12-08T01:26:00Z,success,,,</span>
+<span class="hl"> 1010  ingest_scanlink_blr,2026-12-08T02:05:00Z,2026-12-08T02:09:00Z,failed,0,&#34;401 Unauthorized: invalid API credential&#34;,BLR</span>
+<span class=""> 1011  ingest_scanlink_chn,2026-12-08T02:05:00Z,2026-12-08T02:09:00Z,success,376,,CHN</span>
+<span class=""> 1012  ingest_scanlink_hyd,2026-12-08T02:05:00Z,2026-12-08T02:09:00Z,success,436,,HYD</span>
+<span class=""> 1013  ingest_scanlink_kol,2026-12-08T02:05:00Z,2026-12-08T02:09:00Z,success,504,,KOL</span>
+</pre></details>
+<details id="ev-changes-json-r1-165a84"><summary><span class="mono">changes.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_2&gt;&#34;, &#34;component&#34;: &#34;scanlink_api&#34;, &#34;id&#34;: &#34;SEC-2893&#34;, &#34;kind&#34;: &#34;permission&#34;, &#34;scope&#34;: [&#34;BLR&#34;], &#34;summary&#34;: &#34;rotated partner API credential for ingest_scanlink_blr; old key revoked&#34;, &#34;ts&#34;: &#34;2026-12-08T00:01:00Z&#34;}</pre></details>
+<details id="ev-metrics-metrics-csv-L13404-308139"><summary><span class="mono">metrics/metrics.csv#L13404</span> <span class="muted">lines</span></summary>
+<pre><span class="">13401  2026-12-07T23:30:00Z,delivery_slack_min,deliveries,KOL,160.4062</span>
+<span class="">13402  2026-12-08T00:30:00Z,on_time_rate,otd_kpi,BLR,0.0000</span>
+<span class="">13403  2026-12-08T00:30:00Z,rows_landed,raw_scans,BLR,0.0000</span>
+<span class="hl">13404  2026-12-08T00:30:00Z,delivered_rows,raw_scans,BLR,0.0000</span>
+<span class="">13405  2026-12-08T00:30:00Z,null_ts_rate,raw_scans,BLR,0.0024</span>
+<span class="">13406  2026-12-08T00:30:00Z,delivery_slack_min,deliveries,BLR,6.3280</span>
+<span class="">13407  2026-12-08T00:30:00Z,on_time_rate,otd_kpi,CHN,0.9470</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13424-91c6fc"><summary><span class="mono">metrics/metrics.csv#L13424</span> <span class="muted">lines</span></summary>
+<pre><span class="">13421  2026-12-08T00:30:00Z,delivery_slack_min,deliveries,KOL,158.6495</span>
+<span class="">13422  2026-12-08T01:30:00Z,on_time_rate,otd_kpi,BLR,0.0000</span>
+<span class="">13423  2026-12-08T01:30:00Z,rows_landed,raw_scans,BLR,0.0000</span>
+<span class="hl">13424  2026-12-08T01:30:00Z,delivered_rows,raw_scans,BLR,0.0000</span>
+<span class="">13425  2026-12-08T01:30:00Z,null_ts_rate,raw_scans,BLR,0.0008</span>
+<span class="">13426  2026-12-08T01:30:00Z,delivery_slack_min,deliveries,BLR,0.0256</span>
+<span class="">13427  2026-12-08T01:30:00Z,on_time_rate,otd_kpi,CHN,0.9554</span>
+</pre></details>
+<details id="ev-lineage-yaml-L1-L21-b423ef"><summary><span class="mono">lineage.yaml#L1-L21</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  edges:</span>
+<span class="hl">    2  - from: scanlink_api</span>
+<span class="hl">    3    to: ingest_scanlink</span>
+<span class="hl">    4  - from: ingest_scanlink</span>
+<span class="hl">    5    to: raw_scans</span>
+<span class="hl">    6  - from: raw_scans</span>
+<span class="hl">    7    to: scan_normaliser</span>
+<span class="hl">    8  - from: scan_normaliser</span>
+<span class="hl">    9    to: deliveries</span>
+<span class="hl">   10  - from: deliveries</span>
+<span class="hl">   11    to: otd_kpi</span>
+<span class="hl">   12  - from: promise_service</span>
+<span class="hl">   13    to: promises</span>
+<span class="hl">   14  - from: promises</span>
+<span class="hl">   15    to: otd_kpi</span>
+<span class="hl">   16  - from: warehouse_inventory</span>
+<span class="hl">   17    to: inventory_report</span>
+<span class="hl">   18  - from: otd_kpi</span>
+<span class="hl">   19    to: billing_extract</span>
+<span class="hl">   20  - from: otd_kpi</span>
+<span class="hl">   21    to: sla_report</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13444-a25088"><summary><span class="mono">metrics/metrics.csv#L13444</span> <span class="muted">lines</span></summary>
+<pre><span class="">13441  2026-12-08T01:30:00Z,delivery_slack_min,deliveries,KOL,158.2983</span>
+<span class="">13442  2026-12-08T02:30:00Z,on_time_rate,otd_kpi,BLR,0.0000</span>
+<span class="">13443  2026-12-08T02:30:00Z,rows_landed,raw_scans,BLR,0.0000</span>
+<span class="hl">13444  2026-12-08T02:30:00Z,delivered_rows,raw_scans,BLR,0.0000</span>
+<span class="">13445  2026-12-08T02:30:00Z,null_ts_rate,raw_scans,BLR,0.0010</span>
+<span class="">13446  2026-12-08T02:30:00Z,delivery_slack_min,deliveries,BLR,0.5245</span>
+<span class="">13447  2026-12-08T02:30:00Z,on_time_rate,otd_kpi,CHN,0.9514</span>
+</pre></details>
+<details id="ev-runs-job-runs-csv-L999-bbb57e"><summary><span class="mono">runs/job_runs.csv#L999</span> <span class="muted">lines</span></summary>
+<pre><span class="">  996  scan_normaliser,2026-12-07T23:17:00Z,2026-12-07T23:20:00Z,success,,,</span>
+<span class="">  997  otd_kpi,2026-12-07T23:25:00Z,2026-12-07T23:26:00Z,success,,,</span>
+<span class="">  998  ingest_scanlink_blr,2026-12-08T00:05:00Z,2026-12-08T00:11:00Z,success,433,,BLR</span>
+<span class="hl">  999  ingest_scanlink_chn,2026-12-08T00:05:00Z,2026-12-08T00:08:00Z,success,422,,CHN</span>
+<span class=""> 1000  ingest_scanlink_hyd,2026-12-08T00:05:00Z,2026-12-08T00:10:00Z,success,438,,HYD</span>
+<span class=""> 1001  ingest_scanlink_kol,2026-12-08T00:05:00Z,2026-12-08T00:11:00Z,success,447,,KOL</span>
+<span class=""> 1002  scan_normaliser,2026-12-08T00:17:00Z,2026-12-08T00:21:00Z,success,,,</span>
+</pre></details>
+<details id="ev-changes-json-r0-ec1ad8"><summary><span class="mono">changes.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_1&gt;&#34;, &#34;component&#34;: &#34;sla_report&#34;, &#34;id&#34;: &#34;DEP-4669&#34;, &#34;kind&#34;: &#34;deploy&#34;, &#34;summary&#34;: &#34;deploy sla_report v7.10.0&#34;, &#34;ts&#34;: &#34;2026-12-07T22:18:00Z&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L1-1905b4"><summary><span class="mono">logs/api_client.log#L1</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  2026-12-06T20:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-12-07T02:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-07T08:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-07T14:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L2-5c2160"><summary><span class="mono">logs/api_client.log#L2</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-12-06T20:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    2  2026-12-07T02:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-07T08:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-07T14:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-07T20:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L3-f61f2a"><summary><span class="mono">logs/api_client.log#L3</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-12-06T20:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-12-07T02:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    3  2026-12-07T08:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-07T14:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-07T20:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-12-08T02:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L4-4cdf30"><summary><span class="mono">logs/api_client.log#L4</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-12-06T20:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-12-07T02:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-07T08:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    4  2026-12-07T14:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-07T20:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-12-08T02:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L5-b2997e"><summary><span class="mono">logs/api_client.log#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-12-07T02:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-07T08:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-07T14:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    5  2026-12-07T20:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-12-08T02:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-alerts-json-r0-724859"><summary><span class="mono">alerts.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;DiskUsageHigh&#34;, &#34;component&#34;: &#34;warehouse_inventory&#34;, &#34;fired_at&#34;: &#34;2026-12-08T01:53:00Z&#34;, &#34;message&#34;: &#34;disk usage 81%&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L6-139022"><summary><span class="mono">logs/api_client.log#L6</span> <span class="muted">lines</span></summary>
+<pre><span class="">    3  2026-12-07T08:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-07T14:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-07T20:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    6  2026-12-08T02:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-alerts-json-r1-2ffca8"><summary><span class="mono">alerts.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;FreshnessLag&#34;, &#34;component&#34;: &#34;billing_extract&#34;, &#34;fired_at&#34;: &#34;2026-12-08T02:35:00Z&#34;, &#34;message&#34;: &#34;billing_extract data older than SLA&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;billing_extract&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-billing&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r1-c716b0"><summary><span class="mono">catalog/services.yaml#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;deliveries&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-deliveries&#34;, &#34;sla&#34;: null, &#34;tier&#34;: &#34;tier3&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r2-46e919"><summary><span class="mono">catalog/services.yaml#r2</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ingest_scanlink&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-ingest&#34;, &#34;sla&#34;: null, &#34;tier&#34;: &#34;tier3&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r4-4ea57a"><summary><span class="mono">catalog/services.yaml#r4</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;otd_kpi&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-otd&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r7-62a024"><summary><span class="mono">catalog/services.yaml#r7</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;raw_scans&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-raw&#34;, &#34;sla&#34;: null, &#34;tier&#34;: &#34;tier3&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r8-ed4d29"><summary><span class="mono">catalog/services.yaml#r8</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;scan_normaliser&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-scan&#34;, &#34;sla&#34;: null, &#34;tier&#34;: &#34;tier3&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r10-acbf7f"><summary><span class="mono">catalog/services.yaml#r10</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;sla_report&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-sla&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+</details>
+
+<details class="section"><summary>Run</summary>
+<table>
+<tr><th>Usage</th><td class="mono">{"llm_calls": 0, "mode": "reduced_no_llm", "model": null, "provider": "none", "sandbox_runs": 0, "tokens_in": 0, "tokens_out": 0, "tool_calls": 5, "wall_seconds": 0.617}</td></tr>
+<tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "ae2cff71e410edc2", "config_digest": "d48049256577f982", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "045501dd4b1d", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "f33fe4311532", "app_code": "c2d06e9a3103", "auth": "a6af92150a6f", "data_quality": "0cb82ed3c700", "gcp": "d505e2b26636", "generic": "8143edfb66d7", "infra_config": "35d2101dc666", "pipeline": "007b08265407", "schema": "3a359b503e6b", "sql": "3e5f694b2bbe"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.0", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Loops</th><td>none</td></tr>
+<tr><th>Bundle problems</th><td>none</td></tr>
+<tr><th>Recommendation</th><td>none (Level 2)</td></tr>
+<tr><th>Severity business impact</th><td class="mono">[{"component": "billing_extract", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r0", "impact": null, "sla": "daily 06:00 IST", "tier": "tier2"}, {"component": "deliveries", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r1", "impact": null, "sla": null, "tier": "tier3"}, {"component": "ingest_scanlink", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r2", "impact": null, "sla": null, "tier": "tier3"}, {"component": "otd_kpi", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r4", "impact": null, "sla": "99.5% by 09:00 IST", "tier": "tier2"}, {"component": "raw_scans", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r7", "impact": null, "sla": null, "tier": "tier3"}, {"component": "scan_normaliser", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r8", "impact": null, "sla": null, "tier": "tier3"}, {"component": "sla_report", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r10", "impact": null, "sla": "hourly", "tier": "tier2"}]</td></tr>
+</table>
+</details>
+
+</main>
+</body>
+</html>

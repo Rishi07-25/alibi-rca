@@ -1,0 +1,1007 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "id": "ho_auth_key",
+    "bundle": "ho_auth_key",
+    "signal": {
+      "kind": "job_failure",
+      "name": "JobFailed ingest_swiftscan_mum",
+      "component": "ingest_swiftscan_mum",
+      "metric": null,
+      "segment": null,
+      "value": null,
+      "threshold": null,
+      "observed_at_utc": "2026-12-10T01:30:00Z",
+      "observed_at_original": "2026-12-10T07:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-22T15:19:53.947622Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "3 of the last 6 runs of ingest_swiftscan_mum failed (historical failure rate 0%)",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:runs:ingest_swiftscan_mum",
+    "runs/job_runs.csv#L998",
+    "runs/job_runs.csv#L1004",
+    "runs/job_runs.csv#L1010"
+  ],
+  "domain": {
+    "id": "auth",
+    "name": "Authentication, permissions and connectivity",
+    "basis": "class of the root cause SEC-7157"
+  },
+  "severity": {
+    "level": "SEV2",
+    "reason": "deviation unknown; no threshold given; 7 downstream component(s); business impact unknown (no service catalog); job failure",
+    "business_impact": [],
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "first_affected_component": {
+    "name": "swiftscan_api",
+    "basis": "component of the root cause (SUPPORTED)"
+  },
+  "symptom": {
+    "text": "job ingest_swiftscan_mum failed at 2026-12-10T07:00:00+05:30: 401 Unauthorized: invalid API credential",
+    "series": null,
+    "onset_utc": "2026-12-09T23:05:00Z",
+    "baseline": null,
+    "relative_deviation": null
+  },
+  "root_cause": {
+    "suspect_id": "SEC-7157",
+    "kind": "permission",
+    "component": "swiftscan_api",
+    "summary": "rotated partner API credential for ingest_swiftscan_mum; old key revoked",
+    "what": "rotated partner API credential for ingest_swiftscan_mum; old key revoked",
+    "where": "swiftscan_api",
+    "why": "timing: 52 min before the symptom began (2026-12-09T23:05:00Z); lineage: swiftscan_api is 1 step(s) upstream of ingest_swiftscan; output: delivered_rows@scans_landing[MUM] turned abnormal at 2026-12-09T22:30:00Z (peak z 41.6); control: in-scope jobs failed 100% of runs; similar jobs outside scope failed 0%. Confidence rule: no complete replay; control comparison backs it: in-scope jobs failed 100% of runs; similar jobs outside scope failed 0%",
+    "evidence_ids": [
+      "changes.json#r1"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-12-09T22:13:00Z: rotated partner API credential for ingest_swiftscan_mum; old key revoked",
+      "evidence_ids": [
+        "changes.json#r1"
+      ]
+    },
+    {
+      "text": "Output of swiftscan_api changed: delivered_rows@scans_landing[MUM] turned abnormal at 2026-12-09T22:30:00Z (peak z 41.6)",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13384",
+        "metrics/metrics.csv#L13404"
+      ]
+    },
+    {
+      "text": "Lineage carries the change downstream: swiftscan_api is 1 step(s) upstream of ingest_swiftscan",
+      "evidence_ids": [
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "text": "Symptom: job ingest_swiftscan_mum failed at 2026-12-10T07:00:00+05:30: 401 Unauthorized: invalid API credential",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "SUPPORTED",
+    "rule": "no complete replay; control comparison backs it: in-scope jobs failed 100% of runs; similar jobs outside scope failed 0%",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "runs:ingest_swiftscan_mum",
+      "summary": "3 failed runs of ingest_swiftscan_mum: 401 Unauthorized: invalid API credential",
+      "reason": "output: delivered_rows@scans_landing[MUM] was already abnormal at 2026-12-09T22:30:00Z, before this change",
+      "evidence_ids": [
+        "runs/job_runs.csv#L998",
+        "runs/job_runs.csv#L1004",
+        "runs/job_runs.csv#L1010",
+        "metrics/metrics.csv#L13384"
+      ]
+    },
+    {
+      "suspect_id": "DEP-9249",
+      "summary": "deploy sla_report v4.17.0",
+      "reason": "lineage: sla_report is not upstream of ingest_swiftscan",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "SEC-7157",
+      "kind": "permission",
+      "source": "change",
+      "component": "swiftscan_api",
+      "ts_utc": "2026-12-09T22:13:00Z",
+      "ts_original": "2026-12-09T22:13:00Z",
+      "summary": "rotated partner API credential for ingest_swiftscan_mum; old key revoked",
+      "playbook": "auth",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "52 min before the symptom began (2026-12-09T23:05:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "swiftscan_api is 1 step(s) upstream of ingest_swiftscan",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scans_landing[MUM] turned abnormal at 2026-12-09T22:30:00Z (peak z 41.6)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13384",
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope jobs failed 100% of runs; similar jobs outside scope failed 0%",
+          "evidence_ids": [
+            "runs/job_runs.csv#L998",
+            "runs/job_runs.csv#L1004",
+            "runs/job_runs.csv#L999"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 8.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "no complete replay; control comparison backs it: in-scope jobs failed 100% of runs; similar jobs outside scope failed 0%",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13384",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13444",
+        "runs/job_runs.csv#L998",
+        "runs/job_runs.csv#L1004",
+        "runs/job_runs.csv#L999"
+      ]
+    },
+    {
+      "id": "runs:ingest_swiftscan_mum",
+      "kind": "run_failure",
+      "source": "run_failures",
+      "component": "ingest_swiftscan_mum",
+      "ts_utc": "2026-12-09T23:05:00Z",
+      "ts_original": "2026-12-09T23:05:00Z",
+      "summary": "3 failed runs of ingest_swiftscan_mum: 401 Unauthorized: invalid API credential",
+      "playbook": "pipeline",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-12-09T23:05:00Z)",
+          "evidence_ids": [
+            "runs/job_runs.csv#L998"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_swiftscan is 0 step(s) upstream of ingest_swiftscan",
+          "evidence_ids": []
+        },
+        "output": {
+          "result": "against",
+          "detail": "delivered_rows@scans_landing[MUM] was already abnormal at 2026-12-09T22:30:00Z, before this change",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13384",
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no jobs outside the change's scope to compare against",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "for",
+          "detail": "3 failed runs of ingest_swiftscan_mum after this change (401 Unauthorized: invalid API credential)",
+          "evidence_ids": [
+            "runs/job_runs.csv#L998",
+            "runs/job_runs.csv#L1004"
+          ]
+        }
+      },
+      "score": 1.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "output: delivered_rows@scans_landing[MUM] was already abnormal at 2026-12-09T22:30:00Z, before this change",
+      "evidence_ids": [
+        "runs/job_runs.csv#L998",
+        "runs/job_runs.csv#L1004",
+        "runs/job_runs.csv#L1010",
+        "metrics/metrics.csv#L13384",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13444"
+      ]
+    },
+    {
+      "id": "DEP-9249",
+      "kind": "deploy",
+      "source": "change",
+      "component": "sla_report",
+      "ts_utc": "2026-12-09T19:22:00Z",
+      "ts_original": "2026-12-09T19:22:00Z",
+      "summary": "deploy sla_report v4.17.0",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "223 min before the symptom began (2026-12-09T23:05:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "sla_report is not upstream of ingest_swiftscan",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for sla_report",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: sla_report is not upstream of ingest_swiftscan",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "SEC-7157",
+      "statement": "rotated partner API credential for ingest_swiftscan_mum; old key revoked (permission on swiftscan_api) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "runs:ingest_swiftscan_mum",
+      "statement": "3 failed runs of ingest_swiftscan_mum: 401 Unauthorized: invalid API credential (run_failure on ingest_swiftscan_mum) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "DEP-9249",
+      "statement": "deploy sla_report v4.17.0 (deploy on sla_report) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "not_available",
+    "detail": "no replay material in the bundle",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "replay material",
+      "impact": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED."
+    },
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    },
+    {
+      "item": "service catalog",
+      "impact": "No service catalog: business impact (tiers, customer-facing outputs, SLAs) is unknown; severity uses deviation, SLA breach and downstream spread only."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-12-08T19:00:00Z",
+      "ts_original": "2026-12-08T19:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-12-09T01:00:00Z",
+      "ts_original": "2026-12-09T01:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-12-09T07:00:00Z",
+      "ts_original": "2026-12-09T07:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-12-09T13:00:00Z",
+      "ts_original": "2026-12-09T13:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-12-09T19:00:00Z",
+      "ts_original": "2026-12-09T19:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-12-09T19:22:00Z",
+      "ts_original": "2026-12-09T19:22:00Z",
+      "source": "changes",
+      "kind": "change:deploy",
+      "component": "sla_report",
+      "text": "DEP-9249: deploy sla_report v4.17.0",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-12-09T22:13:00Z",
+      "ts_original": "2026-12-09T22:13:00Z",
+      "source": "changes",
+      "kind": "change:permission",
+      "component": "swiftscan_api",
+      "text": "SEC-7157: rotated partner API credential for ingest_swiftscan_mum; old key revoked",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-12-09T23:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_swiftscan_mum",
+      "text": "ingest_swiftscan_mum failed: 401 Unauthorized: invalid API credential",
+      "evidence_id": "runs/job_runs.csv#L998"
+    },
+    {
+      "ts_utc": "2026-12-10T00:02:00Z",
+      "ts_original": "2026-12-10T00:02:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-12-10T00:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_swiftscan_mum",
+      "text": "ingest_swiftscan_mum failed: 401 Unauthorized: invalid API credential",
+      "evidence_id": "runs/job_runs.csv#L1004"
+    },
+    {
+      "ts_utc": "2026-12-10T01:00:00Z",
+      "ts_original": "2026-12-10T01:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-12-10T01:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_swiftscan_mum",
+      "text": "ingest_swiftscan_mum failed: 401 Unauthorized: invalid API credential",
+      "evidence_id": "runs/job_runs.csv#L1010"
+    },
+    {
+      "ts_utc": "2026-12-10T01:30:00Z",
+      "ts_original": "2026-12-10T07:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "ingest_swiftscan_mum",
+      "text": "JobFailed ingest_swiftscan_mum",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-12-10T01:40:00Z",
+      "ts_original": "2026-12-10T01:40:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "ops_weekly",
+      "text": "FreshnessLag: ops_weekly data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "scans_landing",
+      "scan_normaliser",
+      "deliveries",
+      "otd_kpi",
+      "billing_extract",
+      "ops_weekly",
+      "sla_report"
+    ],
+    "count": 7,
+    "basis": "downstream of ingest_swiftscan in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"id\": \"ALR-c25f08\", \"job\": \"ingest_swiftscan_mum\", \"message\": \"401 Unauthorized: invalid API credential\", \"name\": \"JobFailed ingest_swiftscan_mum\", \"observed_at\": \"2026-12-10T07:00:00+05:30\", \"status\": \"failed\", \"type\": \"job_failure\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:runs:ingest_swiftscan_mum",
+      "source": "derived",
+      "kind": "derived",
+      "text": "ingest_swiftscan_mum: 3 of last 6 runs failed; historical failure rate 0% over 145 runs",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "runs/job_runs.csv#L998",
+        "runs/job_runs.csv#L1004",
+        "runs/job_runs.csv#L1010"
+      ]
+    },
+    {
+      "id": "runs/job_runs.csv#L998",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_swiftscan_mum,2026-12-09T23:05:00Z,2026-12-09T23:11:00Z,failed,0,\"401 Unauthorized: invalid API credential\",MUM",
+      "line_start": 998,
+      "line_end": 998,
+      "context_start": 995,
+      "context": [
+        "ingest_swiftscan_amd,2026-12-09T22:05:00Z,2026-12-09T22:08:00Z,success,454,,AMD",
+        "scan_normaliser,2026-12-09T22:17:00Z,2026-12-09T22:21:00Z,success,,,",
+        "otd_kpi,2026-12-09T22:25:00Z,2026-12-09T22:26:00Z,success,,,",
+        "ingest_swiftscan_mum,2026-12-09T23:05:00Z,2026-12-09T23:11:00Z,failed,0,\"401 Unauthorized: invalid API credential\",MUM",
+        "ingest_swiftscan_blr,2026-12-09T23:05:00Z,2026-12-09T23:10:00Z,success,390,,BLR",
+        "ingest_swiftscan_del,2026-12-09T23:05:00Z,2026-12-09T23:10:00Z,success,486,,DEL",
+        "ingest_swiftscan_amd,2026-12-09T23:05:00Z,2026-12-09T23:11:00Z,success,486,,AMD"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1004",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_swiftscan_mum,2026-12-10T00:05:00Z,2026-12-10T00:08:00Z,failed,0,\"401 Unauthorized: invalid API credential\",MUM",
+      "line_start": 1004,
+      "line_end": 1004,
+      "context_start": 1001,
+      "context": [
+        "ingest_swiftscan_amd,2026-12-09T23:05:00Z,2026-12-09T23:11:00Z,success,486,,AMD",
+        "scan_normaliser,2026-12-09T23:17:00Z,2026-12-09T23:20:00Z,success,,,",
+        "otd_kpi,2026-12-09T23:25:00Z,2026-12-09T23:29:00Z,success,,,",
+        "ingest_swiftscan_mum,2026-12-10T00:05:00Z,2026-12-10T00:08:00Z,failed,0,\"401 Unauthorized: invalid API credential\",MUM",
+        "ingest_swiftscan_blr,2026-12-10T00:05:00Z,2026-12-10T00:08:00Z,success,390,,BLR",
+        "ingest_swiftscan_del,2026-12-10T00:05:00Z,2026-12-10T00:11:00Z,success,486,,DEL",
+        "ingest_swiftscan_amd,2026-12-10T00:05:00Z,2026-12-10T00:09:00Z,success,486,,AMD"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_swiftscan_mum,2026-12-10T01:05:00Z,2026-12-10T01:08:00Z,failed,0,\"401 Unauthorized: invalid API credential\",MUM",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_swiftscan_amd,2026-12-10T00:05:00Z,2026-12-10T00:09:00Z,success,486,,AMD",
+        "scan_normaliser,2026-12-10T00:17:00Z,2026-12-10T00:21:00Z,success,,,",
+        "otd_kpi,2026-12-10T00:25:00Z,2026-12-10T00:29:00Z,success,,,",
+        "ingest_swiftscan_mum,2026-12-10T01:05:00Z,2026-12-10T01:08:00Z,failed,0,\"401 Unauthorized: invalid API credential\",MUM",
+        "ingest_swiftscan_blr,2026-12-10T01:05:00Z,2026-12-10T01:08:00Z,success,390,,BLR",
+        "ingest_swiftscan_del,2026-12-10T01:05:00Z,2026-12-10T01:10:00Z,success,486,,DEL",
+        "ingest_swiftscan_amd,2026-12-10T01:05:00Z,2026-12-10T01:10:00Z,success,486,,AMD"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"swiftscan_api\", \"id\": \"SEC-7157\", \"kind\": \"permission\", \"scope\": [\"MUM\"], \"summary\": \"rotated partner API credential for ingest_swiftscan_mum; old key revoked\", \"ts\": \"2026-12-09T22:13:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13384",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-09T22:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+      "line_start": 13384,
+      "line_end": 13384,
+      "context_start": 13381,
+      "context": [
+        "2026-12-09T21:30:00Z,delivery_slack_min,deliveries,AMD,148.3025",
+        "2026-12-09T22:30:00Z,otd_rate,otd_kpi,MUM,0.0000",
+        "2026-12-09T22:30:00Z,rows_landed,scans_landing,MUM,0.0000",
+        "2026-12-09T22:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+        "2026-12-09T22:30:00Z,null_ts_rate,scans_landing,MUM,0.0033",
+        "2026-12-09T22:30:00Z,delivery_slack_min,deliveries,MUM,2.5195",
+        "2026-12-09T22:30:00Z,otd_rate,otd_kpi,BLR,0.9712"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13404",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-09T23:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+      "line_start": 13404,
+      "line_end": 13404,
+      "context_start": 13401,
+      "context": [
+        "2026-12-09T22:30:00Z,delivery_slack_min,deliveries,AMD,149.2505",
+        "2026-12-09T23:30:00Z,otd_rate,otd_kpi,MUM,0.0044",
+        "2026-12-09T23:30:00Z,rows_landed,scans_landing,MUM,0.0000",
+        "2026-12-09T23:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+        "2026-12-09T23:30:00Z,null_ts_rate,scans_landing,MUM,0.0053",
+        "2026-12-09T23:30:00Z,delivery_slack_min,deliveries,MUM,1.4227",
+        "2026-12-09T23:30:00Z,otd_rate,otd_kpi,BLR,0.9582"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L23",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: swiftscan_api\n  to: ingest_swiftscan\n- from: ingest_swiftscan\n  to: scans_landing\n- from: scans_landing\n  to: scan_normaliser\n- from: scan_normaliser\n  to: deliveries\n- from: deliveries\n  to: otd_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: otd_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: otd_kpi\n  to: ops_weekly\n- from: otd_kpi\n  to: billing_extract\n- from: otd_kpi\n  to: sla_report",
+      "line_start": 1,
+      "line_end": 23,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: swiftscan_api",
+        "  to: ingest_swiftscan",
+        "- from: ingest_swiftscan",
+        "  to: scans_landing",
+        "- from: scans_landing",
+        "  to: scan_normaliser",
+        "- from: scan_normaliser",
+        "  to: deliveries",
+        "- from: deliveries",
+        "  to: otd_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: otd_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: otd_kpi",
+        "  to: ops_weekly",
+        "- from: otd_kpi",
+        "  to: billing_extract",
+        "- from: otd_kpi",
+        "  to: sla_report"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-10T01:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-12-10T00:30:00Z,delivery_slack_min,deliveries,AMD,146.9678",
+        "2026-12-10T01:30:00Z,otd_rate,otd_kpi,MUM,0.0000",
+        "2026-12-10T01:30:00Z,rows_landed,scans_landing,MUM,0.0000",
+        "2026-12-10T01:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+        "2026-12-10T01:30:00Z,null_ts_rate,scans_landing,MUM,0.0007",
+        "2026-12-10T01:30:00Z,delivery_slack_min,deliveries,MUM,-2.9299",
+        "2026-12-10T01:30:00Z,otd_rate,otd_kpi,BLR,0.9623"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L999",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_swiftscan_blr,2026-12-09T23:05:00Z,2026-12-09T23:10:00Z,success,390,,BLR",
+      "line_start": 999,
+      "line_end": 999,
+      "context_start": 996,
+      "context": [
+        "scan_normaliser,2026-12-09T22:17:00Z,2026-12-09T22:21:00Z,success,,,",
+        "otd_kpi,2026-12-09T22:25:00Z,2026-12-09T22:26:00Z,success,,,",
+        "ingest_swiftscan_mum,2026-12-09T23:05:00Z,2026-12-09T23:11:00Z,failed,0,\"401 Unauthorized: invalid API credential\",MUM",
+        "ingest_swiftscan_blr,2026-12-09T23:05:00Z,2026-12-09T23:10:00Z,success,390,,BLR",
+        "ingest_swiftscan_del,2026-12-09T23:05:00Z,2026-12-09T23:10:00Z,success,486,,DEL",
+        "ingest_swiftscan_amd,2026-12-09T23:05:00Z,2026-12-09T23:11:00Z,success,486,,AMD",
+        "scan_normaliser,2026-12-09T23:17:00Z,2026-12-09T23:20:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"sla_report\", \"id\": \"DEP-9249\", \"kind\": \"deploy\", \"summary\": \"deploy sla_report v4.17.0\", \"ts\": \"2026-12-09T19:22:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-08T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-12-08T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-09T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-12-08T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-09T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-12-08T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-10T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-09T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-12-08T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-10T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-09T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-12-09T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-10T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-12-10T00:02:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-10T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-12-09T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-09T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-10T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"ops_weekly\", \"fired_at\": \"2026-12-10T01:40:00Z\", \"message\": \"ops_weekly data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "tool_calls": 5,
+    "sandbox_runs": 0,
+    "wall_seconds": 0.609
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "d48049256577f982",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "f33fe4311532",
+      "app_code": "c2d06e9a3103",
+      "auth": "a6af92150a6f",
+      "data_quality": "0cb82ed3c700",
+      "gcp": "d505e2b26636",
+      "generic": "8143edfb66d7",
+      "infra_config": "35d2101dc666",
+      "pipeline": "007b08265407",
+      "schema": "3a359b503e6b",
+      "sql": "3e5f694b2bbe"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.0",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "07337e97e6e218ac",
+    "git_commit": "045501dd4b1d"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (6 timestamped lines)"
+      },
+      {
+        "path": "logs/deploy.log",
+        "kind": "logs",
+        "reason": "json; content"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 2
+    }
+  },
+  "recommendation": null,
+  "recommendation_reason": "Level 2",
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
+}

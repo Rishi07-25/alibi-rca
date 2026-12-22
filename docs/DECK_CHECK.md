@@ -1,6 +1,6 @@
 # Deck check: which presentation claims are true in the code
 
-Checked against the code on 2026-12-21. "True" means the code does it and a test would fail if it stopped.
+Checked against the code on 2026-12-21; problem-statement rows added 2026-12-22. "True" means the code does it and a test would fail if it stopped.
 
 | claim | verdict | where, and caveats |
 |---|---|---|
@@ -12,3 +12,28 @@ Checked against the code on 2026-12-21. "True" means the code does it and a test
 | The report is generated from the JSON | **True** | `report/build.py` writes `package.json`, reads it back, and renders `report.html` from it only. Test: `test_rule10_honest_reporting.py::test_report_is_generated_only_from_package`. |
 | These classes can usually be replayed: pipeline, schema, SQL, data quality and app code | **True in our simulator, unproven elsewhere** | All five reached PROVEN in our simulated sets *when the bundle shipped replay material* (manifest, SQL, data). One pipeline fault type (a skipped run) is not replayable even there. Real bundles may not carry replay material at all; then none of these can be replayed and Alibi stops at SUPPORTED or SUSPECTED. Suggest wording: "can be replayed when the bundle includes the pipeline SQL and input data". |
 | Every incident stays within the 15-minute budget | **True by design, with a small overrun bound** | `budget.py`: the default wall clock is 180 s, and the hard ceiling of 900 s cannot be configured higher (test). Stages check the clock. Replay statements and LLM HTTP calls are cut to the remaining time. On a stop, the best result so far is reported (tests in `test_rule8_budget.py`). Caveats: loading the bundle and loading replay CSVs before lockdown are not interruptible. They are bounded by the 20 MB per-file cap. The longest measured run is 1.3 s, in reduced mode on simulated bundles. No run with a real model has been timed. |
+
+## Problem statement, Level 1 (Observe, Detect, Diagnose)
+
+| requirement | verdict | where |
+|---|---|---|
+| Related alerts are grouped into one incident | **True** | `detect/` groups alerts on the affected component and its lineage; the package lists `alerts.grouped` and `alerts.unrelated` with evidence links, shown in the report summary. |
+| Severity is justified by business impact, SLA breach and downstream spread | **True** | `report/build.py::_severity`. The reason names deviation, SLA breach, downstream count, and business impact from the bundle's service catalog (tier, customer-facing, SLA), each with evidence IDs. With no catalog, business impact is listed as missing evidence. Tests: `test_problem_statement.py`. |
+| The first affected component is named | **True** | `first_affected_component`, with its basis, in the package and the report summary. |
+| Every investigation loop-back is recorded | **True** | Each DIAGNOSE→INVESTIGATE loop is written to `trace.jsonl` and listed in the summary. Test: `test_investigate.py`. |
+| The report opens with a one-screen summary, then expandable detail with evidence links | **True** | `report.html.j2`: summary, then the human gate, then collapsible `<details>` sections (Replay, Suspects, Hypotheses, Timeline, Blast radius, Evidence, Run). Test: `test_problem_statement.py` checks the order. |
+| Every package ends at a human gate the agent cannot pass | **True** | `human_gate.state` can only be `awaiting_review`, `decision` only null, and `applied` only false. The options are approve / reject / request more investigation. Building a package with any other value fails validation (test). |
+| Level 2 fields are clearly marked as not produced | **True** | `level2.produced = false`, listing remediation plan, rollback plan, approval package and applied changes. |
+| JSON package, report and trace for every practice and evaluation incident | **True** | `outputs/<set>/<incident>/`, with `outputs/INDEX.md` (49 incidents, 4.7 MB). |
+| Usage declaration with model, version, tokens and tool calls | **True** | `docs/USAGE_DECLARATION.md`. Reported runs used no model and 0 tokens; tool-call totals are given per set. |
+| Design document of at most 4 pages | **True** | `docs/DESIGN.md`, about 1,900 words. |
+| One-command setup and instructions for any bundle | **True** | `./scripts/setup.sh` or `docker build`; `alibi investigate <bundle> --out <dir>` (README). Docker was not built on this machine in this session. |
+
+## Results to quote (reduced mode, no model, simulated incidents)
+
+- **Held-out set 2:** Alibi got 15/15 correct, with 0/15 wrong at high confidence. The no-replay version got 11/15,
+  with 1/15 wrong at high confidence.
+- **Held-out set 1:** Alibi got 12/15 correct, with 2/15 wrong at high confidence. The no-replay version got 13/15,
+  with 0/15.
+- **Stability:** both held-out sets gave the same verdict in all 5 repeats (15/15).
+- Quote both sets, not set 2 alone, and say why set 2 exists (`docs/RESULTS.md`).

@@ -8,9 +8,58 @@ been chosen yet. The versions that need a model (full Alibi with an LLM, and a p
 Reproduce with:
 
 ```
-.venv/bin/alibi generate --set heldout   # refuses to run if the data no longer matches FROZEN.json
+.venv/bin/alibi generate --set heldout      # refuses to run if the data no longer matches FROZEN.json
+.venv/bin/alibi generate --set heldout_v2
 .venv/bin/alibi evaluate --set heldout --no-llm --repeats 5
+.venv/bin/alibi evaluate --set heldout_v2 --no-llm --repeats 5
+.venv/bin/python -m evaluation.export       # copies every run's package, report and trace to outputs/
 ```
+
+The package, report and trace of every incident are in `outputs/`, and `outputs/INDEX.md` lists them.
+
+## Both held-out sets side by side (Alibi = full version, reduced mode)
+
+| measure | set 1: Alibi | set 1: no replay | set 1: loudest error | set 2: Alibi | set 2: no replay | set 2: loudest error |
+|---|---|---|---|---|---|---|
+| correct overall | 12/15 | 13/15 | 8/15 | 15/15 | 11/15 | 7/15 |
+| root cause correct (real incidents) | 10/12 | 11/12 | 8/12 | 12/12 | 8/12 | 7/12 |
+| wrong at high confidence (lower is better) | 2/15 | 0/15 | 6/15 | 0/15 | 1/15 | 7/15 |
+| false alarms dismissed | 1/2 | 1/2 | 0/2 | 2/2 | 2/2 | 0/2 |
+| missing evidence → UNKNOWN | 1/1 | 1/1 | 0/1 | 1/1 | 1/1 | 0/1 |
+| confidence level as expected | 13/13 | 6/13 | 0/13 | 12/13 | 5/13 | 0/13 |
+| cited evidence IDs that resolve | 218/218 | 232/232 | n/a | 211/211 | 226/226 | n/a |
+| same answer in 5 repeats | 15/15 | not measured | not measured | 15/15 | not measured | not measured |
+| median seconds per incident | 0.63 | 0.63 | ~0 | 0.62 | 0.62 | ~0 |
+
+**Set 1** (frozen 2026-12-21, answer key 1) is the first-run record and is unchanged. Re-running it on
+2026-12-22 with the current agent gave the same per-incident results (`docs/results/heldout_rerun_2026-12-22.md`).
+
+**Set 2** (frozen 2026-12-22, answer key 2, commit `d4d95ef`) was run once
+(`docs/results/heldout_v2_first_run.md`).
+
+**Why there is a second set.** Set 1 showed that the simulator's answer key could be wrong. Its "loud but minor"
+partner-API herring drops about 4% of a hub's rows. When the real fault's symptom is small, that herring explains a
+large part of the drop, yet the key still called it innocent.
+
+- **The fix is in the simulator only.** Answer key 2 measures every change with the simulator's own pipeline: it
+  applies each change alone and removes each change alone. It does not use the bundle's replay material or anything
+  in the agent. A change that explains ≥ 20% of the drop counts as a cause. That 20% threshold was fixed before set 2
+  was generated.
+- **A consistency check.** The generator now refuses a "seasonal false alarm" whose changes actually move the KPI.
+  For that one scenario in set 2, the herring is therefore batch_window instead of api_throttle.
+- **What was not changed.** Set 2 uses new seeds (9101–9115) and the same scenario mix as set 1. I did not change
+  the agent, the scorer or the 0.80 replay threshold in response to either set.
+
+**What set 2 says.**
+- Alibi with replay got every incident right with no high-confidence errors. Without replay, it got 11/15 and made
+  1 high-confidence error. So on set 2, replay **did** help, where on set 1 it cost one incident.
+- In set 2, the answer key promoted one herring to a cause (`h2_config_grace`), and Alibi's pair replay named exactly
+  that pair. The analogous set-1 case was scored wrong under key 1.
+- Set 2's two-fault case was answered correctly as a pair. Set 1's was not: there, one fault masked the other.
+- One level mismatch: `h2_api_major_no_replay` came out SUPPORTED where the key expected SUSPECTED. The key's
+  expected level is a generator heuristic, and Alibi had a control comparison backing it.
+- The two sets are small, 15 incidents each. Treat the difference between them as noise-sized: 3 incidents on
+  set 1, 4 on set 2.
 
 ## Protocol
 
@@ -31,7 +80,7 @@ Reproduce with:
   - `loudest_error`: the naive habit of blaming the suspect with the most error lines attached. It uses the same
     suspect list, never dismisses an alert, and presents every answer as certain.
 
-## Held-out set, first and only run (2026-12-21)
+## Held-out set 1, first run (2026-12-21), as published
 
 | measure | alibi | alibi_no_replay | loudest_error |
 |---|---|---|---|
@@ -84,8 +133,8 @@ Full per-incident table: `docs/results/heldout_first_run.md`. Raw scores: `docs/
        have not proved this.
 
 - **Shared lesson.** The simulator's "loud but minor" herring is not always minor. That is a defect in the ground
-  truth, and it should be fixed in the generator. Fixing it changes the data, so the fix needs a **new** frozen
-  held-out set with new seeds. The numbers above stay as the first-run record.
+  truth, and it was fixed in the generator as answer key 2. Because that fix changes the data, it was applied only to
+  a new frozen set (set 2, above). The numbers in this section stay as the first-run record.
 
 ## Development set (optimistic: built against it)
 
@@ -96,11 +145,13 @@ Full per-incident table: `docs/results/heldout_first_run.md`. Raw scores: `docs/
 | high confidence and wrong | 0/19 | 0/19 | 7/19 |
 | same answer in 5 repeats | 19/19 | – | – |
 
-Full table: `docs/results/dev_first_run.md`.
+Full table: `docs/results/dev_first_run.md`. The re-run on 2026-12-22, after the dev bundles were regenerated with
+answer key 2 and a service catalog, gave the same numbers (`docs/results/dev_2026-12-22.md`).
 
 ## Not measured
 
-- Anything with a language model: the plain-LLM baseline, full Alibi with an LLM, token use, and cost.
+- Anything with a language model: the plain-LLM baseline, full Alibi with an LLM, token use, and cost. A token and
+  cost estimate is in `docs/USAGE_DECLARATION.md`.
 - Stability with a model. Reduced mode is deterministic, so 5/5 repeats agreeing there says little about how stable
   an LLM run would be.
 - Real incidents, or bundles in a format other than this simulator's. The hidden Level 2 format is unknown.

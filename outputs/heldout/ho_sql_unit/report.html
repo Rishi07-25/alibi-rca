@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>Alibi report: ho_sql_unit</title>
+<style>
+:root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa;
+        --proven:#1a7f37; --supported:#0969da; --suspected:#9a6700; --unknown:#57606a; --bad:#cf222e; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width:1080px; margin:0 auto; padding:24px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:32px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.meta { color:var(--muted); font-size:13px; }
+.mode { border:1px solid var(--suspected); color:var(--suspected); padding:6px 10px; border-radius:4px; margin:12px 0; font-size:13px; }
+.summary { display:grid; grid-template-columns: 160px 1fr; gap:8px 16px; background:var(--panel); border:1px solid var(--line);
+           border-radius:6px; padding:16px; margin-top:16px; }
+.summary dt { color:var(--muted); font-weight:600; } .summary dd { margin:0; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; font-size:13px; }
+.PROVEN { background:var(--proven); } .SUPPORTED { background:var(--supported); } .SUSPECTED { background:var(--suspected); }
+.UNKNOWN, .NOT_APPLICABLE { background:var(--unknown); }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+a { color:var(--supported); }
+details { border:1px solid var(--line); border-radius:4px; margin:4px 0; padding:4px 8px; }
+summary { cursor:pointer; }
+pre { background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white-space:pre-wrap; word-break:break-all; }
+.hl { background:#fff8c5; display:block; }
+.against { color:var(--bad); } .for { color:var(--proven); } .muted { color:var(--muted); }
+ol.chain li { margin-bottom:6px; }
+.gate { border:2px solid var(--supported); border-radius:6px; padding:10px 14px; margin-top:12px; }
+.gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
+details.section { border:none; padding:0; margin:0; }
+details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<h1>ho_sql_unit: on_time_share for HYD = 0.8943 (threshold 0.9) at 2026-12-07T09:00:00+05:30</h1>
+<div class="meta">Generated 2026-12-22T15:20:41.884142Z · Alibi 0.1.0 · mode reduced_no_llm ·
+  review state: awaiting_human_review</div>
+<div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
+<dl class="summary" aria-label="Summary">
+  <dt>Verdict</dt><dd><strong>incident</strong>: value 0.8943 vs baseline median 0.9661 (same hour of day, n=28), robust z=-14.9</dd>
+  <dt>What broke</dt><dd>kpi: use second precision for comparisons</dd>
+  <dt>Where</dt><dd>ontime_kpi
+    <span class="muted">(first affected: ontime_kpi, component of the root cause (PROVEN))</span></dd>
+  <dt>Why</dt><dd>timing: 31 min before the symptom began (2026-12-07T02:30:00Z); lineage: ontime_kpi is 0 step(s) upstream of ontime_kpi; output: on_time_share@ontime_kpi[HYD] turned abnormal at 2026-12-07T02:30:00Z (peak z 14.86). Confidence rule: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)</dd>
+  <dt>Confidence</dt><dd><span class="badge PROVEN">PROVEN</span> undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)
+    <span class="muted">(set by code)</span></dd>
+  <dt>Domain / severity</dt><dd>SQL or transformation errors · <strong>SEV2</strong> <span class="muted">(relative deviation 7%; SLA/threshold breached; 2 downstream component(s); business impact unknown (no service catalog))</span>
+<a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a> </dd>
+  <dt>Alerts</dt><dd>1 grouped into this incident, 1 judged unrelated<a class="mono" href="#ev-alerts-json-r1-2ffca8">[alerts.json#r1]</a> </dd>
+  <dt>Investigation</dt><dd>0 loop-back(s)</dd>
+  <dt>Missing</dt><dd><ul><li><strong>maintenance calendar</strong>: No maintenance calendar: planned work cannot be ruled out as the reason for the signal.</li><li><strong>service catalog</strong>: No service catalog: business impact (tiers, customer-facing outputs, SLAs) is unknown; severity uses deviation, SLA breach and downstream spread only.</li></ul></dd>
+</dl>
+
+<div class="gate" aria-label="Human review gate">
+  <strong>Human review: awaiting review.</strong>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi cannot pass this gate or record a decision; a human reviewer decides. Applied: no.
+  Level 2 not produced (remediation_plan, rollback_plan, approval_package, applied_changes): Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied.</div>
+</div>
+
+<h2>Causal chain</h2>
+<ol class="chain">
+<li>2026-12-07T01:59:00Z: kpi: use second precision for comparisons <a class="mono" href="#ev-changes-json-r2-54324d">[changes.json#r2]</a> <a class="mono" href="#ev-commits-59fa5d4-diff-L1-L6-ffcea8">[commits/59fa5d4.diff#L1-L6]</a> </li><li>Output of ontime_kpi changed: on_time_share@ontime_kpi[HYD] turned abnormal at 2026-12-07T02:30:00Z (peak z 14.86) <a class="mono" href="#ev-metrics-metrics-csv-L13422-a5bf60">[metrics/metrics.csv#L13422]</a> <a class="mono" href="#ev-metrics-metrics-csv-L13442-0c1f9d">[metrics/metrics.csv#L13442]</a> </li><li>Symptom: on_time_share for HYD = 0.8943 (threshold 0.9) at 2026-12-07T09:00:00+05:30 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> </li></ol>
+
+
+<details class="section" open><summary>Replay</summary>
+<p>2 suspect(s) replayed, 6 sandbox runs. Broken replay 0.8943, healthy replay 0.9675,
+observed 0.8943; faithful: yes.
+Threshold 80% for both undo and inject.</p>
+<svg width="100%" viewBox="0 0 760 118" role="img" aria-label="Replay results: share of the symptom explained by undo and inject per suspect">
+  <line x1="580.0" y1="10" x2="580.0" y2="108" stroke="#cf222e" stroke-dasharray="4 3"/>
+  <text x="582.0" y="10">threshold</text>
+  <text x="0" y="34">CFG-7391</text>
+  <rect x="260" y="20" width="0.0" height="16" fill="#0969da"/>
+  <text x="264.0" y="33">undo 0%</text>
+  <rect x="260" y="38" width="0.0" height="16" fill="#8250df"/>
+  <text x="264.0" y="51">inject 0%</text>
+  <text x="0" y="78">59fa5d4</text>
+  <rect x="260" y="64" width="400.0" height="16" fill="#0969da"/>
+  <text x="664.0" y="77">undo 100%</text>
+  <rect x="260" y="82" width="400.0" height="16" fill="#8250df"/>
+  <text x="664.0" y="95">inject 100%</text>
+</svg>
+</details>
+
+<details class="section"><summary>Suspects</summary>
+<table>
+<tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
+<tr><td><span class="mono">59fa5d4</span><br>kpi: use second precision for comparisons<br><span class="muted">commit · ontime_kpi · playbook sql</span></td>
+<td class="mono">2026-12-07T01:59:00Z</td><td>root cause</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)</td></tr>
+<tr><td><span class="mono">CFG-7391</span><br>ingestion batch window changed from 60 to 30 minutes<br><span class="muted">config · ingest_scanlink · playbook infra_config</span></td>
+<td class="mono">2026-12-06T22:18:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="against">output: against</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>has an alibi: undo recovers 0%, inject recreates 0% of the symptom</td></tr>
+<tr><td><span class="mono">501463b</span><br>inventory report: stable sort by bin<br><span class="muted">commit · warehouse_inventory · playbook app_code</span></td>
+<td class="mono">2026-12-07T00:28:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="against">lineage: against</div><div class="unknown">output: unknown</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>lineage: warehouse_inventory is not upstream of ontime_kpi</td></tr>
+</table>
+</details>
+
+<details class="section"><summary>Hypotheses</summary>
+<table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
+<tr><td class="mono">59fa5d4</td><td>kpi: use second precision for comparisons (commit on ontime_kpi) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>confirmed</td></tr><tr><td class="mono">CFG-7391</td><td>ingestion batch window changed from 60 to 30 minutes (config on ingest_scanlink) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr><tr><td class="mono">501463b</td><td>inventory report: stable sort by bin (commit on warehouse_inventory) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: output, control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr></table></details>
+
+<details class="section"><summary>Timeline (UTC, original timestamps kept)</summary>
+<table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
+<tr><td class="mono">2026-12-05T21:00:00Z</td><td class="mono muted">2026-12-05T21:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-12-06T03:00:00Z</td><td class="mono muted">2026-12-06T03:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-12-06T09:00:00Z</td><td class="mono muted">2026-12-06T09:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-12-06T15:00:00Z</td><td class="mono muted">2026-12-06T15:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-12-06T21:00:00Z</td><td class="mono muted">2026-12-06T21:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-12-06T22:18:00Z</td><td class="mono muted">2026-12-06T22:18:00Z</td><td>change:config</td><td>ingest_scanlink</td><td>CFG-7391: ingestion batch window changed from 60 to 30 minutes <span class="mono muted">changes.json#r0</span></td></tr><tr><td class="mono">2026-12-07T00:28:00Z</td><td class="mono muted">2026-12-07T00:28:00Z</td><td>change:commit</td><td>warehouse_inventory</td><td>501463b: inventory report: stable sort by bin <span class="mono muted">changes.json#r1</span></td></tr><tr><td class="mono">2026-12-07T01:59:00Z</td><td class="mono muted">2026-12-07T01:59:00Z</td><td>change:commit</td><td>ontime_kpi</td><td>59fa5d4: kpi: use second precision for comparisons <span class="mono muted">changes.json#r2</span></td></tr><tr><td class="mono">2026-12-07T02:16:00Z</td><td class="mono muted">2026-12-07T02:16:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-12-07T02:30:00Z</td><td class="mono muted"></td><td>symptom_onset</td><td>ontime_kpi</td><td>on_time_share@ontime_kpi[HYD] abnormal from here <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-12-07T03:00:00Z</td><td class="mono muted">2026-12-07T03:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L6</span></td></tr><tr><td class="mono">2026-12-07T03:30:00Z</td><td class="mono muted">2026-12-07T09:00:00+05:30</td><td>signal</td><td>ontime_kpi</td><td>on_time_share below threshold <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-12-07T03:53:00Z</td><td class="mono muted">2026-12-07T03:53:00Z</td><td>alert</td><td>eta_dashboard</td><td>FreshnessLag: eta_dashboard data older than SLA <span class="mono muted">alerts.json#r1</span></td></tr></table>
+</details>
+
+<details class="section"><summary>Blast radius</summary>
+<p>2 downstream component(s): customer_notifications, eta_dashboard. <span class="muted">downstream of ontime_kpi in the lineage</span></p>
+</details>
+
+
+
+<details class="section" open><summary>Evidence (22 items; click an ID anywhere above to jump here)</summary>
+<p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
+<details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;condition&#34;: &#34;below&#34;, &#34;id&#34;: &#34;ALR-190d98&#34;, &#34;metric&#34;: &#34;on_time_share&#34;, &#34;name&#34;: &#34;on_time_share below threshold&#34;, &#34;observed_at&#34;: &#34;2026-12-07T09:00:00+05:30&#34;, &#34;segment&#34;: &#34;HYD&#34;, &#34;threshold&#34;: 0.9, &#34;value&#34;: 0.8943}</pre></details>
+<details id="ev-derived-baseline-on-time-share-ontime-kpi-HYD--349847"><summary><span class="mono">derived:baseline:on_time_share@ontime_kpi[HYD]</span> <span class="muted">derived</span></summary>
+<pre>baseline for on_time_share@ontime_kpi[HYD] at 2026-12-07T03:30:00Z: same hour of day median=0.9661 scale=0.00483 n=28; observed=0.8943; same weekday median=0.9656 n=4</pre><div class="muted">derived from: metrics/metrics.csv#L12002, metrics/metrics.csv#L12482, metrics/metrics.csv#L12962</div></details>
+<details id="ev-metrics-metrics-csv-L13442-0c1f9d"><summary><span class="mono">metrics/metrics.csv#L13442</span> <span class="muted">lines</span></summary>
+<pre><span class="">13439  2026-12-07T02:30:00Z,delivered_rows,landing_scan_events,MUM,189.3705</span>
+<span class="">13440  2026-12-07T02:30:00Z,null_ts_rate,landing_scan_events,MUM,0.0003</span>
+<span class="">13441  2026-12-07T02:30:00Z,delivery_slack_min,delivery_events,MUM,163.8625</span>
+<span class="hl">13442  2026-12-07T03:30:00Z,on_time_share,ontime_kpi,HYD,0.8943</span>
+<span class="">13443  2026-12-07T03:30:00Z,rows_landed,landing_scan_events,HYD,495.2615</span>
+<span class="">13444  2026-12-07T03:30:00Z,delivered_rows,landing_scan_events,HYD,246.4726</span>
+<span class="">13445  2026-12-07T03:30:00Z,null_ts_rate,landing_scan_events,HYD,0.0006</span>
+</pre></details>
+<details id="ev-changes-json-r2-54324d"><summary><span class="mono">changes.json#r2</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_3&gt;&#34;, &#34;component&#34;: &#34;ontime_kpi&#34;, &#34;diff_file&#34;: &#34;commits/59fa5d4.diff&#34;, &#34;id&#34;: &#34;59fa5d4&#34;, &#34;kind&#34;: &#34;commit&#34;, &#34;summary&#34;: &#34;kpi: use second precision for comparisons&#34;, &#34;ts&#34;: &#34;2026-12-07T01:59:00Z&#34;}</pre></details>
+<details id="ev-commits-59fa5d4-diff-L1-L6-ffcea8"><summary><span class="mono">commits/59fa5d4.diff#L1-L6</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  diff --git a/sql/kpi.sql b/sql/kpi.sql</span>
+<span class="hl">    2  --- a/sql/kpi.sql</span>
+<span class="hl">    3  +++ b/sql/kpi.sql</span>
+<span class="hl">    4  @@ -4,1 +4,1 @@</span>
+<span class="hl">    5  -                     + to_minutes(grace)</span>
+<span class="hl">    6  +                     + to_seconds(grace)</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13422-a5bf60"><summary><span class="mono">metrics/metrics.csv#L13422</span> <span class="muted">lines</span></summary>
+<pre><span class="">13419  2026-12-07T01:30:00Z,delivered_rows,landing_scan_events,MUM,180.7270</span>
+<span class="">13420  2026-12-07T01:30:00Z,null_ts_rate,landing_scan_events,MUM,0.0010</span>
+<span class="">13421  2026-12-07T01:30:00Z,delivery_slack_min,delivery_events,MUM,164.5120</span>
+<span class="hl">13422  2026-12-07T02:30:00Z,on_time_share,ontime_kpi,HYD,0.8877</span>
+<span class="">13423  2026-12-07T02:30:00Z,rows_landed,landing_scan_events,HYD,482.4600</span>
+<span class="">13424  2026-12-07T02:30:00Z,delivered_rows,landing_scan_events,HYD,244.3386</span>
+<span class="">13425  2026-12-07T02:30:00Z,null_ts_rate,landing_scan_events,HYD,0.0044</span>
+</pre></details>
+<details id="ev-replay-metric-sql-L1-d4b2ff"><summary><span class="mono">replay/metric.sql#L1</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  SELECT on_time_share AS value FROM ontime_kpi WHERE hub = &#39;HYD&#39;</span>
+</pre></details>
+<details id="ev-changes-json-r0-ec1ad8"><summary><span class="mono">changes.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_1&gt;&#34;, &#34;component&#34;: &#34;ingest_scanlink&#34;, &#34;id&#34;: &#34;CFG-7391&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;new_value&#34;: &#34;30&#34;, &#34;old_value&#34;: &#34;60&#34;, &#34;summary&#34;: &#34;ingestion batch window changed from 60 to 30 minutes&#34;, &#34;ts&#34;: &#34;2026-12-06T22:18:00Z&#34;}</pre></details>
+<details id="ev-lineage-yaml-L1-L21-b423ef"><summary><span class="mono">lineage.yaml#L1-L21</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  edges:</span>
+<span class="hl">    2  - from: scanlink_api</span>
+<span class="hl">    3    to: ingest_scanlink</span>
+<span class="hl">    4  - from: ingest_scanlink</span>
+<span class="hl">    5    to: landing_scan_events</span>
+<span class="hl">    6  - from: landing_scan_events</span>
+<span class="hl">    7    to: scan_parser</span>
+<span class="hl">    8  - from: scan_parser</span>
+<span class="hl">    9    to: delivery_events</span>
+<span class="hl">   10  - from: delivery_events</span>
+<span class="hl">   11    to: ontime_kpi</span>
+<span class="hl">   12  - from: promise_service</span>
+<span class="hl">   13    to: promises</span>
+<span class="hl">   14  - from: promises</span>
+<span class="hl">   15    to: ontime_kpi</span>
+<span class="hl">   16  - from: warehouse_inventory</span>
+<span class="hl">   17    to: inventory_report</span>
+<span class="hl">   18  - from: ontime_kpi</span>
+<span class="hl">   19    to: eta_dashboard</span>
+<span class="hl">   20  - from: ontime_kpi</span>
+<span class="hl">   21    to: customer_notifications</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13444-a25088"><summary><span class="mono">metrics/metrics.csv#L13444</span> <span class="muted">lines</span></summary>
+<pre><span class="">13441  2026-12-07T02:30:00Z,delivery_slack_min,delivery_events,MUM,163.8625</span>
+<span class="">13442  2026-12-07T03:30:00Z,on_time_share,ontime_kpi,HYD,0.8943</span>
+<span class="">13443  2026-12-07T03:30:00Z,rows_landed,landing_scan_events,HYD,495.2615</span>
+<span class="hl">13444  2026-12-07T03:30:00Z,delivered_rows,landing_scan_events,HYD,246.4726</span>
+<span class="">13445  2026-12-07T03:30:00Z,null_ts_rate,landing_scan_events,HYD,0.0006</span>
+<span class="">13446  2026-12-07T03:30:00Z,delivery_slack_min,delivery_events,HYD,146.5342</span>
+<span class="">13447  2026-12-07T03:30:00Z,on_time_share,ontime_kpi,KOL,0.8933</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13445-529dfa"><summary><span class="mono">metrics/metrics.csv#L13445</span> <span class="muted">lines</span></summary>
+<pre><span class="">13442  2026-12-07T03:30:00Z,on_time_share,ontime_kpi,HYD,0.8943</span>
+<span class="">13443  2026-12-07T03:30:00Z,rows_landed,landing_scan_events,HYD,495.2615</span>
+<span class="">13444  2026-12-07T03:30:00Z,delivered_rows,landing_scan_events,HYD,246.4726</span>
+<span class="hl">13445  2026-12-07T03:30:00Z,null_ts_rate,landing_scan_events,HYD,0.0006</span>
+<span class="">13446  2026-12-07T03:30:00Z,delivery_slack_min,delivery_events,HYD,146.5342</span>
+<span class="">13447  2026-12-07T03:30:00Z,on_time_share,ontime_kpi,KOL,0.8933</span>
+<span class="">13448  2026-12-07T03:30:00Z,rows_landed,landing_scan_events,KOL,381.3129</span>
+</pre></details>
+<details id="ev-changes-json-r1-165a84"><summary><span class="mono">changes.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_2&gt;&#34;, &#34;component&#34;: &#34;warehouse_inventory&#34;, &#34;diff_file&#34;: &#34;commits/501463b.diff&#34;, &#34;id&#34;: &#34;501463b&#34;, &#34;kind&#34;: &#34;commit&#34;, &#34;summary&#34;: &#34;inventory report: stable sort by bin&#34;, &#34;ts&#34;: &#34;2026-12-07T00:28:00Z&#34;}</pre></details>
+<details id="ev-commits-501463b-diff-L1-L6-fec7bb"><summary><span class="mono">commits/501463b.diff#L1-L6</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  diff --git a/inventory/report.py b/inventory/report.py</span>
+<span class="hl">    2  --- a/inventory/report.py</span>
+<span class="hl">    3  +++ b/inventory/report.py</span>
+<span class="hl">    4  @@ -10,7 +10,7 @@ def build_report(rows):</span>
+<span class="hl">    5  -    rows = sorted(rows, key=lambda r: r.sku)</span>
+<span class="hl">    6  +    rows = sorted(rows, key=lambda r: (r.sku, r.bin))</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L1-1905b4"><summary><span class="mono">logs/api_client.log#L1</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  2026-12-05T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-12-06T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-06T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-06T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L2-5c2160"><summary><span class="mono">logs/api_client.log#L2</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-12-05T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    2  2026-12-06T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-06T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-06T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-06T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L3-f61f2a"><summary><span class="mono">logs/api_client.log#L3</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-12-05T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-12-06T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    3  2026-12-06T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-06T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-06T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-12-07T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L4-4cdf30"><summary><span class="mono">logs/api_client.log#L4</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-12-05T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-12-06T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-06T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    4  2026-12-06T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-06T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-12-07T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L5-b2997e"><summary><span class="mono">logs/api_client.log#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-12-06T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-06T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-06T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    5  2026-12-06T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-12-07T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-alerts-json-r0-724859"><summary><span class="mono">alerts.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;DiskUsageHigh&#34;, &#34;component&#34;: &#34;warehouse_inventory&#34;, &#34;fired_at&#34;: &#34;2026-12-07T02:16:00Z&#34;, &#34;message&#34;: &#34;disk usage 81%&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L6-139022"><summary><span class="mono">logs/api_client.log#L6</span> <span class="muted">lines</span></summary>
+<pre><span class="">    3  2026-12-06T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-06T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-06T21:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    6  2026-12-07T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-alerts-json-r1-2ffca8"><summary><span class="mono">alerts.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;FreshnessLag&#34;, &#34;component&#34;: &#34;eta_dashboard&#34;, &#34;fired_at&#34;: &#34;2026-12-07T03:53:00Z&#34;, &#34;message&#34;: &#34;eta_dashboard data older than SLA&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-derived-replay-e7ee29"><summary><span class="mono">derived:replay</span> <span class="muted">derived</span></summary>
+<pre>replay broken=0.8943 healthy=0.9675 observed=0.8943
+CFG-7391: undo=0.8943 (0%) inject=0.9675 (0%)
+59fa5d4: undo=0.9675 (100%) inject=0.8943 (100%)</pre></details>
+</details>
+
+<details class="section"><summary>Run</summary>
+<table>
+<tr><th>Usage</th><td class="mono">{"llm_calls": 0, "mode": "reduced_no_llm", "model": null, "provider": "none", "sandbox_runs": 6, "tokens_in": 0, "tokens_out": 0, "tool_calls": 4, "wall_seconds": 1.022}</td></tr>
+<tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "73fe76e1bdc4efdf", "config_digest": "d48049256577f982", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "045501dd4b1d", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "f33fe4311532", "app_code": "c2d06e9a3103", "auth": "a6af92150a6f", "data_quality": "0cb82ed3c700", "gcp": "d505e2b26636", "generic": "8143edfb66d7", "infra_config": "35d2101dc666", "pipeline": "007b08265407", "schema": "3a359b503e6b", "sql": "3e5f694b2bbe"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.0", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Loops</th><td>none</td></tr>
+<tr><th>Bundle problems</th><td>none</td></tr>
+<tr><th>Recommendation</th><td>none (Level 2)</td></tr>
+<tr><th>Severity business impact</th><td class="mono">[]</td></tr>
+</table>
+</details>
+
+</main>
+</body>
+</html>

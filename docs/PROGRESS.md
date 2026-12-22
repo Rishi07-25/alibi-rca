@@ -129,3 +129,23 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   - The regenerated example is byte-identical to the committed one.
   - Not tested: Docker (not installed here) and a truly different machine.
 - Tests: 121 passed. ruff is clean.
+
+## 2026-12-22: problem-statement check, answer key v2, outputs, GitHub
+
+- **Problem-statement gaps closed:**
+  - Severity now uses business impact from an optional service catalog (`catalog/services.yaml`), together with SLA
+    breach, deviation and downstream spread, each with evidence.
+  - Every package ends at a human gate the agent cannot pass, and Level 2 fields are marked as not produced.
+  - The report is summary-first, with collapsible detail. Five new tests in `tests/test_problem_statement.py`.
+- **Simulator answer key v2:**
+  - A change that explains at least 20% of the drop, measured by the simulator's own pipeline, is a cause.
+  - The first held-out set still reproduces its frozen bytes (test).
+  - Held-out set 2 (seeds 9101–9115) was frozen in commit d4d95ef before any run, then run once.
+- **Results** (reduced mode):
+  - Held-out set 2: Alibi 15/15, 0 wrong at high confidence; no replay 11/15, 1; loudest error 7/15, 7.
+  - Set 1 re-run with the current agent: the same per-incident results as published.
+  - Dev: unchanged at 19/19.
+- **Outputs:** every dev and held-out incident's package, report and trace is in `outputs/`, with an index.
+- **LLM:** the Anthropic provider no longer sends `temperature`, which current models reject. No key is present, so
+  nothing was run with a model. The cost estimate is in `docs/USAGE_DECLARATION.md`.
+
