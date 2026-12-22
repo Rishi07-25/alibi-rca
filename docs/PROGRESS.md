@@ -70,7 +70,7 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 
 - Added `evaluation/score.py` (scorer), `evaluation/run.py` (comparison runner) and `evaluation/baselines.py`
   (loudest-error; plain-LLM code, not run). Added `tests/test_evaluation.py` (5 tests).
-- The held-out set was frozen and committed (`1fef928`) before the first run. `alibi generate` now refuses to change
+- The held-out set was frozen and committed (`ad81f30`) before the first run. `alibi generate` now refuses to change
   a frozen set instead of silently re-freezing it.
 - The truth files now list each cause. A data shift has no recorded change, so it is matched by component.
 - Held-out results, reduced mode, first and only run:
@@ -140,7 +140,7 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 - **Simulator answer key v2:**
   - A change that explains at least 20% of the drop, measured by the simulator's own pipeline, is a cause.
   - The first held-out set still reproduces its frozen bytes (test).
-  - Held-out set 2 (seeds 9101–9115) was frozen in commit d4d95ef before any run, then run once.
+  - Held-out set 2 (seeds 9101–9115) was frozen in commit ed376a4 before any run, then run once.
 - **Results** (reduced mode):
   - Held-out set 2: Alibi 15/15, 0 wrong at high confidence; no replay 11/15, 1; loudest error 7/15, 7.
   - Set 1 re-run with the current agent: the same per-incident results as published.

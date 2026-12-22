@@ -17,6 +17,10 @@ Reproduce with:
 
 The package, report and trace of every incident are in `outputs/`, and `outputs/INDEX.md` lists them.
 
+**Commit IDs.** On 2026-12-22 the author details on earlier commits were corrected, which changed every commit ID but
+no file contents or dates. The packages in `outputs/` and `examples/` were generated before that and record the code
+version as `045501d`. That commit is now `07da45c`.
+
 ## Both held-out sets side by side (Alibi = full version, reduced mode)
 
 | measure | set 1: Alibi | set 1: no replay | set 1: loudest error | set 2: Alibi | set 2: no replay | set 2: loudest error |
@@ -34,7 +38,7 @@ The package, report and trace of every incident are in `outputs/`, and `outputs/
 **Set 1** (frozen 2026-12-21, answer key 1) is the first-run record and is unchanged. Re-running it on
 2026-12-22 with the current agent gave the same per-incident results (`docs/results/heldout_rerun_2026-12-22.md`).
 
-**Set 2** (frozen 2026-12-22, answer key 2, commit `d4d95ef`) was run once
+**Set 2** (frozen 2026-12-22, answer key 2, commit `ed376a4`) was run once
 (`docs/results/heldout_v2_first_run.md`).
 
 **Why there is a second set.** Set 1 showed that the simulator's answer key could be wrong. Its "loud but minor"
@@ -67,7 +71,7 @@ large part of the drop, yet the key still called it innocent.
   optimistic by construction.
 - **Held-out set.** 15 incidents, seeds 9001–9015, including 7 fault types never used in development. One of them
   is a failure class with no playbook (an unseen business rule). The set was generated and its file hashes were
-  committed (`evaluation/data/heldout/FROZEN.json`, commit `1fef928`) before Alibi was run on it.
+  committed (`evaluation/data/heldout/FROZEN.json`, commit `ad81f30`) before Alibi was run on it.
 - **Scorer.** `evaluation/score.py` was written before the first held-out run and has not been changed since.
   - A real incident counts as correct only if every true cause is named and nothing else is.
   - A false alarm counts as correct only if it is dismissed.
