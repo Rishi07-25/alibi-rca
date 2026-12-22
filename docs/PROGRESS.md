@@ -149,3 +149,8 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 - **LLM:** the Anthropic provider no longer sends `temperature`, which current models reject. No key is present, so
   nothing was run with a model. The cost estimate is in `docs/USAGE_DECLARATION.md`.
 
+
+- **Second machine (2026-12-22):** a fresh clone on a clean Linux container with Python 3.13 set up with
+  `scripts/setup.sh`; 128 tests passed. Docker is still not built anywhere.
+- **Prototype:** `prototype/alibi_replay_demo.py`, the script behind slide 5, is now in the repo. Rerun on that
+  container: 20/20 seeds correct, about 16 s per seed with the pinned DuckDB.
