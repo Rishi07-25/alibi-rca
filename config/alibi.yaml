@@ -27,6 +27,7 @@ budget:
   max_tool_calls: 80
   max_tokens: 150000
   max_investigation_loops: 2
+  llm_reserve_seconds: 45   # model calls stop this long before the limit, so replay always gets its turn
 
 llm:
   provider: none            # none | fake | anthropic | openai_compatible

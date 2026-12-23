@@ -28,6 +28,7 @@ budget:
   max_tool_calls: 80
   max_tokens: 150000
   max_investigation_loops: 2
+  llm_reserve_seconds: 45   # model calls stop this long before the limit, so replay always gets its turn
 
 llm:
   # Google Gemini through its OpenAI-compatible endpoint, free tier. Needs LLM_API_KEY and

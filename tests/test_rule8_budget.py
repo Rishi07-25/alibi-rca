@@ -79,3 +79,26 @@ def test_replay_cut_short_keeps_what_it_measured(bundles, tmp_path, monkeypatch)
     pkg = investigate(bundles / "running_example", tmp_path / "o", Options(config=load_config()))
     assert pkg.replay.status == "partial" and "stopped" in pkg.replay.detail
     assert len(pkg.replay.per_suspect) == 1
+
+
+def test_a_slow_model_cannot_starve_replay(bundles: Path, tmp_path: Path) -> None:
+    """A model that uses every second it is given must still leave replay enough time to prove the cause."""
+    import time
+
+    from alibi.llm.provider import ProviderUnavailable
+
+    class SlowModel:
+        name, model = "slow", "slow-0"
+        timeout = 120.0
+        deadline: float | None = None
+
+        def complete(self, *a: object) -> object:
+            time.sleep(self.timeout)
+            raise ProviderUnavailable("timed out")
+
+    options = Options(config=_cfg(wall_clock_seconds=24.0), provider=SlowModel())  # type: ignore[arg-type]
+    pkg = investigate(bundles / "running_example", tmp_path / "o", options)
+    assert pkg.replay.status == "complete"
+    assert pkg.confidence["level"] == "PROVEN"
+    assert pkg.budget["exhausted"] == []
+    assert pkg.usage["llm_failed_asks"] >= 1

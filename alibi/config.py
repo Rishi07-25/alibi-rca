@@ -44,6 +44,7 @@ class BudgetConfig(_Frozen):
     max_tool_calls: int = 80
     max_tokens: int = 150_000
     max_investigation_loops: int = 2
+    llm_reserve_seconds: float = Field(45, ge=0)  # kept for replay and the report; model calls may not use it
 
 
 class LLMConfig(_Frozen):

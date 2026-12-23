@@ -50,9 +50,14 @@ class LLMClient:
         for attempt in range(1, self.cfg.max_retries + 2):
             text = user if not problem else f"{user}\n\nYour previous reply was rejected: {problem}. Reply with valid JSON only."
             self.budget.check_time()
-            if hasattr(self.provider, "timeout"):  # an HTTP call (and its backoff) may not outlive the time budget
-                self.provider.timeout = max(1.0, min(120.0, self.budget.remaining_seconds()))
-                self.provider.deadline = time.monotonic() + self.budget.remaining_seconds()
+            left = self.budget.remaining_for_llm()
+            if left < 1.0:
+                self.failures += 1
+                self.trace.step(stage, "llm_skipped", "remaining time is reserved for replay and the report", prompt=prompt_id)
+                return None
+            if hasattr(self.provider, "timeout"):  # an HTTP call (and its backoff) may not use the reserved time
+                self.provider.timeout = min(120.0, left)
+                self.provider.deadline = time.monotonic() + left
             try:
                 out = self.provider.complete(prompt_id, prompt.system, text, max_tokens, self.cfg.temperature)
             except QuotaExhausted as exc:

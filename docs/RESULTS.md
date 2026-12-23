@@ -106,6 +106,10 @@ output tokens, $0 (free tier; about $0.035 at list price).
 - **Sample size:** with 2 clean results, these numbers say nothing about accuracy with a model. They show that the
   model path works end to end, and that on the free tier latency and overload are the main risk.
 
+- **Fix made after this run:** model calls can no longer use the last 45 s of the time budget
+  (`budget.llm_reserve_seconds`), so replay and the report always get their turn. Incident 3 exposed this. The
+  results above are unchanged and were not re-run with the fix; the frozen plan continues on 2a0afc2, without it.
+
 Outputs: `outputs/llm/heldout_v2_free_tier_2026-12-23/` (packages, reports, traces, every attempt in
 `attempts.jsonl`, and the run log).
 

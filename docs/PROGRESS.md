@@ -179,3 +179,7 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   order, 17 requests. h2_false_seasonal and h2_gcp_pii: correct, no fallback, same as reduced mode. h2_config_grace:
   every model step failed (timeout, HTTP 503), code-only output, correct. h2_dq_mislabel: slow replies used up the
   180 s budget before replay; SUSPECTED on the wrong cause (reduced mode: PROVEN, correct). 11 incidents not run.
+- **Slow-model fix (after the Gemini sample):** in `h2_dq_mislabel` a slow model used up the 180 s budget and replay
+  never ran. Model calls now stop 45 s before the limit (at most a quarter of it). A new Rule 8 test uses a model that
+  takes all the time it is given: it fails on the old code (replay not run) and ends PROVEN on the new code. 154 tests
+  pass. Reduced mode gives the same verdict, root cause and level on dev and held-out set 2 (34 incidents re-run).

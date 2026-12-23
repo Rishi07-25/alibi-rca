@@ -34,6 +34,11 @@ class Budget:
     def remaining_seconds(self) -> float:
         return max(0.0, self.wall_limit - self.elapsed())
 
+    def remaining_for_llm(self) -> float:
+        """Time a model call may use. The reserve keeps a slow model from starving replay and the report."""
+        reserve = min(self.config.llm_reserve_seconds, self.wall_limit / 4)
+        return max(0.0, self.remaining_seconds() - reserve)
+
     def check_time(self) -> None:
         if self.elapsed() >= self.wall_limit:
             self._hit("wall_clock")
