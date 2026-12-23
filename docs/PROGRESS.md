@@ -189,3 +189,6 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   `tests/test_ui.py` (same answer as the command line, bundle untouched, review kept apart, other sites refused); the
   no-hard-coding scan now also covers the page. 162 tests pass.
 - **Demo video:** recorded on the dashboard and kept in `docs/demo/`, with its narration and the source of each number.
+- **Network fix for model calls:** on one of our networks the IPv6 route to Google was dead, and each call could wait
+  minutes before IPv4 was tried. Calls now try IPv4 first with a 5 s connect limit per address. This may explain some of
+  the slow replies in the Gemini sample; that sample stays as recorded. 164 tests pass.

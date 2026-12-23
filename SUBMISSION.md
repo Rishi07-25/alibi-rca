@@ -4,7 +4,7 @@ Where each required item is in this repository. Everything is simulated data fro
 
 | item | where |
 |---|---|
-| Code | `alibi/` (the agent), `playbooks/`, `prompts/`, `config/`, `simulator/` (incident generator, never imported by the agent), `evaluation/` (scoring), `alibi/ui/` (local dashboard), `tests/` (162 tests), `scripts/setup.sh`, `Dockerfile` |
+| Code | `alibi/` (the agent), `playbooks/`, `prompts/`, `config/`, `simulator/` (incident generator, never imported by the agent), `evaluation/` (scoring), `alibi/ui/` (local dashboard), `tests/` (164 tests), `scripts/setup.sh`, `Dockerfile` |
 | README | [README.md](README.md): system requirements, setup, model configuration, input and output format, sample run, limits |
 | Design document | [docs/DESIGN.md](docs/DESIGN.md) (4 A4 pages) |
 | Approval packages | `package.json` per incident, validated against [schemas/package.schema.json](schemas/package.schema.json). Every one ends at the human review gate (`human_gate.state: awaiting_review`; approve, reject or request more investigation; nothing applied). Readable version: `report.html` beside it. These are Level 1 diagnosis packages; proposed fixes, validation and rollback are Level 2 and are marked as not produced. |

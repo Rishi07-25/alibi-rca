@@ -214,3 +214,66 @@ def test_no_llm_works_with_the_gemini_config_and_no_key(tmp_path: Path, monkeypa
         assert res.exit_code == 0, res.output
         pkg = json.loads((tmp_path / "o" / "package.json").read_text())
         assert pkg["usage"]["mode"] == "reduced_no_llm" and pkg["usage"]["llm_calls"] == 0
+
+
+def test_connect_tries_ipv4_first_and_limits_the_wait(monkeypatch) -> None:
+    """A dead IPv6 route must not use up the read timeout before IPv4 is tried."""
+    import socket
+
+    from alibi.llm import http_providers as hp
+
+    infos = [
+        (socket.AF_INET6, socket.SOCK_STREAM, 6, "", ("::1", 9, 0, 0)),
+        (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 9)),
+    ]
+    monkeypatch.setattr(hp.socket, "getaddrinfo", lambda *a, **k: list(infos))
+    tried: list[tuple[int, float]] = []
+
+    class FakeSocket:
+        def __init__(self, family, kind, proto) -> None:
+            self.family = family
+
+        def settimeout(self, seconds) -> None:
+            self.timeout = seconds
+
+        def connect(self, addr) -> None:
+            tried.append((self.family, self.timeout))
+            if self.family == socket.AF_INET:
+                raise OSError("refused")
+
+        def close(self) -> None:
+            pass
+
+    monkeypatch.setattr(hp.socket, "socket", FakeSocket)
+    sock = hp._connect(("example.test", 443), 120)
+    assert tried == [(socket.AF_INET, 5.0), (socket.AF_INET6, 5.0)]
+    assert sock.timeout == 120
+
+
+def test_requests_still_go_through_a_proxy(monkeypatch) -> None:
+    """The faster connect must not skip the proxy that a company network requires."""
+    import socket
+    import threading
+
+    from alibi.llm import http_providers as hp
+
+    server = socket.create_server(("127.0.0.1", 0))
+    seen: list[bytes] = []
+
+    def serve() -> None:
+        conn, _ = server.accept()
+        with conn:
+            seen.append(conn.recv(4096))
+            conn.sendall(b"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\n\r\n")
+
+    thread = threading.Thread(target=serve, daemon=True)
+    thread.start()
+    for name in ("no_proxy", "NO_PROXY"):
+        monkeypatch.delenv(name, raising=False)
+    for name in ("https_proxy", "HTTPS_PROXY"):
+        monkeypatch.setenv(name, f"http://127.0.0.1:{server.getsockname()[1]}")
+    with pytest.raises(OSError):
+        hp._open(urllib.request.Request("https://model.example/v1"), timeout=5)
+    thread.join(5)
+    server.close()
+    assert seen[0].startswith(b"CONNECT model.example:443")

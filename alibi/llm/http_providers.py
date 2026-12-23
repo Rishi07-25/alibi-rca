@@ -8,9 +8,11 @@ The Anthropic provider has not been run with a real key. Keys and the base URL a
 from __future__ import annotations
 
 import contextlib
+import http.client
 import json
 import os
 import re
+import socket
 import ssl
 import time
 import urllib.error
@@ -53,6 +55,55 @@ def _ssl_context() -> ssl.SSLContext:
     return ctx
 
 
+CONNECT_TIMEOUT_SECONDS = 5.0  # per address; a broken IPv6 route must not eat the time budget
+
+
+def _connect(address: tuple[str, int], timeout: float | None, source_address: object = None) -> socket.socket:
+    """Like socket.create_connection, but IPv4 first and with a short connect timeout for each address.
+
+    The standard library gives every address the full read timeout in resolver order, so a dead IPv6 route stalled
+    each call for minutes before IPv4 was tried (seen on 2026-12-23)."""
+    infos = socket.getaddrinfo(*address, type=socket.SOCK_STREAM)
+    infos.sort(key=lambda i: i[0] != socket.AF_INET)
+    last: OSError | None = None
+    for family, kind, proto, _, addr in infos:
+        sock = socket.socket(family, kind, proto)
+        try:
+            sock.settimeout(min(CONNECT_TIMEOUT_SECONDS, timeout or CONNECT_TIMEOUT_SECONDS))
+            sock.connect(addr)
+            sock.settimeout(timeout)
+            return sock
+        except OSError as exc:
+            last = exc
+            sock.close()
+    raise last or OSError(f"no address for {address[0]}")
+
+
+def _quick(kind: type[http.client.HTTPConnection]) -> Callable[..., http.client.HTTPConnection]:
+    """A connection that differs from the standard one only in how it opens the socket (proxies and TLS unchanged)."""
+
+    def make(host: str, **kwargs: object) -> http.client.HTTPConnection:
+        conn = kind(host, **kwargs)  # type: ignore[arg-type]
+        conn._create_connection = _connect  # type: ignore[attr-defined]
+        return conn
+
+    return make
+
+
+class _HTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req: urllib.request.Request) -> http.client.HTTPResponse:
+        return self.do_open(_quick(http.client.HTTPSConnection), req, context=_ssl_context())  # type: ignore[arg-type]
+
+
+class _HTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, req: urllib.request.Request) -> http.client.HTTPResponse:
+        return self.do_open(_quick(http.client.HTTPConnection), req)  # type: ignore[arg-type]
+
+
+def _open(req: urllib.request.Request, timeout: float) -> http.client.HTTPResponse:
+    return urllib.request.build_opener(_HTTPSHandler(), _HTTPHandler()).open(req, timeout=timeout)
+
+
 def _retry_after(headers: object, body: str) -> float | None:
     """Seconds to wait from a Retry-After header (seconds or HTTP date) or a Google `retryDelay` ("12s")."""
     value = headers.get("retry-after") if hasattr(headers, "get") else None  # type: ignore[union-attr]
@@ -88,7 +139,7 @@ def _post(
     """POST JSON. Retries 429/5xx with bounded backoff that honours Retry-After, but never past `deadline`
     (a time.monotonic() value). A daily or per-project quota is not retried: it raises QuotaExhausted."""
     data = json.dumps(body).encode()
-    open_ = opener or (lambda req, timeout: urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()))
+    open_ = opener or _open
     for attempt in range(1, MAX_ATTEMPTS + 1):
         if on_attempt is not None:  # counts every HTTP request (retries too) and may refuse one over a cap
             on_attempt()
