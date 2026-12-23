@@ -1,0 +1,11 @@
+s01|This is Alibi, investigating a simulated incident, with no language model. The alert says on-time delivery for the Chennai hub is at twenty-four percent. The threshold is ninety.
+s02|The incident bundle holds logs, metrics, changes, lineage, and the pipeline's own S Q L. The loudest thing in it is one hundred and forty-one partner A P I errors. They look guilty.
+s03|Now we run Alibi. It can only list, read and search the bundle, so nothing there is changed. The whole run takes a few seconds.
+s04|First, it detects. Normal for this hour is ninety-seven percent, so this is a real incident. Then it follows the lineage upstream, and opens five competing suspects.
+s05|It can also say no. This second alert is a normal weekly dip, so Alibi calls it a false alarm.
+s06|Back to Chennai. In an offline sandbox, Alibi undoes each suspect, then injects it alone. Undoing the parser commit recovers ninety-four percent of the drop. Injecting it recreates ninety-nine.
+s07|The A P I errors are real, but they explain only one to six percent. The config change explains nothing. And the notification deploy isn't upstream at all.
+s08|Both parser tests pass the eighty percent bar, so code marks it Proven. The commit dropped a time zone conversion, and logged no errors.
+s09|The report links its claims to evidence Alibi actually read. The same record is saved as Jay-son, with a trace of every step. It stops at a human review gate. Only a person can approve or reject.
+s10|There are limits. Replay needs the pipeline's code and data, and outages or access faults usually can't be replayed. This A P I incident has no replay material, so Alibi stops at Supported, not Proven.
+s11|On thirty held-out simulated incidents, Alibi was right on twenty-seven. Blaming the loudest error was right on fifteen. Proposing and testing fixes is Level 2, our future work. Don't take the agent's word for it. Check the alibis.
