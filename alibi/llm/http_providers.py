@@ -8,9 +8,11 @@ The Anthropic provider has not been run with a real key. Keys and the base URL a
 from __future__ import annotations
 
 import contextlib
+import http.client
 import json
 import os
 import re
+import socket
 import ssl
 import time
 import urllib.error
@@ -53,6 +55,54 @@ def _ssl_context() -> ssl.SSLContext:
     return ctx
 
 
+CONNECT_TIMEOUT_SECONDS = 5.0  # per address; a broken IPv6 route must not eat the time budget
+
+
+def _connect(host: str, port: int, timeout: float | None) -> socket.socket:
+    """Open a TCP connection trying IPv4 addresses first, each with a short connect timeout.
+
+    The standard library tries every address in resolver order with the full read timeout each, so a network with
+    a broken IPv6 route stalled each call for minutes before falling back to IPv4 (seen on 2026-12-23)."""
+    infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    infos.sort(key=lambda i: i[0] != socket.AF_INET)
+    last: OSError | None = None
+    for family, kind, proto, _, addr in infos:
+        sock = socket.socket(family, kind, proto)
+        try:
+            sock.settimeout(min(CONNECT_TIMEOUT_SECONDS, timeout) if timeout else CONNECT_TIMEOUT_SECONDS)
+            sock.connect(addr)
+            sock.settimeout(timeout)
+            return sock
+        except OSError as exc:
+            last = exc
+            sock.close()
+    raise last or OSError(f"no address for {host}")
+
+
+class _HTTPSConnection(http.client.HTTPSConnection):
+    def connect(self) -> None:
+        sock = _connect(self.host, self.port, self.timeout)  # type: ignore[arg-type]
+        self.sock = self._context.wrap_socket(sock, server_hostname=self.host)  # type: ignore[attr-defined]
+
+
+class _HTTPConnection(http.client.HTTPConnection):
+    def connect(self) -> None:
+        self.sock = _connect(self.host, self.port, self.timeout)  # type: ignore[arg-type]
+
+
+class _HTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req):  # type: ignore[no-untyped-def]
+        return self.do_open(_HTTPSConnection, req, context=_ssl_context())
+
+
+class _HTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, req):  # type: ignore[no-untyped-def]
+        return self.do_open(_HTTPConnection, req)
+
+
+_OPENER = urllib.request.build_opener(_HTTPSHandler(), _HTTPHandler())
+
+
 def _retry_after(headers: object, body: str) -> float | None:
     """Seconds to wait from a Retry-After header (seconds or HTTP date) or a Google `retryDelay` ("12s")."""
     value = headers.get("retry-after") if hasattr(headers, "get") else None  # type: ignore[union-attr]
@@ -88,7 +138,7 @@ def _post(
     """POST JSON. Retries 429/5xx with bounded backoff that honours Retry-After, but never past `deadline`
     (a time.monotonic() value). A daily or per-project quota is not retried: it raises QuotaExhausted."""
     data = json.dumps(body).encode()
-    open_ = opener or (lambda req, timeout: urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()))
+    open_ = opener or (lambda req, timeout: _OPENER.open(req, timeout=timeout))
     for attempt in range(1, MAX_ATTEMPTS + 1):
         if on_attempt is not None:  # counts every HTTP request (retries too) and may refuse one over a cap
             on_attempt()

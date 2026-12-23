@@ -214,3 +214,34 @@ def test_no_llm_works_with_the_gemini_config_and_no_key(tmp_path: Path, monkeypa
         assert res.exit_code == 0, res.output
         pkg = json.loads((tmp_path / "o" / "package.json").read_text())
         assert pkg["usage"]["mode"] == "reduced_no_llm" and pkg["usage"]["llm_calls"] == 0
+
+
+def test_connect_prefers_ipv4_and_skips_a_dead_address(monkeypatch) -> None:
+    """A dead IPv6 route must cost one short connect timeout at most, not the whole read timeout per address."""
+    import socket
+
+    from alibi.llm import http_providers as hp
+
+    infos = [
+        (socket.AF_INET6, socket.SOCK_STREAM, 6, "", ("::1", 9, 0, 0)),
+        (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 9)),
+    ]
+    monkeypatch.setattr(hp.socket, "getaddrinfo", lambda *a, **k: list(infos))
+    tried: list[int] = []
+
+    class FakeSock:
+        def __init__(self, family, kind, proto) -> None:
+            self.family = family
+
+        def settimeout(self, t) -> None:
+            pass
+
+        def connect(self, addr) -> None:
+            tried.append(self.family)
+
+        def close(self) -> None:
+            pass
+
+    monkeypatch.setattr(hp.socket, "socket", FakeSock)
+    sock = hp._connect("example.test", 443, 120)
+    assert sock.family == socket.AF_INET and tried == [socket.AF_INET]
