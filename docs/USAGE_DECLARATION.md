@@ -39,6 +39,6 @@ failed or truncated replies, tool calls, CPU time and wall time under `usage`.
 | AI coding tool | **Claude Code** (Anthropic's coding agent), run by the team on a team member's computer. It wrote the code, tests, simulator and documents, working from the team's brief (`ALIBI_CLAUDE_CODE_PROMPT.md`). The team directed the work and is responsible for reviewing it. |
 | Model behind the coding tool | Shown in the team member's Claude account and session; record the exact model name here before submitting if the organisers ask for it. |
 | Tokens used by the coding tool | Not measured by us. The Claude account's usage page has the figure. |
-| Organisers' policy on AI coding tools | Asked; no answer recorded yet. |
+| Organisers' policy on AI coding tools | The organisers' FAQ (v1.0) does not mention AI coding tools. It does say the solution must represent the team's own work (Q73). No answer from the organisers is recorded yet. |
 | Other AI tools | None known to me. Team members should add any they used, for example for the presentation. |
 | Third-party code | None copied. Our own work is everything under `alibi/`, `simulator/`, `evaluation/`, `playbooks/`, `prompts/`, `config/`, `tests/`, `scripts/` and `docs/`. Third-party components are only the pinned Python dependencies (DuckDB, Pydantic, Typer, Jinja2, PyYAML and their own dependencies), listed with licences in `THIRD_PARTY.md`, and the external model API when one is turned on. |

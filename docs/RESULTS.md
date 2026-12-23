@@ -1,9 +1,9 @@
 # Results
 
 **Read this first.** Every incident here comes from this project's own simulator (`simulator/`). None is a real
-production incident. All runs are in **reduced mode** (`--no-llm`): no language model was used, because no model has
-been chosen yet. The versions that need a model (full Alibi with an LLM, and a plain-LLM baseline) are written in
-`evaluation/` but **have not been run**, so this document has no numbers for them.
+production incident. Every score here is from **reduced mode** (`--no-llm`): no language model was used. The versions
+that need a model (full Alibi with an LLM, and a plain-LLM baseline) have only run on two practice incidents with
+Gemini, listed in `docs/USAGE_DECLARATION.md`. They have **no held-out score yet**.
 
 Reproduce with:
 
