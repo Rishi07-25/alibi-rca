@@ -40,3 +40,44 @@ def test_summary_counts_claims() -> None:
     rows = [score_one(INC, Prediction("incident", "PROVEN", [{"id": "C1"}], cited=4, cited_resolved=3))]
     s = summarise(rows)
     assert s["claims_backed"] == [3, 4] and s["root_cause_correct"] == [1, 1]
+
+
+def test_llm_versions_count_fallbacks_and_resume_from_cache(tmp_path) -> None:
+    """With a provider that always fails, every model version is a fallback, and nothing is reported as a model
+    result without saying so. A quota stop marks the run incomplete; --resume reuses the cached incidents."""
+    import shutil
+
+    from alibi.config import REPO_ROOT, load_config
+    from alibi.llm.provider import Completion, ProviderUnavailable, QuotaExhausted
+    from evaluation.run import evaluate_set
+
+    data = tmp_path / "set"
+    (data / "bundles").mkdir(parents=True)
+    (data / "truth").mkdir()
+    shutil.copytree(REPO_ROOT / "examples" / "bundles" / "running_example", data / "bundles" / "running_example")
+    shutil.copy(REPO_ROOT / "examples" / "truth" / "running_example.json", data / "truth" / "running_example.json")
+
+    class Down:
+        name, model = "down", "d-1"
+
+        def __init__(self, exc: Exception) -> None:
+            self.exc = exc
+
+        def complete(self, *a: object) -> Completion:
+            raise self.exc
+
+    cfg = load_config()
+    out = tmp_path / "res"
+    evaluate_set(data, out, cfg, repeats=1, no_llm=False, provider=Down(ProviderUnavailable("down")))
+    res = __import__("json").loads((out / "results.json").read_text())
+    for v in ("alibi_llm", "plain_llm", "alibi_llm_no_replay"):
+        assert res["summary"][v]["llm_fallbacks"][:2] == [1, 1]
+    assert res["incomplete"] is None
+
+    out2 = tmp_path / "res2"
+    evaluate_set(data, out2, cfg, repeats=1, no_llm=False, provider=Down(QuotaExhausted("quota")))
+    res2 = __import__("json").loads((out2 / "results.json").read_text())
+    assert res2["incomplete"] and "alibi_llm" not in res2["summary"]
+
+    md = evaluate_set(data, out, cfg, repeats=1, no_llm=False, provider=Down(QuotaExhausted("q")), resume=True)
+    assert "INCOMPLETE" not in md  # cached incidents are reused, the failing provider is never called

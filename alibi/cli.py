@@ -69,12 +69,23 @@ def evaluate(
     repeats: int = typer.Option(5, "--repeats"),
     no_llm: bool = typer.Option(False, "--no-llm"),
     config: Path | None = typer.Option(None, "--config"),
+    llm_repeats: int = typer.Option(1, "--llm-repeats", help="repeats of the model version (stability)"),
+    resume: bool = typer.Option(False, "--resume", help="reuse cached model runs after a quota stop"),
 ) -> None:
     """Run the comparison versions on a set and score them against ground truth."""
     from evaluation.run import evaluate_set
 
     opts = _options(config, no_llm, False)
-    report = evaluate_set(data / which, out / which, opts.config, repeats=repeats, no_llm=no_llm, provider=opts.provider)
+    report = evaluate_set(
+        data / which,
+        out / which,
+        opts.config,
+        repeats=repeats,
+        no_llm=no_llm,
+        provider=opts.provider,
+        llm_repeats=llm_repeats,
+        resume=resume,
+    )
     typer.echo(report)
 
 

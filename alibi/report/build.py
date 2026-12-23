@@ -82,7 +82,7 @@ def build_package(run: Run) -> Package:
             "generated_at_utc": iso(datetime.now(UTC)),
         },
         mode=run.opts.mode,  # type: ignore[arg-type]
-        mode_note=MODE_NOTES[run.opts.mode],
+        mode_note=MODE_NOTES[run.opts.mode] + _fallback_note(run),
         verdict=det.verdict if det else "insufficient_data",  # type: ignore[arg-type]
         verdict_reason=det.reason if det else (run.stop_reason or "bundle could not be analysed"),
         verdict_evidence=det.evidence if det else [],
@@ -148,6 +148,10 @@ def build_package(run: Run) -> Package:
             "tokens_in": run.budget.tokens_in,
             "tokens_out": run.budget.tokens_out,
             "llm_calls": run.llm.calls if run.llm else 0,
+            "llm_failed_asks": run.llm.failures if run.llm else 0,  # fell back to code-only output for that step
+            "llm_truncated_replies": run.llm.truncated if run.llm else 0,
+            "reasoning_tokens": run.llm.reasoning_tokens if run.llm else 0,
+            "quota_exhausted": run.llm.quota_exhausted if run.llm else False,
             "tool_calls": run.budget.tool_calls,
             "sandbox_runs": run.replay.runs,
             "wall_seconds": round(run.elapsed(), 3),
@@ -436,3 +440,12 @@ def write_outputs(run: Run, out_dir: Path) -> Package:
     run.trace.step("report", "written", "package.json validated; report.html rendered from it", out=str(out_dir.name))
     run.trace.write(out_dir / "trace.jsonl")
     return pkg
+
+
+def _fallback_note(run: Any) -> str:
+    if run.llm is None or not run.llm.failures:
+        return ""
+    return (
+        f" WARNING: {run.llm.failures} model step(s) failed and used the code-only (reduced-mode) output instead;"
+        " see llm_error / llm_gave_up in trace.jsonl."
+    )

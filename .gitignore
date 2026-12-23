@@ -17,3 +17,4 @@ evaluation/data/heldout_v2/*
 !evaluation/data/heldout_v2/FROZEN.json
 evaluation/results/
 .DS_Store
+evaluation/results_llm/

@@ -17,7 +17,7 @@ class FakeProvider:
     scripts: dict[str, list[str] | Responder] = field(default_factory=dict)
     calls: list[tuple[str, str]] = field(default_factory=list)
 
-    def complete(self, prompt_id: str, system: str, user: str, max_tokens: int, temperature: float) -> Completion:
+    def complete(self, prompt_id: str, system: str, user: str, max_tokens: int, temperature: float | None) -> Completion:
         self.calls.append((prompt_id, user))
         script = self.scripts.get(prompt_id)
         if script is None:

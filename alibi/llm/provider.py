@@ -14,17 +14,23 @@ class Completion:
     tokens_in: int
     tokens_out: int
     model: str
+    truncated: bool = False  # the reply hit the output-token limit (thinking tokens count against it on some models)
+    reasoning_tokens: int = 0
 
 
 class Provider(Protocol):
     name: str
     model: str
 
-    def complete(self, prompt_id: str, system: str, user: str, max_tokens: int, temperature: float) -> Completion: ...
+    def complete(self, prompt_id: str, system: str, user: str, max_tokens: int, temperature: float | None) -> Completion: ...
 
 
 class ProviderUnavailable(Exception):
     pass
+
+
+class QuotaExhausted(ProviderUnavailable):
+    """A daily or billing quota is used up. Retrying will not help; an evaluation stops and saves progress."""
 
 
 def make_provider(cfg: LLMConfig) -> Provider | None:
@@ -42,5 +48,5 @@ def make_provider(cfg: LLMConfig) -> Provider | None:
     if cfg.provider == "anthropic":
         return AnthropicProvider(cfg.model)
     if cfg.provider == "openai_compatible":
-        return OpenAICompatibleProvider(cfg.model)
+        return OpenAICompatibleProvider(cfg.model, cfg.reasoning_effort, cfg.min_seconds_between_calls)
     raise ProviderUnavailable(f"unknown llm provider {cfg.provider!r}")

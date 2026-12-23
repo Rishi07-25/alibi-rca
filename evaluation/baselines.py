@@ -33,7 +33,14 @@ def loudest_error(pkg: Package) -> Prediction:
     return Prediction("incident", None, named, claims_high=bool(named))
 
 
-def plain_llm(bundle: Path, provider: Provider, cfg: AlibiConfig, max_turns: int = 6) -> Prediction:
+def plain_llm(
+    bundle: Path, provider: Provider, cfg: AlibiConfig, max_turns: int = 6, stats: dict[str, Any] | None = None
+) -> Prediction:
+    pred = _plain_llm(bundle, provider, cfg, max_turns, stats if stats is not None else {})
+    return pred
+
+
+def _plain_llm(bundle: Path, provider: Provider, cfg: AlibiConfig, max_turns: int, stats: dict[str, Any]) -> Prediction:
     started = time.monotonic()
     gw = ReadOnlyGateway(LocalDirAdapter(bundle))
     budget, trace = Budget(cfg.budget), Trace()
@@ -69,6 +76,14 @@ def plain_llm(bundle: Path, provider: Provider, cfg: AlibiConfig, max_turns: int
             except (AccessDenied, FileNotFoundError, ValueError, TypeError) as exc:
                 res = {"error": str(exc)}
             results.append(f"{call.tool} {json.dumps(call.args)[:200]} -> {json.dumps(res, default=str)[:3000]}")
+    stats.update(
+        llm_calls=client.calls,
+        failed_asks=client.failures,
+        quota_exhausted=client.quota_exhausted,
+        tokens_in=budget.tokens_in,
+        tokens_out=budget.tokens_out,
+        tool_calls=budget.tool_calls,
+    )
     if out is None:
         return Prediction("incident", None, [], seconds=time.monotonic() - started, tokens=budget.tokens_in + budget.tokens_out)
     named = [{"id": out.root_cause_id, "component": None, "kind": None}] if out.root_cause_id else []

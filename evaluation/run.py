@@ -1,11 +1,17 @@
 """Run the comparison versions on one incident set and score them against ground truth.
 
 Versions run without a model: alibi (reduced mode, with replay), alibi_no_replay (reduced mode), loudest_error.
-With a provider, also alibi_llm and plain_llm. The held-out set is checked against FROZEN.json first.
+With a provider, also alibi_llm, plain_llm and alibi_llm_no_replay (in that order, so the most important ones finish
+first when a free quota is tight). The held-out set is checked against FROZEN.json first.
+
+Model runs are cached per incident under <out>/_llm_cache, so a run stopped by a quota can be resumed with --resume
+without calling the model again for incidents already done. An incident where any model step failed and Alibi fell
+back to its code-only path is counted as a fallback and listed; it is never reported as a model result alone.
 """
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import shutil
 import tempfile
@@ -48,8 +54,20 @@ def from_package(pkg: Package) -> Prediction:
     )
 
 
+def _fell_back(pkg: Package) -> bool:
+    u = pkg.usage
+    return bool(u.get("llm_failed_asks")) or not u.get("llm_calls")
+
+
 def evaluate_set(
-    data: Path, out: Path, cfg: AlibiConfig, repeats: int = 5, no_llm: bool = True, provider: Provider | None = None
+    data: Path,
+    out: Path,
+    cfg: AlibiConfig,
+    repeats: int = 5,
+    no_llm: bool = True,
+    provider: Provider | None = None,
+    llm_repeats: int = 1,
+    resume: bool = False,
 ) -> str:
     if not (data / "bundles").is_dir():
         raise FileNotFoundError(f"no bundles under {data}; run `alibi generate` first")
@@ -63,6 +81,10 @@ def evaluate_set(
     truths = {p.stem: json.loads(p.read_text()) for p in sorted((data / "truth").glob("*.json"))}
     rows: dict[str, list[dict[str, Any]]] = {}
     stability: dict[str, list[bool]] = {}
+    fallbacks: dict[str, list[str]] = {}
+    llm_totals: dict[str, dict[str, int]] = {}
+    stopped: str | None = None
+    cache = out / "_llm_cache"
 
     def add(version: str, truth: dict[str, Any], pred: Prediction) -> None:
         rows.setdefault(version, []).append(score_one(truth, pred))
@@ -86,17 +108,25 @@ def evaluate_set(
         add("alibi_no_replay", truth, from_package(pkg_nr))
         add("loudest_error", truth, loudest_error(pkg_nr))
 
-        if provider is not None:
-            pkg_llm = investigate(bundle, out / "alibi_llm" / name, Options(config=cfg, provider=provider))
-            add("alibi_llm", truth, from_package(pkg_llm))
-            add("plain_llm", truth, plain_llm(bundle, provider, cfg))
+        if provider is not None and stopped is None:
+            stopped = _run_llm_versions(
+                name, bundle, truth, out, cache, cfg, provider, llm_repeats, resume, add, stability, fallbacks, llm_totals
+            )
 
     summary = {v: summarise(r) for v, r in rows.items()}
     for v, flags in stability.items():
         summary[v]["stable_over_repeats"] = [sum(flags), len(flags), max(1, repeats)]
+    for v, names in fallbacks.items():
+        if v in summary:
+            summary[v]["llm_fallbacks"] = [len(names), summary[v]["n"]]
+            summary[v]["llm_fallback_incidents"] = names
+    for v, totals in llm_totals.items():
+        if v in summary:
+            summary[v]["llm_totals"] = totals
     result = {
         "set": data.name,
         "mode": "reduced (no LLM)" if provider is None else f"with model {provider.name}/{provider.model}",
+        "incomplete": stopped,
         "note": "Simulated incidents from this project's own generator. Not real production incidents.",
         "summary": summary,
         "rows": rows,
@@ -105,6 +135,88 @@ def evaluate_set(
     md = render_markdown(result)
     (out / "results.md").write_text(md)
     return md
+
+
+def _run_llm_versions(
+    name: str,
+    bundle: Path,
+    truth: dict[str, Any],
+    out: Path,
+    cache: Path,
+    cfg: AlibiConfig,
+    provider: Provider,
+    llm_repeats: int,
+    resume: bool,
+    add: Any,
+    stability: dict[str, list[bool]],
+    fallbacks: dict[str, list[str]],
+    llm_totals: dict[str, dict[str, int]],
+) -> str | None:
+    """Run the model versions for one incident. Returns a reason when a quota stops the run, else None."""
+    from evaluation.score import Prediction
+
+    for version in ("alibi_llm", "plain_llm", "alibi_llm_no_replay"):
+        cached = cache / version / f"{name}.json"
+        if resume and cached.is_file():
+            rec = json.loads(cached.read_text())
+        else:
+            rec = _one_llm_version(version, name, bundle, out, cfg, provider, llm_repeats)
+            if rec["quota"]:
+                return f"provider quota reached at {name} / {version}; resume with --resume"
+            cached.parent.mkdir(parents=True, exist_ok=True)
+            cached.write_text(json.dumps(rec, indent=1) + "\n")
+        add(version, truth, Prediction(**rec["pred"]))
+        if rec.get("stable") is not None:
+            stability.setdefault(version, []).append(rec["stable"])
+        fb = fallbacks.setdefault(version, [])
+        if rec["fallback"]:
+            fb.append(name)
+        t = llm_totals.setdefault(version, {"llm_calls": 0, "tokens_in": 0, "tokens_out": 0, "tool_calls": 0, "failed_asks": 0})
+        for k in t:
+            t[k] += int(rec["usage"].get(k, 0))
+    return None
+
+
+def _one_llm_version(
+    version: str, name: str, bundle: Path, out: Path, cfg: AlibiConfig, provider: Provider, llm_repeats: int
+) -> dict[str, Any]:
+    if version == "plain_llm":
+        stats: dict[str, Any] = {}
+        pred = plain_llm(bundle, provider, cfg, stats=stats)
+        return {
+            "pred": dataclasses.asdict(pred),
+            "fallback": bool(stats.get("failed_asks")) or not stats.get("llm_calls"),
+            "quota": bool(stats.get("quota_exhausted")),
+            "stable": None,
+            "usage": stats,
+        }
+    use_replay = version == "alibi_llm"
+    keys, first, quota, fell = [], None, False, False
+    for r in range(max(1, llm_repeats) if use_replay else 1):
+        target = out / version / name if r == 0 else Path(tempfile.mkdtemp(prefix="alibi-llm-repeat-"))
+        pkg = investigate(bundle, target, Options(config=cfg, provider=provider, use_replay=use_replay))
+        quota = quota or bool(pkg.usage.get("quota_exhausted"))
+        fell = fell or _fell_back(pkg)
+        keys.append(from_package(pkg).key())
+        if r == 0:
+            first = pkg
+        else:
+            shutil.rmtree(target, ignore_errors=True)
+    assert first is not None
+    u = first.usage
+    return {
+        "pred": dataclasses.asdict(from_package(first)),
+        "fallback": fell,
+        "quota": quota,
+        "stable": (len(set(keys)) == 1) if use_replay and llm_repeats > 1 else None,
+        "usage": {
+            "llm_calls": u.get("llm_calls", 0),
+            "tokens_in": u.get("tokens_in", 0),
+            "tokens_out": u.get("tokens_out", 0),
+            "tool_calls": u.get("tool_calls", 0),
+            "failed_asks": u.get("llm_failed_asks", 0),
+        },
+    }
 
 
 def _f(pair: list[int] | None) -> str:
@@ -119,6 +231,7 @@ def render_markdown(result: dict[str, Any]) -> str:
         "",
         result["note"],
         "",
+        *([f"**INCOMPLETE:** {result['incomplete']}", ""] if result.get("incomplete") else []),
         "| measure | " + " | ".join(result["summary"]) + " |",
         "|---|" + "---|" * len(result["summary"]),
     ]
@@ -132,6 +245,7 @@ def render_markdown(result: dict[str, Any]) -> str:
         ("high confidence and wrong (lower is better)", "high_confidence_wrong"),
         ("cited evidence IDs that resolve", "claims_backed"),
         ("stable over repeats", "stable_over_repeats"),
+        ("incidents where a model step fell back to code (LLM versions)", "llm_fallbacks"),
     ]
     for label, key in measures:
         cells = []

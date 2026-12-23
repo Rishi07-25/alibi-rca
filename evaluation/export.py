@@ -58,5 +58,59 @@ def export(sets: tuple[str, ...] = ("dev", "heldout", "heldout_v2")) -> Path:
     return OUT / "INDEX.md"
 
 
+def export_llm(sets: tuple[str, ...] = ("dev", "heldout", "heldout_v2")) -> Path:
+    """Model runs go to `outputs/llm/<set>/<version>/<incident>/`, apart from the reduced-mode outputs."""
+    src_root, out_root = REPO_ROOT / "evaluation" / "results_llm", OUT / "llm"
+    lines = [
+        "# Outputs of the runs with a language model",
+        "",
+        "Simulated incidents. Model and token counts are in each package's `usage`. An incident listed as a fallback",
+        "had at least one model step fail; that step used the code-only output, and it is not a model result.",
+        "",
+    ]
+    for name in sets:
+        res = src_root / name / "results.json"
+        if not res.is_file():
+            continue
+        result = json.loads(res.read_text())
+        lines += [f"## {name} ({result['mode']})", ""]
+        if result.get("incomplete"):
+            lines += [f"INCOMPLETE: {result['incomplete']}", ""]
+        for version in ("alibi_llm", "alibi_llm_no_replay"):
+            src = src_root / name / version
+            if not src.is_dir():
+                continue
+            rows = {r["incident"]: r for r in result["rows"].get(version, [])}
+            falls = set(result["summary"].get(version, {}).get("llm_fallback_incidents", []))
+            dest = out_root / name / version
+            if dest.exists():
+                shutil.rmtree(dest)
+            lines += [
+                f"### {version}",
+                "",
+                "| incident | root cause | level | correct | fallback | tokens | report |",
+                "|---|---|---|---|---|---|---|",
+            ]
+            for inc in sorted(p.name for p in src.iterdir() if p.is_dir()):
+                (dest / inc).mkdir(parents=True)
+                for f in FILES:
+                    shutil.copy2(src / inc / f, dest / inc / f)
+                pkg = json.loads((src / inc / "package.json").read_text())
+                rc = pkg["root_cause"]["suspect_id"] if pkg["root_cause"] else "-"
+                joint = pkg["confidence"].get("joint_with") or []
+                u = pkg["usage"]
+                lines.append(
+                    f"| {inc} | {' + '.join([rc, *joint])} | {pkg['confidence']['level']} | "
+                    f"{'yes' if rows.get(inc, {}).get('correct') else 'no'} | {'yes' if inc in falls else 'no'} | "
+                    f"{u['tokens_in'] + u['tokens_out']} | [report]({name}/{version}/{inc}/report.html) |"
+                )
+            lines.append("")
+    out_root.mkdir(parents=True, exist_ok=True)
+    (out_root / "INDEX.md").write_text("\n".join(lines))
+    return out_root / "INDEX.md"
+
+
 if __name__ == "__main__":
-    print(export())
+    import sys
+
+    print(export_llm() if "--llm" in sys.argv else export())

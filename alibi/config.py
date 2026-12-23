@@ -49,9 +49,12 @@ class BudgetConfig(_Frozen):
 class LLMConfig(_Frozen):
     provider: str = "none"
     model: str | None = None
-    temperature: float = 0.0
+    temperature: float | None = 0.0  # None: do not send (some models reject or discourage it)
     max_output_tokens: int = 2000
     max_retries: int = 2
+    reasoning_effort: str | None = None  # OpenAI-compatible providers only, e.g. "low"
+    min_seconds_between_calls: float = 0.0  # pacing for free-tier requests-per-minute limits
+    truncation_headroom: int = 4000  # extra output tokens for one retry when a reply is cut off at the limit
 
 
 class ReplayConfig(_Frozen):
