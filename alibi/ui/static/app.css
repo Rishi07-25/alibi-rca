@@ -90,6 +90,7 @@ h1 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -.0
 .suspects { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; margin-top: 12px; }
 .suspect { background: var(--card); border-radius: 8px; padding: 16px 18px; display: grid; gap: 9px; align-content: start; box-shadow: 0 1px 2px rgb(20 33 46 / .12); }
 .suspect header { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.suspect header strong { overflow-wrap: anywhere; }
 .suspect h3 { font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
 .suspect p { font-size: 14px; line-height: 1.4; }
 .stamp { font-weight: 700; font-size: 14px; padding: 2px 9px; border-radius: 4px; background: var(--panel); color: var(--soft); flex: none; }
