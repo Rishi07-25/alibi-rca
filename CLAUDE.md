@@ -36,6 +36,7 @@ Never weaken a test or special-case an incident to make a test pass. The replay 
 .venv/bin/alibi generate [--set dev|heldout|examples|all]
 .venv/bin/alibi evaluate --set heldout --no-llm
 .venv/bin/alibi demo
+.venv/bin/alibi ui [--bundles <dir>] [--port 8765] [--llm] [--no-browser]   # local dashboard
 python -m alibi.report.schema           # republish schemas/package.schema.json after changing the package model
 ```
 
@@ -51,6 +52,7 @@ alibi/replay/           sandbox and undo/inject runner
 alibi/diagnose/         confidence rules, citation checker
 alibi/llm/              provider interface, fake provider, HTTP providers (untested with a real key), reduced mode
 alibi/report/           package model (schema), builder, HTML template
+alibi/ui/               local dashboard: stdlib server on 127.0.0.1, one session per run, static page (no build step)
 playbooks/              one YAML per failure class + generic.yaml
 prompts/                versioned prompt files
 simulator/              parcel-platform generator and fault injector (never imported by the agent)

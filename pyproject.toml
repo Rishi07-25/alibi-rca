@@ -27,6 +27,10 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 include = ["alibi*", "simulator*", "evaluation*"]
 
+[tool.setuptools.package-data]
+"alibi.ui" = ["static/*"]
+"alibi.report" = ["templates/*"]
+
 [tool.ruff]
 line-length = 130
 target-version = "py311"

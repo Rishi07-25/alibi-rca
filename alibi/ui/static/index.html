@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alibi dashboard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <strong class="brand">Alibi</strong>
+  <span class="tagline">Every suspect gets tested</span>
+  <span class="tags"><span id="tag-data" class="tag" hidden>Simulated data</span><span id="tag-model" class="tag"></span><span class="tag">Read-only</span></span>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Incidents">
+    <h2>Incidents</h2>
+    <div id="incidents"></div>
+    <form id="describe">
+      <label for="description"><strong>Or describe a problem</strong><span id="describe-hint"></span></label>
+      <textarea id="description" rows="3" maxlength="1000" placeholder="On-time numbers look wrong since this morning"></textarea>
+      <button class="quiet" type="submit">Investigate this description</button>
+    </form>
+  </nav>
+  <main>
+    <p id="problem" class="problem" role="alert" hidden></p>
+    <section class="hero">
+      <div class="headline">
+        <div>
+          <p id="kicker" class="kicker"></p>
+          <h1 id="title">Pick an incident</h1>
+          <p id="subtitle" class="subtitle"></p>
+        </div>
+        <button id="investigate" class="primary" type="button" disabled>Investigate</button>
+      </div>
+      <div id="numbers" class="numbers"></div>
+      <figure id="chart" class="chart" hidden><figcaption id="chart-title"></figcaption><div id="plot"></div></figure>
+    </section>
+    <ol id="stages" class="stages" aria-label="Investigation stages"></ol>
+    <p id="now" class="now" aria-live="polite"></p>
+    <details id="trace" class="trace" hidden><summary>Every step, with times</summary><ol id="trace-steps"></ol></details>
+    <section id="suspects-section" hidden><h2 id="suspects-title">Suspects</h2><p id="suspects-note" class="note"></p><div id="suspects" class="suspects"></div></section>
+    <section id="answer" class="answer" hidden></section>
+    <section id="review" class="review" hidden></section>
+  </main>
+</div>
+<aside id="drawer" class="drawer" aria-label="Evidence" hidden></aside>
+<script src="app.js"></script>
+</body>
+</html>

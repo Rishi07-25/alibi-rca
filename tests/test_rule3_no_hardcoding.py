@@ -18,6 +18,7 @@ def _agent_text() -> str:
     parts = [p.read_text() for p in AGENT_FILES]
     parts += [p.read_text() for p in (ROOT / "playbooks").glob("*.yaml")]
     parts += [p.read_text() for p in (ROOT / "prompts").glob("*.md")]
+    parts += [(ROOT / "alibi" / "ui" / "static" / name).read_text() for name in ("index.html", "app.js")]
     parts.append((ROOT / "config" / "alibi.yaml").read_text())
     return "\n".join(parts)
 

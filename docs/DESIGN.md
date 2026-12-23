@@ -35,6 +35,7 @@ injection             tools           (no LLM)   citation check
 | Replay | `replay/` | Isolated replay of the pipeline. Fidelity check: the broken replay must reproduce the observed value. Then undo and inject per suspect, and pairs if no single suspect passes. |
 | Diagnose | `diagnose/`, `llm/` | Code picks the leader in this order: replay pass, then pair, then check score. It sets the level and builds the causal chain and rejected suspects. Every claim must cite retrieved evidence IDs, and the citation checker removes those that fail. |
 | Report | `report/` | A Pydantic `Package` with a published JSON schema. The HTML is rendered only from the package, with autoescape and a strict CSP. It opens with a one-screen summary and the human review gate; the detail sits below in collapsible sections, with evidence links throughout. |
+| Dashboard | `ui/` | `alibi ui`: a local page that runs the same agent and shows its trace, then its package. Standard-library server on 127.0.0.1, other sites refused, strict CSP. Reviews go to a separate file. |
 
 **Data sources.** Whatever the bundle holds: the signal (structured alert, job failure or free-text description),
 logs, metrics, job run history, lineage, changes (commits and diffs, config, schema, deploys), external status events,

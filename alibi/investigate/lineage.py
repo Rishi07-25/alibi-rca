@@ -70,8 +70,8 @@ class Lineage:
                     q.append(nxt)
         return sorted(seen.items(), key=lambda kv: (kv[1], kv[0]))
 
-    def path_evidence(self, upstream_node: str, node: str) -> list[str]:
-        """Evidence IDs of edges on one shortest path from ``upstream_node`` down to ``node``."""
+    def path(self, upstream_node: str, node: str) -> list[str]:
+        """Nodes on one shortest path from ``upstream_node`` down to ``node``, both included. Empty if none."""
         prev: dict[str, str] = {}
         q: deque[str] = deque([upstream_node])
         seen = {upstream_node}
@@ -86,13 +86,15 @@ class Lineage:
                     q.append(nxt)
         if node not in seen:
             return []
-        ids: list[str] = []
-        cur = node
-        while cur != upstream_node:
-            p = prev[cur]
-            ids.append(self.evidence[(p, cur)])
-            cur = p
-        return sorted(set(ids))
+        nodes = [node]
+        while nodes[-1] != upstream_node:
+            nodes.append(prev[nodes[-1]])
+        return nodes[::-1]
+
+    def path_evidence(self, upstream_node: str, node: str) -> list[str]:
+        """Evidence IDs of edges on one shortest path from ``upstream_node`` down to ``node``."""
+        nodes = self.path(upstream_node, node)
+        return sorted({self.evidence[edge] for edge in zip(nodes, nodes[1:], strict=False)})
 
     def display(self, node: str | None) -> str | None:
         return self.names.get(node, node) if node else None

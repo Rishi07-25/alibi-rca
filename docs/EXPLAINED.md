@@ -54,7 +54,7 @@ likely to ask, and honest answers.
    `templates/report.html.j2`), and writes `trace.jsonl`.
 
 The running example: a parser commit (`f240528`) silently stops converting local time to UTC, so on-time delivery
-for Chennai falls from 0.97 to 0.24. A partner API is throwing hundreds of 429 errors at the same time.
+for Chennai falls from 0.97 to 0.24. A partner API is throwing 429 errors (141 log lines) at the same time.
 
 - **Replay:** reverting the commit recovers 94% of the symptom and injecting it recreates 99%, so it is PROVEN.
 - **The API errors:** undo 1%, inject 6%, so they are a real but minor contributor.
@@ -72,6 +72,7 @@ for Chennai falls from 0.97 to 0.24. A partner API is throwing hundreds of 429 e
 | Thresholds and budgets | `config/alibi.yaml`, models in `alibi/config.py` |
 | A failure class | `playbooks/*.yaml` |
 | The simulator (never imported by the agent) | `simulator/` |
+| The local dashboard | `alibi/ui/session.py` (one run), `alibi/ui/server.py` (local web server), `alibi/ui/static/` (the page) |
 | Scoring | `evaluation/score.py`, `evaluation/run.py` |
 
 ## Likely judge questions

@@ -183,3 +183,8 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   never ran. Model calls now stop 45 s before the limit (at most a quarter of it). A new Rule 8 test uses a model that
   takes all the time it is given: it fails on the old code (replay not run) and ends PROVEN on the new code. 154 tests
   pass. Reduced mode gives the same verdict, root cause and level on dev and held-out set 2 (34 incidents re-run).
+- **Local dashboard (`alibi ui`):** a page on the reviewer's own computer that runs the real agent and shows each step,
+  the metric history, all suspects with their undo and inject results, the evidence behind each claim and the human
+  review. No new dependency and no network. The agent's logic, thresholds and results did not change. Seven new tests in
+  `tests/test_ui.py` (same answer as the command line, bundle untouched, review kept apart, other sites refused); the
+  no-hard-coding scan now also covers the page. 161 tests pass.

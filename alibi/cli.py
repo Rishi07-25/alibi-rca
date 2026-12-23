@@ -1,4 +1,4 @@
-"""Command line: alibi investigate | generate | evaluate | demo."""
+"""Command line: alibi investigate | generate | evaluate | demo | ui."""
 
 from __future__ import annotations
 
@@ -109,6 +109,33 @@ def demo(
     for r in pkg.rejected_suspects:
         typer.echo(f"rejected: {r['suspect_id']} - {r['reason']}")
     typer.echo(f"report: {out / 'report.html'}")
+
+
+@app.command()
+def ui(
+    bundles: list[Path] = typer.Option(
+        [], "--bundles", exists=True, file_okay=False, help="a bundle, or a folder of bundles (default: the examples)"
+    ),
+    out: Path = typer.Option(REPO_ROOT / "out" / "ui", "--out", help="where each run's three outputs are written"),
+    port: int = typer.Option(8765, "--port"),
+    llm: bool = typer.Option(False, "--llm", help="use the configured language model (default: reduced mode)"),
+    config: Path | None = typer.Option(None, "--config"),
+    open_browser: bool = typer.Option(True, "--browser/--no-browser", help="open the dashboard in a browser"),
+) -> None:
+    """Local dashboard: pick an incident, watch the investigation, inspect the evidence. Only reachable from this computer."""
+    import webbrowser
+
+    from alibi.ui.server import Dashboard
+
+    simulated = REPO_ROOT / "examples" / "bundles"
+    dash = Dashboard(bundles or [simulated], out, _options(config, not llm, False), port=port, simulated_root=REPO_ROOT)
+    typer.echo(f"Dashboard: {dash.url}  (Ctrl+C to stop)")
+    if open_browser:
+        webbrowser.open(dash.url)
+    try:
+        dash.serve_forever()
+    except KeyboardInterrupt:
+        typer.echo("stopped")
 
 
 if __name__ == "__main__":

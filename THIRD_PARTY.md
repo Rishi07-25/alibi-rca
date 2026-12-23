@@ -17,4 +17,12 @@ Versions are those in `requirements.lock`. Licences were read from each installe
 | pytest, pluggy, iniconfig, packaging | 8.3.4, 1.7.0, 2.3.1, 26.4 | MIT, MIT, MIT, Apache-2.0 OR BSD-2-Clause | tests (dev only) |
 | ruff | 0.9.4 | MIT | lint and format (dev only) |
 
-No third-party code is copied into this repository.
+Two fonts are copied into `alibi/ui/static/` so the dashboard works offline. Both are under the SIL Open Font License
+1.1 (Latin subsets as served by Google Fonts, otherwise unchanged; licence texts are next to the files):
+
+| font | file | licence text |
+|---|---|---|
+| IBM Plex Sans | `sans.woff2` | `sans-OFL.txt` |
+| JetBrains Mono | `mono.woff2` | `mono-OFL.txt` |
+
+No other third-party code or asset is copied into this repository.

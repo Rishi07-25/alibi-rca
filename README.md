@@ -16,6 +16,25 @@ each suspect, then injects it alone, and measures how much of the symptom each o
 and recreates at least 80% of the symptom is **PROVEN**. Everything else is SUPPORTED, SUSPECTED or UNKNOWN, by
 fixed rules.
 
+## See it work
+
+```
+./scripts/setup.sh
+.venv/bin/alibi ui
+```
+
+This opens a local dashboard on your own computer that runs the real agent, step by step. No key or network is needed.
+Pick an incident or describe a problem in your own words, press **Investigate**, and follow the four stages.
+
+![Dashboard: the root cause found, with the metric history and the four stages](docs/images/dashboard-answer.png)
+
+Every suspect gets the same two tests. Here a quiet commit passes both, and the API with 141 error lines passes neither:
+
+![Dashboard: suspects side by side with undo and inject results](docs/images/dashboard-suspects.png)
+
+Click any source to read the exact lines behind a claim. At the end a person approves, rejects or asks for more; the
+decision is saved next to the report and nothing is ever applied. All example data is simulated.
+
 ## System requirements
 
 - macOS or Linux (set up and tested on a Mac and on a clean Linux container). A Dockerfile is included but has not
@@ -53,6 +72,8 @@ step falls back to the code-only output and the package counts it under `usage.l
 ## Run it
 
 ```
+.venv/bin/alibi ui                                                       # local dashboard with the six examples
+.venv/bin/alibi ui --bundles path/to/bundle                              # dashboard on your own evidence
 .venv/bin/alibi demo                                                     # the running example, end to end
 .venv/bin/alibi investigate examples/bundles/sample_free_text --out out/x --no-llm
 .venv/bin/alibi investigate path/to/bundle --out out/x --config config/gemini.yaml   # with Gemini
