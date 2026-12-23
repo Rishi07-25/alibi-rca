@@ -1,0 +1,17 @@
+pipeline:
+- sql/ingest.sql
+- sql/parse.sql
+- sql/kpi.sql
+tables:
+  trackwell_feed: data/trackwell_feed.csv
+  promises: data/promises.csv
+config:
+  batch_window_minutes: '90'
+  grace_minutes: '30'
+metric_query: metric.sql
+changes:
+- action: revert_config
+  change_id: CFG-2974
+  target: batch_window_minutes
+  before: '60'
+  after: '90'

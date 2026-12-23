@@ -31,6 +31,7 @@ class Detection:
     deviation: float | None = None
     grouped_alerts: list[str] = field(default_factory=list)
     unrelated_alerts: list[str] = field(default_factory=list)
+    duplicate_alerts: list[str] = field(default_factory=list)  # same alert name and component as one seen before
     signal_node: str | None = None
     notes: list[str] = field(default_factory=list)
 
@@ -291,9 +292,16 @@ def _maintenance(det: Detection, sig: Signal, bundle: Bundle, graph: Lineage, no
 
 def _group_alerts(det: Detection, sig: Signal, bundle: Bundle, graph: Lineage, node: str | None, cfg: DetectConfig) -> None:
     related = ({n for n, _ in graph.upstream(node)} | {n for n, _ in graph.downstream(node)}) if node else set()
-    for a in bundle.alerts:
+    seen = {_alert_key(sig.name, sig.component, graph)}
+    for a in sorted(bundle.alerts, key=lambda x: (x.fired_at is None, x.fired_at or datetime.min)):
         if a.evidence_id == sig.evidence_id:
             continue
+        key = _alert_key(a.name, a.component, graph)
+        if key is not None and key in seen:
+            # A repeat notification of an alert already counted: kept as evidence, not as a new symptom.
+            det.duplicate_alerts.append(a.evidence_id)
+            continue
+        seen.add(key)
         near = (
             a.fired_at
             and sig.observed_at
@@ -304,6 +312,13 @@ def _group_alerts(det: Detection, sig: Signal, bundle: Bundle, graph: Lineage, n
             det.grouped_alerts.append(a.evidence_id)
         else:
             det.unrelated_alerts.append(a.evidence_id)
+
+
+def _alert_key(name: str | None, component: str | None, graph: Lineage) -> tuple[str, str] | None:
+    if not (name or "").strip():
+        return None
+    comp = (graph.resolve(component) or norm(component)) if component else ""
+    return (" ".join((name or "").lower().split()), comp)
 
 
 def _symptom(sig: Signal) -> str:

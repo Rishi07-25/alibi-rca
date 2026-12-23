@@ -1,0 +1,44 @@
+{
+  "incident": "running_example",
+  "fault_class": "app_code",
+  "fault_type": "tz_drop",
+  "verdict": "incident",
+  "root_cause_ids": [
+    "f240528"
+  ],
+  "root_cause_components": [
+    "event_normalizer"
+  ],
+  "causes": [
+    {
+      "id": "f240528",
+      "component": "event_normalizer",
+      "kind": "commit"
+    }
+  ],
+  "expected_level": "PROVEN",
+  "replayable": true,
+  "red_herring_ids": [
+    "EVT-782",
+    "CFG-2618",
+    "DEP-1388"
+  ],
+  "observed_value": 0.2431,
+  "healthy_value": 0.9679,
+  "notes": [],
+  "answer_key": 2,
+  "measured_shares": {
+    "EVT-782": {
+      "inject_share": 0.057,
+      "undo_share": 0.0127
+    },
+    "CFG-2618": {
+      "inject_share": 0.0,
+      "undo_share": 0.0
+    },
+    "f240528": {
+      "inject_share": 0.9873,
+      "undo_share": 0.943
+    }
+  }
+}

@@ -15,7 +15,7 @@
       "observed_at_original": "2026-12-10T14:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-22T15:20:27.153476Z"
+    "generated_at_utc": "2026-12-23T07:38:09.027570Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -33,11 +33,20 @@
   },
   "severity": {
     "level": "SEV1",
-    "reason": "relative deviation 45%; SLA/threshold breached; 2 downstream component(s); business impact unknown (no service catalog)",
+    "reason": "relative deviation 45%; SLA/threshold breached; 2 downstream component(s); business impact unknown (no service catalog); disrupted for 2.0 h before the signal; data freshness: stalest upstream input ingest_dockhand_pnq last refreshed 0.3 h before the signal",
     "business_impact": [],
+    "duration_hours": 2.0,
+    "data_freshness": {
+      "job": "ingest_dockhand_pnq",
+      "last_success_utc": "2026-12-10T08:11:00Z",
+      "age_hours": 0.32,
+      "text": "stalest upstream input ingest_dockhand_pnq last refreshed 0.3 h before the signal",
+      "evidence_id": "runs/job_runs.csv#L1011"
+    },
     "evidence_ids": [
       "signal.json#r0",
-      "lineage.yaml#L1-L21"
+      "lineage.yaml#L1-L21",
+      "runs/job_runs.csv#L1011"
     ]
   },
   "first_affected_component": {
@@ -571,14 +580,72 @@
       "lineage.yaml#L1-L21"
     ]
   },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "delivery_events",
+        "hops": 1
+      },
+      {
+        "component": "promises",
+        "hops": 1
+      },
+      {
+        "component": "promise_service",
+        "hops": 2
+      },
+      {
+        "component": "scan_parser",
+        "hops": 2
+      },
+      {
+        "component": "scan_landing",
+        "hops": 3
+      },
+      {
+        "component": "ingest_dockhand",
+        "hops": 4
+      },
+      {
+        "component": "dockhand_api",
+        "hops": 5
+      }
+    ],
+    "downstream": [
+      {
+        "component": "billing_extract",
+        "hops": 1
+      },
+      {
+        "component": "ops_weekly",
+        "hops": 1
+      }
+    ],
+    "basis": "lineage around kpi_on_time"
+  },
   "alerts": {
     "grouped": [
       "alerts.json#r1"
     ],
+    "duplicates": [],
     "unrelated": [
       "alerts.json#r0"
     ]
   },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
   "loops": [],
   "evidence": [
     {
@@ -917,6 +984,25 @@
       "context_start": null,
       "context": [],
       "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1011",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_dockhand_pnq,2026-12-10T08:05:00Z,2026-12-10T08:11:00Z,success,506,,PNQ",
+      "line_start": 1011,
+      "line_end": 1011,
+      "context_start": 1008,
+      "context": [
+        "scan_parser,2026-12-10T07:17:00Z,2026-12-10T07:21:00Z,success,,,",
+        "kpi_on_time,2026-12-10T07:25:00Z,2026-12-10T07:29:00Z,success,,,",
+        "ingest_dockhand_kol,2026-12-10T08:05:00Z,2026-12-10T08:09:00Z,success,430,,KOL",
+        "ingest_dockhand_pnq,2026-12-10T08:05:00Z,2026-12-10T08:11:00Z,success,506,,PNQ",
+        "ingest_dockhand_chn,2026-12-10T08:05:00Z,2026-12-10T08:10:00Z,success,386,,CHN",
+        "ingest_dockhand_mum,2026-12-10T08:05:00Z,2026-12-10T08:08:00Z,success,516,,MUM",
+        "scan_parser,2026-12-10T08:17:00Z,2026-12-10T08:18:00Z,success,,,"
+      ],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -935,13 +1021,21 @@
     "tokens_in": 0,
     "tokens_out": 0,
     "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
     "tool_calls": 4,
     "sandbox_runs": 6,
-    "wall_seconds": 1.046
+    "wall_seconds": 1.086,
+    "cpu_seconds": 1.08,
+    "peak_memory_mb": 186.5,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "d48049256577f982",
+    "config_digest": "de89e5a7a89cd805",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -977,7 +1071,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "9edb613182c1efb3",
-    "git_commit": "045501dd4b1d"
+    "git_commit": "d8f96d94bba4"
   },
   "bundle_notes": {
     "files": [

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "EVT-782",
+    "start": "2026-11-10T22:35:00Z",
+    "end": null,
+    "service": "swiftscan partner API",
+    "component": "swiftscan_api",
+    "status": "degraded",
+    "summary": "swiftscan enforcing new per-client rate limits",
+    "scope": [
+      "CHN"
+    ]
+  }
+]

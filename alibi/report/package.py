@@ -149,7 +149,13 @@ class Package(_M):
     removed_claims: list[dict[str, str]]
     timeline: list[TimelineOut]
     blast_radius: dict[str, Any]
-    alerts: dict[str, list[str]]
+    dependencies: dict[str, Any] = Field(description="upstream and downstream components of the alerting component, from lineage")
+    alerts: dict[str, list[str]] = Field(
+        description="grouped (related, same window), duplicates (repeat notifications), unrelated"
+    )
+    assumptions: list[dict[str, str]] = Field(
+        description="what the conclusion relies on but the evidence did not confirm; kept apart from confirmed findings"
+    )
     loops: list[dict[str, Any]]
     evidence: list[EvidenceOut]
     budget: dict[str, Any]

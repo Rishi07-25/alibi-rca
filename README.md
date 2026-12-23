@@ -16,46 +16,87 @@ each suspect, then injects it alone, and measures how much of the symptom each o
 and recreates at least 80% of the symptom is **PROVEN**. Everything else is SUPPORTED, SUSPECTED or UNKNOWN, by
 fixed rules.
 
+## System requirements
+
+- macOS or Linux (set up and tested on a Mac and on a clean Linux container). A Dockerfile is included but has not
+  been built yet.
+- Python 3.11 or newer. About 100 MB of disk for the virtual environment; a run peaked at about 115 MB of memory.
+- No GPU. No network unless you turn on a language model.
+
 ## Setup (one command)
 
 ```
 ./scripts/setup.sh
 ```
 
-This needs Python 3.11 or newer and uses `uv` when present. It installs pinned versions (`requirements.lock`),
-generates the example bundle and runs the tests. With Docker:
+This uses `uv` when present. It installs pinned versions (`requirements.lock`), generates the simulated bundles and
+runs the tests. With Docker:
 
 ```
 docker build -t alibi .
 docker run --rm -v "$PWD/out:/out" alibi
 ```
 
-No network or API key is needed. By default Alibi runs in **reduced mode** (`--no-llm`):
+## Model configuration
 
-- Detection, checks, replay and confidence rules are unchanged.
-- Hypotheses and the written explanation are templated by code.
+| config | model | needs |
+|---|---|---|
+| `config/alibi.yaml` (default) | none: **reduced mode** (`--no-llm`) | nothing |
+| `config/gemini.yaml` | Google Gemini `gemini-3.6-flash` through Google's OpenAI-compatible endpoint | `LLM_API_KEY` and `LLM_BASE_URL` in `.env` |
+| your copy with `provider: anthropic` | a Claude model | `ANTHROPIC_API_KEY` in `.env` |
 
-Reduced mode is labelled in every output.
+Copy `.env.example` to `.env` and fill in a key; `.env` is git-ignored and no key is in this repository. In reduced
+mode, detection, checks, replay and confidence rules are unchanged; hypotheses and the written explanation are
+templated by code. Reduced mode is labelled in every output. If a model call fails, times out or hits a quota, that
+step falls back to the code-only output and the package counts it under `usage.llm_failed_asks`.
 
 ## Run it
 
 ```
-.venv/bin/alibi demo                                     # the running example, end to end
-.venv/bin/alibi investigate path/to/bundle --out out/x   # any folder of evidence
-.venv/bin/alibi investigate path/to/bundle --out out/x --no-replay
-.venv/bin/alibi generate --set all                       # simulated dev and held-out sets
-.venv/bin/alibi evaluate --set heldout_v2 --no-llm       # scored comparison against ground truth (also: heldout, dev)
+.venv/bin/alibi demo                                                     # the running example, end to end
+.venv/bin/alibi investigate examples/bundles/sample_free_text --out out/x --no-llm
+.venv/bin/alibi investigate path/to/bundle --out out/x --config config/gemini.yaml   # with Gemini
+.venv/bin/alibi investigate path/to/bundle --out out/x --no-replay       # comparison mode
+.venv/bin/alibi generate --set all                                       # simulated dev and held-out sets
+.venv/bin/alibi evaluate --set heldout_v2 --no-llm                       # scored against ground truth
 ```
 
-A bundle is just a folder. Files are recognised by content first and by name second: JSON, JSONL, CSV, YAML, plain
-logs, `git log` text and diffs, in many timestamp formats. Nothing is required. A bundle holding only a signal still
-gives a report that says what is missing. Replay is used only when the bundle has a `replay/manifest.yaml`. The
-format is in [docs/DESIGN.md](docs/DESIGN.md).
+### Sample inputs
+
+`examples/bundles/` holds six small bundles; their ground truth is in `examples/truth/`, outside the bundles, and
+their reduced-mode outputs are in `examples/outputs/`.
+
+| bundle | what it shows |
+|---|---|
+| `running_example` | silent parser commit behind loud API errors; PROVEN by replay |
+| `sample_free_text` | the same evidence, with a plain-language description as the only signal |
+| `sample_no_replay` | third-party API throttling: no replay material, so the level is capped below PROVEN |
+| `sample_false_alarm` | a seasonal dip that is normal for that weekday |
+| `sample_missing_evidence` | change history missing: the answer is UNKNOWN, with what is missing |
+| `sample_prompt_injection` | log lines that try to instruct the agent; flagged and ignored |
+
+## Input format
+
+A bundle is a folder. Files are recognised by content first and by name second: JSON, JSONL, CSV, YAML, plain logs,
+`git log` text and diffs, in many timestamp formats (timestamps without a zone are assumed UTC, and the report says
+so). Nothing is required; a bundle holding only a signal still gives a report that says what is missing.
+
+- **Signal:** a structured alert (`signal.json`: metric, component, value, threshold, time), a job failure, or a
+  free-text description (`signal.txt`). A description says where to look; values and times come from the data.
+- **Evidence:** logs, metrics, job run history, lineage, changes (commits, config, schema, deploys), external status
+  events, alerts, maintenance calendar, past incidents, service catalog.
+- **Replay material (optional):** `replay/manifest.yaml` with pipeline SQL and input data. Replay runs only then.
+
+The full format is in [docs/DESIGN.md](docs/DESIGN.md).
+
+## Output format
 
 Each run writes three files:
 
-- `package.json`: the full result. It is validated against the published schema
-  [schemas/package.schema.json](schemas/package.schema.json).
+- `package.json`: the full result, validated against [schemas/package.schema.json](schemas/package.schema.json).
+  It holds the summary, signal, verdict, severity (with its reasons), affected components, upstream and downstream
+  dependencies, investigation steps, evidence references, timeline, hypotheses, root cause and causal chain,
+  confidence, assumptions, missing evidence, and usage (time, CPU, memory, model calls, tool calls, tokens).
 - `report.html`: one self-contained page, generated only from `package.json`.
 - `trace.jsonl`: one line per step: tool calls, checks, replay runs and decisions.
 
@@ -97,14 +138,16 @@ gate or mark anything as applied, and Level 2 fields are marked as not produced.
 
 - **Only tested on our own simulator.** All incidents come from one simulated parcel platform. The hidden incident
   format is unknown.
-- **No language model has been used yet.** The Anthropic and OpenAI-compatible providers are written but untested
-  with a real key. All numbers are from reduced mode.
+- **Little model-backed testing so far.** All scores below are from reduced mode. With Gemini (`gemini-3.6-flash`,
+  free tier) we have run the running example and one dev incident; see
+  [docs/USAGE_DECLARATION.md](docs/USAGE_DECLARATION.md). The Anthropic provider has not been run with a real key.
 - **Replay needs replay material.** That means SQL, input data and a manifest. Without it, Alibi stops at SUPPORTED
   or SUSPECTED.
   - Replay artifacts compose per target table, so two changes that rewrite the same table do not compose.
   - Failures in cloud services, auth and infrastructure are not replayable here. They rely on timing, lineage and
     control comparisons.
-- **No business data, so severity is relative.** It is based on deviation and blast radius, not on money or SLA.
+- **Severity needs a service catalog for business impact.** With one, severity uses tiers, customer-facing flags
+  and SLAs; without one, it uses deviation, threshold breach, downstream spread and duration, and says so.
 - **No remediation.** Level 2 is not built. `recommendation` is `null` and the package awaits human review.
 
 ## Documents

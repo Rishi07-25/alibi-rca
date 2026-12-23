@@ -1,0 +1,13 @@
+pipeline:
+  hubs:
+  - AMD
+  - MUM
+  - BLR
+  - KOL
+  batch_window_minutes: '30'
+  grace_minutes: '30'
+regions:
+  AMD: asia-south1
+  MUM: asia-south1
+  BLR: asia-south2
+  KOL: asia-south2

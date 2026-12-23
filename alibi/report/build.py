@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from alibi.agent import Run
+from alibi.detect.detector import FAILED
 from alibi.investigate.lineage import norm
 from alibi.investigate.suspects import Suspect
 from alibi.report.html import render_html
@@ -60,7 +61,15 @@ def build_package(run: Run) -> Package:
     replay = _replay_out(run)
     severity = _severity(run)
     cited = _cited_ids(run, suspects, chain, timeline, root)
-    cited += [e for e in [*severity["evidence_ids"], *(run.det.grouped_alerts if run.det else [])] if e not in cited]
+    cited += [
+        e
+        for e in [
+            *severity["evidence_ids"],
+            *(run.det.grouped_alerts if run.det else []),
+            *(run.det.duplicate_alerts if run.det else []),
+        ]
+        if e not in cited
+    ]
     evidence = _evidence(run, cited)
     domain = _domain(run)
     pkg = Package(
@@ -129,7 +138,13 @@ def build_package(run: Run) -> Package:
         removed_claims=run.removed_claims,
         timeline=timeline,
         blast_radius=run.blast_radius(),
-        alerts={"grouped": det.grouped_alerts if det else [], "unrelated": det.unrelated_alerts if det else []},
+        dependencies=run.dependencies(),
+        alerts={
+            "grouped": det.grouped_alerts if det else [],
+            "duplicates": det.duplicate_alerts if det else [],
+            "unrelated": det.unrelated_alerts if det else [],
+        },
+        assumptions=run.assumptions(),
         loops=run.loops,
         evidence=evidence,
         budget={
@@ -155,6 +170,7 @@ def build_package(run: Run) -> Package:
             "tool_calls": run.budget.tool_calls,
             "sandbox_runs": run.replay.runs,
             "wall_seconds": round(run.elapsed(), 3),
+            **run.compute_usage(),
         },
         reproducibility=run.reproducibility(),
         bundle_notes={
@@ -402,18 +418,82 @@ def _severity(run: Run) -> dict[str, Any]:
         parts.append("no catalogued component affected")
     if sig and sig.kind == "job_failure":
         parts.append("job failure")
+    duration = _duration_hours(run)
+    parts.append(f"disrupted for {duration:.1f} h before the signal" if duration is not None else "duration unknown (no onset)")
+    fresh = _freshness(run)
+    if fresh is not None:
+        parts.append(f"data freshness: {fresh['text']}")
     if breach and (critical or (impact or 0) >= 0.3 or spread >= 3):
         level = "SEV1"
     elif breach or critical or (impact or 0) >= 0.15 or (sig and sig.kind == "job_failure" and spread >= 1):
         level = "SEV2"
     else:
         level = "SEV3"
+    if level == "SEV3" and duration is not None and duration >= LONG_DISRUPTION_HOURS:
+        level = "SEV2"
+        parts.append(f"raised to SEV2: disruption longer than {LONG_DISRUPTION_HOURS:g} h")
     evidence = [
         e
-        for e in [det.evidence[0] if det.evidence else None, *radius["evidence_ids"], *[b["evidence_id"] for b in business]]
+        for e in [
+            det.evidence[0] if det.evidence else None,
+            *radius["evidence_ids"],  # type: ignore[misc]
+            *[b["evidence_id"] for b in business],
+            fresh["evidence_id"] if fresh else None,
+        ]
         if e
-    ]  # type: ignore[misc]
-    return {"level": level, "reason": "; ".join(parts), "business_impact": business, "evidence_ids": evidence}
+    ]
+    return {
+        "level": level,
+        "reason": "; ".join(parts),
+        "business_impact": business,
+        "duration_hours": round(duration, 2) if duration is not None else None,
+        "data_freshness": fresh,
+        "evidence_ids": evidence,
+    }
+
+
+LONG_DISRUPTION_HOURS = 6.0  # a disruption this long is at least SEV2 (FAQ Q46: duration of the disruption)
+
+
+def _duration_hours(run: Run) -> float | None:
+    """Hours from the detected onset to the signal. None when either is unknown."""
+    det, sig = run.det, run.bundle.signal if run.bundle else None
+    if det is None or det.onset is None or sig is None or sig.observed_at is None:
+        return None
+    return max(0.0, (sig.observed_at - det.onset).total_seconds() / 3600)
+
+
+def _freshness(run: Run) -> dict[str, Any] | None:
+    """How stale the inputs of the alerting component were: of the jobs upstream of it, the one whose last
+    successful run before the signal is oldest. None when there is no run history on that path."""
+    bundle, det = run.bundle, run.det
+    sig = bundle.signal if bundle else None
+    if bundle is None or det is None or sig is None or sig.observed_at is None or not bundle.runs:
+        return None
+    node = det.signal_node
+    if not node or node not in run.graph.names:
+        return None
+    upstream = {n for n, d in run.graph.upstream(node) if d > 0}
+    latest: dict[str, Any] = {}
+    for r in bundle.runs:
+        job = run.graph.resolve(r.job) or norm(r.job)
+        if job not in upstream or not r.ended_at or r.ended_at > sig.observed_at:
+            continue
+        if any(f in r.status.lower() for f in FAILED):
+            continue
+        if job not in latest or r.ended_at > latest[job].ended_at:
+            latest[job] = r
+    if not latest:
+        return None
+    stalest = min(latest.values(), key=lambda r: r.ended_at)
+    age = (sig.observed_at - stalest.ended_at).total_seconds() / 3600
+    return {
+        "job": stalest.job,
+        "last_success_utc": iso(stalest.ended_at),
+        "age_hours": round(age, 2),
+        "text": f"stalest upstream input {stalest.job} last refreshed {age:.1f} h before the signal",
+        "evidence_id": stalest.evidence_id,
+    }
 
 
 def _first_affected(run: Run) -> dict[str, str | None]:

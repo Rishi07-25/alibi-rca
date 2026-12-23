@@ -1,0 +1,34 @@
+{
+  "incident": "h2_missing_evidence",
+  "fault_class": "sql",
+  "fault_type": "sql_interval_unit",
+  "verdict": "incident",
+  "root_cause_ids": [
+    "ce35370"
+  ],
+  "root_cause_components": [
+    "otd_kpi"
+  ],
+  "causes": [
+    {
+      "id": "ce35370",
+      "component": "otd_kpi",
+      "kind": "commit"
+    }
+  ],
+  "expected_level": "UNKNOWN",
+  "replayable": false,
+  "red_herring_ids": [],
+  "observed_value": 0.9282,
+  "healthy_value": 0.9613,
+  "notes": [
+    "only the signal and metrics are provided; the cause cannot be determined"
+  ],
+  "answer_key": 2,
+  "measured_shares": {
+    "ce35370": {
+      "inject_share": 1.0,
+      "undo_share": 1.0
+    }
+  }
+}

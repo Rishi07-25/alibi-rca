@@ -1,0 +1,21 @@
+edges:
+- from: routeiq_api
+  to: ingest_routeiq
+- from: ingest_routeiq
+  to: raw_scans
+- from: raw_scans
+  to: event_normalizer
+- from: event_normalizer
+  to: fact_deliveries
+- from: fact_deliveries
+  to: ontime_kpi
+- from: promise_service
+  to: promises
+- from: promises
+  to: ontime_kpi
+- from: warehouse_inventory
+  to: inventory_report
+- from: ontime_kpi
+  to: ops_weekly
+- from: ontime_kpi
+  to: sla_report

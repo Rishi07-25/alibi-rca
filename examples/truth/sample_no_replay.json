@@ -1,0 +1,38 @@
+{
+  "incident": "h2_api_major_no_replay",
+  "fault_class": "api_dependency",
+  "fault_type": "api_throttle_major",
+  "verdict": "incident",
+  "root_cause_ids": [
+    "EVT-272"
+  ],
+  "root_cause_components": [
+    "scanlink_api"
+  ],
+  "causes": [
+    {
+      "id": "EVT-272",
+      "component": "scanlink_api",
+      "kind": "dependency"
+    }
+  ],
+  "expected_level": "SUSPECTED",
+  "replayable": false,
+  "red_herring_ids": [
+    "CFG-7615"
+  ],
+  "observed_value": 0.5263,
+  "healthy_value": 0.9474,
+  "notes": [],
+  "answer_key": 2,
+  "measured_shares": {
+    "CFG-7615": {
+      "inject_share": 0.0,
+      "undo_share": 0.0
+    },
+    "EVT-272": {
+      "inject_share": 1.0,
+      "undo_share": 1.0
+    }
+  }
+}

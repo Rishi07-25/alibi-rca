@@ -1,8 +1,8 @@
-{"seq": 1, "t_ms": 396, "stage": "load", "action": "bundle_loaded", "reason": "files classified by name and content", "files": 4, "present": ["signal", "alerts", "metrics", "service_catalog"], "missing": ["logs", "run_history", "lineage", "config", "schemas", "changes", "external_events", "maintenance_calendar", "past_incidents", "replay_material"], "problems": [], "flagged": 0}
-{"seq": 2, "t_ms": 411, "stage": "detect", "action": "verdict", "reason": "value 0.9282 vs baseline median 0.9625 (same hour of day, n=28), robust z=-5.8", "verdict": "incident", "onset": "2026-11-21T03:30:00Z", "evidence_ids": ["signal.json#r0", "derived:baseline:otd_rate@otd_kpi[DEL]", "metrics/metrics.csv#L13442"], "grouped_alerts": []}
-{"seq": 3, "t_ms": 411, "stage": "investigate", "action": "timeline_built", "reason": "all sources normalised to UTC", "entries": 4, "window": ["2026-11-18T03:30:00Z", "2026-11-21T04:30:00Z"], "loop": 0}
-{"seq": 4, "t_ms": 411, "stage": "investigate", "action": "no_suspects", "reason": "nothing changed before the onset that the bundle records"}
-{"seq": 5, "t_ms": 411, "stage": "replay", "action": "skipped", "reason": "no replay material in the bundle"}
-{"seq": 6, "t_ms": 411, "stage": "diagnose", "action": "diagnosis", "reason": "no suspect survived the checks", "level": "UNKNOWN", "claims_kept": 1, "claims_removed": 0}
-{"seq": 7, "t_ms": 411, "stage": "diagnose", "action": "hypotheses_closed", "closed": []}
-{"seq": 8, "t_ms": 416, "stage": "report", "action": "written", "reason": "package.json validated; report.html rendered from it", "out": "h2_missing_evidence"}
+{"seq": 1, "t_ms": 414, "stage": "load", "action": "bundle_loaded", "reason": "files classified by name and content", "files": 4, "present": ["signal", "alerts", "metrics", "service_catalog"], "missing": ["logs", "run_history", "lineage", "config", "schemas", "changes", "external_events", "maintenance_calendar", "past_incidents", "replay_material"], "problems": [], "flagged": 0}
+{"seq": 2, "t_ms": 429, "stage": "detect", "action": "verdict", "reason": "value 0.9282 vs baseline median 0.9625 (same hour of day, n=28), robust z=-5.8", "verdict": "incident", "onset": "2026-11-21T03:30:00Z", "evidence_ids": ["signal.json#r0", "derived:baseline:otd_rate@otd_kpi[DEL]", "metrics/metrics.csv#L13442"], "grouped_alerts": []}
+{"seq": 3, "t_ms": 429, "stage": "investigate", "action": "timeline_built", "reason": "all sources normalised to UTC", "entries": 4, "window": ["2026-11-18T03:30:00Z", "2026-11-21T04:30:00Z"], "loop": 0}
+{"seq": 4, "t_ms": 429, "stage": "investigate", "action": "no_suspects", "reason": "nothing changed before the onset that the bundle records"}
+{"seq": 5, "t_ms": 429, "stage": "replay", "action": "skipped", "reason": "no replay material in the bundle"}
+{"seq": 6, "t_ms": 429, "stage": "diagnose", "action": "diagnosis", "reason": "no suspect survived the checks", "level": "UNKNOWN", "claims_kept": 1, "claims_removed": 0}
+{"seq": 7, "t_ms": 429, "stage": "diagnose", "action": "hypotheses_closed", "closed": []}
+{"seq": 8, "t_ms": 434, "stage": "report", "action": "written", "reason": "package.json validated; report.html rendered from it", "out": "h2_missing_evidence"}

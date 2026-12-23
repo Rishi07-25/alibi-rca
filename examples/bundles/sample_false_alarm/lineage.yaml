@@ -1,0 +1,23 @@
+edges:
+- from: trackwell_api
+  to: ingest_trackwell
+- from: ingest_trackwell
+  to: scan_landing
+- from: scan_landing
+  to: parse_scans
+- from: parse_scans
+  to: fact_deliveries
+- from: fact_deliveries
+  to: ontime_kpi
+- from: promise_service
+  to: promises
+- from: promises
+  to: ontime_kpi
+- from: warehouse_inventory
+  to: inventory_report
+- from: ontime_kpi
+  to: customer_notifications
+- from: ontime_kpi
+  to: billing_extract
+- from: ontime_kpi
+  to: eta_dashboard

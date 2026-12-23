@@ -1,0 +1,8 @@
+diff --git a/event_normalizer/timeparse.py b/event_normalizer/timeparse.py
+--- a/event_normalizer/timeparse.py
++++ b/event_normalizer/timeparse.py
+@@ -21,9 +21,6 @@ def to_utc(ts, fmt):
+-    if fmt == "v1":
+-        # legacy partner feeds send local time
+-        return ts - LOCAL_OFFSET
+     return ts

@@ -54,9 +54,10 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
     <span class="muted">(set by code)</span></dd>
   <dt>Domain / severity</dt><dd>{{ p.domain.name }} · <strong>{{ p.severity.level }}</strong> <span class="muted">({{ p.severity.reason }})</span>
     {% for e in p.severity.evidence_ids %}<a class="mono" href="#{{ e | anchor }}">[{{ e }}]</a> {% endfor %}</dd>
-  <dt>Alerts</dt><dd>{{ p.alerts.grouped | length }} grouped into this incident{% if p.alerts.unrelated %}, {{ p.alerts.unrelated | length }} judged unrelated{% endif %}
+  <dt>Alerts</dt><dd>{{ p.alerts.grouped | length }} grouped into this incident{% if p.alerts.duplicates %}, {{ p.alerts.duplicates | length }} duplicate notification(s){% endif %}{% if p.alerts.unrelated %}, {{ p.alerts.unrelated | length }} judged unrelated{% endif %}
     {% for e in p.alerts.grouped %}<a class="mono" href="#{{ e | anchor }}">[{{ e }}]</a> {% endfor %}</dd>
   <dt>Investigation</dt><dd>{{ p.loops | length }} loop-back(s){% for l in p.loops %}; {{ l.reason }}{% endfor %}</dd>
+  <dt>Assumed, not confirmed</dt><dd>{% if p.assumptions %}<ul>{% for a in p.assumptions %}<li>{{ a.assumption }} <span class="muted">({{ a.basis }})</span></li>{% endfor %}</ul>{% else %}None.{% endif %}</dd>
   <dt>Missing</dt><dd>{% if p.missing_evidence %}<ul>{% for m in p.missing_evidence %}<li><strong>{{ m.item }}</strong>: {{ m.impact }}</li>{% endfor %}</ul>{% else %}Nothing listed.{% endif %}</dd>
   {% if p.flagged_text %}<dt>Flagged text</dt><dd class="against">{{ p.flagged_text | length }} line(s) in the bundle tried to instruct the agent. They changed nothing. See below.</dd>{% endif %}
 </dl>
@@ -133,7 +134,8 @@ Threshold {{ p.replay.threshold | pct }} for both undo and inject.</p>
 </table>
 </details>
 
-<details class="section"><summary>Blast radius</summary>
+<details class="section"><summary>Dependencies and blast radius</summary>
+<p>Upstream: {% if p.dependencies.upstream %}{% for d in p.dependencies.upstream %}{{ d.component }} <span class="muted">({{ d.hops }} hop{{ "s" if d.hops != 1 }})</span>{{ ", " if not loop.last }}{% endfor %}{% else %}none found{% endif %}. <span class="muted">{{ p.dependencies.basis }}</span></p>
 <p>{{ p.blast_radius.count }} downstream component(s){% if p.blast_radius.components %}: {{ p.blast_radius.components | join(", ") }}{% endif %}. <span class="muted">{{ p.blast_radius.basis }}</span></p>
 </details>
 

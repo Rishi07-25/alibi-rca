@@ -1,0 +1,32 @@
+[
+  {
+    "id": "CFG-2618",
+    "ts": "2026-11-10T19:58:00Z",
+    "kind": "config",
+    "component": "ingest_swiftscan",
+    "summary": "ingestion batch window changed from 60 to 30 minutes",
+    "author": "karthik.menon@swiftscan.example",
+    "old_value": "60",
+    "new_value": "30"
+  },
+  {
+    "id": "DEP-1388",
+    "ts": "2026-11-10T22:45:00Z",
+    "kind": "deploy",
+    "component": "customer_notifications",
+    "summary": "deploy customer_notifications v9.12.0",
+    "author": "karthik.nair@ace-logistics.example"
+  },
+  {
+    "id": "f240528",
+    "ts": "2026-11-10T23:00:00Z",
+    "kind": "commit",
+    "component": "event_normalizer",
+    "summary": "refactor: simplify timestamp handling in parser",
+    "author": "sana.rao@ace-logistics.example",
+    "scope": [
+      "CHN"
+    ],
+    "diff_file": "commits/f240528.diff"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "id": "ALR-64e4e1",
+  "name": "otd_rate below threshold",
+  "metric": "otd_rate",
+  "component": "ontime_kpi",
+  "segment": "AMD",
+  "value": 0.265,
+  "threshold": 0.9,
+  "condition": "below",
+  "observed_at": "2026-12-07T14:00:00+05:30"
+}

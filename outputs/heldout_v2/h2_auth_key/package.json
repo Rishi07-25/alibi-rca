@@ -15,7 +15,7 @@
       "observed_at_original": "2026-12-08T08:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-22T15:18:42.985181Z"
+    "generated_at_utc": "2026-12-23T07:38:48.183095Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -34,7 +34,7 @@
   },
   "severity": {
     "level": "SEV2",
-    "reason": "deviation unknown; no threshold given; 6 downstream component(s); business impact: billing_extract (tier2, SLA daily 06:00 IST), deliveries (tier3), ingest_scanlink (tier3), otd_kpi (tier2, SLA 99.5% by 09:00 IST), raw_scans (tier3), scan_normaliser (tier3), sla_report (tier2, customer-facing, SLA hourly); job failure",
+    "reason": "deviation unknown; no threshold given; 6 downstream component(s); business impact: billing_extract (tier2, SLA daily 06:00 IST), deliveries (tier3), ingest_scanlink (tier3), otd_kpi (tier2, SLA 99.5% by 09:00 IST), raw_scans (tier3), scan_normaliser (tier3), sla_report (tier2, customer-facing, SLA hourly); job failure; disrupted for 1.4 h before the signal",
     "business_impact": [
       {
         "component": "billing_extract",
@@ -100,6 +100,8 @@
         "evidence_id": "catalog/services.yaml#r10"
       }
     ],
+    "duration_hours": 1.42,
+    "data_freshness": null,
     "evidence_ids": [
       "signal.json#r0",
       "lineage.yaml#L1-L21",
@@ -546,14 +548,68 @@
       "lineage.yaml#L1-L21"
     ]
   },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "scanlink_api",
+        "hops": 1
+      }
+    ],
+    "downstream": [
+      {
+        "component": "raw_scans",
+        "hops": 1
+      },
+      {
+        "component": "scan_normaliser",
+        "hops": 2
+      },
+      {
+        "component": "deliveries",
+        "hops": 3
+      },
+      {
+        "component": "otd_kpi",
+        "hops": 4
+      },
+      {
+        "component": "billing_extract",
+        "hops": 5
+      },
+      {
+        "component": "sla_report",
+        "hops": 5
+      }
+    ],
+    "basis": "lineage around ingest_scanlink"
+  },
   "alerts": {
     "grouped": [
       "alerts.json#r1"
     ],
+    "duplicates": [],
     "unrelated": [
       "alerts.json#r0"
     ]
   },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "SEC-2893 caused the symptom",
+      "basis": "SUPPORTED: consistent with the evidence but not proven by replay"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
   "loops": [],
   "evidence": [
     {
@@ -968,13 +1024,21 @@
     "tokens_in": 0,
     "tokens_out": 0,
     "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
     "tool_calls": 5,
     "sandbox_runs": 0,
-    "wall_seconds": 0.617
+    "wall_seconds": 0.625,
+    "cpu_seconds": 0.623,
+    "peak_memory_mb": 124.8,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "d48049256577f982",
+    "config_digest": "de89e5a7a89cd805",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1010,7 +1074,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "ae2cff71e410edc2",
-    "git_commit": "045501dd4b1d"
+    "git_commit": "d8f96d94bba4"
   },
   "bundle_notes": {
     "files": [

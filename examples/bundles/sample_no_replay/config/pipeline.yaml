@@ -1,0 +1,13 @@
+pipeline:
+  hubs:
+  - MUM
+  - AMD
+  - HYD
+  - PNQ
+  batch_window_minutes: '30'
+  grace_minutes: '30'
+regions:
+  MUM: asia-south1
+  AMD: asia-south1
+  HYD: asia-south2
+  PNQ: asia-south2

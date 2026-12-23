@@ -1,0 +1,14 @@
+[
+  {
+    "id": "EVT-272",
+    "start": "2026-11-16T00:45:00Z",
+    "end": null,
+    "service": "scanlink partner API",
+    "component": "scanlink_api",
+    "status": "degraded",
+    "summary": "scanlink enforcing new per-client rate limits",
+    "scope": [
+      "MUM"
+    ]
+  }
+]

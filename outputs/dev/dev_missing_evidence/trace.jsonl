@@ -5,4 +5,4 @@
 {"seq": 5, "t_ms": 419, "stage": "replay", "action": "skipped", "reason": "no replay material in the bundle"}
 {"seq": 6, "t_ms": 419, "stage": "diagnose", "action": "diagnosis", "reason": "no suspect survived the checks", "level": "UNKNOWN", "claims_kept": 1, "claims_removed": 0}
 {"seq": 7, "t_ms": 419, "stage": "diagnose", "action": "hypotheses_closed", "closed": []}
-{"seq": 8, "t_ms": 425, "stage": "report", "action": "written", "reason": "package.json validated; report.html rendered from it", "out": "dev_missing_evidence"}
+{"seq": 8, "t_ms": 424, "stage": "report", "action": "written", "reason": "package.json validated; report.html rendered from it", "out": "dev_missing_evidence"}

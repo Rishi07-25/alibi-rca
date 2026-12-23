@@ -789,6 +789,11 @@
       "title": "Blast Radius",
       "type": "object"
     },
+    "dependencies": {
+      "description": "upstream and downstream components of the alerting component, from lineage",
+      "title": "Dependencies",
+      "type": "object"
+    },
     "alerts": {
       "additionalProperties": {
         "items": {
@@ -796,8 +801,20 @@
         },
         "type": "array"
       },
+      "description": "grouped (related, same window), duplicates (repeat notifications), unrelated",
       "title": "Alerts",
       "type": "object"
+    },
+    "assumptions": {
+      "description": "what the conclusion relies on but the evidence did not confirm; kept apart from confirmed findings",
+      "items": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Assumptions",
+      "type": "array"
     },
     "loops": {
       "items": {
@@ -877,7 +894,9 @@
     "removed_claims",
     "timeline",
     "blast_radius",
+    "dependencies",
     "alerts",
+    "assumptions",
     "loops",
     "evidence",
     "budget",

@@ -1,0 +1,11 @@
+{
+  "id": "ALR-5a39b2",
+  "name": "otd_rate below threshold",
+  "metric": "otd_rate",
+  "component": "otd_kpi",
+  "segment": "DEL",
+  "value": 0.9282,
+  "threshold": 0.9,
+  "condition": "below",
+  "observed_at": "2026-11-21T09:00:00+05:30"
+}

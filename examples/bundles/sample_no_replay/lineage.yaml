@@ -1,0 +1,23 @@
+edges:
+- from: scanlink_api
+  to: ingest_scanlink
+- from: ingest_scanlink
+  to: scans_landing
+- from: scans_landing
+  to: parse_scans
+- from: parse_scans
+  to: delivery_events
+- from: delivery_events
+  to: kpi_on_time
+- from: promise_service
+  to: promises
+- from: promises
+  to: kpi_on_time
+- from: warehouse_inventory
+  to: inventory_report
+- from: kpi_on_time
+  to: billing_extract
+- from: kpi_on_time
+  to: sla_report
+- from: kpi_on_time
+  to: customer_notifications

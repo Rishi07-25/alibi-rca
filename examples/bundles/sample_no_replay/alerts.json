@@ -1,0 +1,16 @@
+[
+  {
+    "alert": "DiskUsageHigh",
+    "component": "warehouse_inventory",
+    "severity": "warning",
+    "fired_at": "2026-11-16T02:54:00Z",
+    "message": "disk usage 81%"
+  },
+  {
+    "alert": "FreshnessLag",
+    "component": "billing_extract",
+    "severity": "warning",
+    "fired_at": "2026-11-16T03:42:00Z",
+    "message": "billing_extract data older than SLA"
+  }
+]

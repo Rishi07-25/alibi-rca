@@ -1,0 +1,32 @@
+[
+  {
+    "id": "CFG-1117",
+    "ts": "2026-12-07T01:48:00Z",
+    "kind": "config",
+    "component": "ingest_routeiq",
+    "summary": "ingestion batch window changed from 60 to 30 minutes",
+    "author": "divya.nair@ace-logistics.example",
+    "old_value": "60",
+    "new_value": "30"
+  },
+  {
+    "id": "DEP-2690",
+    "ts": "2026-12-07T04:50:00Z",
+    "kind": "deploy",
+    "component": "sla_report",
+    "summary": "deploy sla_report v6.10.0",
+    "author": "rahul.gupta@routeiq.example"
+  },
+  {
+    "id": "7d4af81",
+    "ts": "2026-12-07T05:15:00Z",
+    "kind": "commit",
+    "component": "event_normalizer",
+    "summary": "refactor: simplify timestamp handling in parser",
+    "author": "asha.shah@ace-logistics.example",
+    "scope": [
+      "AMD"
+    ],
+    "diff_file": "commits/7d4af81.diff"
+  }
+]

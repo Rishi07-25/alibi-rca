@@ -1,0 +1,11 @@
+{
+  "id": "ALR-8a596d",
+  "name": "on_time_rate below threshold",
+  "metric": "on_time_rate",
+  "component": "kpi_on_time",
+  "segment": "MUM",
+  "value": 0.5263,
+  "threshold": 0.9,
+  "condition": "below",
+  "observed_at": "2026-11-16T09:00:00+05:30"
+}

@@ -15,7 +15,7 @@
       "observed_at_original": "2026-12-07T14:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-22T15:19:43.891153Z"
+    "generated_at_utc": "2026-12-23T07:39:51.028007Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -33,7 +33,7 @@
   },
   "severity": {
     "level": "SEV1",
-    "reason": "relative deviation 72%; SLA/threshold breached; 2 downstream component(s); business impact: ontime_kpi (tier2, SLA daily 06:00 IST), ops_weekly (tier2, SLA 99.5% by 09:00 IST), sla_report (tier2, customer-facing, SLA daily 06:00 IST)",
+    "reason": "relative deviation 72%; SLA/threshold breached; 2 downstream component(s); business impact: ontime_kpi (tier2, SLA daily 06:00 IST), ops_weekly (tier2, SLA 99.5% by 09:00 IST), sla_report (tier2, customer-facing, SLA daily 06:00 IST); disrupted for 3.0 h before the signal; data freshness: stalest upstream input ingest_routeiq_amd last refreshed 0.3 h before the signal",
     "business_impact": [
       {
         "component": "ontime_kpi",
@@ -63,12 +63,21 @@
         "evidence_id": "catalog/services.yaml#r10"
       }
     ],
+    "duration_hours": 3.0,
+    "data_freshness": {
+      "job": "ingest_routeiq_amd",
+      "last_success_utc": "2026-12-07T08:10:00Z",
+      "age_hours": 0.33,
+      "text": "stalest upstream input ingest_routeiq_amd last refreshed 0.3 h before the signal",
+      "evidence_id": "runs/job_runs.csv#L1010"
+    },
     "evidence_ids": [
       "signal.json#r0",
       "lineage.yaml#L1-L21",
       "catalog/services.yaml#r4",
       "catalog/services.yaml#r5",
-      "catalog/services.yaml#r10"
+      "catalog/services.yaml#r10",
+      "runs/job_runs.csv#L1010"
     ]
   },
   "first_affected_component": {
@@ -766,14 +775,72 @@
       "lineage.yaml#L1-L21"
     ]
   },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "fact_deliveries",
+        "hops": 1
+      },
+      {
+        "component": "promises",
+        "hops": 1
+      },
+      {
+        "component": "event_normalizer",
+        "hops": 2
+      },
+      {
+        "component": "promise_service",
+        "hops": 2
+      },
+      {
+        "component": "raw_scans",
+        "hops": 3
+      },
+      {
+        "component": "ingest_routeiq",
+        "hops": 4
+      },
+      {
+        "component": "routeiq_api",
+        "hops": 5
+      }
+    ],
+    "downstream": [
+      {
+        "component": "ops_weekly",
+        "hops": 1
+      },
+      {
+        "component": "sla_report",
+        "hops": 1
+      }
+    ],
+    "basis": "lineage around ontime_kpi"
+  },
   "alerts": {
     "grouped": [
       "alerts.json#r1"
     ],
+    "duplicates": [],
     "unrelated": [
       "alerts.json#r0"
     ]
   },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
   "loops": [],
   "evidence": [
     {
@@ -1481,6 +1548,25 @@
       "context_start": null,
       "context": [],
       "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_routeiq_amd,2026-12-07T08:05:00Z,2026-12-07T08:10:00Z,success,459,,AMD",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_routeiq_kol,2026-12-07T07:05:00Z,2026-12-07T07:11:00Z,success,416,,KOL",
+        "event_normalizer,2026-12-07T07:17:00Z,2026-12-07T07:20:00Z,success,,,",
+        "ontime_kpi,2026-12-07T07:25:00Z,2026-12-07T07:28:00Z,success,,,",
+        "ingest_routeiq_amd,2026-12-07T08:05:00Z,2026-12-07T08:10:00Z,success,459,,AMD",
+        "ingest_routeiq_mum,2026-12-07T08:05:00Z,2026-12-07T08:09:00Z,success,456,,MUM",
+        "ingest_routeiq_blr,2026-12-07T08:05:00Z,2026-12-07T08:10:00Z,success,460,,BLR",
+        "ingest_routeiq_kol,2026-12-07T08:05:00Z,2026-12-07T08:09:00Z,success,416,,KOL"
+      ],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -1499,13 +1585,21 @@
     "tokens_in": 0,
     "tokens_out": 0,
     "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
     "tool_calls": 4,
     "sandbox_runs": 8,
-    "wall_seconds": 1.207
+    "wall_seconds": 1.263,
+    "cpu_seconds": 1.24,
+    "peak_memory_mb": 213.7,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "d48049256577f982",
+    "config_digest": "de89e5a7a89cd805",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1541,7 +1635,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "2f32e9de7354dc05",
-    "git_commit": "045501dd4b1d"
+    "git_commit": "d8f96d94bba4"
   },
   "bundle_notes": {
     "files": [

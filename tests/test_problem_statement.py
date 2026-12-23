@@ -66,3 +66,33 @@ def test_report_opens_with_summary_then_collapsible_detail(run_once) -> None:
 
 
 # Recorded loop-backs are tested in tests/test_investigate.py::test_thin_evidence_loops_back_and_widens_window.
+
+
+def test_repeat_notifications_are_marked_duplicate(bundles: Path, tmp_path: Path) -> None:
+    """FAQ Q24/Q30: a repeat of an alert already counted is a duplicate, not a new symptom; the verdict is unchanged."""
+    src = tmp_path / "dup"
+    shutil.copytree(bundles / "running_example", src)
+    alerts = json.loads((src / "alerts.json").read_text())
+    repeat = dict(alerts[-1])
+    repeat["fired_at"] = repeat["fired_at"].replace(":36:", ":41:")
+    (src / "alerts.json").write_text(json.dumps([*alerts, repeat]))
+    base = investigate(bundles / "running_example", tmp_path / "a", Options(config=load_config()))
+    pkg = investigate(src, tmp_path / "b", Options(config=load_config()))
+    assert len(pkg.alerts["duplicates"]) == 1
+    assert pkg.alerts["grouped"] == base.alerts["grouped"] and pkg.alerts["unrelated"] == base.alerts["unrelated"]
+    assert (pkg.verdict, pkg.confidence["level"]) == (base.verdict, base.confidence["level"])
+
+
+def test_dependencies_duration_assumptions_and_compute_are_reported(run_once) -> None:
+    """FAQ Q46 (duration, freshness), Q48 (assumptions apart), Q59 #9 (upstream and downstream), Q78 (compute)."""
+    pkg, _ = run_once("running_example")
+    assert pkg.dependencies["upstream"] and pkg.dependencies["downstream"]
+    assert all(d["hops"] >= 1 for d in pkg.dependencies["upstream"])
+    assert pkg.severity["duration_hours"] is not None and "disrupted for" in pkg.severity["reason"]
+    assert any("reduced mode" in a["basis"] for a in pkg.assumptions)
+    assert pkg.usage["cpu_seconds"] >= 0 and "peak_memory_mb" in pkg.usage
+
+
+def test_assumptions_are_listed_when_evidence_is_missing(run_once) -> None:
+    pkg, _ = run_once("t_missing")
+    assert pkg.assumptions, "a bundle with missing evidence must say what was assumed"

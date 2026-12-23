@@ -15,7 +15,7 @@
       "observed_at_original": "2026-12-10T07:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-22T15:19:53.947622Z"
+    "generated_at_utc": "2026-12-23T07:37:34.471922Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -35,8 +35,10 @@
   },
   "severity": {
     "level": "SEV2",
-    "reason": "deviation unknown; no threshold given; 7 downstream component(s); business impact unknown (no service catalog); job failure",
+    "reason": "deviation unknown; no threshold given; 7 downstream component(s); business impact unknown (no service catalog); job failure; disrupted for 2.4 h before the signal",
     "business_impact": [],
+    "duration_hours": 2.42,
+    "data_freshness": null,
     "evidence_ids": [
       "signal.json#r0",
       "lineage.yaml#L1-L23"
@@ -491,14 +493,72 @@
       "lineage.yaml#L1-L23"
     ]
   },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "swiftscan_api",
+        "hops": 1
+      }
+    ],
+    "downstream": [
+      {
+        "component": "scans_landing",
+        "hops": 1
+      },
+      {
+        "component": "scan_normaliser",
+        "hops": 2
+      },
+      {
+        "component": "deliveries",
+        "hops": 3
+      },
+      {
+        "component": "otd_kpi",
+        "hops": 4
+      },
+      {
+        "component": "billing_extract",
+        "hops": 5
+      },
+      {
+        "component": "ops_weekly",
+        "hops": 5
+      },
+      {
+        "component": "sla_report",
+        "hops": 5
+      }
+    ],
+    "basis": "lineage around ingest_swiftscan"
+  },
   "alerts": {
     "grouped": [
       "alerts.json#r1"
     ],
+    "duplicates": [],
     "unrelated": [
       "alerts.json#r0"
     ]
   },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "SEC-7157 caused the symptom",
+      "basis": "SUPPORTED: consistent with the evidence but not proven by replay"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
   "loops": [],
   "evidence": [
     {
@@ -858,13 +918,21 @@
     "tokens_in": 0,
     "tokens_out": 0,
     "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
     "tool_calls": 5,
     "sandbox_runs": 0,
-    "wall_seconds": 0.609
+    "wall_seconds": 0.644,
+    "cpu_seconds": 0.635,
+    "peak_memory_mb": 127.2,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "d48049256577f982",
+    "config_digest": "de89e5a7a89cd805",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -900,7 +968,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "07337e97e6e218ac",
-    "git_commit": "045501dd4b1d"
+    "git_commit": "d8f96d94bba4"
   },
   "bundle_notes": {
     "files": [

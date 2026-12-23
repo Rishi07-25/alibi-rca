@@ -36,6 +36,20 @@ injection             tools           (no LLM)   citation check
 | Diagnose | `diagnose/`, `llm/` | Code picks the leader in this order: replay pass, then pair, then check score. It sets the level and builds the causal chain and rejected suspects. Every claim must cite retrieved evidence IDs, and the citation checker removes those that fail. |
 | Report | `report/` | A Pydantic `Package` with a published JSON schema. The HTML is rendered only from the package, with autoescape and a strict CSP. It opens with a one-screen summary and the human review gate; the detail sits below in collapsible sections, with evidence links throughout. |
 
+**Data sources.** Whatever the bundle holds: the signal (structured alert, job failure or free-text description),
+logs, metrics, job run history, lineage, changes (commits and diffs, config, schema, deploys), external status events,
+alerts, maintenance calendar, past incidents, service catalog, and optional replay material (SQL, input data,
+manifest). All of it is read through the gateway; nothing is fetched from outside.
+
+**Tool integrations.** The agent's tools are read-only functions over the bundle (`investigate/tools.py`: `list_files`,
+`read_file`, `search`, `query_metrics`, `query_runs`) plus the DuckDB replay sandbox. The only
+external integration is the optional model API (Gemini or Claude over HTTPS).
+
+**Assumptions** (each is listed in the package under `assumptions` when it applies, apart from confirmed findings):
+timestamps without a zone are UTC; without lineage, the alerting component is where the problem first shows; without
+a maintenance calendar, no planned work covered the signal; a SUPPORTED or SUSPECTED leader is consistent with the
+evidence but not proven.
+
 **Evidence IDs.** Every item the gateway returns gets a stable ID:
 
 - `logs/parser.log#L120` for a line, `#L12-L30` for a range
@@ -61,13 +75,15 @@ contributors are the most common trap in on-call work.
 
 **Severity and the human gate.**
 
-- **Severity** (SEV1–SEV3) combines four inputs, and the reason names each one with its evidence:
+- **Severity** (SEV1–SEV3) combines these inputs, and the reason names each one with its evidence:
   - business impact, from an optional service catalog in the bundle (tier, customer-facing, SLA per component)
   - SLA or threshold breach
   - relative deviation
   - downstream spread in the lineage
+  - duration (onset to signal; over 6 h is at least SEV2) and data freshness (the stalest upstream input)
 
-  Without a catalog, business impact is listed as missing.
+  Without a catalog, business impact is listed as missing. Repeat notifications of an alert are marked as
+  duplicates; related alerts are grouped; the rest are listed as unrelated.
 - **Human gate.** Every package ends at a gate whose only state is `awaiting_review`, with the options approve, reject
   and request more investigation. The Pydantic types make any other state impossible: `decision` can only be null
   and `applied` can only be false. The agent therefore cannot pass the gate or mark anything as applied.
@@ -156,7 +172,10 @@ changes:
 ## 7. LLM use
 
 - **Provider interface:** `llm/provider.py`, with a fake provider for tests and stdlib HTTP providers for Anthropic
-  and OpenAI-compatible APIs. The HTTP providers are untested with a real key.
+  and OpenAI-compatible APIs. The OpenAI-compatible one has been run against Google Gemini (`gemini-3.6-flash`, free
+  tier) on the running example and one dev incident; the Anthropic one has not been run with a real key.
+- **Failures:** a timed-out, refused or quota-limited call falls back to the code-only output for that step and is
+  counted in `usage.llm_failed_asks`; a result with a fallback is never reported as a model result.
 - **Prompts:** versioned files in `prompts/` with hashes.
 - **Replies:** validated against Pydantic schemas with at most 2 retries; after that the model is ignored.
 - **What the model may do:** propose up to 5 hypotheses, request read-only tools, and write the diagnosis prose.
@@ -178,5 +197,7 @@ changes:
   - Cloud, auth and infrastructure failures are not replayable here.
   - Replay artifacts compose per target, so two changes rewriting the same table do not compose.
 - **Control comparisons need a segment dimension** (for example, hubs). Without one, control stays `unknown`.
-- **Severity is relative** (deviation and blast radius). There is no business-impact data.
-- **No LLM has been run yet.** Every LLM path is tested against the fake provider only.
+- **Business impact needs a service catalog.** Severity uses tiers, customer-facing flags and SLAs when the bundle has
+  one, plus deviation, threshold breach, downstream spread and duration; without a catalog it says impact is unknown.
+- **Little model-backed testing.** All scores are from reduced mode; model runs so far are listed in
+  `docs/USAGE_DECLARATION.md`.

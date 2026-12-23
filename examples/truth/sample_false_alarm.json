@@ -1,0 +1,21 @@
+{
+  "incident": "h2_false_seasonal",
+  "fault_class": "false_alarm",
+  "fault_type": "seasonal_weekday_dip",
+  "verdict": "false_alarm",
+  "root_cause_ids": [],
+  "root_cause_components": [],
+  "causes": [],
+  "expected_level": null,
+  "replayable": false,
+  "red_herring_ids": [
+    "CFG-2974"
+  ],
+  "observed_value": 0.9204,
+  "healthy_value": 0.9604,
+  "notes": [
+    "Sunday values are always lower; the signal is within the same-weekday baseline"
+  ],
+  "answer_key": 2,
+  "measured_shares": {}
+}

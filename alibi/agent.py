@@ -9,6 +9,7 @@ import hashlib
 import importlib.metadata
 import json
 import platform
+import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -69,6 +70,7 @@ class Run:
     opts: Options
     trace: Trace = field(default_factory=Trace)
     started: float = field(default_factory=time.monotonic)
+    cpu_started: float = field(default_factory=time.process_time)
     gw: ReadOnlyGateway | None = None
     bundle: Bundle | None = None
     graph: Lineage = field(default_factory=Lineage)
@@ -553,6 +555,59 @@ class Run:
     # --- facts for the package ---------------------------------------------------------------------------
     def elapsed(self) -> float:
         return time.monotonic() - self.started
+
+    def compute_usage(self) -> dict[str, object]:
+        """CPU time of this run and the peak memory of the process (FAQ Q78). Measured, not estimated."""
+        out: dict[str, object] = {"cpu_seconds": round(time.process_time() - self.cpu_started, 3)}
+        try:
+            import resource
+
+            peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            # ru_maxrss is bytes on macOS and kilobytes on Linux.
+            out["peak_memory_mb"] = round(peak / (1024 * 1024) if sys.platform == "darwin" else peak / 1024, 1)
+            out["peak_memory_scope"] = "whole process (includes earlier runs in the same process)"
+        except (ImportError, OSError):
+            out["peak_memory_mb"] = None
+            out["peak_memory_scope"] = "not available on this platform"
+        out["gpu"] = "none used"
+        return out
+
+    def dependencies(self) -> dict[str, object]:
+        """Upstream and downstream components of the alerting component, nearest first, from lineage."""
+        node = self.det.signal_node if self.det else None
+        if not node or node not in self.graph.names:
+            return {"upstream": [], "downstream": [], "basis": "no lineage for the alerting component"}
+        up = [{"component": self.graph.display(n), "hops": d} for n, d in self.graph.upstream(node) if d > 0]
+        down = [{"component": self.graph.display(n), "hops": d} for n, d in self.graph.downstream(node)]
+        return {"upstream": up, "downstream": down, "basis": f"lineage around {self.graph.display(node)}"}
+
+    def assumptions(self) -> list[dict[str, str]]:
+        """What the conclusion relies on that the evidence did not confirm. Shown apart from confirmed findings."""
+        out: list[dict[str, str]] = []
+        if self.bundle is None:
+            return out
+        for src in self.bundle.assumed_utc_sources:
+            out.append({"assumption": f"timestamps in {src} are UTC", "basis": "they carry no time zone"})
+        present = self.bundle.present()
+        if not present.get("lineage", True):
+            out.append(
+                {"assumption": "the alerting component is where the problem shows first", "basis": "no lineage to look upstream"}
+            )
+        if not present.get("maintenance_calendar", True):
+            out.append({"assumption": "no planned maintenance covered the signal", "basis": "no maintenance calendar"})
+        sig = self.bundle.signal
+        if self.det and self.det.verdict == "incident" and self.det.baseline is None and sig and sig.kind == "metric":
+            out.append({"assumption": "the alert threshold reflects normal behaviour", "basis": "no metric history to baseline"})
+        if self.leader is not None and self.confidence.level in ("SUPPORTED", "SUSPECTED"):
+            out.append(
+                {
+                    "assumption": f"{self.leader.id} caused the symptom",
+                    "basis": f"{self.confidence.level}: consistent with the evidence but not proven by replay",
+                }
+            )
+        if self.opts.provider is None:
+            out.append({"assumption": "templated hypotheses cover the likely causes", "basis": "reduced mode, no language model"})
+        return out
 
     def missing(self) -> list[dict[str, str]]:
         if self.bundle is None:

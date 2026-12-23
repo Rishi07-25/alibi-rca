@@ -154,3 +154,24 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   `scripts/setup.sh`; 128 tests passed. Docker is still not built anywhere.
 - **Prototype:** `prototype/alibi_replay_demo.py`, the script behind slide 5, is now in the repo. Rerun on that
   container: 20/20 seeds correct, about 16 s per seed with the pinned DuckDB.
+
+## 2026-12-23: Gemini provider, frozen model-run plan, FAQ check
+
+- **Gemini (free tier):** the OpenAI-compatible provider now works with Google's endpoint (`config/gemini.yaml`,
+  `gemini-3.6-flash`): retries with Retry-After, daily-quota stop, thinking tokens counted, truncation retry, key
+  redaction in errors. Runs so far: the running example (PROVEN, as in reduced mode) and `dev_api_major` (full Alibi
+  and plain LLM) before the 20-requests-a-day limit. Details in `docs/USAGE_DECLARATION.md`.
+- **Frozen plan for model runs:** commit 2a0afc2 fixes the incident order (seed 20261223), a per-incident request cap
+  and a $5 stop. The team chose the free tier: held-out set 2, full Alibi only, a few incidents a day. Not run yet.
+- **Free-text signals:** a plain description can be the signal (`signal.txt`), commit d8f96d9.
+- **FAQ check (organisers' FAQ, Q1–Q85):** closed these gaps:
+  - Severity also uses duration (onset to signal; over 6 h is at least SEV2) and data freshness (Q46).
+  - Upstream and downstream dependencies are in the package and report (Q59).
+  - Repeat notifications are marked as duplicate alerts (Q24, Q30).
+  - Each package records CPU time and peak memory (Q78).
+  - Assumptions are listed apart from confirmed findings (Q48).
+  - README has system requirements, model configuration, input and output format and sample inputs (Q71); five
+    small sample bundles were added, with ground truth outside them (Q68).
+- **Re-check after the changes:** dev and both held-out sets re-run in reduced mode. Verdict, root cause and
+  confidence level are identical to the published ones for all 49 incidents; severity levels and alert groups did
+  not change either (no bundle has a repeat alert, and none crossed the duration rule). Scores are unchanged.

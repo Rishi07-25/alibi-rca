@@ -1,0 +1,11 @@
+{
+  "id": "ALR-2cba56",
+  "name": "otd_rate below threshold",
+  "metric": "otd_rate",
+  "component": "ontime_kpi",
+  "segment": "CHN",
+  "value": 0.9204,
+  "threshold": 0.9,
+  "condition": "below",
+  "observed_at": "2026-11-22T06:00:00+05:30"
+}

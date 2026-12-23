@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-20T10:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-22T15:21:48.229613Z"
+    "generated_at_utc": "2026-12-23T07:36:46.133146Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -33,7 +33,7 @@
   },
   "severity": {
     "level": "SEV1",
-    "reason": "relative deviation 69%; SLA/threshold breached; 0 downstream component(s); business impact: ontime_kpi (tier2, SLA 99.5% by 09:00 IST)",
+    "reason": "relative deviation 69%; SLA/threshold breached; 0 downstream component(s); business impact: ontime_kpi (tier2, SLA 99.5% by 09:00 IST); disrupted for 2.0 h before the signal",
     "business_impact": [
       {
         "component": "ontime_kpi",
@@ -45,6 +45,8 @@
         "evidence_id": "catalog/services.yaml#r5"
       }
     ],
+    "duration_hours": 2.0,
+    "data_freshness": null,
     "evidence_ids": [
       "signal.json#r0",
       "catalog/services.yaml#r5"
@@ -178,13 +180,33 @@
     "basis": "no lineage for the alerting component",
     "evidence_ids": []
   },
+  "dependencies": {
+    "upstream": [],
+    "downstream": [],
+    "basis": "no lineage for the alerting component"
+  },
   "alerts": {
     "grouped": [],
+    "duplicates": [],
     "unrelated": [
       "alerts.json#r0",
       "alerts.json#r1"
     ]
   },
+  "assumptions": [
+    {
+      "assumption": "the alerting component is where the problem shows first",
+      "basis": "no lineage to look upstream"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
   "loops": [],
   "evidence": [
     {
@@ -282,13 +304,21 @@
     "tokens_in": 0,
     "tokens_out": 0,
     "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
     "tool_calls": 0,
     "sandbox_runs": 0,
-    "wall_seconds": 0.419
+    "wall_seconds": 0.42,
+    "cpu_seconds": 0.418,
+    "peak_memory_mb": 186.5,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "d48049256577f982",
+    "config_digest": "de89e5a7a89cd805",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -324,7 +354,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "16e36be8e63b6480",
-    "git_commit": "045501dd4b1d"
+    "git_commit": "d8f96d94bba4"
   },
   "bundle_notes": {
     "files": [

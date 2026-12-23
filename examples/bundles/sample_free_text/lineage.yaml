@@ -1,0 +1,23 @@
+edges:
+- from: swiftscan_api
+  to: ingest_swiftscan
+- from: ingest_swiftscan
+  to: landing_scan_events
+- from: landing_scan_events
+  to: event_normalizer
+- from: event_normalizer
+  to: fact_deliveries
+- from: fact_deliveries
+  to: ontime_kpi
+- from: promise_service
+  to: promises
+- from: promises
+  to: ontime_kpi
+- from: warehouse_inventory
+  to: inventory_report
+- from: ontime_kpi
+  to: eta_dashboard
+- from: ontime_kpi
+  to: billing_extract
+- from: ontime_kpi
+  to: customer_notifications

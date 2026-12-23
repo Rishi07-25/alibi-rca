@@ -4,42 +4,33 @@ This states what Alibi used and what was used to build it. Where something is no
 
 ## Inside Alibi (when it runs)
 
+### Reported results: reduced mode, no model
+
 | item | value |
 |---|---|
-| Language models used for the reported results | **None.** Every result in `docs/RESULTS.md` and every sample output is from reduced mode (`--no-llm`). |
-| Tokens | 0 in every reported run. `usage.tokens_in` and `usage.tokens_out` are 0 in each `package.json`. |
-| Tool calls (reduced mode, 2026-12-22 runs) | dev 75 in 19 runs, held-out set 1 58 in 15 runs, held-out set 2 58 in 15 runs; median 4 per run (`usage.tool_calls`). |
+| Language models | **None** for every score in `docs/RESULTS.md` and every output in `outputs/` (`--no-llm`). |
+| Tokens and model calls | 0 in every reported run (`usage.tokens_in`, `usage.tokens_out`, `usage.llm_calls` in each `package.json`). |
+| Tool calls (2026-12-22 runs) | dev 75 in 19 runs, held-out set 1 58 in 15 runs, held-out set 2 58 in 15 runs; median 4 per run (`usage.tool_calls`). |
 | Sandbox replay runs | dev 62, held-out set 1 46, held-out set 2 48 (`usage.sandbox_runs`). |
-| Wall time per run | at most 1.26 s on a MacBook (reduced mode, simulated bundles). |
-| Language-model calls | 0 in every reported run. |
-| External services | None. No network access is needed or made in reduced mode. |
-| Model support in the code | `alibi/llm/http_providers.py` can call the Anthropic Messages API or an OpenAI-compatible chat API. The key is read from `.env`. **Neither has been run with a real key.** Model and provider are set in `config/alibi.yaml` (`llm.provider`, `llm.model`); currently `provider: none`. |
+| Wall time and compute | at most 1.26 s per run on a MacBook; no GPU. Each package now also records `usage.cpu_seconds` and `usage.peak_memory_mb` (the running example: 1.2 s CPU, about 115 MB peak). |
+| External services | None. Reduced mode makes no network access. |
 
-## Estimate for a run with a model (not run; needs the team's yes and a key in `.env`)
+### Model runs so far: Google Gemini, free tier
 
-How the figure was made: I measured prompt sizes with the built-in fake provider (no network) on held-out set 1. Tokens
-are approximated as characters ÷ 4.
+| item | value |
+|---|---|
+| Model | `gemini-3.6-flash` (Google), through Google's OpenAI-compatible endpoint, `reasoning_effort: low`. Config: `config/gemini.yaml`. |
+| Why this model (FAQ Q31) | It has a free tier (FAQ Q14), returned schema-valid replies in all 14 model calls of the runs below, and answered a test request in about 4 s. `gemini-3.8-flash` was overloaded (503s and timeouts on 5 tries) and `gemini-3.7-flash` timed out on 2026-12-23, so we did not use them. Alibi does not depend on one model: the provider is a config setting. |
+| Running example, full Alibi | 4 model calls, 0 fallbacks, 8,179 input and 2,608 output tokens (737 of them thinking), 101 s. Result: f240528, PROVEN, same as reduced mode. |
+| Dev incident `dev_api_major` | Full Alibi: 5 calls, 8,861 in / 1,961 out, 5 tool calls, 78 s, correct. Plain-LLM baseline: 5 calls, 3,820 in / 3,362 out, 15 tool calls, 178 s; named the right event but cited no evidence that resolved. Not a score: one practice incident. |
+| Connectivity checks | A few one-line requests to the models above to see which one answered. |
+| Free-tier limit | 20 requests per day per model. The dev run stopped there; no limit was worked around. |
+| Held-out runs with the model | Planned, not yet run: held-out set 2, full Alibi only, a few incidents a day in a frozen order (`evaluation/llm_plans/`). Results will go in `docs/RESULTS.md` as a small sample, noting that the sets were already run in reduced mode. |
+| Data sent to Google | Only masked, simulated bundle text (no real data exists in this project). On the free tier Google may use what is sent to improve its products, so real incident data should be sent only on a paid tier or a provider with a no-training agreement. |
+| Accidental request | While setting up, one request went to api.openai.com with a malformed key and was refused (401). Nothing else was sent there. |
 
-- **Prompt size:** 1–2 model calls per incident. Input is a median of 2,749 tokens per incident (maximum 3,836), and
-  39,623 tokens for all 15 incidents.
-- **Output:** capped by config at 2,000 tokens per call, so at most 4,000 per incident.
-
-Prices are Anthropic list prices per million tokens (input / output): Claude Opus 5.5 $4 / $20, Claude Sonnet 5.5
-$2 / $10.
-
-| run | input tokens | output tokens (cap) | Opus 5.5 | Sonnet 5.5 |
-|---|---|---|---|---|
-| Alibi with a model, one held-out set, once (15 incidents) | ≈ 40 k | ≤ 60 k | ≤ $1.40 | ≤ $0.70 |
-| Alibi with a model, all three sets × 5 repeats (245 runs) | ≈ 650 k | ≤ 980 k | ≤ $22 | ≤ $11 |
-| Plain-LLM baseline, all three sets once (49 incidents, up to 6 turns each) | not measured; rough bound 5 M | small | ≤ ~$25 | ≤ ~$13 |
-
-- **Retries.** A rejected reply is retried at most twice, so the worst case is three times the Alibi rows.
-- **Actual spend is likely lower.** Real replies are usually far below the 2,000-token output cap.
-- **Code change.** The Anthropic provider no longer sends `temperature`, because current models reject sampling
-  parameters.
-
-When a model is used, each `package.json` records the provider, model, token counts, LLM call count, tool calls and
-time under `usage`.
+When a model is used, each `package.json` records the provider, model, tokens (thinking included), model calls,
+failed or truncated replies, tool calls, CPU time and wall time under `usage`.
 
 ## Building Alibi
 
@@ -50,4 +41,4 @@ time under `usage`.
 | Tokens used by the coding tool | Not measured by us. The Claude account's usage page has the figure. |
 | Organisers' policy on AI coding tools | Asked; no answer recorded yet. |
 | Other AI tools | None known to me. Team members should add any they used, for example for the presentation. |
-| Third-party code | None copied. Dependencies are listed in `THIRD_PARTY.md`. |
+| Third-party code | None copied. Our own work is everything under `alibi/`, `simulator/`, `evaluation/`, `playbooks/`, `prompts/`, `config/`, `tests/`, `scripts/` and `docs/`. Third-party components are only the pinned Python dependencies (DuckDB, Pydantic, Typer, Jinja2, PyYAML and their own dependencies), listed with licences in `THIRD_PARTY.md`, and the external model API when one is turned on. |

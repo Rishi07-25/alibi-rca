@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-04T08:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-22T15:22:28.209438Z"
+    "generated_at_utc": "2026-12-23T07:37:26.815909Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -33,7 +33,7 @@
   },
   "severity": {
     "level": "SEV1",
-    "reason": "relative deviation 78%; SLA/threshold breached; 3 downstream component(s); business impact: customer_notifications (tier2, SLA daily 06:00 IST), ops_weekly (tier1, customer-facing, SLA daily 06:00 IST), otd_kpi (tier2, SLA daily 06:00 IST), sla_report (tier2, SLA daily 06:00 IST)",
+    "reason": "relative deviation 78%; SLA/threshold breached; 3 downstream component(s); business impact: customer_notifications (tier2, SLA daily 06:00 IST), ops_weekly (tier1, customer-facing, SLA daily 06:00 IST), otd_kpi (tier2, SLA daily 06:00 IST), sla_report (tier2, SLA daily 06:00 IST); disrupted for 2.0 h before the signal; data freshness: stalest upstream input ingest_scanlink_mum last refreshed 0.3 h before the signal",
     "business_impact": [
       {
         "component": "customer_notifications",
@@ -72,13 +72,22 @@
         "evidence_id": "catalog/services.yaml#r11"
       }
     ],
+    "duration_hours": 2.0,
+    "data_freshness": {
+      "job": "ingest_scanlink_mum",
+      "last_success_utc": "2026-11-04T02:11:00Z",
+      "age_hours": 0.32,
+      "text": "stalest upstream input ingest_scanlink_mum last refreshed 0.3 h before the signal",
+      "evidence_id": "runs/job_runs.csv#L1011"
+    },
     "evidence_ids": [
       "signal.json#r0",
       "lineage.yaml#L1-L23",
       "catalog/services.yaml#r0",
       "catalog/services.yaml#r4",
       "catalog/services.yaml#r5",
-      "catalog/services.yaml#r11"
+      "catalog/services.yaml#r11",
+      "runs/job_runs.csv#L1011"
     ]
   },
   "first_affected_component": {
@@ -711,14 +720,80 @@
       "lineage.yaml#L1-L23"
     ]
   },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "fact_deliveries",
+        "hops": 1
+      },
+      {
+        "component": "promises",
+        "hops": 1
+      },
+      {
+        "component": "promise_service",
+        "hops": 2
+      },
+      {
+        "component": "scan_parser",
+        "hops": 2
+      },
+      {
+        "component": "scans_landing",
+        "hops": 3
+      },
+      {
+        "component": "ingest_scanlink",
+        "hops": 4
+      },
+      {
+        "component": "scanlink_api",
+        "hops": 5
+      }
+    ],
+    "downstream": [
+      {
+        "component": "customer_notifications",
+        "hops": 1
+      },
+      {
+        "component": "ops_weekly",
+        "hops": 1
+      },
+      {
+        "component": "sla_report",
+        "hops": 1
+      }
+    ],
+    "basis": "lineage around otd_kpi"
+  },
   "alerts": {
     "grouped": [
       "alerts.json#r1"
     ],
+    "duplicates": [],
     "unrelated": [
       "alerts.json#r0"
     ]
   },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "5c73b17 caused the symptom",
+      "basis": "SUPPORTED: consistent with the evidence but not proven by replay"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
   "loops": [],
   "evidence": [
     {
@@ -1392,6 +1467,25 @@
       "context_start": null,
       "context": [],
       "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1011",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_scanlink_mum,2026-11-04T02:05:00Z,2026-11-04T02:11:00Z,success,472,,MUM",
+      "line_start": 1011,
+      "line_end": 1011,
+      "context_start": 1008,
+      "context": [
+        "scan_parser,2026-11-04T01:17:00Z,2026-11-04T01:20:00Z,success,,,",
+        "otd_kpi,2026-11-04T01:25:00Z,2026-11-04T01:26:00Z,success,,,",
+        "ingest_scanlink_blr,2026-11-04T02:05:00Z,2026-11-04T02:08:00Z,success,460,,BLR",
+        "ingest_scanlink_mum,2026-11-04T02:05:00Z,2026-11-04T02:11:00Z,success,472,,MUM",
+        "ingest_scanlink_pnq,2026-11-04T02:05:00Z,2026-11-04T02:11:00Z,success,376,,PNQ",
+        "ingest_scanlink_kol,2026-11-04T02:05:00Z,2026-11-04T02:09:00Z,success,428,,KOL",
+        "scan_parser,2026-11-04T02:17:00Z,2026-11-04T02:18:00Z,success,,,"
+      ],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -1410,13 +1504,21 @@
     "tokens_in": 0,
     "tokens_out": 0,
     "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
     "tool_calls": 4,
     "sandbox_runs": 0,
-    "wall_seconds": 0.558
+    "wall_seconds": 0.565,
+    "cpu_seconds": 0.563,
+    "peak_memory_mb": 202.2,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "d48049256577f982",
+    "config_digest": "de89e5a7a89cd805",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1452,7 +1554,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "65da3ec3333301d3",
-    "git_commit": "045501dd4b1d"
+    "git_commit": "d8f96d94bba4"
   },
   "bundle_notes": {
     "files": [

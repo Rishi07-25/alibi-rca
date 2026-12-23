@@ -1,0 +1,16 @@
+[
+  {
+    "alert": "DiskUsageHigh",
+    "component": "warehouse_inventory",
+    "severity": "warning",
+    "fired_at": "2026-11-11T01:25:00Z",
+    "message": "disk usage 81%"
+  },
+  {
+    "alert": "FreshnessLag",
+    "component": "eta_dashboard",
+    "severity": "warning",
+    "fired_at": "2026-11-11T02:36:00Z",
+    "message": "eta_dashboard data older than SLA"
+  }
+]

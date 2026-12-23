@@ -1,0 +1,14 @@
+[
+  {
+    "id": "EVT-745",
+    "start": "2026-12-07T04:44:00Z",
+    "end": null,
+    "service": "routeiq partner API",
+    "component": "routeiq_api",
+    "status": "degraded",
+    "summary": "routeiq enforcing new per-client rate limits",
+    "scope": [
+      "AMD"
+    ]
+  }
+]
