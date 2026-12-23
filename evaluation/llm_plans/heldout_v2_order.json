@@ -1,0 +1,22 @@
+{
+ "set": "heldout_v2",
+ "seed": 20261223,
+ "fixed_at": "2026-12-23",
+ "order": [
+  "h2_false_seasonal",
+  "h2_gcp_pii",
+  "h2_dq_mislabel",
+  "h2_config_grace",
+  "h2_false_maintenance",
+  "h2_infra_oom",
+  "h2_api_major_no_replay",
+  "h2_promise_rule",
+  "h2_schema_ts_no_replay",
+  "h2_sql_unit",
+  "h2_auth_key",
+  "h2_tz_injection",
+  "h2_two_faults",
+  "h2_missing_evidence",
+  "h2_schema_ts"
+ ]
+}

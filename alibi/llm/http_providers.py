@@ -20,7 +20,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from alibi.config import REPO_ROOT
-from alibi.llm.provider import Completion, ProviderUnavailable, QuotaExhausted
+from alibi.llm.provider import Completion, ProviderUnavailable, QuotaExhausted, RequestCapReached
 
 RETRY_STATUSES = (429, 500, 502, 503, 504)
 MAX_ATTEMPTS = 4  # one call plus at most three waits; bounded further by the time budget
@@ -83,12 +83,15 @@ def _post(
     sleep: Callable[[float], None] = time.sleep,
     opener: Callable[..., object] | None = None,
     secret: str = "",
+    on_attempt: Callable[[], None] | None = None,
 ) -> dict:
     """POST JSON. Retries 429/5xx with bounded backoff that honours Retry-After, but never past `deadline`
     (a time.monotonic() value). A daily or per-project quota is not retried: it raises QuotaExhausted."""
     data = json.dumps(body).encode()
     open_ = opener or (lambda req, timeout: urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()))
     for attempt in range(1, MAX_ATTEMPTS + 1):
+        if on_attempt is not None:  # counts every HTTP request (retries too) and may refuse one over a cap
+            on_attempt()
         req = urllib.request.Request(url, data=data, headers={"content-type": "application/json", **headers})
         left = None if deadline is None else deadline - time.monotonic()
         if left is not None and left <= 1:
@@ -183,6 +186,13 @@ class OpenAICompatibleProvider:
         self._key = _env("LLM_API_KEY")
         self._base = _env("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
         self._last_call = 0.0
+        self.requests = 0  # HTTP requests sent, retries included (a free tier counts each one)
+        self.request_cap: int | None = None  # set by a runner; a request over the cap is refused, not sent
+
+    def _count_request(self) -> None:
+        if self.request_cap is not None and self.requests >= self.request_cap:
+            raise RequestCapReached(f"request cap of {self.request_cap} reached; request not sent")
+        self.requests += 1
 
     @property
     def base_url(self) -> str:
@@ -211,6 +221,7 @@ class OpenAICompatibleProvider:
             self.timeout,
             self.deadline,
             secret=self._key,
+            on_attempt=self._count_request,
         )
         choice = (data.get("choices") or [{}])[0]
         text = (choice.get("message") or {}).get("content") or ""

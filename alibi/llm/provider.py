@@ -29,6 +29,10 @@ class ProviderUnavailable(Exception):
     pass
 
 
+class RequestCapReached(ProviderUnavailable):
+    """A runner's own request cap (for example a share of a free daily limit) is reached. Nothing was sent."""
+
+
 class QuotaExhausted(ProviderUnavailable):
     """A daily or billing quota is used up. Retrying will not help; an evaluation stops and saves progress."""
 

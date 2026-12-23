@@ -1,0 +1,22 @@
+{
+ "set": "heldout",
+ "seed": 20261223,
+ "fixed_at": "2026-12-23",
+ "order": [
+  "ho_false_seasonal",
+  "ho_gcp_pii",
+  "ho_dq_mislabel",
+  "ho_config_grace",
+  "ho_false_maintenance",
+  "ho_infra_oom",
+  "ho_api_major_no_replay",
+  "ho_promise_rule",
+  "ho_schema_ts_no_replay",
+  "ho_sql_unit",
+  "ho_auth_key",
+  "ho_tz_injection",
+  "ho_two_faults",
+  "ho_missing_evidence",
+  "ho_schema_ts"
+ ]
+}
