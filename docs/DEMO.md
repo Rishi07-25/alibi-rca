@@ -1,5 +1,7 @@
 # Two-minute demo script
 
+This is the script for a live demo. The recorded video has its own narration script, submitted next to it.
+
 Setup beforehand: run `./scripts/setup.sh` once. Open a terminal in the repo with a large font. Have
 `out/demo/report.html` ready to open in a browser.
 
