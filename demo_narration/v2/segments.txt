@@ -1,0 +1,12 @@
+s01|In Chennai, on-time deliveries just fell from ninety-seven percent to twenty-four. The logs are full of errors from a partner company. It looks obvious who did it. But is it true?
+s02|This is Alibi. It treats an incident like a detective case. Every recent change is a suspect, and every suspect gets tested before anyone is blamed. This is simulated data, and no language model is running.
+s03|First, it checks that the alarm is real. Then it works backwards through the data pipeline, and finds five suspects. It can only read the evidence. It can't change it.
+s04|Now the test. In a safe, offline copy, Alibi undoes one suspect, and asks: does the problem go away? Then it adds that suspect alone, and asks: does the problem come back?
+s05|This small code change passes both. Undo it, and ninety-four percent of the drop disappears. Add it alone, and ninety-nine percent comes back. That's a test, not a guess.
+s06|The partner errors were real, all one hundred and forty-one of them. But they explain six percent of the drop at most. They were loud, not guilty.
+s07|Click any source, and you see the exact lines. Here's the cause. Someone removed a time zone correction, and it never logged an error.
+s08|Then Alibi stops. A person reads the case, and approves it or rejects it. Nothing is ever changed automatically.
+s09|It also knows when to blame nobody. This dip is normal for that day of the week, so it's a false alarm.
+s10|And when the evidence is missing, it says so. Here the change history is gone. So the answer is unknown, with a list of what it needs.
+s11|There are limits. The replay test needs the pipeline's code and data, and some faults can't be replayed at all. Without a replay, this case stops at Supported, not Proven.
+s12|On thirty simulated incidents that we held back for testing, Alibi was right on twenty-seven. Blaming the loudest error was right on fifteen. Testing the fixes comes next, in Level 2. Don't guess who did it. Check the alibis.
