@@ -10,7 +10,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from alibi.agent import Options
 from alibi.gateway.adapter import LocalDirAdapter
@@ -34,6 +34,8 @@ PAGE_POLICY = (
     "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src data:; "
     "base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 )
+ERROR_LINE = re.compile(r"\b(?:ERROR|CRITICAL|FATAL|SEVERE)\b")
+SHOWN_ERRORS = 9
 MAX_BODY = 16_000
 MAX_DESCRIPTION = 1000
 RUN_PATH = re.compile(r"^/(?:api/runs|runs)/([a-z0-9-]+)(?:/([a-z.]+))?$")
@@ -83,6 +85,12 @@ class Dashboard:
         root = self.simulated_root
         simulated = root is not None and path.is_relative_to(root.resolve())
         return {"id": name, "simulated": simulated, "signal": _peek_signal(path)}
+
+    def preview(self, bundle: str) -> dict[str, Any]:
+        """What someone sees before investigating: how much evidence there is, and the log that shouts loudest."""
+        if bundle not in self.bundles:
+            raise RequestError(HTTPStatus.NOT_FOUND, "no such incident")
+        return _preview(self.bundles[bundle])
 
     def start(self, bundle: Any, description: Any) -> Session:
         if not isinstance(bundle, str) or bundle not in self.bundles:
@@ -142,6 +150,20 @@ def _peek_signal(path: Path) -> dict[str, Any]:
     return {k: record[k] for k in keys if isinstance(record.get(k), str | int | float)}
 
 
+def _preview(path: Path) -> dict[str, Any]:
+    gateway = ReadOnlyGateway(LocalDirAdapter(path))
+    files = gateway.list_files()
+    loudest: dict[str, Any] | None = None
+    for name in (f for f in files if "log" in f.lower()):
+        try:
+            errors = [line for line in gateway.read_text(name).splitlines() if ERROR_LINE.search(line)]
+        except (OSError, ValueError):
+            continue
+        if errors and (loudest is None or len(errors) > loudest["count"]):
+            loudest = {"file": name, "count": len(errors), "lines": [e[:300] for e in errors[-SHOWN_ERRORS:]]}
+    return {"files": len(files), "loudest": loudest}
+
+
 def _handler(dash: Dashboard) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         server_version = "alibi"
@@ -182,6 +204,9 @@ def _handler(dash: Dashboard) -> type[BaseHTTPRequestHandler]:
                 return
             if url.path == "/api/overview":
                 self._json(dash.overview())
+                return
+            if url.path.startswith("/api/bundles/"):
+                self._json(dash.preview(unquote(url.path.removeprefix("/api/bundles/"))))
                 return
             match = RUN_PATH.match(url.path)
             if match is None:

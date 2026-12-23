@@ -4,7 +4,7 @@ Where each required item is in this repository. Everything is simulated data fro
 
 | item | where |
 |---|---|
-| Code | `alibi/` (the agent), `playbooks/`, `prompts/`, `config/`, `simulator/` (incident generator, never imported by the agent), `evaluation/` (scoring), `tests/` (154 tests), `scripts/setup.sh`, `Dockerfile` |
+| Code | `alibi/` (the agent), `playbooks/`, `prompts/`, `config/`, `simulator/` (incident generator, never imported by the agent), `evaluation/` (scoring), `alibi/ui/` (local dashboard), `tests/` (162 tests), `scripts/setup.sh`, `Dockerfile` |
 | README | [README.md](README.md): system requirements, setup, model configuration, input and output format, sample run, limits |
 | Design document | [docs/DESIGN.md](docs/DESIGN.md) (4 A4 pages) |
 | Approval packages | `package.json` per incident, validated against [schemas/package.schema.json](schemas/package.schema.json). Every one ends at the human review gate (`human_gate.state: awaiting_review`; approve, reject or request more investigation; nothing applied). Readable version: `report.html` beside it. These are Level 1 diagnosis packages; proposed fixes, validation and rollback are Level 2 and are marked as not produced. |
@@ -13,6 +13,7 @@ Where each required item is in this repository. Everything is simulated data fro
 | Sample incident inputs | `examples/bundles/` (6 bundles), ground truth apart in `examples/truth/` |
 | Generated outputs | `examples/outputs/` (samples); `outputs/` (all 49 dev and held-out incidents, reduced mode, index in [outputs/INDEX.md](outputs/INDEX.md)); `outputs/llm/heldout_v2_free_tier_2026-12-23/` (Gemini sample with every attempt) |
 | Results | [docs/RESULTS.md](docs/RESULTS.md) |
-| Presentation and demo video | Submitted as separate files; made with Claude (see the usage declaration). Claims checked in [docs/DECK_CHECK.md](docs/DECK_CHECK.md), demo script in [docs/DEMO.md](docs/DEMO.md) |
+| Demo video | [docs/demo/alibi_demo.mp4](docs/demo/alibi_demo.mp4): the dashboard running live, 2:13; narration and sources in [docs/demo/NARRATION.md](docs/demo/NARRATION.md) |
+| Presentation | Submitted as a separate link; made with Claude (see the usage declaration). Claims checked in [docs/DECK_CHECK.md](docs/DECK_CHECK.md), live demo script in [docs/DEMO.md](docs/DEMO.md) |
 
 59 packages in the repository, each with its trace and report (checked 2026-12-23).

@@ -76,6 +76,13 @@ def test_page_and_overview(dash):
     assert listed[BUNDLE]["signal"]["metric"]
 
 
+def test_preview_counts_the_loudest_log(dash):
+    _, preview = call(dash, "GET", f"/api/bundles/{BUNDLE}")
+    logs = (BUNDLES / BUNDLE / "logs").glob("*.log")
+    assert preview["loudest"]["count"] == max(p.read_text().count(" ERROR ") for p in logs) > 0
+    assert call(dash, "GET", "/api/bundles/..%2Ftruth")[0] == 404
+
+
 def test_dashboard_gives_the_same_answer_as_the_command_line(dash, tmp_path):
     _, progress = run(dash)
     expected = investigate(BUNDLES / BUNDLE, tmp_path / "cli", Options(load_config())).model_dump(mode="json")

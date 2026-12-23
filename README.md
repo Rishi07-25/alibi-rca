@@ -18,6 +18,11 @@ fixed rules.
 
 ## See it work
 
+[![Watch the two-minute demo](docs/demo/poster.jpg)](docs/demo/alibi_demo.mp4)
+
+**[Watch the two-minute demo](docs/demo/alibi_demo.mp4)** ([narration and sources](docs/demo/NARRATION.md)), or run it
+yourself:
+
 ```
 ./scripts/setup.sh
 .venv/bin/alibi ui

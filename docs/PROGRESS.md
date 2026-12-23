@@ -185,6 +185,7 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   pass. Reduced mode gives the same verdict, root cause and level on dev and held-out set 2 (34 incidents re-run).
 - **Local dashboard (`alibi ui`):** a page on the reviewer's own computer that runs the real agent and shows each step,
   the metric history, all suspects with their undo and inject results, the evidence behind each claim and the human
-  review. No new dependency and no network. The agent's logic, thresholds and results did not change. Seven new tests in
+  review. No new dependency and no network. The agent's logic, thresholds and results did not change. Eight new tests in
   `tests/test_ui.py` (same answer as the command line, bundle untouched, review kept apart, other sites refused); the
-  no-hard-coding scan now also covers the page. 161 tests pass.
+  no-hard-coding scan now also covers the page. 162 tests pass.
+- **Demo video:** recorded on the dashboard and kept in `docs/demo/`, with its narration and the source of each number.

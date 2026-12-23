@@ -19,7 +19,7 @@
     <div id="incidents"></div>
     <form id="describe">
       <label for="description"><strong>Or describe a problem</strong><span id="describe-hint"></span></label>
-      <textarea id="description" rows="3" maxlength="1000" placeholder="On-time numbers look wrong since this morning"></textarea>
+      <textarea id="description" rows="2" maxlength="1000" placeholder="On-time numbers look wrong since this morning"></textarea>
       <button class="quiet" type="submit">Investigate this description</button>
     </form>
   </nav>
@@ -37,6 +37,7 @@
       <div id="numbers" class="numbers"></div>
       <figure id="chart" class="chart" hidden><figcaption id="chart-title"></figcaption><div id="plot"></div></figure>
     </section>
+    <section id="preview" class="preview" hidden></section>
     <ol id="stages" class="stages" aria-label="Investigation stages"></ol>
     <p id="now" class="now" aria-live="polite"></p>
     <details id="trace" class="trace" hidden><summary>Every step, with times</summary><ol id="trace-steps"></ol></details>

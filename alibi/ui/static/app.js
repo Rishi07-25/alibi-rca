@@ -95,6 +95,17 @@ function select(bundle) {
   $("describe-hint").textContent = ` Uses the evidence in ${human(bundle.id)}.`;
   $("investigate").disabled = false;
   $("investigate").textContent = "Investigate";
+  showPreview(bundle, app.token);
+}
+
+// Before a run: how much evidence there is, and the log that shouts loudest.
+async function showPreview(bundle, token) {
+  const { files, loudest } = await api(`/api/bundles/${encodeURIComponent(bundle.id)}`).catch(() => ({}));
+  if (token !== app.token || !files) return;
+  $("preview").replaceChildren(...(loudest
+    ? [el("h2", {}, `The loudest log has ${loudest.count} error line${loudest.count === 1 ? "" : "s"}`), el("p", { class: "note" }, `${loudest.file}, one of ${files} files in the evidence. Loud isn't the same as guilty.`), el("pre", {}, loudest.lines.join("\n"))]
+    : [el("h2", {}, "No log is shouting"), el("p", { class: "note" }, `${files} file${files === 1 ? "" : "s"} in the evidence, and no error lines.`)]));
+  $("preview").hidden = false;
 }
 
 const figure = (value, label, kind = "") => el("div", { class: kind }, el("b", {}, value), el("span", {}, label));
@@ -103,7 +114,7 @@ function resetRun() {
   showProblem("");
   closeEvidence();
   app.evidence.clear();
-  for (const id of ["chart", "suspects-section", "answer", "review", "trace"]) $(id).hidden = true;
+  for (const id of ["preview", "chart", "suspects-section", "answer", "review", "trace"]) $(id).hidden = true;
   for (const id of ["suspects", "answer", "review", "trace-steps", "plot"]) $(id).replaceChildren();
   $("now").textContent = "";
   drawStages(null, {});
