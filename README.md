@@ -139,8 +139,8 @@ gate or mark anything as applied, and Level 2 fields are marked as not produced.
 - **Only tested on our own simulator.** All incidents come from one simulated parcel platform. The hidden incident
   format is unknown.
 - **Little model-backed testing so far.** All scores below are from reduced mode. With Gemini (`gemini-3.6-flash`,
-  free tier) we have run the running example and one dev incident; see
-  [docs/USAGE_DECLARATION.md](docs/USAGE_DECLARATION.md). The Anthropic provider has not been run with a real key.
+  free tier) we have run the running example, one dev incident and 4 of the 15 incidents in held-out set 2 (2 clean
+  and correct, 2 hit by model timeouts or overload); see [docs/RESULTS.md](docs/RESULTS.md). The Anthropic provider has not been run with a real key.
 - **Replay needs replay material.** That means SQL, input data and a manifest. Without it, Alibi stops at SUPPORTED
   or SUSPECTED.
   - Replay artifacts compose per target table, so two changes that rewrite the same table do not compose.

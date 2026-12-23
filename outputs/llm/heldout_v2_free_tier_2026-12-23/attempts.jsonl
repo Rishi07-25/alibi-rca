@@ -1,0 +1,4 @@
+{"at": "2026-12-23T08:08:22+00:00", "version": "alibi_llm", "incident": "h2_false_seasonal", "requests": 6, "fallback": false, "quota": false, "usage": {"llm_calls": 4, "tokens_in": 15207, "tokens_out": 902, "tool_calls": 6, "failed_asks": 0}}
+{"at": "2026-12-23T08:09:11+00:00", "version": "alibi_llm", "incident": "h2_gcp_pii", "requests": 3, "fallback": false, "quota": false, "usage": {"llm_calls": 3, "tokens_in": 9127, "tokens_out": 1931, "tool_calls": 2, "failed_asks": 0}}
+{"at": "2026-12-23T08:12:11+00:00", "version": "alibi_llm", "incident": "h2_dq_mislabel", "requests": 3, "fallback": true, "quota": false, "usage": {"llm_calls": 2, "tokens_in": 2600, "tokens_out": 1094, "tool_calls": 0, "failed_asks": 1}}
+{"at": "2026-12-23T08:14:56+00:00", "version": "alibi_llm", "incident": "h2_config_grace", "requests": 5, "fallback": true, "quota": false, "usage": {"llm_calls": 0, "tokens_in": 0, "tokens_out": 0, "tool_calls": 0, "failed_asks": 2}}

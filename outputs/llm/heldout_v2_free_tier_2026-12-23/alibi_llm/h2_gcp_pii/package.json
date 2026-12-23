@@ -1,0 +1,1501 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "id": "h2_gcp_pii",
+    "bundle": "h2_gcp_pii",
+    "signal": {
+      "kind": "metric",
+      "name": "on_time_rate below threshold",
+      "component": "otd_kpi",
+      "metric": "on_time_rate",
+      "segment": "BLR",
+      "value": 0.0,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-12-07T04:30:00Z",
+      "observed_at_original": "2026-12-07T10:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-23T08:09:11.648359Z"
+  },
+  "mode": "full",
+  "mode_note": "Full Alibi: LLM hypotheses and prose, code checks, replay.",
+  "verdict": "incident",
+  "verdict_reason": "value 0 vs baseline median 0.9648 (same hour of day, n=28), robust z=-200.0",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:on_time_rate@otd_kpi[BLR]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "gcp",
+    "name": "GCP service degradation or misconfiguration",
+    "basis": "class of the root cause GCP-40132"
+  },
+  "severity": {
+    "level": "SEV1",
+    "reason": "relative deviation 100%; SLA/threshold breached; 2 downstream component(s); business impact: eta_dashboard (tier1, customer-facing, SLA 99.5% by 09:00 IST), ops_weekly (tier2, SLA hourly), otd_kpi (tier2, SLA 99.5% by 09:00 IST)",
+    "business_impact": [
+      {
+        "component": "eta_dashboard",
+        "tier": "tier1",
+        "customer_facing": true,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r1"
+      },
+      {
+        "component": "ops_weekly",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r4"
+      },
+      {
+        "component": "otd_kpi",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r5"
+      }
+    ],
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L21",
+      "catalog/services.yaml#r1",
+      "catalog/services.yaml#r4",
+      "catalog/services.yaml#r5"
+    ]
+  },
+  "first_affected_component": {
+    "name": "ingest_scanlink",
+    "basis": "component of the root cause (SUPPORTED)"
+  },
+  "symptom": {
+    "text": "on_time_rate for BLR = 0 (threshold 0.9) at 2026-12-07T10:00:00+05:30",
+    "series": "on_time_rate@otd_kpi[BLR]",
+    "onset_utc": "2026-12-07T01:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.96485,
+      "scale": 0.004825,
+      "robust_z": -199.96,
+      "weekday": {
+        "n": 4,
+        "median": 0.96665,
+        "robust_z": -100.31
+      }
+    },
+    "relative_deviation": -1.0
+  },
+  "root_cause": {
+    "suspect_id": "GCP-40132",
+    "kind": "external",
+    "component": "ingest_scanlink",
+    "summary": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1",
+    "what": "Google Cloud BigQuery experienced elevated error rates for streaming inserts in asia-south1",
+    "where": "ingest_scanlink",
+    "why": "BigQuery streaming insert errors degraded the ingest_scanlink process, causing zero delivered rows to land at scan_landing for BLR, which propagated down the pipeline to drop the on_time_rate for BLR to 0.",
+    "evidence_ids": [
+      "events.json#r1"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "Google Cloud BigQuery encountered elevated error rates for streaming inserts in asia-south1 for ingest_scanlink.",
+      "evidence_ids": [
+        "events.json#r1"
+      ]
+    },
+    {
+      "text": "Delivered rows at scan_landing for BLR dropped to 0.",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13384",
+        "metrics/metrics.csv#L13404"
+      ]
+    },
+    {
+      "text": "The on_time_rate metric at otd_kpi for BLR dropped to 0.0.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "metrics/metrics.csv#L13442"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "SUPPORTED",
+    "rule": "no complete replay; control comparison backs it: in-scope BLR, DEL broke; out-of-scope KOL, MUM stayed healthy",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "EVT-286",
+      "summary": "scanlink partner API: scanlink enforcing new per-client rate limits",
+      "reason": "weaker evidence than GCP-40132 (score 5 vs 9); not ruled out",
+      "evidence_ids": [
+        "events.json#r0",
+        "logs/api_client.log#L7",
+        "logs/api_client.log#L105",
+        "logs/api_client.log#L202"
+      ]
+    },
+    {
+      "suspect_id": "data:scan_landing",
+      "summary": "output data of scan_landing shifted: delivered_rows@scan_landing[BLR] abnormal since 2026-12-07T01:30:00Z (peak z 40.04); rows_landed@scan_landing[BLR] abnormal since 2026-12-07T01:30:00Z (peak z 39.94)",
+      "reason": "this output shift is an effect of the root cause GCP-40132, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scan_landing",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "GCP-40132",
+      "kind": "external",
+      "source": "event",
+      "component": "ingest_scanlink",
+      "ts_utc": "2026-12-07T01:21:00Z",
+      "ts_original": "2026-12-07T01:21:00Z",
+      "summary": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1",
+      "playbook": "gcp",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "9 min before the symptom began (2026-12-07T01:30:00Z)",
+          "evidence_ids": [
+            "events.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_scanlink is 4 step(s) upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scan_landing[BLR] turned abnormal at 2026-12-07T01:30:00Z (peak z 40.04)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13384",
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope BLR, DEL broke; out-of-scope KOL, MUM stayed healthy",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13382",
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13452",
+            "metrics/metrics.csv#L13457"
+          ]
+        },
+        "runs": {
+          "result": "for",
+          "detail": "6 failed runs of ingest_scanlink_blr after this change (DEADLINE_EXCEEDED: insertAll timed out after 600s)",
+          "evidence_ids": [
+            "runs/job_runs.csv#L998",
+            "runs/job_runs.csv#L999"
+          ]
+        }
+      },
+      "score": 9.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "no complete replay; control comparison backs it: in-scope BLR, DEL broke; out-of-scope KOL, MUM stayed healthy",
+      "evidence_ids": [
+        "events.json#r1",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13384",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13382",
+        "metrics/metrics.csv#L13402",
+        "metrics/metrics.csv#L13442"
+      ]
+    },
+    {
+      "id": "EVT-286",
+      "kind": "external",
+      "source": "event",
+      "component": "scanlink_api",
+      "ts_utc": "2026-12-07T01:00:00Z",
+      "ts_original": "2026-12-07T01:00:00Z",
+      "summary": "scanlink partner API: scanlink enforcing new per-client rate limits",
+      "playbook": "api_dependency",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "30 min before the symptom began (2026-12-07T01:30:00Z)",
+          "evidence_ids": [
+            "events.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scanlink_api is 5 step(s) upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scan_landing[BLR] turned abnormal at 2026-12-07T01:30:00Z (peak z 40.04)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13384",
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "neutral",
+          "detail": "control comparison inconclusive",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13382",
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13387",
+            "metrics/metrics.csv#L13407",
+            "metrics/metrics.csv#L13447",
+            "metrics/metrics.csv#L13452"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 5.0,
+      "loudness": 196,
+      "status": "rejected",
+      "reason": "weaker evidence than GCP-40132 (score 5 vs 9); not ruled out",
+      "evidence_ids": [
+        "events.json#r0",
+        "logs/api_client.log#L7",
+        "logs/api_client.log#L105",
+        "logs/api_client.log#L202",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13384",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13444"
+      ]
+    },
+    {
+      "id": "data:scan_landing",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "scan_landing",
+      "ts_utc": "2026-12-07T01:30:00Z",
+      "ts_original": "2026-12-07T01:30:00Z",
+      "summary": "output data of scan_landing shifted: delivered_rows@scan_landing[BLR] abnormal since 2026-12-07T01:30:00Z (peak z 40.04); rows_landed@scan_landing[BLR] abnormal since 2026-12-07T01:30:00Z (peak z 39.94)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-12-07T01:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:scan_landing"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scan_landing is 3 step(s) upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:scan_landing"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "this output shift is an effect of the root cause GCP-40132, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scan_landing",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "GCP-40132",
+      "statement": "Google Cloud BigQuery elevated error rates for streaming inserts in asia-south1 caused ingest_scanlink_blr jobs to fail with insertAll timeouts, resulting in zero landed scan data for BLR.",
+      "confirm_if": "Logs and job run records confirm ingest_scanlink_blr failed due to BigQuery insertAll DEADLINE_EXCEEDED errors starting at or before 01:30Z, causing data loss for BLR.",
+      "rule_out_if": "Data ingestion for BLR failed prior to GCP streaming insert issues, or BigQuery errors were secondary to API client rate-limiting issues.",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "EVT-286",
+      "statement": "Scanlink partner API per-client rate limits caused HTTP 429 errors when fetching scan data for hub BLR, preventing raw scan data from reaching the ingestion pipeline.",
+      "confirm_if": "API client logs show persistent HTTP 429 rate-limiting failures for BLR starting at 01:00Z that prevented data retrieval, independent of BigQuery insert health.",
+      "rule_out_if": "API retries succeeded or failed data ingestion was directly caused by downstream storage/streaming insert failures rather than HTTP 429 throttling.",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "data:scan_landing",
+      "statement": "Data volume drop in scan_landing at 01:30Z directly triggered the on_time_rate KPI drop for BLR due to missing upstream scans.",
+      "confirm_if": "Data in scan_landing shows zero or severely diminished BLR records starting at 01:30Z while upstream API and GCP ingestion succeeded.",
+      "rule_out_if": "The data shift at scan_landing is an expected symptom of upstream ingestion failure (ingest_scanlink or scanlink_api).",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "not_available",
+    "detail": "no replay material in the bundle",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "changes",
+      "impact": "No change history: commits, config, schema and deploys before onset cannot be examined, so any root cause would be a guess."
+    },
+    {
+      "item": "replay material",
+      "impact": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED."
+    },
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-12-05T22:00:00Z",
+      "ts_original": "2026-12-05T22:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-12-06T04:00:00Z",
+      "ts_original": "2026-12-06T04:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-12-06T10:00:00Z",
+      "ts_original": "2026-12-06T10:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-12-06T16:00:00Z",
+      "ts_original": "2026-12-06T16:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-12-06T22:00:00Z",
+      "ts_original": "2026-12-06T22:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-12-07T00:40:00Z",
+      "ts_original": "2026-12-07T06:10:00+05:30",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "ingest_scanlink_blr",
+      "text": "[ingest_scanlink_blr] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_scanlink_blr] loaded batch rows=451 window=60m",
+      "evidence_id": "logs/ingest.log#L109"
+    },
+    {
+      "ts_utc": "2026-12-07T01:00:00Z",
+      "ts_original": "2026-12-07T01:00:00Z",
+      "source": "events",
+      "kind": "external_event",
+      "component": "scanlink_api",
+      "text": "scanlink partner API: scanlink enforcing new per-client rate limits (degraded)",
+      "evidence_id": "events.json#r0"
+    },
+    {
+      "ts_utc": "2026-12-07T01:00:00Z",
+      "ts_original": "2026-12-07T01:00:00Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "scanlink_api",
+      "text": "106x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L7"
+    },
+    {
+      "ts_utc": "2026-12-07T01:21:00Z",
+      "ts_original": "2026-12-07T01:21:00Z",
+      "source": "events",
+      "kind": "external_event",
+      "component": "ingest_scanlink",
+      "text": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1 (degraded)",
+      "evidence_id": "events.json#r1"
+    },
+    {
+      "ts_utc": "2026-12-07T01:30:00Z",
+      "ts_original": "2026-12-07T01:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "scan_landing",
+      "text": "output data of scan_landing shifted: delivered_rows@scan_landing[BLR] abnormal since 2026-12-07T01:30:00Z (peak z 40.04); rows_landed@scan_landing[BLR] abnormal since 2026-12-07T01:30:00Z (peak z 39.94)",
+      "evidence_id": "derived:shift:scan_landing"
+    },
+    {
+      "ts_utc": "2026-12-07T01:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "otd_kpi",
+      "text": "on_time_rate@otd_kpi[BLR] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-12-07T02:00:00Z",
+      "ts_original": "2026-12-07T02:00:00Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "scanlink_api",
+      "text": "76x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)",
+      "evidence_id": "logs/api_client.log#L113"
+    },
+    {
+      "ts_utc": "2026-12-07T02:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_scanlink_blr",
+      "text": "ingest_scanlink_blr failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L998"
+    },
+    {
+      "ts_utc": "2026-12-07T02:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_scanlink_del",
+      "text": "ingest_scanlink_del failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L999"
+    },
+    {
+      "ts_utc": "2026-12-07T03:04:48Z",
+      "ts_original": "2026-12-07T03:04:48Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "scanlink_api",
+      "text": "14x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L189"
+    },
+    {
+      "ts_utc": "2026-12-07T03:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_scanlink_blr",
+      "text": "ingest_scanlink_blr failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L1004"
+    },
+    {
+      "ts_utc": "2026-12-07T03:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_scanlink_del",
+      "text": "ingest_scanlink_del failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L1005"
+    },
+    {
+      "ts_utc": "2026-12-07T03:15:00Z",
+      "ts_original": "2026-12-07T03:15:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-12-07T04:00:00Z",
+      "ts_original": "2026-12-07T04:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "scanlink_api",
+      "text": "[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L203"
+    },
+    {
+      "ts_utc": "2026-12-07T04:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_scanlink_blr",
+      "text": "ingest_scanlink_blr failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L1010"
+    },
+    {
+      "ts_utc": "2026-12-07T04:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_scanlink_del",
+      "text": "ingest_scanlink_del failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L1011"
+    },
+    {
+      "ts_utc": "2026-12-07T04:30:00Z",
+      "ts_original": "2026-12-07T10:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "otd_kpi",
+      "text": "on_time_rate below threshold",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-12-07T04:44:00Z",
+      "ts_original": "2026-12-07T04:44:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "eta_dashboard",
+      "text": "FreshnessLag: eta_dashboard data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "eta_dashboard",
+      "ops_weekly"
+    ],
+    "count": 2,
+    "basis": "downstream of otd_kpi in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L21"
+    ]
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"otd_kpi\", \"condition\": \"below\", \"id\": \"ALR-d1d083\", \"metric\": \"on_time_rate\", \"name\": \"on_time_rate below threshold\", \"observed_at\": \"2026-12-07T10:00:00+05:30\", \"segment\": \"BLR\", \"threshold\": 0.9, \"value\": 0.0}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:on_time_rate@otd_kpi[BLR]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for on_time_rate@otd_kpi[BLR] at 2026-12-07T04:30:00Z: same hour of day median=0.9648 scale=0.00483 n=28; observed=0; same weekday median=0.9667 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-07T04:30:00Z,on_time_rate,otd_kpi,BLR,0.0000",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-12-07T03:30:00Z,delivered_rows,scan_landing,MUM,186.7166",
+        "2026-12-07T03:30:00Z,null_ts_rate,scan_landing,MUM,0.0046",
+        "2026-12-07T03:30:00Z,delivery_slack_min,deliveries,MUM,139.7477",
+        "2026-12-07T04:30:00Z,on_time_rate,otd_kpi,BLR,0.0000",
+        "2026-12-07T04:30:00Z,rows_landed,scan_landing,BLR,0.0000",
+        "2026-12-07T04:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+        "2026-12-07T04:30:00Z,null_ts_rate,scan_landing,BLR,0.0011"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "events.json#r1",
+      "source": "events.json",
+      "kind": "record",
+      "text": "{\"component\": \"ingest_scanlink\", \"end\": null, \"id\": \"GCP-40132\", \"scope\": [\"BLR\", \"DEL\"], \"service\": \"Google Cloud BigQuery\", \"start\": \"2026-12-07T01:21:00Z\", \"status\": \"degraded\", \"summary\": \"Elevated error rates for streaming inserts in asia-south1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13384",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-07T01:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+      "line_start": 13384,
+      "line_end": 13384,
+      "context_start": 13381,
+      "context": [
+        "2026-12-07T00:30:00Z,delivery_slack_min,deliveries,MUM,144.4448",
+        "2026-12-07T01:30:00Z,on_time_rate,otd_kpi,BLR,0.0001",
+        "2026-12-07T01:30:00Z,rows_landed,scan_landing,BLR,0.0000",
+        "2026-12-07T01:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+        "2026-12-07T01:30:00Z,null_ts_rate,scan_landing,BLR,0.0009",
+        "2026-12-07T01:30:00Z,delivery_slack_min,deliveries,BLR,-1.3286",
+        "2026-12-07T01:30:00Z,on_time_rate,otd_kpi,DEL,0.0000"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13404",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-07T02:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+      "line_start": 13404,
+      "line_end": 13404,
+      "context_start": 13401,
+      "context": [
+        "2026-12-07T01:30:00Z,delivery_slack_min,deliveries,MUM,147.0207",
+        "2026-12-07T02:30:00Z,on_time_rate,otd_kpi,BLR,0.0000",
+        "2026-12-07T02:30:00Z,rows_landed,scan_landing,BLR,0.0000",
+        "2026-12-07T02:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+        "2026-12-07T02:30:00Z,null_ts_rate,scan_landing,BLR,0.0009",
+        "2026-12-07T02:30:00Z,delivery_slack_min,deliveries,BLR,-0.9496",
+        "2026-12-07T02:30:00Z,on_time_rate,otd_kpi,DEL,0.0000"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L21",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: scanlink_api\n  to: ingest_scanlink\n- from: ingest_scanlink\n  to: scan_landing\n- from: scan_landing\n  to: scan_normaliser\n- from: scan_normaliser\n  to: deliveries\n- from: deliveries\n  to: otd_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: otd_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: otd_kpi\n  to: eta_dashboard\n- from: otd_kpi\n  to: ops_weekly",
+      "line_start": 1,
+      "line_end": 21,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: scanlink_api",
+        "  to: ingest_scanlink",
+        "- from: ingest_scanlink",
+        "  to: scan_landing",
+        "- from: scan_landing",
+        "  to: scan_normaliser",
+        "- from: scan_normaliser",
+        "  to: deliveries",
+        "- from: deliveries",
+        "  to: otd_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: otd_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: otd_kpi",
+        "  to: eta_dashboard",
+        "- from: otd_kpi",
+        "  to: ops_weekly"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-07T04:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-12-07T03:30:00Z,delivery_slack_min,deliveries,MUM,139.7477",
+        "2026-12-07T04:30:00Z,on_time_rate,otd_kpi,BLR,0.0000",
+        "2026-12-07T04:30:00Z,rows_landed,scan_landing,BLR,0.0000",
+        "2026-12-07T04:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+        "2026-12-07T04:30:00Z,null_ts_rate,scan_landing,BLR,0.0011",
+        "2026-12-07T04:30:00Z,delivery_slack_min,deliveries,BLR,-0.6075",
+        "2026-12-07T04:30:00Z,on_time_rate,otd_kpi,DEL,0.0010"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13382",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-07T01:30:00Z,on_time_rate,otd_kpi,BLR,0.0001",
+      "line_start": 13382,
+      "line_end": 13382,
+      "context_start": 13379,
+      "context": [
+        "2026-12-07T00:30:00Z,delivered_rows,scan_landing,MUM,182.2702",
+        "2026-12-07T00:30:00Z,null_ts_rate,scan_landing,MUM,0.0024",
+        "2026-12-07T00:30:00Z,delivery_slack_min,deliveries,MUM,144.4448",
+        "2026-12-07T01:30:00Z,on_time_rate,otd_kpi,BLR,0.0001",
+        "2026-12-07T01:30:00Z,rows_landed,scan_landing,BLR,0.0000",
+        "2026-12-07T01:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+        "2026-12-07T01:30:00Z,null_ts_rate,scan_landing,BLR,0.0009"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13402",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-07T02:30:00Z,on_time_rate,otd_kpi,BLR,0.0000",
+      "line_start": 13402,
+      "line_end": 13402,
+      "context_start": 13399,
+      "context": [
+        "2026-12-07T01:30:00Z,delivered_rows,scan_landing,MUM,178.0786",
+        "2026-12-07T01:30:00Z,null_ts_rate,scan_landing,MUM,0.0011",
+        "2026-12-07T01:30:00Z,delivery_slack_min,deliveries,MUM,147.0207",
+        "2026-12-07T02:30:00Z,on_time_rate,otd_kpi,BLR,0.0000",
+        "2026-12-07T02:30:00Z,rows_landed,scan_landing,BLR,0.0000",
+        "2026-12-07T02:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+        "2026-12-07T02:30:00Z,null_ts_rate,scan_landing,BLR,0.0009"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13452",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-07T04:30:00Z,on_time_rate,otd_kpi,KOL,0.9405",
+      "line_start": 13452,
+      "line_end": 13452,
+      "context_start": 13449,
+      "context": [
+        "2026-12-07T04:30:00Z,delivered_rows,scan_landing,DEL,0.0000",
+        "2026-12-07T04:30:00Z,null_ts_rate,scan_landing,DEL,0.0014",
+        "2026-12-07T04:30:00Z,delivery_slack_min,deliveries,DEL,-5.2439",
+        "2026-12-07T04:30:00Z,on_time_rate,otd_kpi,KOL,0.9405",
+        "2026-12-07T04:30:00Z,rows_landed,scan_landing,KOL,490.5530",
+        "2026-12-07T04:30:00Z,delivered_rows,scan_landing,KOL,267.0276",
+        "2026-12-07T04:30:00Z,null_ts_rate,scan_landing,KOL,0.0027"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13457",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-07T04:30:00Z,on_time_rate,otd_kpi,MUM,0.9972",
+      "line_start": 13457,
+      "line_end": 13457,
+      "context_start": 13454,
+      "context": [
+        "2026-12-07T04:30:00Z,delivered_rows,scan_landing,KOL,267.0276",
+        "2026-12-07T04:30:00Z,null_ts_rate,scan_landing,KOL,0.0027",
+        "2026-12-07T04:30:00Z,delivery_slack_min,deliveries,KOL,131.5169",
+        "2026-12-07T04:30:00Z,on_time_rate,otd_kpi,MUM,0.9972",
+        "2026-12-07T04:30:00Z,rows_landed,scan_landing,MUM,360.4856",
+        "2026-12-07T04:30:00Z,delivered_rows,scan_landing,MUM,173.1834",
+        "2026-12-07T04:30:00Z,null_ts_rate,scan_landing,MUM,0.0021"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L998",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_scanlink_blr,2026-12-07T02:05:00Z,2026-12-07T02:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+      "line_start": 998,
+      "line_end": 998,
+      "context_start": 995,
+      "context": [
+        "ingest_scanlink_mum,2026-12-07T01:05:00Z,2026-12-07T01:09:00Z,success,444,,MUM",
+        "scan_normaliser,2026-12-07T01:17:00Z,2026-12-07T01:19:00Z,success,,,",
+        "otd_kpi,2026-12-07T01:25:00Z,2026-12-07T01:29:00Z,success,,,",
+        "ingest_scanlink_blr,2026-12-07T02:05:00Z,2026-12-07T02:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+        "ingest_scanlink_del,2026-12-07T02:05:00Z,2026-12-07T02:09:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+        "ingest_scanlink_kol,2026-12-07T02:05:00Z,2026-12-07T02:11:00Z,success,496,,KOL",
+        "ingest_scanlink_mum,2026-12-07T02:05:00Z,2026-12-07T02:11:00Z,success,366,,MUM"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L999",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_scanlink_del,2026-12-07T02:05:00Z,2026-12-07T02:09:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+      "line_start": 999,
+      "line_end": 999,
+      "context_start": 996,
+      "context": [
+        "scan_normaliser,2026-12-07T01:17:00Z,2026-12-07T01:19:00Z,success,,,",
+        "otd_kpi,2026-12-07T01:25:00Z,2026-12-07T01:29:00Z,success,,,",
+        "ingest_scanlink_blr,2026-12-07T02:05:00Z,2026-12-07T02:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+        "ingest_scanlink_del,2026-12-07T02:05:00Z,2026-12-07T02:09:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+        "ingest_scanlink_kol,2026-12-07T02:05:00Z,2026-12-07T02:11:00Z,success,496,,KOL",
+        "ingest_scanlink_mum,2026-12-07T02:05:00Z,2026-12-07T02:11:00Z,success,366,,MUM",
+        "scan_normaliser,2026-12-07T02:17:00Z,2026-12-07T02:18:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "events.json#r0",
+      "source": "events.json",
+      "kind": "record",
+      "text": "{\"component\": \"scanlink_api\", \"end\": null, \"id\": \"EVT-286\", \"scope\": [\"BLR\"], \"service\": \"scanlink partner API\", \"start\": \"2026-12-07T01:00:00Z\", \"status\": \"degraded\", \"summary\": \"scanlink enforcing new per-client rate limits\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L7",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-07T01:00:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "2026-12-06T16:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T22:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-07T00:45:00Z DEBUG [scanlink_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-12-07T01:00:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T01:00:20Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)",
+        "2026-12-07T01:01:26Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 3/3)",
+        "2026-12-07T01:01:54Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L105",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-07T01:52:48Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+      "line_start": 105,
+      "line_end": 105,
+      "context_start": 102,
+      "context": [
+        "2026-12-07T01:50:50Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 3/3)",
+        "2026-12-07T01:51:12Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 3/3)",
+        "2026-12-07T01:51:22Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)",
+        "2026-12-07T01:52:48Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T01:52:48Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T01:55:15Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)",
+        "2026-12-07T01:56:30Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L202",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-07T03:30:24Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 3/3)",
+      "line_start": 202,
+      "line_end": 202,
+      "context_start": 199,
+      "context": [
+        "2026-12-07T03:15:45Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)",
+        "2026-12-07T03:17:08Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)",
+        "2026-12-07T03:19:45Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T03:30:24Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 3/3)",
+        "2026-12-07T04:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13387",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-07T01:30:00Z,on_time_rate,otd_kpi,DEL,0.0000",
+      "line_start": 13387,
+      "line_end": 13387,
+      "context_start": 13384,
+      "context": [
+        "2026-12-07T01:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+        "2026-12-07T01:30:00Z,null_ts_rate,scan_landing,BLR,0.0009",
+        "2026-12-07T01:30:00Z,delivery_slack_min,deliveries,BLR,-1.3286",
+        "2026-12-07T01:30:00Z,on_time_rate,otd_kpi,DEL,0.0000",
+        "2026-12-07T01:30:00Z,rows_landed,scan_landing,DEL,0.0000",
+        "2026-12-07T01:30:00Z,delivered_rows,scan_landing,DEL,0.0000",
+        "2026-12-07T01:30:00Z,null_ts_rate,scan_landing,DEL,0.0002"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13407",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-07T02:30:00Z,on_time_rate,otd_kpi,DEL,0.0000",
+      "line_start": 13407,
+      "line_end": 13407,
+      "context_start": 13404,
+      "context": [
+        "2026-12-07T02:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+        "2026-12-07T02:30:00Z,null_ts_rate,scan_landing,BLR,0.0009",
+        "2026-12-07T02:30:00Z,delivery_slack_min,deliveries,BLR,-0.9496",
+        "2026-12-07T02:30:00Z,on_time_rate,otd_kpi,DEL,0.0000",
+        "2026-12-07T02:30:00Z,rows_landed,scan_landing,DEL,0.0000",
+        "2026-12-07T02:30:00Z,delivered_rows,scan_landing,DEL,0.0000",
+        "2026-12-07T02:30:00Z,null_ts_rate,scan_landing,DEL,0.0004"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13447",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-12-07T04:30:00Z,on_time_rate,otd_kpi,DEL,0.0010",
+      "line_start": 13447,
+      "line_end": 13447,
+      "context_start": 13444,
+      "context": [
+        "2026-12-07T04:30:00Z,delivered_rows,scan_landing,BLR,0.0000",
+        "2026-12-07T04:30:00Z,null_ts_rate,scan_landing,BLR,0.0011",
+        "2026-12-07T04:30:00Z,delivery_slack_min,deliveries,BLR,-0.6075",
+        "2026-12-07T04:30:00Z,on_time_rate,otd_kpi,DEL,0.0010",
+        "2026-12-07T04:30:00Z,rows_landed,scan_landing,DEL,0.0000",
+        "2026-12-07T04:30:00Z,delivered_rows,scan_landing,DEL,0.0000",
+        "2026-12-07T04:30:00Z,null_ts_rate,scan_landing,DEL,0.0014"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:scan_landing",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of scan_landing changed: delivered_rows@scan_landing[BLR] abnormal since 2026-12-07T01:30:00Z (peak z 40.04); rows_landed@scan_landing[BLR] abnormal since 2026-12-07T01:30:00Z (peak z 39.94)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13384",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13383",
+        "metrics/metrics.csv#L13403",
+        "metrics/metrics.csv#L13443"
+      ]
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-05T22:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-12-05T22:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T04:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T10:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T16:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-06T04:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-12-05T22:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T04:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T10:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T16:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T22:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-06T10:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-12-05T22:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T04:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T10:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T16:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T22:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-07T00:45:00Z DEBUG [scanlink_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-06T16:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-12-05T22:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T04:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T10:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T16:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T22:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-07T00:45:00Z DEBUG [scanlink_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-12-07T01:00:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-06T22:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-12-06T04:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T10:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T16:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-06T22:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-12-07T00:45:00Z DEBUG [scanlink_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-12-07T01:00:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T01:00:20Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L109",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-12-07T06:10:00+05:30 WARN [ingest_scanlink_blr] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_scanlink_blr] loaded batch rows=451 window=60m",
+      "line_start": 109,
+      "line_end": 109,
+      "context_start": 106,
+      "context": [
+        "2026-12-07T05:36:00+05:30 INFO [ingest_scanlink_del] loaded batch rows=454 window=60m",
+        "2026-12-07T05:36:00+05:30 INFO [ingest_scanlink_kol] loaded batch rows=414 window=60m",
+        "2026-12-07T05:36:00+05:30 INFO [ingest_scanlink_mum] loaded batch rows=426 window=60m",
+        "2026-12-07T06:10:00+05:30 WARN [ingest_scanlink_blr] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_scanlink_blr] loaded batch rows=451 window=60m",
+        "2026-12-07T06:36:00+05:30 INFO [ingest_scanlink_del] loaded batch rows=417 window=60m",
+        "2026-12-07T06:36:00+05:30 INFO [ingest_scanlink_kol] loaded batch rows=437 window=60m",
+        "2026-12-07T06:36:00+05:30 INFO [ingest_scanlink_mum] loaded batch rows=413 window=60m"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L113",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-07T02:00:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)",
+      "line_start": 113,
+      "line_end": 113,
+      "context_start": 110,
+      "context": [
+        "2026-12-07T01:58:54Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T01:59:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T01:59:09Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)",
+        "2026-12-07T02:00:00Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)",
+        "2026-12-07T02:00:10Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 3/3)",
+        "2026-12-07T02:01:12Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T02:01:20Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L189",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-07T03:04:48Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+      "line_start": 189,
+      "line_end": 189,
+      "context_start": 186,
+      "context": [
+        "2026-12-07T02:56:32Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 3/3)",
+        "2026-12-07T02:57:36Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T02:58:25Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)",
+        "2026-12-07T03:04:48Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T03:04:57Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T03:06:30Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T03:07:06Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1004",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_scanlink_blr,2026-12-07T03:05:00Z,2026-12-07T03:12:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+      "line_start": 1004,
+      "line_end": 1004,
+      "context_start": 1001,
+      "context": [
+        "ingest_scanlink_mum,2026-12-07T02:05:00Z,2026-12-07T02:11:00Z,success,366,,MUM",
+        "scan_normaliser,2026-12-07T02:17:00Z,2026-12-07T02:18:00Z,success,,,",
+        "otd_kpi,2026-12-07T02:25:00Z,2026-12-07T02:27:00Z,success,,,",
+        "ingest_scanlink_blr,2026-12-07T03:05:00Z,2026-12-07T03:12:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+        "ingest_scanlink_del,2026-12-07T03:05:00Z,2026-12-07T03:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+        "ingest_scanlink_kol,2026-12-07T03:05:00Z,2026-12-07T03:09:00Z,success,496,,KOL",
+        "ingest_scanlink_mum,2026-12-07T03:05:00Z,2026-12-07T03:09:00Z,success,366,,MUM"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1005",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_scanlink_del,2026-12-07T03:05:00Z,2026-12-07T03:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+      "line_start": 1005,
+      "line_end": 1005,
+      "context_start": 1002,
+      "context": [
+        "scan_normaliser,2026-12-07T02:17:00Z,2026-12-07T02:18:00Z,success,,,",
+        "otd_kpi,2026-12-07T02:25:00Z,2026-12-07T02:27:00Z,success,,,",
+        "ingest_scanlink_blr,2026-12-07T03:05:00Z,2026-12-07T03:12:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+        "ingest_scanlink_del,2026-12-07T03:05:00Z,2026-12-07T03:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+        "ingest_scanlink_kol,2026-12-07T03:05:00Z,2026-12-07T03:09:00Z,success,496,,KOL",
+        "ingest_scanlink_mum,2026-12-07T03:05:00Z,2026-12-07T03:09:00Z,success,366,,MUM",
+        "scan_normaliser,2026-12-07T03:17:00Z,2026-12-07T03:19:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-12-07T03:15:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L203",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-12-07T04:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 203,
+      "line_end": 203,
+      "context_start": 200,
+      "context": [
+        "2026-12-07T03:17:08Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 2/3)",
+        "2026-12-07T03:19:45Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 1/3)",
+        "2026-12-07T03:30:24Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=BLR (retry 3/3)",
+        "2026-12-07T04:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_scanlink_blr,2026-12-07T04:05:00Z,2026-12-07T04:13:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_scanlink_mum,2026-12-07T03:05:00Z,2026-12-07T03:09:00Z,success,366,,MUM",
+        "scan_normaliser,2026-12-07T03:17:00Z,2026-12-07T03:19:00Z,success,,,",
+        "otd_kpi,2026-12-07T03:25:00Z,2026-12-07T03:27:00Z,success,,,",
+        "ingest_scanlink_blr,2026-12-07T04:05:00Z,2026-12-07T04:13:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+        "ingest_scanlink_del,2026-12-07T04:05:00Z,2026-12-07T04:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+        "ingest_scanlink_kol,2026-12-07T04:05:00Z,2026-12-07T04:09:00Z,success,496,,KOL",
+        "ingest_scanlink_mum,2026-12-07T04:05:00Z,2026-12-07T04:11:00Z,success,366,,MUM"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1011",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_scanlink_del,2026-12-07T04:05:00Z,2026-12-07T04:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+      "line_start": 1011,
+      "line_end": 1011,
+      "context_start": 1008,
+      "context": [
+        "scan_normaliser,2026-12-07T03:17:00Z,2026-12-07T03:19:00Z,success,,,",
+        "otd_kpi,2026-12-07T03:25:00Z,2026-12-07T03:27:00Z,success,,,",
+        "ingest_scanlink_blr,2026-12-07T04:05:00Z,2026-12-07T04:13:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+        "ingest_scanlink_del,2026-12-07T04:05:00Z,2026-12-07T04:14:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+        "ingest_scanlink_kol,2026-12-07T04:05:00Z,2026-12-07T04:09:00Z,success,496,,KOL",
+        "ingest_scanlink_mum,2026-12-07T04:05:00Z,2026-12-07T04:11:00Z,success,366,,MUM",
+        "scan_normaliser,2026-12-07T04:17:00Z,2026-12-07T04:18:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"eta_dashboard\", \"fired_at\": \"2026-12-07T04:44:00Z\", \"message\": \"eta_dashboard data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"eta_dashboard\", \"customer_facing\": true, \"owner\": \"team-eta\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r4",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ops_weekly\", \"customer_facing\": false, \"owner\": \"team-ops\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"otd_kpi\", \"customer_facing\": false, \"owner\": \"team-otd\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "full",
+    "provider": "openai_compatible",
+    "model": "gemini-3.6-flash",
+    "tokens_in": 9127,
+    "tokens_out": 1931,
+    "llm_calls": 3,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 603,
+    "quota_exhausted": false,
+    "tool_calls": 2,
+    "sandbox_runs": 0,
+    "wall_seconds": 48.778
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "868f52817b65413c",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "f33fe4311532",
+      "app_code": "c2d06e9a3103",
+      "auth": "a6af92150a6f",
+      "data_quality": "0cb82ed3c700",
+      "gcp": "d505e2b26636",
+      "generic": "8143edfb66d7",
+      "infra_config": "35d2101dc666",
+      "pipeline": "007b08265407",
+      "schema": "3a359b503e6b",
+      "sql": "3e5f694b2bbe"
+    },
+    "llm": {
+      "provider": "openai_compatible",
+      "model": "gemini-3.6-flash",
+      "temperature": null,
+      "max_retries": 2
+    },
+    "python": "3.12.0",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "5c03e9b985496bc6",
+    "git_commit": null
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "config/credentials.env",
+        "kind": "config",
+        "reason": "name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "events.json",
+        "kind": "events",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (203 timestamped lines)"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 1,
+      "PERSON": 1,
+      "PHONE": 1,
+      "SECRET": 1,
+      "TOKEN": 1
+    }
+  },
+  "recommendation": null,
+  "recommendation_reason": "Level 2",
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
+}

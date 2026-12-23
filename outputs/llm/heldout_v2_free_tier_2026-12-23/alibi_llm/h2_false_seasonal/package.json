@@ -1,0 +1,777 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "id": "h2_false_seasonal",
+    "bundle": "h2_false_seasonal",
+    "signal": {
+      "kind": "metric",
+      "name": "otd_rate below threshold",
+      "component": "ontime_kpi",
+      "metric": "otd_rate",
+      "segment": "CHN",
+      "value": 0.9204,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-22T00:30:00Z",
+      "observed_at_original": "2026-11-22T06:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-23T08:08:22.814957Z"
+  },
+  "mode": "full",
+  "mode_note": "Full Alibi: LLM hypotheses and prose, code checks, replay.",
+  "verdict": "false_alarm",
+  "verdict_reason": "value 0.9204 is abnormal against the same hour on all days (z=-6.2) but normal for the same weekday and hour (median 0.9175, z=0.4): known weekly seasonality",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:otd_rate@ontime_kpi[CHN]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "generic",
+    "name": "Unclassified failure (generic fallback)",
+    "basis": "no root cause; not classified"
+  },
+  "severity": {
+    "level": "SEV4",
+    "reason": "not an incident (false_alarm)",
+    "business_impact": [],
+    "evidence_ids": []
+  },
+  "first_affected_component": {
+    "name": "scan_landing",
+    "basis": "earliest abnormal component upstream of the symptom (no root cause named)"
+  },
+  "symptom": {
+    "text": "otd_rate for CHN = 0.9204 (threshold 0.9) at 2026-11-22T06:00:00+05:30",
+    "series": "otd_rate@ontime_kpi[CHN]",
+    "onset_utc": null,
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.95915,
+      "scale": 0.006227,
+      "robust_z": -6.22,
+      "weekday": {
+        "n": 4,
+        "median": 0.91755,
+        "robust_z": 0.4
+      }
+    },
+    "relative_deviation": -0.0404
+  },
+  "root_cause": null,
+  "causal_chain": [],
+  "confidence": {
+    "level": "NOT_APPLICABLE",
+    "rule": "false alarm: value 0.9204 is abnormal against the same hour on all days (z=-6.2) but normal for the same weekday and hour (median 0.9175, z=0.4): known weekly seasonality",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "CFG-2974",
+      "summary": "ingestion batch window changed from 60 to 90 minutes",
+      "reason": "output: rows_landed@scan_landing[CHN] stayed normal for 4.1 h after this change before turning abnormal",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13443"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "data:scan_landing",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "scan_landing",
+      "ts_utc": "2026-11-22T00:30:00Z",
+      "ts_original": "2026-11-22T00:30:00Z",
+      "summary": "output data of scan_landing shifted: rows_landed@scan_landing[CHN] abnormal since 2026-11-22T00:30:00Z (peak z 4.41)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-11-22T00:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:scan_landing"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scan_landing is 3 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:scan_landing"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "open",
+      "reason": "not ruled out; evidence insufficient to decide",
+      "evidence_ids": [
+        "derived:shift:scan_landing",
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "id": "CFG-2974",
+      "kind": "config",
+      "source": "change",
+      "component": "ingest_trackwell",
+      "ts_utc": "2026-11-21T20:24:00Z",
+      "ts_original": "2026-11-21T20:24:00Z",
+      "summary": "ingestion batch window changed from 60 to 90 minutes",
+      "playbook": "infra_config",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "246 min before the symptom began (2026-11-22T00:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_trackwell is 4 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "against",
+          "detail": "rows_landed@scan_landing[CHN] stayed normal for 4.1 h after this change before turning abnormal",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13443"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 1.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "output: rows_landed@scan_landing[CHN] stayed normal for 4.1 h after this change before turning abnormal",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13443"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "CFG-2974",
+      "statement": "The ingestion batch window change (from 60 to 90 minutes) in ingest_trackwell altered the arrival cadence/grouping of scan data into scan_landing for region CHN, causing a shift in rows_landed and affecting the calculated otd_rate.",
+      "confirm_if": "Logs or metrics for ingest_trackwell show batching delays or chunk size changes matching the scan_landing volume shift at 2026-11-22T00:30:00Z.",
+      "rule_out_if": "Trackwell ingestion job logs show normal 90-minute batch executions with no delayed or missing records for CHN leading up to 00:30:00Z.",
+      "status": "open"
+    },
+    {
+      "suspect_id": "data:scan_landing",
+      "statement": "An external data volume spike or upstream source shift landing in scan_landing for CHN at 2026-11-22T00:30:00Z directly altered the row count and calculated otd_rate.",
+      "confirm_if": "Raw incoming scan data logs or source payload counts show a sudden spike in scan records at 00:30:00Z independent of ingestion config changes.",
+      "rule_out_if": "The scan_landing shift is explained entirely by batch window re-alignment from upstream ingestion.",
+      "status": "open"
+    }
+  ],
+  "replay": {
+    "status": "not_run",
+    "detail": "not an incident; nothing to replay",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-20T18:00:00Z",
+      "ts_original": "2026-11-20T18:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-21T00:00:00Z",
+      "ts_original": "2026-11-21T00:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-21T06:00:00Z",
+      "ts_original": "2026-11-21T06:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-21T12:00:00Z",
+      "ts_original": "2026-11-21T12:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-21T18:00:00Z",
+      "ts_original": "2026-11-21T18:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-21T20:24:00Z",
+      "ts_original": "2026-11-21T20:24:00Z",
+      "source": "changes",
+      "kind": "change:config",
+      "component": "ingest_trackwell",
+      "text": "CFG-2974: ingestion batch window changed from 60 to 90 minutes",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-21T23:27:00Z",
+      "ts_original": "2026-11-21T23:27:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-22T00:00:00Z",
+      "ts_original": "2026-11-22T00:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-11-22T00:30:00Z",
+      "ts_original": "2026-11-22T00:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "scan_landing",
+      "text": "output data of scan_landing shifted: rows_landed@scan_landing[CHN] abnormal since 2026-11-22T00:30:00Z (peak z 4.41)",
+      "evidence_id": "derived:shift:scan_landing"
+    },
+    {
+      "ts_utc": "2026-11-22T00:30:00Z",
+      "ts_original": "2026-11-22T06:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "ontime_kpi",
+      "text": "otd_rate below threshold",
+      "evidence_id": "signal.json#r0"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "billing_extract",
+      "customer_notifications",
+      "eta_dashboard"
+    ],
+    "count": 3,
+    "basis": "downstream of ontime_kpi in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "alerts": {
+    "grouped": [],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"condition\": \"below\", \"id\": \"ALR-2cba56\", \"metric\": \"otd_rate\", \"name\": \"otd_rate below threshold\", \"observed_at\": \"2026-11-22T06:00:00+05:30\", \"segment\": \"CHN\", \"threshold\": 0.9, \"value\": 0.9204}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:otd_rate@ontime_kpi[CHN]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for otd_rate@ontime_kpi[CHN] at 2026-11-22T00:30:00Z: same hour of day median=0.9591 scale=0.00623 n=28; observed=0.9204; same weekday median=0.9175 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-22T00:30:00Z,otd_rate,ontime_kpi,CHN,0.9204",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-21T23:30:00Z,delivered_rows,scan_landing,PNQ,216.6900",
+        "2026-11-21T23:30:00Z,null_ts_rate,scan_landing,PNQ,0.0025",
+        "2026-11-21T23:30:00Z,delivery_slack_min,fact_deliveries,PNQ,159.0391",
+        "2026-11-22T00:30:00Z,otd_rate,ontime_kpi,CHN,0.9204",
+        "2026-11-22T00:30:00Z,rows_landed,scan_landing,CHN,373.3797",
+        "2026-11-22T00:30:00Z,delivered_rows,scan_landing,CHN,187.7727",
+        "2026-11-22T00:30:00Z,null_ts_rate,scan_landing,CHN,0.0036"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:scan_landing",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of scan_landing changed: rows_landed@scan_landing[CHN] abnormal since 2026-11-22T00:30:00Z (peak z 4.41)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13443"
+      ]
+    },
+    {
+      "id": "lineage.yaml#L1-L23",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: trackwell_api\n  to: ingest_trackwell\n- from: ingest_trackwell\n  to: scan_landing\n- from: scan_landing\n  to: parse_scans\n- from: parse_scans\n  to: fact_deliveries\n- from: fact_deliveries\n  to: ontime_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: ontime_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: ontime_kpi\n  to: customer_notifications\n- from: ontime_kpi\n  to: billing_extract\n- from: ontime_kpi\n  to: eta_dashboard",
+      "line_start": 1,
+      "line_end": 23,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: trackwell_api",
+        "  to: ingest_trackwell",
+        "- from: ingest_trackwell",
+        "  to: scan_landing",
+        "- from: scan_landing",
+        "  to: parse_scans",
+        "- from: parse_scans",
+        "  to: fact_deliveries",
+        "- from: fact_deliveries",
+        "  to: ontime_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: ontime_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: ontime_kpi",
+        "  to: customer_notifications",
+        "- from: ontime_kpi",
+        "  to: billing_extract",
+        "- from: ontime_kpi",
+        "  to: eta_dashboard"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"ingest_trackwell\", \"id\": \"CFG-2974\", \"kind\": \"config\", \"new_value\": \"90\", \"old_value\": \"60\", \"summary\": \"ingestion batch window changed from 60 to 90 minutes\", \"ts\": \"2026-11-21T20:24:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13443",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-22T00:30:00Z,rows_landed,scan_landing,CHN,373.3797",
+      "line_start": 13443,
+      "line_end": 13443,
+      "context_start": 13440,
+      "context": [
+        "2026-11-21T23:30:00Z,null_ts_rate,scan_landing,PNQ,0.0025",
+        "2026-11-21T23:30:00Z,delivery_slack_min,fact_deliveries,PNQ,159.0391",
+        "2026-11-22T00:30:00Z,otd_rate,ontime_kpi,CHN,0.9204",
+        "2026-11-22T00:30:00Z,rows_landed,scan_landing,CHN,373.3797",
+        "2026-11-22T00:30:00Z,delivered_rows,scan_landing,CHN,187.7727",
+        "2026-11-22T00:30:00Z,null_ts_rate,scan_landing,CHN,0.0036",
+        "2026-11-22T00:30:00Z,delivery_slack_min,fact_deliveries,CHN,134.6902"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-20T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-20T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T00:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T06:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T12:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-21T00:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-20T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T00:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T06:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T12:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-21T06:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-20T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T00:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T06:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T12:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-22T00:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-21T12:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-20T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T00:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T06:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T12:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-22T00:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-21T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-21T00:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T06:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T12:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-22T00:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-21T23:27:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-22T00:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-21T06:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T12:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-21T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-22T00:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "full",
+    "provider": "openai_compatible",
+    "model": "gemini-3.6-flash",
+    "tokens_in": 15207,
+    "tokens_out": 902,
+    "llm_calls": 4,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
+    "tool_calls": 6,
+    "sandbox_runs": 0,
+    "wall_seconds": 114.247
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "868f52817b65413c",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "f33fe4311532",
+      "app_code": "c2d06e9a3103",
+      "auth": "a6af92150a6f",
+      "data_quality": "0cb82ed3c700",
+      "gcp": "d505e2b26636",
+      "generic": "8143edfb66d7",
+      "infra_config": "35d2101dc666",
+      "pipeline": "007b08265407",
+      "schema": "3a359b503e6b",
+      "sql": "3e5f694b2bbe"
+    },
+    "llm": {
+      "provider": "openai_compatible",
+      "model": "gemini-3.6-flash",
+      "temperature": null,
+      "max_retries": 2
+    },
+    "python": "3.12.0",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "6bf134f2ef8354c3",
+    "git_commit": null
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (6 timestamped lines)"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "replay/data/promises.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/trackwell_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/manifest.yaml",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/metric.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/ingest.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/kpi.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/parse.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 1
+    }
+  },
+  "recommendation": null,
+  "recommendation_reason": "Level 2",
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
+}

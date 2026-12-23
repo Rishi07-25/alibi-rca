@@ -20,12 +20,13 @@ This states what Alibi used and what was used to build it. Where something is no
 | item | value |
 |---|---|
 | Model | `gemini-3.6-flash` (Google), through Google's OpenAI-compatible endpoint, `reasoning_effort: low`. Config: `config/gemini.yaml`. |
-| Why this model (FAQ Q31) | It has a free tier (FAQ Q14), returned schema-valid replies in all 14 model calls of the runs below, and answered a test request in about 4 s. `gemini-3.8-flash` was overloaded (503s and timeouts on 5 tries) and `gemini-3.7-flash` timed out on 2026-12-23, so we did not use them. Alibi does not depend on one model: the provider is a config setting. |
+| Why this model (FAQ Q31) | It has a free tier (FAQ Q14), answered a test request in about 4 s, and in the runs below 22 of 23 replies that arrived were valid JSON for the schema (the other was retried). Its free tier is slow and sometimes overloaded: see the held-out sample. `gemini-3.8-flash` was overloaded (503s and timeouts on 5 tries) and `gemini-3.7-flash` timed out on 2026-12-23, so we did not use them. Alibi does not depend on one model: the provider is a config setting. |
 | Running example, full Alibi | 4 model calls, 0 fallbacks, 8,179 input and 2,608 output tokens (737 of them thinking), 101 s. Result: f240528, PROVEN, same as reduced mode. |
 | Dev incident `dev_api_major` | Full Alibi: 5 calls, 8,861 in / 1,961 out, 5 tool calls, 78 s, correct. Plain-LLM baseline: 5 calls, 3,820 in / 3,362 out, 15 tool calls, 178 s; named the right event but cited no evidence that resolved. Not a score: one practice incident. |
 | Connectivity checks | A few one-line requests to the models above to see which one answered. |
-| Free-tier limit | 20 requests per day per model. The dev run stopped there; no limit was worked around. |
-| Held-out runs with the model | Planned, not yet run: held-out set 2, full Alibi only, a few incidents a day in a frozen order (`evaluation/llm_plans/`). Results will go in `docs/RESULTS.md` as a small sample, noting that the sets were already run in reduced mode. |
+| Free-tier limit | 20 requests per day per model. The dev run stopped there on 2026-12-22 (Pacific date); the held-out run stopped itself at 17 on 2026-12-23. No limit was worked around: one key, one project, one model. |
+| Held-out set 2, free-tier sample (2026-12-23) | Full Alibi from frozen commit 2a0afc2, 4 of 15 incidents in the frozen order: 17 requests (retries included), 9 model calls, 26,934 input and 3,927 output tokens (865 thinking), 8 tool calls, 49–180 s per incident, $0 (about $0.035 at list price). 2 model steps timed out and 1 got HTTP 503; 2 incidents fell back to code-only output for at least one step. Results per incident are in `docs/RESULTS.md`. |
+| Plain-LLM baseline on a held-out set | Not run. |
 | Data sent to Google | Only masked, simulated bundle text (no real data exists in this project). On the free tier Google may use what is sent to improve its products, so real incident data should be sent only on a paid tier or a provider with a no-training agreement. |
 | Accidental request | While setting up, one request went to api.openai.com with a malformed key and was refused (401). Nothing else was sent there. |
 

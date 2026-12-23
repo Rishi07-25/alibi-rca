@@ -175,3 +175,7 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 - **Re-check after the changes:** dev and both held-out sets re-run in reduced mode. Verdict, root cause and
   confidence level are identical to the published ones for all 49 incidents; severity levels and alert groups did
   not change either (no bundle has a repeat alert, and none crossed the duration rule). Scores are unchanged.
+- **Free-tier model run, held-out set 2** (from a worktree at frozen 2a0afc2, 08:06 UTC): 4 incidents in the frozen
+  order, 17 requests. h2_false_seasonal and h2_gcp_pii: correct, no fallback, same as reduced mode. h2_config_grace:
+  every model step failed (timeout, HTTP 503), code-only output, correct. h2_dq_mislabel: slow replies used up the
+  180 s budget before replay; SUSPECTED on the wrong cause (reduced mode: PROVEN, correct). 11 incidents not run.

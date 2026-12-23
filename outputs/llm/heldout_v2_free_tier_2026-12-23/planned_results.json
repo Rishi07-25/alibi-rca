@@ -1,0 +1,154 @@
+{
+ "set": "heldout_v2",
+ "mode": "with model gemini-3.6-flash, 4 attempted incident run(s)",
+ "note": "Simulated incidents. This set had already been run in reduced (no-LLM) mode before these model runs. Incidents were run in a fixed order chosen by a recorded seed before any model result was seen.",
+ "incomplete": null,
+ "summary": {
+  "alibi_llm": {
+   "n": 4,
+   "correct_overall": [
+    3,
+    4
+   ],
+   "root_cause_correct": [
+    2,
+    3
+   ],
+   "root_cause_partly": [
+    2,
+    3
+   ],
+   "level_matches_expected": [
+    2,
+    3
+   ],
+   "false_alarms_dismissed": [
+    1,
+    1
+   ],
+   "missing_evidence_unknown": [
+    0,
+    0
+   ],
+   "high_confidence_wrong": [
+    0,
+    4
+   ],
+   "claims_backed": [
+    46,
+    46
+   ],
+   "median_seconds": 164.354,
+   "median_tokens": 11058,
+   "llm_fallbacks": [
+    2,
+    4
+   ],
+   "llm_fallback_incidents": [
+    "h2_dq_mislabel",
+    "h2_config_grace"
+   ],
+   "not_run": [
+    "h2_false_maintenance",
+    "h2_infra_oom",
+    "h2_api_major_no_replay",
+    "h2_promise_rule",
+    "h2_schema_ts_no_replay",
+    "h2_sql_unit",
+    "h2_auth_key",
+    "h2_tz_injection",
+    "h2_two_faults",
+    "h2_missing_evidence",
+    "h2_schema_ts"
+   ],
+   "requests": 17,
+   "tokens": [
+    26934,
+    3927
+   ],
+   "estimated_usd": 0.0349
+  }
+ },
+ "rows": {
+  "alibi_llm": [
+   {
+    "incident": "h2_false_seasonal",
+    "truth_verdict": "false_alarm",
+    "verdict": "false_alarm",
+    "level": "NOT_APPLICABLE",
+    "expected_level": null,
+    "named": [],
+    "verdict_ok": true,
+    "kind": "false_alarm",
+    "correct": true,
+    "level_ok": null,
+    "high_confidence_wrong": false,
+    "cited": 6,
+    "cited_resolved": 6,
+    "seconds": 114.247,
+    "tokens": 16109
+   },
+   {
+    "incident": "h2_gcp_pii",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUPPORTED",
+    "expected_level": "SUPPORTED",
+    "named": [
+     "GCP-40132"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 15,
+    "cited_resolved": 15,
+    "seconds": 48.778,
+    "tokens": 11058
+   },
+   {
+    "incident": "h2_dq_mislabel",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "SUSPECTED",
+    "expected_level": "PROVEN",
+    "named": [
+     "CFG-6053"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": false,
+    "partly": false,
+    "level_ok": false,
+    "high_confidence_wrong": false,
+    "cited": 14,
+    "cited_resolved": 14,
+    "seconds": 180.218,
+    "tokens": 3694
+   },
+   {
+    "incident": "h2_config_grace",
+    "truth_verdict": "incident",
+    "verdict": "incident",
+    "level": "PROVEN",
+    "expected_level": "PROVEN",
+    "named": [
+     "CFG-5067",
+     "EVT-265"
+    ],
+    "verdict_ok": true,
+    "kind": "incident",
+    "correct": true,
+    "partly": true,
+    "level_ok": true,
+    "high_confidence_wrong": false,
+    "cited": 11,
+    "cited_resolved": 11,
+    "seconds": 164.354,
+    "tokens": 0
+   }
+  ]
+ }
+}

@@ -1,9 +1,10 @@
 # Results
 
 **Read this first.** Every incident here comes from this project's own simulator (`simulator/`). None is a real
-production incident. Every score here is from **reduced mode** (`--no-llm`): no language model was used. The versions
-that need a model (full Alibi with an LLM, and a plain-LLM baseline) have only run on two practice incidents with
-Gemini, listed in `docs/USAGE_DECLARATION.md`. They have **no held-out score yet**.
+production incident. Every score in the tables below is from **reduced mode** (`--no-llm`): no language model was
+used. The only held-out runs with a model are a small free-tier sample (4 incidents of held-out set 2), reported
+separately in [Held-out set 2 with Gemini](#held-out-set-2-with-gemini-free-tier-small-sample). There is no plain-LLM
+score on a held-out set.
 
 Reproduce with:
 
@@ -20,6 +21,10 @@ The package, report and trace of every incident are in `outputs/`, and `outputs/
 **Commit IDs.** On 2026-12-22 the author details on earlier commits were corrected, which changed every commit ID but
 no file contents or dates. The packages in `outputs/` and `examples/` were generated before that and record the code
 version as `045501d`. That commit is now `07da45c`.
+
+The packages in `outputs/` (except `outputs/llm/`) and `examples/outputs/` were regenerated on 2026-12-23 and record
+`d8f96d9`. They were made with the uncommitted FAQ changes that were committed next as `4296301`; verdicts, root
+causes and levels are identical to the earlier outputs for all 49 incidents.
 
 ## Both held-out sets side by side (Alibi = full version, reduced mode)
 
@@ -64,6 +69,45 @@ large part of the drop, yet the key still called it innocent.
   expected level is a generator heuristic, and Alibi had a control comparison backing it.
 - The two sets are small, 15 incidents each. Treat the difference between them as noise-sized: 3 incidents on
   set 1, 4 on set 2.
+
+## Held-out set 2 with Gemini (free tier, small sample)
+
+- **What ran:** full Alibi with `gemini-3.6-flash` (`config/gemini.yaml`), from a separate worktree at the frozen
+  commit **2a0afc2**, on 2026-12-23 from 08:06 UTC. The packages record no git commit, because the worktree's
+  `.git` is a file the version check does not read; the commit is recorded here instead.
+- **Order and limits:** incidents in the order fixed before any model result by seed 20261223
+  (`evaluation/llm_plans/heldout_v2_order.json`). Free tier: at most 20 requests a day, retries included, and an
+  incident starts only if its cap of 6 requests still fits. No quota error was returned; the run stopped itself
+  with 3 requests left.
+- **Already seen:** set 2 had been run once in reduced mode (15/15) before this. No prompt, threshold, agent code or
+  order was changed after seeing these results.
+
+| # | incident | verdict | root cause | level (expected) | correct | same as reduced mode | model steps failed | requests | tokens in / out (thinking) | seconds |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | h2_false_seasonal | false alarm | - | n/a | yes | yes | 0 | 6 | 15,207 / 902 (0) | 114 |
+| 2 | h2_gcp_pii | incident | GCP-40132 | SUPPORTED (SUPPORTED) | yes | yes | 0 | 3 | 9,127 / 1,931 (603) | 49 |
+| 3 | h2_dq_mislabel | incident | CFG-6053 | SUSPECTED (PROVEN) | **no** | **no** (reduced mode: data:raw_scans, PROVEN) | 1 | 3 | 2,600 / 1,094 (262) | 180 |
+| 4 | h2_config_grace | incident | CFG-5067 | PROVEN (PROVEN) | yes | yes | 2 (all) | 5 | 0 / 0 | 164 |
+
+Totals: 17 requests, 9 model calls (8 valid replies, 1 reply with no JSON that was retried), 26,934 input and 3,927
+output tokens, $0 (free tier; about $0.035 at list price).
+
+**What the numbers say, without spin:**
+
+- **Clean model results: 2 incidents** (1 and 2). Both are correct and match reduced mode.
+- **Incident 4 is not a model result.** Both model steps failed (the first timed out after about 2 minutes, the
+  second got Google's HTTP 503 "high demand"), so the whole run used the code-only output. It is correct because reduced mode is.
+- **Incident 3 is a miss caused by the model's latency, not its reasoning.** The first reply took 96 s, and a
+  later call was still waiting when the 180 s run budget ran out, before replay could prove the data-quality cause. Alibi stopped early and
+  reported a config change at SUSPECTED. It did not claim high confidence, so it counts as wrong but not as
+  confidently wrong. In reduced mode, the same incident is PROVEN and correct in about 1 s.
+- **Remaining:** 11 of the 15 incidents are not run. At 3 to 4 incidents a day, the free tier cannot finish the set
+  before the deadline.
+- **Sample size:** with 2 clean results, these numbers say nothing about accuracy with a model. They show that the
+  model path works end to end, and that on the free tier latency and overload are the main risk.
+
+Outputs: `outputs/llm/heldout_v2_free_tier_2026-12-23/` (packages, reports, traces, every attempt in
+`attempts.jsonl`, and the run log).
 
 ## Protocol
 
@@ -154,7 +198,7 @@ answer key 2 and a service catalog, gave the same numbers (`docs/results/dev_202
 
 ## Not measured
 
-- Anything with a language model: the plain-LLM baseline, full Alibi with an LLM, token use, and cost. A token and
+- Anything with a language model beyond the four-incident sample above: the plain-LLM baseline on a held-out set, full Alibi with an LLM on a whole set, and cost at scale. A token and
   cost estimate is in `docs/USAGE_DECLARATION.md`.
 - Stability with a model. Reduced mode is deterministic, so 5/5 repeats agreeing there says little about how stable
   an LLM run would be.
