@@ -162,7 +162,7 @@ changes:
 8. **Budget.**
    - Wall clock: 180 s by default. The hard ceiling of 900 s cannot be configured higher.
    - Also capped: tool calls, tokens and loops.
-   - Replay runs and LLM HTTP calls are cut to the remaining time.
+   - Replay runs are cut to the remaining time. LLM calls stop 45 s earlier, so replay always gets its turn.
    - When the budget runs out, Alibi stops and reports the best result so far.
 9. **Reproducible.** Pinned dependencies (`requirements.lock`). Every package records the prompt and playbook
    hashes, a config digest and the seed.
@@ -173,7 +173,7 @@ changes:
 
 - **Provider interface:** `llm/provider.py`, with a fake provider for tests and stdlib HTTP providers for Anthropic
   and OpenAI-compatible APIs. The OpenAI-compatible one has been run against Google Gemini (`gemini-3.6-flash`, free
-  tier) on the running example and one dev incident; the Anthropic one has not been run with a real key.
+  tier) on six simulated incidents; the Anthropic one has not been run with a real key.
 - **Failures:** a timed-out, refused or quota-limited call falls back to the code-only output for that step and is
   counted in `usage.llm_failed_asks`; a result with a fallback is never reported as a model result.
 - **Prompts:** versioned files in `prompts/` with hashes.

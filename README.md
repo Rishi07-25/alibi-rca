@@ -131,14 +131,16 @@ Replay mainly buys calibration. Confidence levels matched the expected level 13/
 treat these differences as small. [docs/RESULTS.md](docs/RESULTS.md) has both sets, why set 2 exists, and what was
 not measured. The package, report and trace of every incident are in [outputs/](outputs/INDEX.md).
 
-Every package ends at a human review gate (approve, reject or request more investigation). The agent cannot pass the
-gate or mark anything as applied, and Level 2 fields are marked as not produced.
+**Review and approval.** In Level 1, a human reviews the `package.json` and `report.html` pair. Every package ends at
+a human review gate (approve, reject or request more investigation). The agent cannot pass the gate or mark anything as
+applied. An approval package with a proposed fix, validation and rollback is a Level 2 output; those fields are marked
+as not produced.
 
 ## Limits
 
-- **Only tested on our own simulator.** All incidents come from one simulated parcel platform. The hidden incident
-  format is unknown.
-- **Little model-backed testing so far.** All scores below are from reduced mode. With Gemini (`gemini-3.6-flash`,
+- **Only tested on our own simulator.** All incidents come from one simulated parcel platform. We have not seen
+  the incidents the judges may use, and the organisers set no fixed input format.
+- **Little model-backed testing so far.** All scores above are from reduced mode. With Gemini (`gemini-3.6-flash`,
   free tier) we have run the running example, one dev incident and 4 of the 15 incidents in held-out set 2 (2 clean
   and correct, 2 hit by model timeouts or overload); see [docs/RESULTS.md](docs/RESULTS.md). The Anthropic provider has not been run with a real key.
 - **Replay needs replay material.** That means SQL, input data and a manifest. Without it, Alibi stops at SUPPORTED
