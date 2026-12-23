@@ -200,4 +200,4 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 - **Trial:** running example: both model calls timed out (about 120 s each), so the run fell back to code-only output
   (f240528, PROVEN, the reduced-mode answer; not a model result). One-word test request: 109 s, and the reply began
   with the model's `<thought>` text. Hosted Gemma was unusable within the time budget tonight, so no dev or held-out
-  incident was run. Requests used on this key: 4 (2 timed out, 1 test, 1 model list).
+  incident was run. Requests sent with this key: about 4–6 (2 that timed out, 1 test, model lists, and a first trial attempt that stalled on IPv6 and may not have reached Google); not logged exactly.
