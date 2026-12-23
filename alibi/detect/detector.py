@@ -10,6 +10,7 @@ from datetime import datetime, timedelta
 
 from alibi.bundle.records import Bundle, RunRecord, Signal
 from alibi.config import DetectConfig
+from alibi.detect.freetext import resolve_free_text
 from alibi.detect.stats import Baseline, MetricIndex, SeriesKey, is_anomalous
 from alibi.evidence import EvidenceStore
 from alibi.investigate.lineage import Lineage, norm
@@ -38,6 +39,8 @@ def detect(bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceSt
     sig = bundle.signal
     if sig is None:
         return Detection("insufficient_data", "no signal could be found in the bundle")
+    if sig.free_text:
+        sig = bundle.signal = resolve_free_text(sig, bundle, index, graph, store)
     node = _signal_node(sig, graph, bundle)
     if sig.kind == "metric":
         det = _metric(sig, bundle, index, store, cfg)
@@ -49,6 +52,8 @@ def detect(bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceSt
     if det.verdict == "incident":
         _maintenance(det, sig, bundle, graph, node)
     _group_alerts(det, sig, bundle, graph, node, cfg)
+    if sig.free_text and store.exists("derived:signal:resolved"):
+        det.evidence.insert(0, "derived:signal:resolved")
     if sig.evidence_id not in det.evidence:
         det.evidence.insert(0, sig.evidence_id)
     return det
@@ -231,6 +236,13 @@ def _first_of_last_failure_run(runs: list[RunRecord]) -> datetime | None:
 
 
 def _error_alert(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStore, cfg: DetectConfig) -> Detection:
+    if sig.free_text and sig.component is None:
+        return Detection(
+            "insufficient_data",
+            "the description names no metric, component or job found in the bundle, so it cannot be confirmed or dismissed",
+            symptom=_symptom(sig),
+            notes=["missing: a metric, component or job name in the description"],
+        )
     if sig.observed_at is None:
         return Detection("insufficient_data", "alert has no usable timestamp", symptom=_symptom(sig))
     comp = norm(sig.component)

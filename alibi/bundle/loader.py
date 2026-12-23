@@ -629,7 +629,7 @@ def _signal_from(bundle: Bundle, eid: str, rec: Any) -> Signal | None:
     if isinstance(rec, str):
         m = re.search(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:?\d{2})?", rec)
         ts, raw = _ts(bundle, eid, m.group(0) if m else None)
-        return Signal(eid, "error_alert", ts, raw, message=rec.strip()[:1000], name="text signal")
+        return Signal(eid, "error_alert", ts, raw, message=rec.strip()[:1000], name="text signal", free_text=True)
     if not isinstance(rec, dict):
         return None
     ts, raw = _ts(

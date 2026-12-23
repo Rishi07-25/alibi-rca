@@ -20,6 +20,7 @@ class Signal:
     direction: str | None = None  # drop | rise | None
     message: str = ""
     name: str = ""
+    free_text: bool = False  # a plain description, resolved against the bundle before detection
 
 
 @dataclass
