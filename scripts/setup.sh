@@ -14,4 +14,4 @@ else
 fi
 .venv/bin/alibi generate --set examples --out examples
 .venv/bin/pytest -q
-echo "Ready. Try: .venv/bin/alibi demo"
+echo "Ready. Start the dashboard: .venv/bin/alibi ui"
