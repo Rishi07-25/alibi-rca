@@ -58,49 +58,50 @@ def _ssl_context() -> ssl.SSLContext:
 CONNECT_TIMEOUT_SECONDS = 5.0  # per address; a broken IPv6 route must not eat the time budget
 
 
-def _connect(host: str, port: int, timeout: float | None) -> socket.socket:
-    """Open a TCP connection trying IPv4 addresses first, each with a short connect timeout.
+def _connect(address: tuple[str, int], timeout: float | None, source_address: object = None) -> socket.socket:
+    """Like socket.create_connection, but IPv4 first and with a short connect timeout for each address.
 
-    The standard library tries every address in resolver order with the full read timeout each, so a network with
-    a broken IPv6 route stalled each call for minutes before falling back to IPv4 (seen on 2026-12-23)."""
-    infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    The standard library gives every address the full read timeout in resolver order, so a dead IPv6 route stalled
+    each call for minutes before IPv4 was tried (seen on 2026-12-23)."""
+    infos = socket.getaddrinfo(*address, type=socket.SOCK_STREAM)
     infos.sort(key=lambda i: i[0] != socket.AF_INET)
     last: OSError | None = None
     for family, kind, proto, _, addr in infos:
         sock = socket.socket(family, kind, proto)
         try:
-            sock.settimeout(min(CONNECT_TIMEOUT_SECONDS, timeout) if timeout else CONNECT_TIMEOUT_SECONDS)
+            sock.settimeout(min(CONNECT_TIMEOUT_SECONDS, timeout or CONNECT_TIMEOUT_SECONDS))
             sock.connect(addr)
             sock.settimeout(timeout)
             return sock
         except OSError as exc:
             last = exc
             sock.close()
-    raise last or OSError(f"no address for {host}")
+    raise last or OSError(f"no address for {address[0]}")
 
 
-class _HTTPSConnection(http.client.HTTPSConnection):
-    def connect(self) -> None:
-        sock = _connect(self.host, self.port, self.timeout)  # type: ignore[arg-type]
-        self.sock = self._context.wrap_socket(sock, server_hostname=self.host)  # type: ignore[attr-defined]
+def _quick(kind: type[http.client.HTTPConnection]) -> Callable[..., http.client.HTTPConnection]:
+    """A connection that differs from the standard one only in how it opens the socket (proxies and TLS unchanged)."""
 
+    def make(host: str, **kwargs: object) -> http.client.HTTPConnection:
+        conn = kind(host, **kwargs)  # type: ignore[arg-type]
+        conn._create_connection = _connect  # type: ignore[attr-defined]
+        return conn
 
-class _HTTPConnection(http.client.HTTPConnection):
-    def connect(self) -> None:
-        self.sock = _connect(self.host, self.port, self.timeout)  # type: ignore[arg-type]
+    return make
 
 
 class _HTTPSHandler(urllib.request.HTTPSHandler):
-    def https_open(self, req):  # type: ignore[no-untyped-def]
-        return self.do_open(_HTTPSConnection, req, context=_ssl_context())
+    def https_open(self, req: urllib.request.Request) -> http.client.HTTPResponse:
+        return self.do_open(_quick(http.client.HTTPSConnection), req, context=_ssl_context())  # type: ignore[arg-type]
 
 
 class _HTTPHandler(urllib.request.HTTPHandler):
-    def http_open(self, req):  # type: ignore[no-untyped-def]
-        return self.do_open(_HTTPConnection, req)
+    def http_open(self, req: urllib.request.Request) -> http.client.HTTPResponse:
+        return self.do_open(_quick(http.client.HTTPConnection), req)  # type: ignore[arg-type]
 
 
-_OPENER = urllib.request.build_opener(_HTTPSHandler(), _HTTPHandler())
+def _open(req: urllib.request.Request, timeout: float) -> http.client.HTTPResponse:
+    return urllib.request.build_opener(_HTTPSHandler(), _HTTPHandler()).open(req, timeout=timeout)
 
 
 def _retry_after(headers: object, body: str) -> float | None:
@@ -138,7 +139,7 @@ def _post(
     """POST JSON. Retries 429/5xx with bounded backoff that honours Retry-After, but never past `deadline`
     (a time.monotonic() value). A daily or per-project quota is not retried: it raises QuotaExhausted."""
     data = json.dumps(body).encode()
-    open_ = opener or (lambda req, timeout: _OPENER.open(req, timeout=timeout))
+    open_ = opener or _open
     for attempt in range(1, MAX_ATTEMPTS + 1):
         if on_attempt is not None:  # counts every HTTP request (retries too) and may refuse one over a cap
             on_attempt()

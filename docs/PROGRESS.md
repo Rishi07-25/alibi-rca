@@ -189,15 +189,6 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   `tests/test_ui.py` (same answer as the command line, bundle untouched, review kept apart, other sites refused); the
   no-hard-coding scan now also covers the page. 162 tests pass.
 - **Demo video:** recorded on the dashboard and kept in `docs/demo/`, with its narration and the source of each number.
-
-## 2026-12-24 (00:20 IST): Gemma 4 31B hosted, trial only (branch `gemma`)
-
-- `config/gemma.yaml`: `gemma-4-31b-it` on the Gemini API free tier; otherwise as `config/gemini.yaml`
-  (180 s budget, same rules), 10 s between calls.
-- **Network fix:** on this network the IPv6 route to Google was dead (curl over IPv6 timed out, IPv4 connected in
-  0.02 s). Python tried the 8 IPv6 addresses first with the full read timeout each, so one request could stall for
-  minutes. Connections now try IPv4 first with a 5 s connect timeout per address (`_connect`, with a test).
-- **Trial:** running example: both model calls timed out (about 120 s each), so the run fell back to code-only output
-  (f240528, PROVEN, the reduced-mode answer; not a model result). One-word test request: 109 s, and the reply began
-  with the model's `<thought>` text. Hosted Gemma was unusable within the time budget tonight, so no dev or held-out
-  incident was run. Requests sent with this key: about 4–6 (2 that timed out, 1 test, model lists, and a first trial attempt that stalled on IPv6 and may not have reached Google); not logged exactly.
+- **Network fix for model calls:** on one of our networks the IPv6 route to Google was dead, and each call could wait
+  minutes before IPv4 was tried. Calls now try IPv4 first with a 5 s connect limit per address. This may explain some of
+  the slow replies in the Gemini sample; that sample stays as recorded. 164 tests pass.
