@@ -1,6 +1,6 @@
 # Two-minute live demo script
 
-The recorded video and its narration are in [demo/](demo/NARRATION.md). This is the script for showing it in person.
+The recorded videos and their narration are in [demo/](demo/NARRATION.md). This is the script for showing it in person.
 
 Setup beforehand: run `./scripts/setup.sh` once, then `.venv/bin/alibi ui`. It works without a network. Make the
 browser window as large as the screen allows.

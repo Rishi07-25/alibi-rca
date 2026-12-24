@@ -1,0 +1,163 @@
+1
+00:00:00,840 --> 00:00:06,137
+In Chennai, on-time deliveries just fell from 97% to 24%.
+
+2
+00:00:06,137 --> 00:00:08,994
+The logs are full of errors from a partner company.
+
+3
+00:00:08,994 --> 00:00:10,796
+It looks obvious who did it.
+
+4
+00:00:10,796 --> 00:00:12,531
+But is it true?
+
+5
+00:00:12,689 --> 00:00:13,825
+This is Alibi.
+
+6
+00:00:13,825 --> 00:00:16,544
+It treats an incident like a detective case.
+
+7
+00:00:16,544 --> 00:00:22,548
+Every recent change is a suspect, and every suspect gets tested before anyone is blamed.
+
+8
+00:00:22,548 --> 00:00:26,957
+This is simulated data, and no language model is running.
+
+9
+00:00:27,100 --> 00:00:29,968
+Here it is, running live on our laptop.
+
+10
+00:00:29,968 --> 00:00:35,022
+It checks that the alarm is real, finds five suspects, and tests them.
+
+11
+00:00:35,022 --> 00:00:37,070
+It can only read the evidence.
+
+12
+00:00:37,070 --> 00:00:38,925
+It can't change it.
+
+13
+00:00:39,079 --> 00:00:40,107
+Now the test.
+
+14
+00:00:40,107 --> 00:00:46,658
+In a safe, offline copy, Alibi undoes one suspect, and asks: does the problem go away?
+
+15
+00:00:46,658 --> 00:00:51,757
+Then it adds that suspect alone, and asks: does the problem come back?
+
+16
+00:00:51,909 --> 00:00:54,331
+This small code change passes both.
+
+17
+00:00:54,331 --> 00:00:57,897
+Undo it, and 94% of the drop disappears.
+
+18
+00:00:57,897 --> 00:01:01,275
+Add it alone, and 99% comes back.
+
+19
+00:01:01,275 --> 00:01:03,945
+That's a test, not a guess.
+
+20
+00:01:04,090 --> 00:01:07,807
+The partner errors were real, all 141 of them.
+
+21
+00:01:07,807 --> 00:01:10,883
+But they explain 6% of the drop at most.
+
+22
+00:01:10,883 --> 00:01:13,311
+They were loud, not guilty.
+
+23
+00:01:13,459 --> 00:01:15,185
+Here's the change itself.
+
+24
+00:01:15,185 --> 00:01:19,584
+Someone removed a time zone correction, and it never logged an error.
+
+25
+00:01:19,739 --> 00:01:24,249
+Alibi also writes a full report, with every claim linked to its evidence.
+
+26
+00:01:24,249 --> 00:01:25,491
+Then it stops.
+
+27
+00:01:25,491 --> 00:01:27,747
+A person approves it or rejects it.
+
+28
+00:01:27,747 --> 00:01:30,456
+Nothing is ever changed automatically.
+
+29
+00:01:30,599 --> 00:01:32,795
+It also knows when to blame nobody.
+
+30
+00:01:32,795 --> 00:01:37,449
+This dip is normal for that day of the week, so it's a false alarm.
+
+31
+00:01:37,599 --> 00:01:40,598
+And when the evidence is missing, it says so.
+
+32
+00:01:40,598 --> 00:01:42,583
+Here the change history is gone.
+
+33
+00:01:42,583 --> 00:01:46,688
+So the answer is unknown, with a list of what it needs.
+
+34
+00:01:46,840 --> 00:01:47,827
+There are limits.
+
+35
+00:01:47,827 --> 00:01:53,615
+The replay test needs the pipeline's code and data, and some faults can't be replayed at all.
+
+36
+00:01:53,615 --> 00:01:58,307
+Without a replay, this case stops at Supported, not Proven.
+
+37
+00:01:58,459 --> 00:02:04,412
+On 30 simulated incidents that we held back for testing, Alibi was right on 27.
+
+38
+00:02:04,412 --> 00:02:07,287
+Blaming the loudest error was right on 15.
+
+39
+00:02:07,287 --> 00:02:10,564
+Testing the fixes comes next, in Level 2.
+
+40
+00:02:10,564 --> 00:02:11,983
+Don't guess who did it.
+
+41
+00:02:11,983 --> 00:02:13,866
+Check the alibis.

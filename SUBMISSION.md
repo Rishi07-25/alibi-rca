@@ -13,7 +13,7 @@ Where each required item is in this repository. Everything is simulated data fro
 | Sample incident inputs | `examples/bundles/` (6 bundles), ground truth apart in `examples/truth/` |
 | Generated outputs | `examples/outputs/` (samples); `outputs/` (all 49 dev and held-out incidents, reduced mode, index in [outputs/INDEX.md](outputs/INDEX.md)); `outputs/llm/heldout_v2_free_tier_2026-12-23/` and `outputs/llm/heldout_v2_free_tier_2026-12-24/` (Gemini sample, 8 of 15 held-out incidents, with every attempt) |
 | Results | [docs/RESULTS.md](docs/RESULTS.md) |
-| Demo video | [docs/demo/alibi_demo.mp4](docs/demo/alibi_demo.mp4): the dashboard running live, 2:13; narration and sources in [docs/demo/NARRATION.md](docs/demo/NARRATION.md) |
+| Demo video | [docs/demo/alibi_console_demo.mp4](docs/demo/alibi_console_demo.mp4): Alibi running live in the terminal, 2:17. A second video shows the optional dashboard: [docs/demo/alibi_demo.mp4](docs/demo/alibi_demo.mp4), 2:13. Narration and sources in [docs/demo/NARRATION.md](docs/demo/NARRATION.md) |
 | Presentation | Submitted as a separate link; made with Claude (see the usage declaration). Claims checked in [docs/DECK_CHECK.md](docs/DECK_CHECK.md), live demo script in [docs/DEMO.md](docs/DEMO.md) |
 
 63 packages in the repository, each with its trace and report (checked 2026-12-24).

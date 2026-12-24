@@ -201,3 +201,5 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   confidence, 7 not run. Reported in `docs/RESULTS.md` as a small sample.
 - Gemma 4 31B (hosted and local) was tried on 2026-12-23/24 on branch `gemma`: hosted was too slow, local made the
   laptop swap heavily; no Gemma result exists.
+- **Terminal first:** the README now leads with the terminal, and the main demo video is a real recording of the
+  terminal on the team's laptop (`docs/demo/alibi_console_demo.mp4`). The dashboard and its video stay as an option.

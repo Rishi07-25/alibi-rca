@@ -1,4 +1,32 @@
-# Demo video: narration
+# Demo videos: narration
+
+## Terminal demo (the main video)
+
+[alibi_console_demo.mp4](alibi_console_demo.mp4), 2:17, with captions in the picture and as
+[alibi_console_demo.srt](alibi_console_demo.srt).
+
+It is a real recording of the Terminal on the team's laptop, on simulated data and in no-LLM mode. A script typed the
+commands at human speed so the screen matches the words; every command really ran, and no output was edited. The
+report shown for about four seconds at 1:20 is the one that run wrote; it was filmed separately in a browser. The voice,
+captions and the "simulated data" label were added afterwards; the voice is synthetic (macOS text-to-speech). The
+`alibi` commands are those in the README; `cat`, `tail`, `grep` and `jq` only show files.
+
+| time | on screen | said |
+|---|---|---|
+| 0:01 | The alert file, then the end of the API log | In Chennai, on-time deliveries just fell from ninety-seven percent to twenty-four. The logs are full of errors from a partner company. It looks obvious who did it. But is it true? |
+| 0:13 | What is in the evidence folder; 141 error lines counted | This is Alibi. It treats an incident like a detective case. Every recent change is a suspect, and every suspect gets tested before anyone is blamed. This is simulated data, and no language model is running. |
+| 0:27 | `alibi demo` runs live | Here it is, running live on our laptop. It checks that the alarm is real, finds five suspects, and tests them. It can only read the evidence. It can't change it. |
+| 0:39 | The result: root cause, confidence, contributor, rejected suspects | Now the test. In a safe, offline copy, Alibi undoes one suspect, and asks: does the problem go away? Then it adds that suspect alone, and asks: does the problem come back? |
+| 0:52 | The same output: PROVEN, undo 94%, inject 99% | This small code change passes both. Undo it, and ninety-four percent of the drop disappears. Add it alone, and ninety-nine percent comes back. That's a test, not a guess. |
+| 1:04 | The same output: the API errors, 1% and 6% | The partner errors were real, all one hundred and forty-one of them. But they explain six percent of the drop at most. They were loud, not guilty. |
+| 1:13 | The commit diff | Here's the change itself. Someone removed a time zone correction, and it never logged an error. |
+| 1:20 | The report in a browser, then the human review gate in `package.json` | Alibi also writes a full report, with every claim linked to its evidence. Then it stops. A person approves it or rejects it. Nothing is ever changed automatically. |
+| 1:31 | A false alarm, run live | It also knows when to blame nobody. This dip is normal for that day of the week, so it's a false alarm. |
+| 1:38 | Missing evidence, run live: UNKNOWN and the list of what is missing | And when the evidence is missing, it says so. Here the change history is gone. So the answer is unknown, with a list of what it needs. |
+| 1:47 | No replay material, run live: SUPPORTED | There are limits. The replay test needs the pipeline's code and data, and some faults can't be replayed at all. Without a replay, this case stops at Supported, not Proven. |
+| 1:58 | The results table from the README | On thirty simulated incidents that we held back for testing, Alibi was right on twenty-seven. Blaming the loudest error was right on fifteen. Testing the fixes comes next, in Level 2. Don't guess who did it. Check the alibis. |
+
+## Dashboard demo
 
 [alibi_demo.mp4](alibi_demo.mp4), 2:13, with captions in the picture and as [alibi_demo.srt](alibi_demo.srt).
 
@@ -22,7 +50,7 @@ The closing slide is a still picture; it was updated on 24 December to match the
 | 1:45 | No replay material, run live: Supported | There are limits. The replay test needs the pipeline's code and data, and some faults can't be replayed at all. Without a replay, this case stops at Supported, not Proven. |
 | 1:57 | Slide 14: results | On thirty simulated incidents that we held back for testing, Alibi was right on twenty-seven. Blaming the loudest error was right on fifteen. Testing the fixes comes next, in Level 2. Don't guess who did it. Check the alibis. |
 
-## Where each number comes from
+## Where each number comes from (both videos)
 
 | said | source |
 |---|---|

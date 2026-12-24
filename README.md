@@ -18,10 +18,11 @@ fixed rules.
 
 ## Demo video
 
-[![Watch the two-minute demo](docs/demo/poster.jpg)](docs/demo/alibi_demo.mp4)
+[![Watch the two-minute terminal demo](docs/demo/console_poster.jpg)](docs/demo/alibi_console_demo.mp4)
 
-[Watch the two-minute demo](docs/demo/alibi_demo.mp4) ([narration and sources](docs/demo/NARRATION.md)). It shows the
-[optional dashboard](#optional-dashboard); everything in it also runs from the terminal, as below.
+[Watch the two-minute demo](docs/demo/alibi_console_demo.mp4) ([narration and sources](docs/demo/NARRATION.md)). It is
+a real recording of the terminal on our laptop, on simulated data and with no language model. You can run the same
+cases yourself, as below.
 
 ## Quick start in the terminal
 
@@ -136,7 +137,8 @@ The same agent and the same results, in a browser page that runs only on your ow
 ```
 
 Pick an incident or describe a problem in your own words, press **Investigate**, and click any source to read the
-exact lines behind a claim. A reviewer's decision is saved next to the report, and nothing is ever applied.
+exact lines behind a claim. A reviewer's decision is saved next to the report, and nothing is ever applied. A
+[two-minute video](docs/demo/alibi_demo.mp4) shows it running.
 
 ![Dashboard: suspects side by side with undo and inject results](docs/images/dashboard-suspects.png)
 
