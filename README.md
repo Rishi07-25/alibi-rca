@@ -236,7 +236,7 @@ as not produced.
 ## Documents
 
 - [SUBMISSION.md](SUBMISSION.md): where each submission item is (code, packages, traces, declaration)
-- [docs/DESIGN.md](docs/DESIGN.md): architecture and guardrails
+- [docs/DESIGN.pdf](docs/DESIGN.pdf): the design document, 4 pages ([Markdown version](docs/DESIGN.md)): architecture and guardrails
 - [docs/EXPLAINED.md](docs/EXPLAINED.md): code walkthrough and judge Q&A
 - [docs/RESULTS.md](docs/RESULTS.md): evaluation results
 - [docs/USAGE_DECLARATION.md](docs/USAGE_DECLARATION.md): models and tools used

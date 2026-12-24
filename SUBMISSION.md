@@ -6,7 +6,7 @@ Where each required item is in this repository. Everything is simulated data fro
 |---|---|
 | Code | `alibi/` (the agent), `playbooks/`, `prompts/`, `config/`, `simulator/` (incident generator, never imported by the agent), `evaluation/` (scoring), `alibi/ui/` (local dashboard), `tests/` (164 tests), `scripts/setup.sh`, `Dockerfile` |
 | README | [README.md](README.md): system requirements, setup, model configuration, input and output format, sample run, limits |
-| Design document | [docs/DESIGN.md](docs/DESIGN.md) (4 A4 pages) |
+| Design document | [docs/DESIGN.pdf](docs/DESIGN.pdf) (4 A4 pages); the same text as [docs/DESIGN.md](docs/DESIGN.md) |
 | Approval packages | `package.json` per incident, validated against [schemas/package.schema.json](schemas/package.schema.json). Every one ends at the human review gate (`human_gate.state: awaiting_review`; approve, reject or request more investigation; nothing applied). Readable version: `report.html` beside it. These are Level 1 diagnosis packages; proposed fixes, validation and rollback are Level 2 and are marked as not produced. |
 | Reasoning traces | `trace.jsonl` beside each package: one line per step, with tool calls, checks, hypotheses opened and rejected, replay runs, loop-backs, model calls (prompt hash, tokens) and the decision with its rule. Gemini does not return its hidden thinking, so traces hold the model's replies and token counts, not its chain of thought. |
 | Usage declaration | [docs/USAGE_DECLARATION.md](docs/USAGE_DECLARATION.md): models, versions, tools, external services, tokens, model calls, tool calls, time and compute |

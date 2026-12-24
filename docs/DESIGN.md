@@ -174,7 +174,7 @@ changes:
 
 - **Provider interface:** `llm/provider.py`, with a fake provider for tests and stdlib HTTP providers for Anthropic
   and OpenAI-compatible APIs. The OpenAI-compatible one has been run against Google Gemini (`gemini-3.6-flash`, free
-  tier) on six simulated incidents; the Anthropic one has not been run with a real key.
+  tier) on ten simulated incidents; the Anthropic one has not been run with a real key.
 - **Failures:** a timed-out, refused or quota-limited call falls back to the code-only output for that step and is
   counted in `usage.llm_failed_asks`; a result with a fallback is never reported as a model result.
 - **Prompts:** versioned files in `prompts/` with hashes.
