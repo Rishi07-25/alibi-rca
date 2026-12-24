@@ -5,6 +5,7 @@
 It is a real recording of `alibi ui` in no-LLM mode, on simulated data. Every investigation in it runs live; a script
 moves the mouse so the screen matches the words, and no result was edited. The page shows the agent's steps at reading
 speed and states the real run time. The voice is synthetic (macOS text-to-speech).
+The closing slide is a still picture; it was updated on 24 December to match the presentation.
 
 | time | on screen | said |
 |---|---|---|
