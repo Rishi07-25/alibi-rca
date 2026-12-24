@@ -167,8 +167,8 @@ as not produced.
 - **Only tested on our own simulator.** All incidents come from one simulated parcel platform. We have not seen
   the incidents the judges may use, and the organisers set no fixed input format.
 - **Little model-backed testing so far.** All scores above are from reduced mode. With Gemini (`gemini-3.6-flash`,
-  free tier) we have run the running example, one dev incident and 4 of the 15 incidents in held-out set 2 (2 clean
-  and correct, 2 hit by model timeouts or overload); see [docs/RESULTS.md](docs/RESULTS.md). The Anthropic provider has not been run with a real key.
+  free tier) we have run the running example, one dev incident and 8 of the 15 incidents in held-out set 2 (6 clean
+  and correct, 2 hit by model timeouts or overload; a small sample, not an accuracy estimate); see [docs/RESULTS.md](docs/RESULTS.md). The Anthropic provider has not been run with a real key.
 - **Replay needs replay material.** That means SQL, input data and a manifest. Without it, Alibi stops at SUPPORTED
   or SUSPECTED.
   - Replay artifacts compose per target table, so two changes that rewrite the same table do not compose.

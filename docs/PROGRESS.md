@@ -192,3 +192,12 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 - **Network fix for model calls:** on one of our networks the IPv6 route to Google was dead, and each call could wait
   minutes before IPv4 was tried. Calls now try IPv4 first with a 5 s connect limit per address. This may explain some of
   the slow replies in the Gemini sample; that sample stays as recorded. 164 tests pass.
+
+## 2026-12-24: second free-tier Gemini batch, held-out set 2
+
+- From the frozen worktree at 2a0afc2, `config/gemini.yaml` unchanged, one key: h2_false_maintenance,
+  h2_infra_oom, h2_api_major_no_replay and h2_promise_rule. 16 requests, no fallbacks, all 4 correct and identical
+  to reduced mode. With day 1: 8 of 15 incidents, 6 clean model results (all correct), 2 fallbacks, 0 wrong at high
+  confidence, 7 not run. Reported in `docs/RESULTS.md` as a small sample.
+- Gemma 4 31B (hosted and local) was tried on 2026-12-23/24 on branch `gemma`: hosted was too slow, local made the
+  laptop swap heavily; no Gemma result exists.

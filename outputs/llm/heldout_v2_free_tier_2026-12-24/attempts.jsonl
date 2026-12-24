@@ -1,0 +1,4 @@
+{"at": "2026-12-24T08:07:55+00:00", "version": "alibi_llm", "incident": "h2_false_maintenance", "requests": 3, "fallback": false, "quota": false, "usage": {"llm_calls": 3, "tokens_in": 3417, "tokens_out": 3073, "tool_calls": 0, "failed_asks": 0}}
+{"at": "2026-12-24T08:10:07+00:00", "version": "alibi_llm", "incident": "h2_infra_oom", "requests": 5, "fallback": false, "quota": false, "usage": {"llm_calls": 4, "tokens_in": 6992, "tokens_out": 3349, "tool_calls": 0, "failed_asks": 0}}
+{"at": "2026-12-24T08:11:19+00:00", "version": "alibi_llm", "incident": "h2_api_major_no_replay", "requests": 4, "fallback": false, "quota": false, "usage": {"llm_calls": 4, "tokens_in": 9091, "tokens_out": 2376, "tool_calls": 1, "failed_asks": 0}}
+{"at": "2026-12-24T08:13:13+00:00", "version": "alibi_llm", "incident": "h2_promise_rule", "requests": 4, "fallback": false, "quota": false, "usage": {"llm_calls": 4, "tokens_in": 7606, "tokens_out": 3976, "tool_calls": 1, "failed_asks": 0}}

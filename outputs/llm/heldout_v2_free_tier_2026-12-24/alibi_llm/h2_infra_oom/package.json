@@ -1,0 +1,1339 @@
+{
+  "schema_version": "1.0",
+  "incident": {
+    "id": "h2_infra_oom",
+    "bundle": "h2_infra_oom",
+    "signal": {
+      "kind": "metric",
+      "name": "otd_rate below threshold",
+      "component": "kpi_on_time",
+      "metric": "otd_rate",
+      "segment": "MUM",
+      "value": 0.0,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-17T04:30:00Z",
+      "observed_at_original": "2026-11-17T10:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-24T08:10:07.961818Z"
+  },
+  "mode": "full",
+  "mode_note": "Full Alibi: LLM hypotheses and prose, code checks, replay.",
+  "verdict": "incident",
+  "verdict_reason": "value 0 vs baseline median 0.9686 (same hour of day, n=28), robust z=-155.6",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:otd_rate@kpi_on_time[MUM]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "infra_config",
+    "name": "Infrastructure or configuration changes",
+    "basis": "class of the root cause INF-4057"
+  },
+  "severity": {
+    "level": "SEV1",
+    "reason": "relative deviation 100%; SLA/threshold breached; 2 downstream component(s); business impact: customer_notifications (tier2, customer-facing, SLA daily 06:00 IST), kpi_on_time (tier2, SLA hourly), ops_weekly (tier1, customer-facing, SLA daily 06:00 IST)",
+    "business_impact": [
+      {
+        "component": "customer_notifications",
+        "tier": "tier2",
+        "customer_facing": true,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r0"
+      },
+      {
+        "component": "kpi_on_time",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r4"
+      },
+      {
+        "component": "ops_weekly",
+        "tier": "tier1",
+        "customer_facing": true,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r5"
+      }
+    ],
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L21",
+      "catalog/services.yaml#r0",
+      "catalog/services.yaml#r4",
+      "catalog/services.yaml#r5"
+    ]
+  },
+  "first_affected_component": {
+    "name": "ingest_parcelpoint",
+    "basis": "component of the root cause (SUPPORTED)"
+  },
+  "symptom": {
+    "text": "otd_rate for MUM = 0 (threshold 0.9) at 2026-11-17T10:00:00+05:30",
+    "series": "otd_rate@kpi_on_time[MUM]",
+    "onset_utc": "2026-11-17T02:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.9686,
+      "scale": 0.006227,
+      "robust_z": -155.55,
+      "weekday": {
+        "n": 4,
+        "median": 0.96915,
+        "robust_z": -199.96
+      }
+    },
+    "relative_deviation": -1.0
+  },
+  "root_cause": {
+    "suspect_id": "INF-4057",
+    "kind": "infra",
+    "component": "ingest_parcelpoint",
+    "summary": "worker memory for ingest_parcelpoint_mum reduced 4Gi -> 512Mi",
+    "what": "Ingest worker memory reduction causing OOM failures in ingest_parcelpoint_mum",
+    "where": "ingest_parcelpoint",
+    "why": "The worker memory for ingest_parcelpoint_mum was reduced from 4Gi to 512Mi. As a result, subsequent ingestion runs failed with OOMKilled errors, leading to 0 delivered rows landing in scans_landing for MUM and dropping the otd_rate to 0.",
+    "evidence_ids": [
+      "changes.json#r2"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "Worker memory for ingest_parcelpoint_mum was reduced from 4Gi to 512Mi.",
+      "evidence_ids": [
+        "changes.json#r2"
+      ]
+    },
+    {
+      "text": "The ingest_parcelpoint_mum worker failed due to being container killed (OOMKilled exit 137).",
+      "evidence_ids": [
+        "runs/job_runs.csv#L1004"
+      ]
+    },
+    {
+      "text": "Scans landing received zero delivered rows for MUM downstream of ingest_parcelpoint.",
+      "evidence_ids": [
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13404"
+      ]
+    },
+    {
+      "text": "The otd_rate metric at kpi_on_time for MUM dropped to 0.0000.",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13402",
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "SUPPORTED",
+    "rule": "no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope CHN, HYD, KOL stayed healthy",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "CFG-7802",
+      "summary": "ingestion batch window changed from 60 to 90 minutes",
+      "reason": "weaker evidence than INF-4057 (score 6 vs 9); not ruled out",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424"
+      ]
+    },
+    {
+      "suspect_id": "data:scans_landing",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[MUM] abnormal since 2026-11-17T02:30:00Z (peak z 34.35); rows_landed@scans_landing[MUM] abnormal since 2026-11-17T02:30:00Z (peak z 47.18)",
+      "reason": "this output shift is an effect of the root cause INF-4057, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scans_landing",
+        "lineage.yaml#L1-L21"
+      ]
+    },
+    {
+      "suspect_id": "DEP-2199",
+      "summary": "deploy customer_notifications v8.16.0",
+      "reason": "lineage: customer_notifications is not upstream of kpi_on_time",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "INF-4057",
+      "kind": "infra",
+      "source": "change",
+      "component": "ingest_parcelpoint",
+      "ts_utc": "2026-11-17T02:15:00Z",
+      "ts_original": "2026-11-17T02:15:00Z",
+      "summary": "worker memory for ingest_parcelpoint_mum reduced 4Gi -> 512Mi",
+      "playbook": "infra_config",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "15 min before the symptom began (2026-11-17T02:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r2"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_parcelpoint is 4 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scans_landing[MUM] turned abnormal at 2026-11-17T02:30:00Z (peak z 34.35)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope MUM broke; out-of-scope CHN, HYD, KOL stayed healthy",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13422",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13452",
+            "metrics/metrics.csv#L13457"
+          ]
+        },
+        "runs": {
+          "result": "for",
+          "detail": "2 failed runs of ingest_parcelpoint_mum after this change (Container killed: OOMKilled (exit 137))",
+          "evidence_ids": [
+            "runs/job_runs.csv#L1004",
+            "runs/job_runs.csv#L1010"
+          ]
+        }
+      },
+      "score": 9.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope CHN, HYD, KOL stayed healthy",
+      "evidence_ids": [
+        "changes.json#r2",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13402",
+        "metrics/metrics.csv#L13422",
+        "metrics/metrics.csv#L13442"
+      ]
+    },
+    {
+      "id": "CFG-7802",
+      "kind": "config",
+      "source": "change",
+      "component": "ingest_parcelpoint",
+      "ts_utc": "2026-11-17T01:12:00Z",
+      "ts_original": "2026-11-17T01:12:00Z",
+      "summary": "ingestion batch window changed from 60 to 90 minutes",
+      "playbook": "infra_config",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "78 min before the symptom began (2026-11-17T02:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_parcelpoint is 4 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scans_landing[MUM] turned abnormal at 2026-11-17T02:30:00Z (peak z 34.35)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "for",
+          "detail": "2 failed runs of ingest_parcelpoint_mum after this change (Container killed: OOMKilled (exit 137))",
+          "evidence_ids": [
+            "runs/job_runs.csv#L1004",
+            "runs/job_runs.csv#L1010"
+          ]
+        }
+      },
+      "score": 6.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "weaker evidence than INF-4057 (score 6 vs 9); not ruled out",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "runs/job_runs.csv#L1004",
+        "runs/job_runs.csv#L1010"
+      ]
+    },
+    {
+      "id": "data:scans_landing",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "scans_landing",
+      "ts_utc": "2026-11-17T02:30:00Z",
+      "ts_original": "2026-11-17T02:30:00Z",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[MUM] abnormal since 2026-11-17T02:30:00Z (peak z 34.35); rows_landed@scans_landing[MUM] abnormal since 2026-11-17T02:30:00Z (peak z 47.18)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-11-17T02:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scans_landing is 3 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "this output shift is an effect of the root cause INF-4057, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scans_landing",
+        "lineage.yaml#L1-L21"
+      ]
+    },
+    {
+      "id": "DEP-2199",
+      "kind": "deploy",
+      "source": "change",
+      "component": "customer_notifications",
+      "ts_utc": "2026-11-17T00:20:00Z",
+      "ts_original": "2026-11-17T00:20:00Z",
+      "summary": "deploy customer_notifications v8.16.0",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "130 min before the symptom began (2026-11-17T02:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "customer_notifications is not upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for customer_notifications",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: customer_notifications is not upstream of kpi_on_time",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "INF-4057",
+      "statement": "Memory reduction from 4Gi to 512Mi on ingest_parcelpoint_mum caused worker containers to crash with OOMKilled (exit 137), halting data ingestion for MUM and driving otd_rate to 0.",
+      "confirm_if": "Logs and job run failures demonstrate that ingest_parcelpoint_mum consistently failed with OOMKilled immediately after the memory limit was reduced to 512Mi.",
+      "rule_out_if": "ingest_parcelpoint_mum succeeds when run with 512Mi memory or the OOM errors began prior to INF-4057.",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "CFG-7802",
+      "statement": "Increasing the batch ingestion window from 60 to 90 minutes increased batch payload size beyond container capacity, triggering OOM kills on ingest_parcelpoint_mum.",
+      "confirm_if": "The batch window increase to 90 minutes led to increased memory consumption during ingestion runs that exceeds normal baseline limits.",
+      "rule_out_if": "Runs with 90-minute batch windows complete successfully when memory is sufficient (4Gi).",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "data:scans_landing",
+      "statement": "Data delivery shift at scans_landing[MUM] directly caused the downstream otd_rate drop due to upstream missing or corrupted scan records.",
+      "confirm_if": "scans_landing data drop occurred due to an external data provider issue independent of ingest job failures.",
+      "rule_out_if": "The shift in scans_landing output is purely a downstream symptom of ingest_parcelpoint_mum job failures.",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "DEP-2199",
+      "statement": "Deploy of customer_notifications v8.16.0 impacted pipeline execution or notification flows downstream.",
+      "confirm_if": "customer_notifications v8.16.0 introduced side-effects or direct dependencies on kpi_on_time metric computation.",
+      "rule_out_if": "customer_notifications is confirmed to be outside the upstream lineage of kpi_on_time.",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "not_available",
+    "detail": "no replay material in the bundle",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "replay material",
+      "impact": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED."
+    },
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-15T22:00:00Z",
+      "ts_original": "2026-11-15T22:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-16T04:00:00Z",
+      "ts_original": "2026-11-16T04:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-16T10:00:00Z",
+      "ts_original": "2026-11-16T10:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-16T16:00:00Z",
+      "ts_original": "2026-11-16T16:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-16T22:00:00Z",
+      "ts_original": "2026-11-16T22:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-17T00:20:00Z",
+      "ts_original": "2026-11-17T00:20:00Z",
+      "source": "changes",
+      "kind": "change:deploy",
+      "component": "customer_notifications",
+      "text": "DEP-2199: deploy customer_notifications v8.16.0",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-17T01:12:00Z",
+      "ts_original": "2026-11-17T01:12:00Z",
+      "source": "changes",
+      "kind": "change:config",
+      "component": "ingest_parcelpoint",
+      "text": "CFG-7802: ingestion batch window changed from 60 to 90 minutes",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-17T02:15:00Z",
+      "ts_original": "2026-11-17T02:15:00Z",
+      "source": "changes",
+      "kind": "change:infra",
+      "component": "ingest_parcelpoint",
+      "text": "INF-4057: worker memory for ingest_parcelpoint_mum reduced 4Gi -> 512Mi",
+      "evidence_id": "changes.json#r2"
+    },
+    {
+      "ts_utc": "2026-11-17T02:30:00Z",
+      "ts_original": "2026-11-17T02:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "scans_landing",
+      "text": "output data of scans_landing shifted: delivered_rows@scans_landing[MUM] abnormal since 2026-11-17T02:30:00Z (peak z 34.35); rows_landed@scans_landing[MUM] abnormal since 2026-11-17T02:30:00Z (peak z 47.18)",
+      "evidence_id": "derived:shift:scans_landing"
+    },
+    {
+      "ts_utc": "2026-11-17T02:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "kpi_on_time",
+      "text": "otd_rate@kpi_on_time[MUM] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-17T03:05:00Z",
+      "ts_original": "2026-11-17T08:35:00+05:30",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "ingest_parcelpoint_mum",
+      "text": "[ingest_parcelpoint_mum] worker exited with code 137 (OOMKilled)",
+      "evidence_id": "logs/ingest.log#L117"
+    },
+    {
+      "ts_utc": "2026-11-17T03:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_parcelpoint_mum",
+      "text": "ingest_parcelpoint_mum failed: Container killed: OOMKilled (exit 137)",
+      "evidence_id": "runs/job_runs.csv#L1004"
+    },
+    {
+      "ts_utc": "2026-11-17T04:00:00Z",
+      "ts_original": "2026-11-17T04:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-11-17T04:05:00Z",
+      "ts_original": "2026-11-17T09:35:00+05:30",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "ingest_parcelpoint_mum",
+      "text": "[ingest_parcelpoint_mum] worker exited with code 137 (OOMKilled)",
+      "evidence_id": "logs/ingest.log#L122"
+    },
+    {
+      "ts_utc": "2026-11-17T04:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_parcelpoint_mum",
+      "text": "ingest_parcelpoint_mum failed: Container killed: OOMKilled (exit 137)",
+      "evidence_id": "runs/job_runs.csv#L1010"
+    },
+    {
+      "ts_utc": "2026-11-17T04:09:00Z",
+      "ts_original": "2026-11-17T04:09:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-17T04:30:00Z",
+      "ts_original": "2026-11-17T10:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "kpi_on_time",
+      "text": "otd_rate below threshold",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-17T04:42:00Z",
+      "ts_original": "2026-11-17T04:42:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "ops_weekly",
+      "text": "FreshnessLag: ops_weekly data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-17T05:05:00Z",
+      "ts_original": "2026-11-17T10:35:00+05:30",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "ingest_parcelpoint_mum",
+      "text": "[ingest_parcelpoint_mum] worker exited with code 137 (OOMKilled)",
+      "evidence_id": "logs/ingest.log#L127"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "customer_notifications",
+      "ops_weekly"
+    ],
+    "count": 2,
+    "basis": "downstream of kpi_on_time in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L21"
+    ]
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"condition\": \"below\", \"id\": \"ALR-bcc30a\", \"metric\": \"otd_rate\", \"name\": \"otd_rate below threshold\", \"observed_at\": \"2026-11-17T10:00:00+05:30\", \"segment\": \"MUM\", \"threshold\": 0.9, \"value\": 0.0}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:otd_rate@kpi_on_time[MUM]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for otd_rate@kpi_on_time[MUM] at 2026-11-17T04:30:00Z: same hour of day median=0.9686 scale=0.00623 n=28; observed=0; same weekday median=0.9691 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T04:30:00Z,otd_rate,kpi_on_time,MUM,0.0000",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-17T03:30:00Z,delivered_rows,scans_landing,HYD,211.2155",
+        "2026-11-17T03:30:00Z,null_ts_rate,scans_landing,HYD,0.0020",
+        "2026-11-17T03:30:00Z,delivery_slack_min,fact_deliveries,HYD,163.6617",
+        "2026-11-17T04:30:00Z,otd_rate,kpi_on_time,MUM,0.0000",
+        "2026-11-17T04:30:00Z,rows_landed,scans_landing,MUM,0.0000",
+        "2026-11-17T04:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+        "2026-11-17T04:30:00Z,null_ts_rate,scans_landing,MUM,0.0011"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r2",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_3>\", \"component\": \"ingest_parcelpoint\", \"id\": \"INF-4057\", \"kind\": \"infra\", \"new_value\": \"512Mi\", \"old_value\": \"4Gi\", \"scope\": [\"MUM\"], \"summary\": \"worker memory for ingest_parcelpoint_mum reduced 4Gi -> 512Mi\", \"ts\": \"2026-11-17T02:15:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1004",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_parcelpoint_mum,2026-11-17T03:05:00Z,2026-11-17T03:08:00Z,failed,0,\"Container killed: OOMKilled (exit 137)\",MUM",
+      "line_start": 1004,
+      "line_end": 1004,
+      "context_start": 1001,
+      "context": [
+        "ingest_parcelpoint_hyd,2026-11-17T02:05:00Z,2026-11-17T02:10:00Z,success,460,,HYD",
+        "scan_parser,2026-11-17T02:17:00Z,2026-11-17T02:21:00Z,success,,,",
+        "kpi_on_time,2026-11-17T02:25:00Z,2026-11-17T02:27:00Z,success,,,",
+        "ingest_parcelpoint_mum,2026-11-17T03:05:00Z,2026-11-17T03:08:00Z,failed,0,\"Container killed: OOMKilled (exit 137)\",MUM",
+        "ingest_parcelpoint_kol,2026-11-17T03:05:00Z,2026-11-17T03:08:00Z,success,368,,KOL",
+        "ingest_parcelpoint_chn,2026-11-17T03:05:00Z,2026-11-17T03:10:00Z,success,480,,CHN",
+        "ingest_parcelpoint_hyd,2026-11-17T03:05:00Z,2026-11-17T03:11:00Z,success,424,,HYD"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L21",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: parcelpoint_api\n  to: ingest_parcelpoint\n- from: ingest_parcelpoint\n  to: scans_landing\n- from: scans_landing\n  to: scan_parser\n- from: scan_parser\n  to: fact_deliveries\n- from: fact_deliveries\n  to: kpi_on_time\n- from: promise_service\n  to: promises\n- from: promises\n  to: kpi_on_time\n- from: warehouse_inventory\n  to: inventory_report\n- from: kpi_on_time\n  to: ops_weekly\n- from: kpi_on_time\n  to: customer_notifications",
+      "line_start": 1,
+      "line_end": 21,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: parcelpoint_api",
+        "  to: ingest_parcelpoint",
+        "- from: ingest_parcelpoint",
+        "  to: scans_landing",
+        "- from: scans_landing",
+        "  to: scan_parser",
+        "- from: scan_parser",
+        "  to: fact_deliveries",
+        "- from: fact_deliveries",
+        "  to: kpi_on_time",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: kpi_on_time",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: kpi_on_time",
+        "  to: ops_weekly",
+        "- from: kpi_on_time",
+        "  to: customer_notifications"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13404",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T02:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+      "line_start": 13404,
+      "line_end": 13404,
+      "context_start": 13401,
+      "context": [
+        "2026-11-17T01:30:00Z,delivery_slack_min,fact_deliveries,HYD,164.5709",
+        "2026-11-17T02:30:00Z,otd_rate,kpi_on_time,MUM,0.0000",
+        "2026-11-17T02:30:00Z,rows_landed,scans_landing,MUM,0.0000",
+        "2026-11-17T02:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+        "2026-11-17T02:30:00Z,null_ts_rate,scans_landing,MUM,0.0026",
+        "2026-11-17T02:30:00Z,delivery_slack_min,fact_deliveries,MUM,3.5210",
+        "2026-11-17T02:30:00Z,otd_rate,kpi_on_time,KOL,0.9686"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13402",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T02:30:00Z,otd_rate,kpi_on_time,MUM,0.0000",
+      "line_start": 13402,
+      "line_end": 13402,
+      "context_start": 13399,
+      "context": [
+        "2026-11-17T01:30:00Z,delivered_rows,scans_landing,HYD,214.5509",
+        "2026-11-17T01:30:00Z,null_ts_rate,scans_landing,HYD,0.0030",
+        "2026-11-17T01:30:00Z,delivery_slack_min,fact_deliveries,HYD,164.5709",
+        "2026-11-17T02:30:00Z,otd_rate,kpi_on_time,MUM,0.0000",
+        "2026-11-17T02:30:00Z,rows_landed,scans_landing,MUM,0.0000",
+        "2026-11-17T02:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+        "2026-11-17T02:30:00Z,null_ts_rate,scans_landing,MUM,0.0026"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13424",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T03:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+      "line_start": 13424,
+      "line_end": 13424,
+      "context_start": 13421,
+      "context": [
+        "2026-11-17T02:30:00Z,delivery_slack_min,fact_deliveries,HYD,162.9303",
+        "2026-11-17T03:30:00Z,otd_rate,kpi_on_time,MUM,0.0006",
+        "2026-11-17T03:30:00Z,rows_landed,scans_landing,MUM,0.0000",
+        "2026-11-17T03:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+        "2026-11-17T03:30:00Z,null_ts_rate,scans_landing,MUM,0.0008",
+        "2026-11-17T03:30:00Z,delivery_slack_min,fact_deliveries,MUM,3.2754",
+        "2026-11-17T03:30:00Z,otd_rate,kpi_on_time,KOL,0.9716"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T04:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-11-17T03:30:00Z,delivery_slack_min,fact_deliveries,HYD,163.6617",
+        "2026-11-17T04:30:00Z,otd_rate,kpi_on_time,MUM,0.0000",
+        "2026-11-17T04:30:00Z,rows_landed,scans_landing,MUM,0.0000",
+        "2026-11-17T04:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+        "2026-11-17T04:30:00Z,null_ts_rate,scans_landing,MUM,0.0011",
+        "2026-11-17T04:30:00Z,delivery_slack_min,fact_deliveries,MUM,-0.5285",
+        "2026-11-17T04:30:00Z,otd_rate,kpi_on_time,KOL,0.9867"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13422",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T03:30:00Z,otd_rate,kpi_on_time,MUM,0.0006",
+      "line_start": 13422,
+      "line_end": 13422,
+      "context_start": 13419,
+      "context": [
+        "2026-11-17T02:30:00Z,delivered_rows,scans_landing,HYD,211.5693",
+        "2026-11-17T02:30:00Z,null_ts_rate,scans_landing,HYD,0.0006",
+        "2026-11-17T02:30:00Z,delivery_slack_min,fact_deliveries,HYD,162.9303",
+        "2026-11-17T03:30:00Z,otd_rate,kpi_on_time,MUM,0.0006",
+        "2026-11-17T03:30:00Z,rows_landed,scans_landing,MUM,0.0000",
+        "2026-11-17T03:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+        "2026-11-17T03:30:00Z,null_ts_rate,scans_landing,MUM,0.0008"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13452",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T04:30:00Z,otd_rate,kpi_on_time,CHN,0.9591",
+      "line_start": 13452,
+      "line_end": 13452,
+      "context_start": 13449,
+      "context": [
+        "2026-11-17T04:30:00Z,delivered_rows,scans_landing,KOL,181.3374",
+        "2026-11-17T04:30:00Z,null_ts_rate,scans_landing,KOL,0.0019",
+        "2026-11-17T04:30:00Z,delivery_slack_min,fact_deliveries,KOL,138.0733",
+        "2026-11-17T04:30:00Z,otd_rate,kpi_on_time,CHN,0.9591",
+        "2026-11-17T04:30:00Z,rows_landed,scans_landing,CHN,461.2271",
+        "2026-11-17T04:30:00Z,delivered_rows,scans_landing,CHN,239.5033",
+        "2026-11-17T04:30:00Z,null_ts_rate,scans_landing,CHN,0.0008"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13457",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-17T04:30:00Z,otd_rate,kpi_on_time,HYD,0.9693",
+      "line_start": 13457,
+      "line_end": 13457,
+      "context_start": 13454,
+      "context": [
+        "2026-11-17T04:30:00Z,delivered_rows,scans_landing,CHN,239.5033",
+        "2026-11-17T04:30:00Z,null_ts_rate,scans_landing,CHN,0.0008",
+        "2026-11-17T04:30:00Z,delivery_slack_min,fact_deliveries,CHN,158.0081",
+        "2026-11-17T04:30:00Z,otd_rate,kpi_on_time,HYD,0.9693",
+        "2026-11-17T04:30:00Z,rows_landed,scans_landing,HYD,424.7660",
+        "2026-11-17T04:30:00Z,delivered_rows,scans_landing,HYD,212.5856",
+        "2026-11-17T04:30:00Z,null_ts_rate,scans_landing,HYD,0.0042"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_parcelpoint_mum,2026-11-17T04:05:00Z,2026-11-17T04:11:00Z,failed,0,\"Container killed: OOMKilled (exit 137)\",MUM",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_parcelpoint_hyd,2026-11-17T03:05:00Z,2026-11-17T03:11:00Z,success,424,,HYD",
+        "scan_parser,2026-11-17T03:17:00Z,2026-11-17T03:21:00Z,success,,,",
+        "kpi_on_time,2026-11-17T03:25:00Z,2026-11-17T03:26:00Z,success,,,",
+        "ingest_parcelpoint_mum,2026-11-17T04:05:00Z,2026-11-17T04:11:00Z,failed,0,\"Container killed: OOMKilled (exit 137)\",MUM",
+        "ingest_parcelpoint_kol,2026-11-17T04:05:00Z,2026-11-17T04:08:00Z,success,368,,KOL",
+        "ingest_parcelpoint_chn,2026-11-17T04:05:00Z,2026-11-17T04:08:00Z,success,480,,CHN",
+        "ingest_parcelpoint_hyd,2026-11-17T04:05:00Z,2026-11-17T04:09:00Z,success,424,,HYD"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"ingest_parcelpoint\", \"id\": \"CFG-7802\", \"kind\": \"config\", \"new_value\": \"90\", \"old_value\": \"60\", \"summary\": \"ingestion batch window changed from 60 to 90 minutes\", \"ts\": \"2026-11-17T01:12:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:scans_landing",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of scans_landing changed: delivered_rows@scans_landing[MUM] abnormal since 2026-11-17T02:30:00Z (peak z 34.35); rows_landed@scans_landing[MUM] abnormal since 2026-11-17T02:30:00Z (peak z 47.18)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13403",
+        "metrics/metrics.csv#L13423",
+        "metrics/metrics.csv#L13443"
+      ]
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"customer_notifications\", \"id\": \"DEP-2199\", \"kind\": \"deploy\", \"summary\": \"deploy customer_notifications v8.16.0\", \"ts\": \"2026-11-17T00:20:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-15T22:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-15T22:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T04:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T10:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T16:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T04:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-15T22:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T04:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T10:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T16:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T22:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T10:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-15T22:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T04:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T10:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T16:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T22:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-17T04:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T16:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-15T22:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T04:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T10:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T16:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T22:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-17T04:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-16T22:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-16T04:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T10:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T16:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T22:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-17T04:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L117",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-17T08:35:00+05:30 ERROR [ingest_parcelpoint_mum] worker exited with code 137 (OOMKilled)",
+      "line_start": 117,
+      "line_end": 117,
+      "context_start": 114,
+      "context": [
+        "2026-11-17T07:36:00+05:30 INFO [ingest_parcelpoint_kol] loaded batch rows=412 window=60m",
+        "2026-11-17T07:36:00+05:30 INFO [ingest_parcelpoint_chn] loaded batch rows=444 window=60m",
+        "2026-11-17T07:36:00+05:30 INFO [ingest_parcelpoint_hyd] loaded batch rows=451 window=60m",
+        "2026-11-17T08:35:00+05:30 ERROR [ingest_parcelpoint_mum] worker exited with code 137 (OOMKilled)",
+        "2026-11-17T08:36:00+05:30 INFO [ingest_parcelpoint_mum] loaded batch rows=426 window=60m",
+        "2026-11-17T08:36:00+05:30 INFO [ingest_parcelpoint_kol] loaded batch rows=426 window=60m",
+        "2026-11-17T08:36:00+05:30 INFO [ingest_parcelpoint_chn] loaded batch rows=419 window=60m"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-17T04:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-16T10:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T16:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-16T22:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-17T04:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L122",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-17T09:35:00+05:30 ERROR [ingest_parcelpoint_mum] worker exited with code 137 (OOMKilled)",
+      "line_start": 122,
+      "line_end": 122,
+      "context_start": 119,
+      "context": [
+        "2026-11-17T08:36:00+05:30 INFO [ingest_parcelpoint_kol] loaded batch rows=426 window=60m",
+        "2026-11-17T08:36:00+05:30 INFO [ingest_parcelpoint_chn] loaded batch rows=419 window=60m",
+        "2026-11-17T08:36:00+05:30 INFO [ingest_parcelpoint_hyd] loaded batch rows=451 window=60m",
+        "2026-11-17T09:35:00+05:30 ERROR [ingest_parcelpoint_mum] worker exited with code 137 (OOMKilled)",
+        "2026-11-17T09:36:00+05:30 INFO [ingest_parcelpoint_mum] loaded batch rows=418 window=60m",
+        "2026-11-17T09:36:00+05:30 INFO [ingest_parcelpoint_kol] loaded batch rows=422 window=60m",
+        "2026-11-17T09:36:00+05:30 INFO [ingest_parcelpoint_chn] loaded batch rows=446 window=60m"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-17T04:09:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"ops_weekly\", \"fired_at\": \"2026-11-17T04:42:00Z\", \"message\": \"ops_weekly data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L127",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-17T10:35:00+05:30 ERROR [ingest_parcelpoint_mum] worker exited with code 137 (OOMKilled)",
+      "line_start": 127,
+      "line_end": 127,
+      "context_start": 124,
+      "context": [
+        "2026-11-17T09:36:00+05:30 INFO [ingest_parcelpoint_kol] loaded batch rows=422 window=60m",
+        "2026-11-17T09:36:00+05:30 INFO [ingest_parcelpoint_chn] loaded batch rows=446 window=60m",
+        "2026-11-17T09:36:00+05:30 INFO [ingest_parcelpoint_hyd] loaded batch rows=439 window=60m",
+        "2026-11-17T10:35:00+05:30 ERROR [ingest_parcelpoint_mum] worker exited with code 137 (OOMKilled)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r4",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"customer_facing\": false, \"owner\": \"team-kpi\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ops_weekly\", \"customer_facing\": true, \"owner\": \"team-ops\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "full",
+    "provider": "openai_compatible",
+    "model": "gemini-3.6-flash",
+    "tokens_in": 6992,
+    "tokens_out": 3349,
+    "llm_calls": 4,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 1244,
+    "quota_exhausted": false,
+    "tool_calls": 0,
+    "sandbox_runs": 0,
+    "wall_seconds": 132.476
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "868f52817b65413c",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "f33fe4311532",
+      "app_code": "c2d06e9a3103",
+      "auth": "a6af92150a6f",
+      "data_quality": "0cb82ed3c700",
+      "gcp": "d505e2b26636",
+      "generic": "8143edfb66d7",
+      "infra_config": "35d2101dc666",
+      "pipeline": "007b08265407",
+      "schema": "3a359b503e6b",
+      "sql": "3e5f694b2bbe"
+    },
+    "llm": {
+      "provider": "openai_compatible",
+      "model": "gemini-3.6-flash",
+      "temperature": null,
+      "max_retries": 2
+    },
+    "python": "3.12.0",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "c6c17a1f8323a656",
+    "git_commit": null
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (6 timestamped lines)"
+      },
+      {
+        "path": "logs/deploy.log",
+        "kind": "logs",
+        "reason": "json; content"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (127 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 3
+    }
+  },
+  "recommendation": null,
+  "recommendation_reason": "Level 2",
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+  },
+  "level2": {
+    "produced": false,
+    "fields_not_produced": [
+      "remediation_plan",
+      "rollback_plan",
+      "approval_package",
+      "applied_changes"
+    ],
+    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+  }
+}

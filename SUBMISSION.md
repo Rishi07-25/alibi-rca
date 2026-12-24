@@ -11,9 +11,9 @@ Where each required item is in this repository. Everything is simulated data fro
 | Reasoning traces | `trace.jsonl` beside each package: one line per step, with tool calls, checks, hypotheses opened and rejected, replay runs, loop-backs, model calls (prompt hash, tokens) and the decision with its rule. Gemini does not return its hidden thinking, so traces hold the model's replies and token counts, not its chain of thought. |
 | Usage declaration | [docs/USAGE_DECLARATION.md](docs/USAGE_DECLARATION.md): models, versions, tools, external services, tokens, model calls, tool calls, time and compute |
 | Sample incident inputs | `examples/bundles/` (6 bundles), ground truth apart in `examples/truth/` |
-| Generated outputs | `examples/outputs/` (samples); `outputs/` (all 49 dev and held-out incidents, reduced mode, index in [outputs/INDEX.md](outputs/INDEX.md)); `outputs/llm/heldout_v2_free_tier_2026-12-23/` (Gemini sample with every attempt) |
+| Generated outputs | `examples/outputs/` (samples); `outputs/` (all 49 dev and held-out incidents, reduced mode, index in [outputs/INDEX.md](outputs/INDEX.md)); `outputs/llm/heldout_v2_free_tier_2026-12-23/` and `outputs/llm/heldout_v2_free_tier_2026-12-24/` (Gemini sample, 8 of 15 held-out incidents, with every attempt) |
 | Results | [docs/RESULTS.md](docs/RESULTS.md) |
 | Demo video | [docs/demo/alibi_demo.mp4](docs/demo/alibi_demo.mp4): the dashboard running live, 2:13; narration and sources in [docs/demo/NARRATION.md](docs/demo/NARRATION.md) |
 | Presentation | Submitted as a separate link; made with Claude (see the usage declaration). Claims checked in [docs/DECK_CHECK.md](docs/DECK_CHECK.md), live demo script in [docs/DEMO.md](docs/DEMO.md) |
 
-59 packages in the repository, each with its trace and report (checked 2026-12-23).
+63 packages in the repository, each with its trace and report (checked 2026-12-24).
