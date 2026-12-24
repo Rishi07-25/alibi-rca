@@ -19,5 +19,5 @@ browser window as large as the screen allows.
 Judges can also type their own description under **Or describe a problem**, or open their own evidence with
 `.venv/bin/alibi ui --bundles path/to/bundle`.
 
-If the browser fails, `.venv/bin/alibi demo` gives the same answer in the terminal, and the committed outputs are in
+**In the terminal instead:** `.venv/bin/alibi demo` gives the same answer in the terminal, and the committed outputs are in
 `examples/outputs/running_example/`.

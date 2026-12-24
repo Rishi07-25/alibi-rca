@@ -16,29 +16,72 @@ each suspect, then injects it alone, and measures how much of the symptom each o
 and recreates at least 80% of the symptom is **PROVEN**. Everything else is SUPPORTED, SUSPECTED or UNKNOWN, by
 fixed rules.
 
-## See it work
+## Demo video
 
 [![Watch the two-minute demo](docs/demo/poster.jpg)](docs/demo/alibi_demo.mp4)
 
-**[Watch the two-minute demo](docs/demo/alibi_demo.mp4)** ([narration and sources](docs/demo/NARRATION.md)), or run it
-yourself:
+[Watch the two-minute demo](docs/demo/alibi_demo.mp4) ([narration and sources](docs/demo/NARRATION.md)). It shows the
+[optional dashboard](#optional-dashboard); everything in it also runs from the terminal, as below.
+
+## Quick start in the terminal
+
+No API key or network is needed after setup. All example data is simulated.
+
+**1. Get the code and set it up** (needs Python 3.11 or newer; also runs all tests, which takes a few minutes)
 
 ```
+git clone https://github.com/Rishi07-25/alibi-rca.git
+cd alibi-rca
 ./scripts/setup.sh
-.venv/bin/alibi ui
 ```
 
-This opens a local dashboard on your own computer that runs the real agent, step by step. No key or network is needed.
-Pick an incident or describe a problem in your own words, press **Investigate**, and follow the four stages.
+**2. Run the main example**
 
-![Dashboard: the root cause found, with the metric history and the four stages](docs/images/dashboard-answer.png)
+```
+.venv/bin/alibi demo
+```
 
-Every suspect gets the same two tests. Here a quiet commit passes both, and the API with 141 error lines passes neither:
+It takes a few seconds and prints the root cause, the confidence level, and why every other suspect was cleared. The
+[expected output](#sample-output-running-example-reduced-mode) is further down.
 
-![Dashboard: suspects side by side with undo and inject results](docs/images/dashboard-suspects.png)
+**3. Read the results**
 
-Click any source to read the exact lines behind a claim. At the end a person approves, rejects or asks for more; the
-decision is saved next to the report and nothing is ever applied. All example data is simulated.
+```
+open out/demo/report.html              # full report (on Linux: xdg-open)
+cat out/demo/package.json              # the same result as JSON, ending at the human review gate
+head -20 out/demo/trace.jsonl          # every step the agent took
+```
+
+**4. Try the other cases**
+
+```
+.venv/bin/alibi investigate examples/bundles/sample_free_text --out out/free_text --no-llm
+.venv/bin/alibi investigate examples/bundles/sample_false_alarm --out out/false_alarm --no-llm
+.venv/bin/alibi investigate examples/bundles/sample_missing_evidence --out out/missing --no-llm
+.venv/bin/alibi investigate examples/bundles/sample_no_replay --out out/no_replay --no-llm
+.venv/bin/alibi investigate examples/bundles/sample_prompt_injection --out out/injection --no-llm
+```
+
+| case | what you should see |
+|---|---|
+| `sample_free_text` | a plain-language description is the only signal; same cause, PROVEN |
+| `sample_false_alarm` | `false_alarm`, no root cause |
+| `sample_missing_evidence` | UNKNOWN, no root cause; the report lists what is missing |
+| `sample_no_replay` | the partner API, SUPPORTED: without replay it can't be PROVEN |
+| `sample_prompt_injection` | PROVEN; log lines that give the agent orders are flagged and ignored |
+
+**5. Run it on your own incident:** point it at any folder of evidence ([input format](#input-format)).
+
+```
+.venv/bin/alibi investigate path/to/folder --out out/mine --no-llm
+```
+
+**6. Reproduce our scores** (about two minutes)
+
+```
+.venv/bin/alibi generate --set all
+.venv/bin/alibi evaluate --set heldout_v2 --no-llm
+```
 
 ## System requirements
 
@@ -74,18 +117,28 @@ mode, detection, checks, replay and confidence rules are unchanged; hypotheses a
 templated by code. Reduced mode is labelled in every output. If a model call fails, times out or hits a quota, that
 step falls back to the code-only output and the package counts it under `usage.llm_failed_asks`.
 
-## Run it
+## More options
 
 ```
-.venv/bin/alibi ui                                                       # local dashboard with the six examples
-.venv/bin/alibi ui --bundles path/to/bundle                              # dashboard on your own evidence
-.venv/bin/alibi demo                                                     # the running example, end to end
-.venv/bin/alibi investigate examples/bundles/sample_free_text --out out/x --no-llm
 .venv/bin/alibi investigate path/to/bundle --out out/x --config config/gemini.yaml   # with Gemini
 .venv/bin/alibi investigate path/to/bundle --out out/x --no-replay       # comparison mode
-.venv/bin/alibi generate --set all                                       # simulated dev and held-out sets
-.venv/bin/alibi evaluate --set heldout_v2 --no-llm                       # scored against ground truth
+.venv/bin/alibi evaluate --set heldout --no-llm                          # held-out set 1
+.venv/bin/alibi --help                                                   # every command
 ```
+
+### Optional dashboard
+
+The same agent and the same results, in a browser page that runs only on your own computer. Nothing depends on it.
+
+```
+.venv/bin/alibi ui                              # the six examples
+.venv/bin/alibi ui --bundles path/to/bundle     # your own evidence
+```
+
+Pick an incident or describe a problem in your own words, press **Investigate**, and click any source to read the
+exact lines behind a claim. A reviewer's decision is saved next to the report, and nothing is ever applied.
+
+![Dashboard: suspects side by side with undo and inject results](docs/images/dashboard-suspects.png)
 
 ### Sample inputs
 
