@@ -1,0 +1,3 @@
+c03|Here it is, running live on our laptop. It checks that the alarm is real, finds five suspects, and tests them. It can only read the evidence. It can't change it.
+c07|Here's the change itself. Someone removed a time zone correction, and it never logged an error.
+c08|Alibi also writes a full report, with every claim linked to its evidence. Then it stops. A person approves it or rejects it. Nothing is ever changed automatically.

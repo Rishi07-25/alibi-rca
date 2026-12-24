@@ -1,0 +1,62 @@
+{
+ "seg": [
+  [
+   "s01",
+   2.44
+  ],
+  [
+   "s02",
+   14.29
+  ],
+  [
+   "c03",
+   28.7
+  ],
+  [
+   "s04",
+   40.68
+  ],
+  [
+   "s05",
+   53.51
+  ],
+  [
+   "s06",
+   65.69
+  ],
+  [
+   "c07",
+   75.06
+  ],
+  [
+   "c08",
+   81.34
+  ],
+  [
+   "s09",
+   92.2
+  ],
+  [
+   "s10",
+   99.2
+  ],
+  [
+   "s11",
+   108.44
+  ],
+  [
+   "s12",
+   120.06
+  ]
+ ],
+ "end": 135.62,
+ "video": "console_take.mp4",
+ "clock": "seconds from the first recorded frame (launch-to-first-frame lag 0.09 s measured from when the first prompt appears, and removed)",
+ "insert": {
+  "c08": {
+   "video": "report_take.mp4",
+   "what": "real out/demo/report.html from this take's `alibi demo`, Chrome with a throwaway profile, same screen region; top of report at 0 s, opens and scrolls to Replay at ~6 s, human review gate at ~15 s; 20.5 s long",
+   "why": "recorded as a separate take: switching apps mid-take on this Mac (Stage Manager) moved other windows into the recorded region"
+  }
+ }
+}
