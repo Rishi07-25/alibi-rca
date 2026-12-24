@@ -192,3 +192,13 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 - **Network fix for model calls:** on one of our networks the IPv6 route to Google was dead, and each call could wait
   minutes before IPv4 was tried. Calls now try IPv4 first with a 5 s connect limit per address. This may explain some of
   the slow replies in the Gemini sample; that sample stays as recorded. 164 tests pass.
+
+## 2026-12-24 (06:30 IST): Gemma 4 31B local, speed test only (branch `gemma`)
+
+- `config/gemma_local.yaml`: Ollama on this Mac (M1 Pro, 32 GB), `gemma4:31b` Q4_K_M through a local alias with a
+  16k context (`gemma4-31b-ctx16k`), thinking off (`reasoning_effort: none`), budget 900 s set before any run.
+  Nothing left the machine.
+- A one-line JSON request took 18.7 s including loading the model.
+- Running example: both model calls hit the 120 s per-call limit, so the run fell back to code-only output
+  (f240528, PROVEN, the reduced-mode answer; not a model result). Swap use rose to about 17.5 GB of 18 GB while the
+  20 GB model was loaded. **No-go:** the machine swaps heavily, so no dev or held-out incident was run.
