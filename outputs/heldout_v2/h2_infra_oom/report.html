@@ -34,13 +34,18 @@ ol.chain li { margin-bottom:6px; }
 .gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
 details.section { border:none; padding:0; margin:0; }
 details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
+.rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
 svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
 </style>
 </head>
 <body>
 <main>
 <h1>h2_infra_oom: otd_rate for MUM = 0 (threshold 0.9) at 2026-11-17T10:00:00+05:30</h1>
-<div class="meta">Generated 2026-12-23T07:39:16.195722Z · Alibi 0.1.0 · mode reduced_no_llm ·
+<div class="meta">Generated 2026-12-25T11:33:32.009337Z · Alibi 0.1.0 · mode reduced_no_llm ·
   review state: awaiting_human_review</div>
 <div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
 <dl class="summary" aria-label="Summary">
@@ -51,6 +56,8 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
   <dt>Why</dt><dd>timing: 15 min before the symptom began (2026-11-17T02:30:00Z); lineage: ingest_parcelpoint is 4 step(s) upstream of kpi_on_time; output: delivered_rows@scans_landing[MUM] turned abnormal at 2026-11-17T02:30:00Z (peak z 34.35); control: in-scope MUM broke; out-of-scope CHN, HYD, KOL stayed healthy; runs: 2 failed runs of ingest_parcelpoint_mum after this change (Container killed: OOMKilled (exit 137)). Confidence rule: no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope CHN, HYD, KOL stayed healthy</dd>
   <dt>Confidence</dt><dd><span class="badge SUPPORTED">SUPPORTED</span> no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope CHN, HYD, KOL stayed healthy
     <span class="muted">(set by code)</span></dd>
+  <dt>What to change</dt><dd><strong>Make a change.</strong> Set the setting back to 4Gi on ingest_parcelpoint. It could not be rehearsed, so check it on a small part first. <a href="#recommendation">Details</a></dd>
+  <dt>Risk of the change</dt><dd><span class="badge MEDIUM">MEDIUM</span> the cause is SUPPORTED, not proven; the change could not be rehearsed; critical or customer-facing: customer_notifications, ops_weekly</dd>
   <dt>Domain / severity</dt><dd>Infrastructure or configuration changes · <strong>SEV1</strong> <span class="muted">(relative deviation 100%; SLA/threshold breached; 2 downstream component(s); business impact: customer_notifications (tier2, customer-facing, SLA daily 06:00 IST), kpi_on_time (tier2, SLA hourly), ops_weekly (tier1, customer-facing, SLA daily 06:00 IST); disrupted for 2.0 h before the signal; data freshness: stalest upstream input ingest_parcelpoint_hyd last refreshed 0.3 h before the signal)</span>
 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a> <a class="mono" href="#ev-catalog-services-yaml-r0-8bf907">[catalog/services.yaml#r0]</a> <a class="mono" href="#ev-catalog-services-yaml-r4-4ea57a">[catalog/services.yaml#r4]</a> <a class="mono" href="#ev-catalog-services-yaml-r5-57cb1f">[catalog/services.yaml#r5]</a> <a class="mono" href="#ev-runs-job-runs-csv-L1013-363507">[runs/job_runs.csv#L1013]</a> </dd>
   <dt>Alerts</dt><dd>1 grouped into this incident, 1 judged unrelated<a class="mono" href="#ev-alerts-json-r1-2ffca8">[alerts.json#r1]</a> </dd>
@@ -61,9 +68,32 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 
 <div class="gate" aria-label="Human review gate">
   <strong>Human review: awaiting review.</strong>
-<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi cannot pass this gate or record a decision; a human reviewer decides. Applied: no.
-  Level 2 not produced (remediation_plan, rollback_plan, approval_package, applied_changes): Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied.</div>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval. Applied: no.
 </div>
+</div>
+
+
+<section class="rec" id="recommendation" aria-label="Recommendation">
+<h2>Recommendation <span class="tag">PROPOSED, NOT APPLIED</span></h2>
+<p><strong>Set the setting back to 4Gi on ingest_parcelpoint. It could not be rehearsed, so check it on a small part first.</strong></p>
+<h3>Before anyone does it</h3><ul><li>The cause is well supported but not proven. Change the smallest part first and check it before the rest.</li><li>A person approves this package, and the change goes through the normal review and release.</li></ul><h3>Why this</h3><ul><li>INF-4057 is the cause (SUPPORTED): no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope CHN, HYD, KOL stayed healthy <a class="mono" href="#ev-changes-json-r2-54324d">[changes.json#r2]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a></li><li>Set the setting back to 4Gi on ingest_parcelpoint: the previous value is on record and worked until this change <a class="mono" href="#ev-changes-json-r2-54324d">[changes.json#r2]</a> <a class="mono" href="#ev-runs-job-runs-csv-L1004-0d6058">[runs/job_runs.csv#L1004]</a></li></ul><h3>Change: Set the setting back to 4Gi on ingest_parcelpoint</h3>
+<table>
+<tr><th>Kind</th><td>infrastructure, made by our team (the component belongs to team-ingest)</td></tr>
+<tr><th>Value</th><td><span class="mono"></span> from <strong>512Mi</strong> to <strong>4Gi</strong></td></tr></table>
+<ol><li>Find where the value is set. The change record (INF-4057) says: “worker memory for ingest_parcelpoint_mum reduced 4Gi -&gt; 512Mi”</li><li>Change the setting on ingest_parcelpoint from 512Mi to 4Gi</li></ol>
+<h3>Rehearsal on an offline copy: not possible</h3>
+<p>no rehearsal: no replay material in the bundle.</p>
+<h3>What else was considered</h3>
+<table><tr><td>Act on CFG-7802 instead (ingestion batch window changed from 60 to 90 minutes)</td><td>Not the cause: the evidence against the recommended target is stronger. <a class="mono" href="#ev-changes-json-r1-165a84">[changes.json#r1]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a></td></tr><tr><td>Act on DEP-2199 instead (deploy customer_notifications v8.16.0)</td><td>Not the cause: customer_notifications is not upstream of kpi_on_time. <a class="mono" href="#ev-changes-json-r0-ec1ad8">[changes.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a></td></tr></table><h3>Risks</h3>
+<table><tr><th>Risk</th><th>What to do about it</th></tr><tr><td>The value may have been changed for a reason, such as cost or load, that comes back with the old setting.</td><td>Ask whoever changed it, and watch cost and load after the change.</td></tr><tr><td>Numbers published since 2026-11-17T02:30:00Z stay wrong until they are recalculated.</td><td>Recalculate in the order given under impact, and tell the readers which period was wrong.</td></tr></table><h3>Impact</h3>
+<p>The change is made in ingest_parcelpoint; 4 component(s) after it have to be recalculated; customer_notifications, ops_weekly read the corrected numbers. <strong>If nothing is done:</strong> The incident stays open at SEV1, 2.0 h old when the alert fired, and customer_notifications, ops_weekly keep showing wrong numbers.</p>
+<p>Recalculate from 2026-11-17T02:30:00Z, in this order: scans_landing, scan_parser, fact_deliveries, kpi_on_time, customer_notifications, ops_weekly. Failed runs to repeat: ingest_parcelpoint_mum (2).</p><table><tr><th>Component</th><th>What happens to it</th><th>Tier</th><th>SLA</th><th>Owner</th></tr>
+<tr><td class="mono">ingest_parcelpoint</td><td>changed</td><td>tier3</td><td></td><td>team-ingest</td></tr><tr><td class="mono">scans_landing</td><td>recalculated</td><td>tier3</td><td></td><td>team-scans</td></tr><tr><td class="mono">scan_parser</td><td>recalculated</td><td>tier3</td><td></td><td>team-scan</td></tr><tr><td class="mono">fact_deliveries</td><td>recalculated</td><td>tier3</td><td></td><td>team-fact</td></tr><tr><td class="mono">kpi_on_time</td><td>recalculated</td><td>tier2</td><td>hourly</td><td>team-kpi</td></tr><tr><td class="mono">customer_notifications</td><td>reads the result, customer-facing</td><td>tier2</td><td>daily 06:00 IST</td><td>team-customer</td></tr><tr><td class="mono">ops_weekly</td><td>reads the result, customer-facing</td><td>tier1</td><td>daily 06:00 IST</td><td>team-ops</td></tr></table><h3>How to check that it worked</h3>
+<table><tr><th>When</th><th>Check</th><th>Passes if</th></tr><tr><td>before the change</td><td>Read the live value on ingest_parcelpoint</td><td>It is still 512Mi</td></tr><tr><td>before the change</td><td>Try the change on a test environment or on the smallest part first</td><td>The checks below pass there</td></tr><tr><td>after the change</td><td>Watch otd_rate@kpi_on_time[MUM]</td><td>At least 0.9468, the edge of the normal range for this hour, three times in a row</td></tr><tr><td>after the change</td><td>Run ingest_parcelpoint_mum</td><td>The next three runs succeed and load the usual number of rows</td></tr><tr><td>after the change</td><td>Check the output of ingest_parcelpoint</td><td>The series that changed is back in its normal range</td></tr><tr><td>after the change</td><td>Check the parts that were healthy all along</td><td>They stay in their normal range</td></tr><tr><td>after the change</td><td>Read the setting back from the running service</td><td>Confirmed by the person making the change</td></tr><tr><td>after the change</td><td>not only from the file.</td><td>Confirmed by the person making the change</td></tr><tr><td>for the next day</td><td>Compare otd_rate@kpi_on_time[MUM] with the same hours of earlier days</td><td>No new alert, and no other component turns abnormal</td></tr></table><h3>How to undo it</h3>
+<p>Roll back if: The metric does not pass the check above after two scheduled runs; A part that was healthy turns abnormal; A job that used to succeed starts to fail.</p>
+<ol><li>Before the change, keep a copy of every table that will be recalculated</li><li>Set the setting to 512Mi again, as it is now</li><li>Put the copies back if the recalculated tables are wrong</li></ol>
+<p class="muted">The state at the time of the alert, which is still the incident, so go back to the investigation after a rollback. Reports already sent with recalculated numbers can&#39;t be recalled; tell their readers.</p>
+</section>
 
 <h2>Causal chain</h2>
 <ol class="chain">
@@ -112,7 +142,7 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 
 
 
-<details class="section" open><summary>Evidence (40 items; click an ID anywhere above to jump here)</summary>
+<details class="section" open><summary>Evidence (44 items; click an ID anywhere above to jump here)</summary>
 <p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
 <details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
 <pre>{&#34;component&#34;: &#34;kpi_on_time&#34;, &#34;condition&#34;: &#34;below&#34;, &#34;id&#34;: &#34;ALR-bcc30a&#34;, &#34;metric&#34;: &#34;otd_rate&#34;, &#34;name&#34;: &#34;otd_rate below threshold&#34;, &#34;observed_at&#34;: &#34;2026-11-17T10:00:00+05:30&#34;, &#34;segment&#34;: &#34;MUM&#34;, &#34;threshold&#34;: 0.9, &#34;value&#34;: 0.0}</pre></details>
@@ -395,16 +425,30 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 <span class=""> 1014  scan_parser,2026-11-17T04:17:00Z,2026-11-17T04:21:00Z,success,,,</span>
 <span class=""> 1015  kpi_on_time,2026-11-17T04:25:00Z,2026-11-17T04:27:00Z,success,,,</span>
 </pre></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;customer_notifications&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-customer&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r4-4ea57a"><summary><span class="mono">catalog/services.yaml#r4</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;kpi_on_time&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-kpi&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r5-57cb1f"><summary><span class="mono">catalog/services.yaml#r5</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ops_weekly&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-ops&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-runs-job-runs-csv-L1013-363507"><summary><span class="mono">runs/job_runs.csv#L1013</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1010  ingest_parcelpoint_mum,2026-11-17T04:05:00Z,2026-11-17T04:11:00Z,failed,0,&#34;Container killed: OOMKilled (exit 137)&#34;,MUM</span>
+<span class=""> 1011  ingest_parcelpoint_kol,2026-11-17T04:05:00Z,2026-11-17T04:08:00Z,success,368,,KOL</span>
+<span class=""> 1012  ingest_parcelpoint_chn,2026-11-17T04:05:00Z,2026-11-17T04:08:00Z,success,480,,CHN</span>
+<span class="hl"> 1013  ingest_parcelpoint_hyd,2026-11-17T04:05:00Z,2026-11-17T04:09:00Z,success,424,,HYD</span>
+<span class=""> 1014  scan_parser,2026-11-17T04:17:00Z,2026-11-17T04:21:00Z,success,,,</span>
+<span class=""> 1015  kpi_on_time,2026-11-17T04:25:00Z,2026-11-17T04:27:00Z,success,,,</span>
+</pre></details>
 </details>
 
 <details class="section"><summary>Run</summary>
 <table>
-<tr><th>Usage</th><td class="mono">{"cpu_seconds": 0.55, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 199.1, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 0, "tokens_in": 0, "tokens_out": 0, "tool_calls": 3, "wall_seconds": 0.568}</td></tr>
+<tr><th>Usage</th><td class="mono">{"cpu_seconds": 0.749, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 102.3, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 0, "tokens_in": 0, "tokens_out": 0, "tool_calls": 3, "wall_seconds": 0.753}</td></tr>
 <tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
-<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "c6c17a1f8323a656", "config_digest": "de89e5a7a89cd805", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "d8f96d94bba4", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "f33fe4311532", "app_code": "c2d06e9a3103", "auth": "a6af92150a6f", "data_quality": "0cb82ed3c700", "gcp": "d505e2b26636", "generic": "8143edfb66d7", "infra_config": "35d2101dc666", "pipeline": "007b08265407", "schema": "3a359b503e6b", "sql": "3e5f694b2bbe"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.0", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "c6c17a1f8323a656", "config_digest": "f93c6e4a3b253573", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "7f6322bcc2da", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "e8adc101281c", "app_code": "ee5285ed3ddf", "auth": "b97f65a1d069", "data_quality": "1e712f3f11f0", "gcp": "c37f8b5fa98b", "generic": "f4db101d1def", "infra_config": "1d6d731db56d", "pipeline": "ae83d8f260b8", "schema": "7c50f13afa96", "sql": "cd5d77982458"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.3", "replay_threshold": 0.8, "seed": 7}</td></tr>
 <tr><th>Loops</th><td>none</td></tr>
 <tr><th>Bundle problems</th><td>none</td></tr>
-<tr><th>Recommendation</th><td>none (Level 2)</td></tr>
+
 <tr><th>Severity business impact</th><td class="mono">[{"component": "customer_notifications", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r0", "impact": null, "sla": "daily 06:00 IST", "tier": "tier2"}, {"component": "kpi_on_time", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r4", "impact": null, "sla": "hourly", "tier": "tier2"}, {"component": "ops_weekly", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r5", "impact": null, "sla": "daily 06:00 IST", "tier": "tier1"}]</td></tr>
 </table>
 </details>

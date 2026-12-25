@@ -1,0 +1,11 @@
+PROPOSED, NOT APPLIED. Confirm that c07d9a3 is the cause. If it is: revert c07d9a3 in sql/kpi.sql. It could not be rehearsed, so check it on a small part first.
+Needs a person's approval. Written by Alibi for dev_sql_no_replay.
+
+diff --git a/sql/kpi.sql b/sql/kpi.sql
+--- a/sql/kpi.sql
++++ b/sql/kpi.sql
+@@ -3,2 +3,2 @@
+-                 AND d.delivered_utc <= CAST(pr.promised_by_utc AS TIMESTAMP)
+-                     + to_minutes(grace)
++                 AND d.delivered_utc <= CAST(pr.promised_by_utc AS TIMESTAMP)
++                     - to_minutes(grace)

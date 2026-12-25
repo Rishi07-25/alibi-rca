@@ -1,0 +1,17 @@
+PROPOSED, NOT APPLIED. Accept the new format of parcelpoint_feed before the pipeline reads it. In rehearsal the metric went from 0 to 0.9388, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for dev_schema_enum.
+
+diff --git a/sql/normalise_parcelpoint_feed.sql b/sql/normalise_parcelpoint_feed.sql
+deleted file mode 100644
+--- a/sql/normalise_parcelpoint_feed.sql
++++ /dev/null
+@@ -1,9 +0,0 @@
+-CREATE OR REPLACE TABLE "parcelpoint_feed" AS
+-SELECT
+-       "parcel_id" AS "parcel_id",
+-       "hub" AS "hub",
+-       UPPER(CAST("event" AS VARCHAR)) AS "event",
+-       "fmt" AS "fmt",
+-       "scan_ts_local" AS "scan_ts_local",
+-       "ingest_lag_min" AS "ingest_lag_min"
+-FROM "parcelpoint_feed";

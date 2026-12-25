@@ -1,0 +1,17 @@
+PROPOSED, NOT APPLIED. Revert 88f732a in scan_parser/timeparse.py and revert 23c56f7 in sql/kpi.sql. In rehearsal the metric went from 0.2609 to 0.9674, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for h5_pair_2.
+
+diff --git a/scan_parser/timeparse.py b/scan_parser/timeparse.py
+--- a/scan_parser/timeparse.py
++++ b/scan_parser/timeparse.py
+@@ -21,4 +21,1 @@ def to_utc(ts, fmt):
+-    if fmt == "v1":
+-        # legacy partner feeds send local time
+-        return ts - LOCAL_OFFSET
+     return ts
+diff --git a/sql/kpi.sql b/sql/kpi.sql
+--- a/sql/kpi.sql
++++ b/sql/kpi.sql
+@@ -4,1 +4,1 @@
+-                     + to_minutes(grace)
++                     + to_seconds(grace)

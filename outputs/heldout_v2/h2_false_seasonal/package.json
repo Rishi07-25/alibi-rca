@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "h2_false_seasonal",
     "bundle": "h2_false_seasonal",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-22T06:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:39:09.030918Z"
+    "generated_at_utc": "2026-12-25T11:33:26.421145Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -38,8 +38,8 @@
     "evidence_ids": []
   },
   "first_affected_component": {
-    "name": "scan_landing",
-    "basis": "earliest abnormal component upstream of the symptom (no root cause named)"
+    "name": "ontime_kpi",
+    "basis": "alerting component; nothing upstream was found abnormal"
   },
   "symptom": {
     "text": "otd_rate for CHN = 0.9204 (threshold 0.9) at 2026-11-22T06:00:00+05:30",
@@ -73,72 +73,16 @@
     {
       "suspect_id": "CFG-2974",
       "summary": "ingestion batch window changed from 60 to 90 minutes",
-      "reason": "output: rows_landed@scan_landing[CHN] stayed normal for 4.1 h after this change before turning abnormal",
+      "reason": "output: output stayed within normal range after the change (delivered_rows@scan_landing[CHN], null_ts_rate@scan_landing[CHN], rows_landed@scan_landing[CHN])",
       "evidence_ids": [
         "changes.json#r0",
         "lineage.yaml#L1-L23",
-        "metrics/metrics.csv#L13443"
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13445"
       ]
     }
   ],
   "suspects": [
-    {
-      "id": "data:scan_landing",
-      "kind": "data",
-      "source": "data_shift",
-      "component": "scan_landing",
-      "ts_utc": "2026-11-22T00:30:00Z",
-      "ts_original": "2026-11-22T00:30:00Z",
-      "summary": "output data of scan_landing shifted: rows_landed@scan_landing[CHN] abnormal since 2026-11-22T00:30:00Z (peak z 4.41)",
-      "playbook": "data_quality",
-      "checks": {
-        "timing": {
-          "result": "for",
-          "detail": "0 min before the symptom began (2026-11-22T00:30:00Z)",
-          "evidence_ids": [
-            "derived:shift:scan_landing"
-          ]
-        },
-        "lineage": {
-          "result": "for",
-          "detail": "scan_landing is 3 step(s) upstream of ontime_kpi",
-          "evidence_ids": [
-            "lineage.yaml#L1-L23"
-          ]
-        },
-        "output": {
-          "result": "for",
-          "detail": "this suspect is the observed output shift itself",
-          "evidence_ids": [
-            "derived:shift:scan_landing"
-          ]
-        },
-        "control": {
-          "result": "unknown",
-          "detail": "no declared scope, so no control group",
-          "evidence_ids": []
-        },
-        "runs": {
-          "result": "neutral",
-          "detail": "no job failures on this component after the change",
-          "evidence_ids": []
-        }
-      },
-      "score": 4.0,
-      "loudness": 0,
-      "status": "open",
-      "reason": "not ruled out; evidence insufficient to decide",
-      "evidence_ids": [
-        "derived:shift:scan_landing",
-        "metrics/metrics.csv#L5",
-        "metrics/metrics.csv#L10",
-        "metrics/metrics.csv#L15",
-        "metrics/metrics.csv#L20",
-        "metrics/metrics.csv#L25",
-        "metrics/metrics.csv#L30",
-        "metrics/metrics.csv#L35"
-      ]
-    },
     {
       "id": "CFG-2974",
       "kind": "config",
@@ -165,9 +109,10 @@
         },
         "output": {
           "result": "against",
-          "detail": "rows_landed@scan_landing[CHN] stayed normal for 4.1 h after this change before turning abnormal",
+          "detail": "output stayed within normal range after the change (delivered_rows@scan_landing[CHN], null_ts_rate@scan_landing[CHN], rows_landed@scan_landing[CHN])",
           "evidence_ids": [
-            "metrics/metrics.csv#L13443"
+            "metrics/metrics.csv#L13444",
+            "metrics/metrics.csv#L13445"
           ]
         },
         "control": {
@@ -184,22 +129,16 @@
       "score": 1.0,
       "loudness": 0,
       "status": "rejected",
-      "reason": "output: rows_landed@scan_landing[CHN] stayed normal for 4.1 h after this change before turning abnormal",
+      "reason": "output: output stayed within normal range after the change (delivered_rows@scan_landing[CHN], null_ts_rate@scan_landing[CHN], rows_landed@scan_landing[CHN])",
       "evidence_ids": [
         "changes.json#r0",
         "lineage.yaml#L1-L23",
-        "metrics/metrics.csv#L13443"
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13445"
       ]
     }
   ],
   "hypotheses": [
-    {
-      "suspect_id": "data:scan_landing",
-      "statement": "output data of scan_landing shifted: rows_landed@scan_landing[CHN] abnormal since 2026-11-22T00:30:00Z (peak z 4.41) (data on scan_landing) caused the symptom",
-      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
-      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
-      "status": "open"
-    },
     {
       "suspect_id": "CFG-2974",
       "statement": "ingestion batch window changed from 60 to 90 minutes (config on ingest_trackwell) caused the symptom",
@@ -302,15 +241,6 @@
       "component": "trackwell_api",
       "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
       "evidence_id": "logs/api_client.log#L6"
-    },
-    {
-      "ts_utc": "2026-11-22T00:30:00Z",
-      "ts_original": "2026-11-22T00:30:00Z",
-      "source": "metrics",
-      "kind": "metric_shift",
-      "component": "scan_landing",
-      "text": "output data of scan_landing shifted: rows_landed@scan_landing[CHN] abnormal since 2026-11-22T00:30:00Z (peak z 4.41)",
-      "evidence_id": "derived:shift:scan_landing"
     },
     {
       "ts_utc": "2026-11-22T00:30:00Z",
@@ -450,149 +380,14 @@
       "derived_from": []
     },
     {
-      "id": "derived:shift:scan_landing",
-      "source": "derived",
-      "kind": "derived",
-      "text": "output of scan_landing changed: rows_landed@scan_landing[CHN] abnormal since 2026-11-22T00:30:00Z (peak z 4.41)",
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"ingest_trackwell\", \"id\": \"CFG-2974\", \"kind\": \"config\", \"new_value\": \"90\", \"old_value\": \"60\", \"summary\": \"ingestion batch window changed from 60 to 90 minutes\", \"ts\": \"2026-11-21T20:24:00Z\"}",
       "line_start": null,
       "line_end": null,
       "context_start": null,
       "context": [],
-      "derived_from": [
-        "metrics/metrics.csv#L13443"
-      ]
-    },
-    {
-      "id": "metrics/metrics.csv#L5",
-      "source": "metrics/metrics.csv",
-      "kind": "lines",
-      "text": "2026-10-25T00:30:00Z,null_ts_rate,scan_landing,CHN,0.0010",
-      "line_start": 5,
-      "line_end": 5,
-      "context_start": 2,
-      "context": [
-        "2026-10-25T00:30:00Z,otd_rate,ontime_kpi,CHN,0.9112",
-        "2026-10-25T00:30:00Z,rows_landed,scan_landing,CHN,366.5045",
-        "2026-10-25T00:30:00Z,delivered_rows,scan_landing,CHN,178.5397",
-        "2026-10-25T00:30:00Z,null_ts_rate,scan_landing,CHN,0.0010",
-        "2026-10-25T00:30:00Z,delivery_slack_min,fact_deliveries,CHN,128.9107",
-        "2026-10-25T00:30:00Z,otd_rate,ontime_kpi,AMD,0.9317",
-        "2026-10-25T00:30:00Z,rows_landed,scan_landing,AMD,477.6811"
-      ],
-      "derived_from": []
-    },
-    {
-      "id": "metrics/metrics.csv#L10",
-      "source": "metrics/metrics.csv",
-      "kind": "lines",
-      "text": "2026-10-25T00:30:00Z,null_ts_rate,scan_landing,AMD,0.0001",
-      "line_start": 10,
-      "line_end": 10,
-      "context_start": 7,
-      "context": [
-        "2026-10-25T00:30:00Z,otd_rate,ontime_kpi,AMD,0.9317",
-        "2026-10-25T00:30:00Z,rows_landed,scan_landing,AMD,477.6811",
-        "2026-10-25T00:30:00Z,delivered_rows,scan_landing,AMD,220.8447",
-        "2026-10-25T00:30:00Z,null_ts_rate,scan_landing,AMD,0.0001",
-        "2026-10-25T00:30:00Z,delivery_slack_min,fact_deliveries,AMD,168.0828",
-        "2026-10-25T00:30:00Z,otd_rate,ontime_kpi,MUM,0.9098",
-        "2026-10-25T00:30:00Z,rows_landed,scan_landing,MUM,434.4586"
-      ],
-      "derived_from": []
-    },
-    {
-      "id": "metrics/metrics.csv#L15",
-      "source": "metrics/metrics.csv",
-      "kind": "lines",
-      "text": "2026-10-25T00:30:00Z,null_ts_rate,scan_landing,MUM,0.0022",
-      "line_start": 15,
-      "line_end": 15,
-      "context_start": 12,
-      "context": [
-        "2026-10-25T00:30:00Z,otd_rate,ontime_kpi,MUM,0.9098",
-        "2026-10-25T00:30:00Z,rows_landed,scan_landing,MUM,434.4586",
-        "2026-10-25T00:30:00Z,delivered_rows,scan_landing,MUM,221.8167",
-        "2026-10-25T00:30:00Z,null_ts_rate,scan_landing,MUM,0.0022",
-        "2026-10-25T00:30:00Z,delivery_slack_min,fact_deliveries,MUM,133.1077",
-        "2026-10-25T00:30:00Z,otd_rate,ontime_kpi,PNQ,0.9120",
-        "2026-10-25T00:30:00Z,rows_landed,scan_landing,PNQ,387.6715"
-      ],
-      "derived_from": []
-    },
-    {
-      "id": "metrics/metrics.csv#L20",
-      "source": "metrics/metrics.csv",
-      "kind": "lines",
-      "text": "2026-10-25T00:30:00Z,null_ts_rate,scan_landing,PNQ,0.0013",
-      "line_start": 20,
-      "line_end": 20,
-      "context_start": 17,
-      "context": [
-        "2026-10-25T00:30:00Z,otd_rate,ontime_kpi,PNQ,0.9120",
-        "2026-10-25T00:30:00Z,rows_landed,scan_landing,PNQ,387.6715",
-        "2026-10-25T00:30:00Z,delivered_rows,scan_landing,PNQ,193.5214",
-        "2026-10-25T00:30:00Z,null_ts_rate,scan_landing,PNQ,0.0013",
-        "2026-10-25T00:30:00Z,delivery_slack_min,fact_deliveries,PNQ,159.6726",
-        "2026-10-25T01:30:00Z,otd_rate,ontime_kpi,CHN,0.9214",
-        "2026-10-25T01:30:00Z,rows_landed,scan_landing,CHN,355.8291"
-      ],
-      "derived_from": []
-    },
-    {
-      "id": "metrics/metrics.csv#L25",
-      "source": "metrics/metrics.csv",
-      "kind": "lines",
-      "text": "2026-10-25T01:30:00Z,null_ts_rate,scan_landing,CHN,0.0005",
-      "line_start": 25,
-      "line_end": 25,
-      "context_start": 22,
-      "context": [
-        "2026-10-25T01:30:00Z,otd_rate,ontime_kpi,CHN,0.9214",
-        "2026-10-25T01:30:00Z,rows_landed,scan_landing,CHN,355.8291",
-        "2026-10-25T01:30:00Z,delivered_rows,scan_landing,CHN,181.5066",
-        "2026-10-25T01:30:00Z,null_ts_rate,scan_landing,CHN,0.0005",
-        "2026-10-25T01:30:00Z,delivery_slack_min,fact_deliveries,CHN,133.3623",
-        "2026-10-25T01:30:00Z,otd_rate,ontime_kpi,AMD,0.9442",
-        "2026-10-25T01:30:00Z,rows_landed,scan_landing,AMD,443.1154"
-      ],
-      "derived_from": []
-    },
-    {
-      "id": "metrics/metrics.csv#L30",
-      "source": "metrics/metrics.csv",
-      "kind": "lines",
-      "text": "2026-10-25T01:30:00Z,null_ts_rate,scan_landing,AMD,0.0023",
-      "line_start": 30,
-      "line_end": 30,
-      "context_start": 27,
-      "context": [
-        "2026-10-25T01:30:00Z,otd_rate,ontime_kpi,AMD,0.9442",
-        "2026-10-25T01:30:00Z,rows_landed,scan_landing,AMD,443.1154",
-        "2026-10-25T01:30:00Z,delivered_rows,scan_landing,AMD,223.7518",
-        "2026-10-25T01:30:00Z,null_ts_rate,scan_landing,AMD,0.0023",
-        "2026-10-25T01:30:00Z,delivery_slack_min,fact_deliveries,AMD,168.6245",
-        "2026-10-25T01:30:00Z,otd_rate,ontime_kpi,MUM,0.9140",
-        "2026-10-25T01:30:00Z,rows_landed,scan_landing,MUM,438.6630"
-      ],
-      "derived_from": []
-    },
-    {
-      "id": "metrics/metrics.csv#L35",
-      "source": "metrics/metrics.csv",
-      "kind": "lines",
-      "text": "2026-10-25T01:30:00Z,null_ts_rate,scan_landing,MUM,0.0006",
-      "line_start": 35,
-      "line_end": 35,
-      "context_start": 32,
-      "context": [
-        "2026-10-25T01:30:00Z,otd_rate,ontime_kpi,MUM,0.9140",
-        "2026-10-25T01:30:00Z,rows_landed,scan_landing,MUM,438.6630",
-        "2026-10-25T01:30:00Z,delivered_rows,scan_landing,MUM,216.8329",
-        "2026-10-25T01:30:00Z,null_ts_rate,scan_landing,MUM,0.0006",
-        "2026-10-25T01:30:00Z,delivery_slack_min,fact_deliveries,MUM,140.3876",
-        "2026-10-25T01:30:00Z,otd_rate,ontime_kpi,PNQ,0.9113",
-        "2026-10-25T01:30:00Z,rows_landed,scan_landing,PNQ,393.5412"
-      ],
       "derived_from": []
     },
     {
@@ -631,32 +426,40 @@
       "derived_from": []
     },
     {
-      "id": "changes.json#r0",
-      "source": "changes.json",
-      "kind": "record",
-      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"ingest_trackwell\", \"id\": \"CFG-2974\", \"kind\": \"config\", \"new_value\": \"90\", \"old_value\": \"60\", \"summary\": \"ingestion batch window changed from 60 to 90 minutes\", \"ts\": \"2026-11-21T20:24:00Z\"}",
-      "line_start": null,
-      "line_end": null,
-      "context_start": null,
-      "context": [],
-      "derived_from": []
-    },
-    {
-      "id": "metrics/metrics.csv#L13443",
+      "id": "metrics/metrics.csv#L13444",
       "source": "metrics/metrics.csv",
       "kind": "lines",
-      "text": "2026-11-22T00:30:00Z,rows_landed,scan_landing,CHN,373.3797",
-      "line_start": 13443,
-      "line_end": 13443,
-      "context_start": 13440,
+      "text": "2026-11-22T00:30:00Z,delivered_rows,scan_landing,CHN,187.7727",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
       "context": [
-        "2026-11-21T23:30:00Z,null_ts_rate,scan_landing,PNQ,0.0025",
         "2026-11-21T23:30:00Z,delivery_slack_min,fact_deliveries,PNQ,159.0391",
         "2026-11-22T00:30:00Z,otd_rate,ontime_kpi,CHN,0.9204",
         "2026-11-22T00:30:00Z,rows_landed,scan_landing,CHN,373.3797",
         "2026-11-22T00:30:00Z,delivered_rows,scan_landing,CHN,187.7727",
         "2026-11-22T00:30:00Z,null_ts_rate,scan_landing,CHN,0.0036",
-        "2026-11-22T00:30:00Z,delivery_slack_min,fact_deliveries,CHN,134.6902"
+        "2026-11-22T00:30:00Z,delivery_slack_min,fact_deliveries,CHN,134.6902",
+        "2026-11-22T00:30:00Z,otd_rate,ontime_kpi,AMD,0.9378"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13445",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-22T00:30:00Z,null_ts_rate,scan_landing,CHN,0.0036",
+      "line_start": 13445,
+      "line_end": 13445,
+      "context_start": 13442,
+      "context": [
+        "2026-11-22T00:30:00Z,otd_rate,ontime_kpi,CHN,0.9204",
+        "2026-11-22T00:30:00Z,rows_landed,scan_landing,CHN,373.3797",
+        "2026-11-22T00:30:00Z,delivered_rows,scan_landing,CHN,187.7727",
+        "2026-11-22T00:30:00Z,null_ts_rate,scan_landing,CHN,0.0036",
+        "2026-11-22T00:30:00Z,delivery_slack_min,fact_deliveries,CHN,134.6902",
+        "2026-11-22T00:30:00Z,otd_rate,ontime_kpi,AMD,0.9378",
+        "2026-11-22T00:30:00Z,rows_landed,scan_landing,AMD,475.0927"
       ],
       "derived_from": []
     },
@@ -794,17 +597,17 @@
     "llm_truncated_replies": 0,
     "reasoning_tokens": 0,
     "quota_exhausted": false,
-    "tool_calls": 3,
+    "tool_calls": 2,
     "sandbox_runs": 0,
-    "wall_seconds": 0.583,
-    "cpu_seconds": 0.575,
-    "peak_memory_mb": 197.0,
+    "wall_seconds": 0.937,
+    "cpu_seconds": 0.934,
+    "peak_memory_mb": 102.3,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -814,16 +617,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -831,7 +634,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -840,7 +643,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "6bf134f2ef8354c3",
-    "git_commit": "d8f96d94bba4"
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -953,8 +756,93 @@
       "EMAIL": 1
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "no_change",
+    "headline": "Change nothing. The signal is a false alarm.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [],
+    "justification": [
+      {
+        "text": "value 0.9204 is abnormal against the same hour on all days (z=-6.2) but normal for the same weekday and hour (median 0.9175, z=0.4): known weekly seasonality",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:otd_rate@ontime_kpi[CHN]",
+          "metrics/metrics.csv#L13442"
+        ]
+      }
+    ],
+    "actions": [],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no change is proposed",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [],
+    "risk_level": {
+      "level": "NONE",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "no change is proposed"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "A real fault could hide behind an expected dip.",
+        "mitigation": "Look again if the value is still low when the usual dip or the planned work is over.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "Nothing is broken.",
+      "components": [],
+      "recalculate_from_utc": null,
+      "recalculate_in_order": [],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "Nothing: the values are explained.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "derived:baseline:otd_rate@ontime_kpi[CHN]"
+      ]
+    },
+    "validation": [],
+    "rollback": {
+      "needed": false,
+      "roll_back_if": [],
+      "steps": [],
+      "patch": null,
+      "returns_to": "No change is proposed, so there is nothing to undo.",
+      "limits": ""
+    },
+    "next_steps": [
+      {
+        "text": "Close the alert as a false alarm, and keep this report with it.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      },
+      {
+        "text": "The fixed threshold of 0.9 ignores what is normal for the day and hour, or planned work. Ask the alert's owner to take that into account.",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:otd_rate@ontime_kpi[CHN]"
+        ]
+      }
+    ]
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -967,16 +855,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

@@ -1,0 +1,1882 @@
+{
+  "schema_version": "2.0",
+  "incident": {
+    "id": "h5_auth_iam",
+    "bundle": "h5_auth_iam",
+    "signal": {
+      "kind": "job_failure",
+      "name": "JobFailed ingest_trackwell_del",
+      "component": "ingest_trackwell_del",
+      "metric": null,
+      "segment": null,
+      "value": null,
+      "threshold": null,
+      "observed_at_utc": "2026-11-30T05:30:00Z",
+      "observed_at_original": "2026-11-30T11:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-25T11:34:25.696978Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "1 of the last 6 runs of ingest_trackwell_del failed (historical failure rate 0%)",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:runs:ingest_trackwell_del",
+    "runs/job_runs.csv#L1010"
+  ],
+  "domain": {
+    "id": "api_dependency",
+    "name": "API failures, rate limits and dependency issues",
+    "basis": "class of the root cause EVT-579"
+  },
+  "severity": {
+    "level": "SEV2",
+    "reason": "deviation unknown; no threshold given; 6 downstream component(s); business impact: billing_extract (tier1, customer-facing, SLA hourly), customer_notifications (tier1, customer-facing, SLA daily 06:00 IST), delivery_events (tier3), event_normalizer (tier3), ingest_trackwell (tier3), otd_kpi (tier2, SLA hourly), scan_landing (tier3); job failure; disrupted for 0.4 h before the signal",
+    "business_impact": [
+      {
+        "component": "billing_extract",
+        "tier": "tier1",
+        "customer_facing": true,
+        "sla": "hourly",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r0"
+      },
+      {
+        "component": "customer_notifications",
+        "tier": "tier1",
+        "customer_facing": true,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r1"
+      },
+      {
+        "component": "delivery_events",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r2"
+      },
+      {
+        "component": "event_normalizer",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r3"
+      },
+      {
+        "component": "ingest_trackwell",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r4"
+      },
+      {
+        "component": "otd_kpi",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r6"
+      },
+      {
+        "component": "scan_landing",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r9"
+      }
+    ],
+    "duration_hours": 0.42,
+    "data_freshness": null,
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L21",
+      "catalog/services.yaml#r0",
+      "catalog/services.yaml#r1",
+      "catalog/services.yaml#r2",
+      "catalog/services.yaml#r3",
+      "catalog/services.yaml#r4",
+      "catalog/services.yaml#r6",
+      "catalog/services.yaml#r9"
+    ]
+  },
+  "first_affected_component": {
+    "name": "trackwell_api",
+    "basis": "component of the root cause (SUSPECTED)"
+  },
+  "symptom": {
+    "text": "job ingest_trackwell_del failed at 2026-11-30T11:00:00+05:30: 403 PERMISSION_DENIED: sa-ingest_trackwell_del lacks bigquery.tables.updateData",
+    "series": null,
+    "onset_utc": "2026-11-30T05:05:00Z",
+    "baseline": null,
+    "relative_deviation": null
+  },
+  "root_cause": {
+    "suspect_id": "EVT-579",
+    "kind": "external",
+    "component": "trackwell_api",
+    "summary": "trackwell partner API: trackwell enforcing new per-client rate limits",
+    "what": "trackwell partner API: trackwell enforcing new per-client rate limits",
+    "where": "trackwell_api",
+    "why": "timing: 65 min before the symptom began (2026-11-30T05:05:00Z); lineage: trackwell_api is 1 step(s) upstream of ingest_trackwell; output: delivered_rows@scan_landing[DEL] turned abnormal at 2026-11-30T04:30:00Z (peak z 33.76); control: in-scope jobs failed 50% of runs; similar jobs outside scope failed 0%. Confidence rule: tied on evidence with IAM-1118, which is not ruled out; no complete replay; control comparison backs it: in-scope jobs failed 50% of runs; similar jobs outside scope failed 0%",
+    "evidence_ids": [
+      "events.json#r0"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-11-30T04:00:00Z: trackwell partner API: trackwell enforcing new per-client rate limits",
+      "evidence_ids": [
+        "events.json#r0"
+      ]
+    },
+    {
+      "text": "Output of trackwell_api changed: delivered_rows@scan_landing[DEL] turned abnormal at 2026-11-30T04:30:00Z (peak z 33.76)",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444"
+      ]
+    },
+    {
+      "text": "Lineage carries the change downstream: trackwell_api is 1 step(s) upstream of ingest_trackwell",
+      "evidence_ids": [
+        "lineage.yaml#L1-L21"
+      ]
+    },
+    {
+      "text": "Symptom: job ingest_trackwell_del failed at 2026-11-30T11:00:00+05:30: 403 PERMISSION_DENIED: sa-ingest_trackwell_del lacks bigquery.tables.updateData",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "SUSPECTED",
+    "rule": "tied on evidence with IAM-1118, which is not ruled out; no complete replay; control comparison backs it: in-scope jobs failed 50% of runs; similar jobs outside scope failed 0%",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "IAM-1118",
+      "summary": "remove roles/bigquery.dataEditor from sa-ingest_trackwell_del",
+      "reason": "weaker evidence than EVT-579 (score 8 vs 8); not ruled out",
+      "evidence_ids": [
+        "changes.json#r2",
+        "logs/ingest.log#L121",
+        "logs/ingest.log#L126",
+        "logs/ingest.log#L127"
+      ]
+    },
+    {
+      "suspect_id": "DEP-4636",
+      "summary": "deploy customer_notifications v5.12.0",
+      "reason": "lineage: customer_notifications is not upstream of ingest_trackwell",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L21"
+      ]
+    },
+    {
+      "suspect_id": "e099cda",
+      "summary": "inventory report: stable sort by bin",
+      "reason": "lineage: warehouse_inventory is not upstream of ingest_trackwell",
+      "evidence_ids": [
+        "changes.json#r0",
+        "commits/e099cda.diff#L1-L6",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "EVT-579",
+      "kind": "external",
+      "source": "event",
+      "component": "trackwell_api",
+      "ts_utc": "2026-11-30T04:00:00Z",
+      "ts_original": "2026-11-30T04:00:00Z",
+      "summary": "trackwell partner API: trackwell enforcing new per-client rate limits",
+      "playbook": "api_dependency",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "65 min before the symptom began (2026-11-30T05:05:00Z)",
+          "evidence_ids": [
+            "events.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "trackwell_api is 1 step(s) upstream of ingest_trackwell",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scan_landing[DEL] turned abnormal at 2026-11-30T04:30:00Z (peak z 33.76)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope jobs failed 50% of runs; similar jobs outside scope failed 0%",
+          "evidence_ids": [
+            "runs/job_runs.csv#L1010",
+            "runs/job_runs.csv#L1005"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 8.0,
+      "loudness": 124,
+      "status": "root_cause",
+      "reason": "tied on evidence with IAM-1118, which is not ruled out; no complete replay; control comparison backs it: in-scope jobs failed 50% of runs; similar jobs outside scope failed 0%",
+      "evidence_ids": [
+        "events.json#r0",
+        "logs/api_client.log#L6",
+        "logs/api_client.log#L68",
+        "logs/api_client.log#L130",
+        "logs/api_client.log#L7",
+        "logs/api_client.log#L8",
+        "logs/api_client.log#L9",
+        "logs/api_client.log#L10"
+      ]
+    },
+    {
+      "id": "IAM-1118",
+      "kind": "permission",
+      "source": "change",
+      "component": "ingest_trackwell",
+      "ts_utc": "2026-11-30T03:56:00Z",
+      "ts_original": "2026-11-30T03:56:00Z",
+      "summary": "remove roles/bigquery.dataEditor from sa-ingest_trackwell_del",
+      "playbook": "auth",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "69 min before the symptom began (2026-11-30T05:05:00Z)",
+          "evidence_ids": [
+            "changes.json#r2"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_trackwell is 0 step(s) upstream of ingest_trackwell",
+          "evidence_ids": []
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scan_landing[DEL] turned abnormal at 2026-11-30T04:30:00Z (peak z 33.76)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope jobs failed 50% of runs; similar jobs outside scope failed 0%",
+          "evidence_ids": [
+            "runs/job_runs.csv#L1010",
+            "runs/job_runs.csv#L1005"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "only one failed run of ingest_trackwell_del after this change, too few to count",
+          "evidence_ids": [
+            "runs/job_runs.csv#L1010"
+          ]
+        }
+      },
+      "score": 8.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "weaker evidence than EVT-579 (score 8 vs 8); not ruled out",
+      "evidence_ids": [
+        "changes.json#r2",
+        "logs/ingest.log#L121",
+        "logs/ingest.log#L126",
+        "logs/ingest.log#L127",
+        "changes.json#L24",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "runs/job_runs.csv#L1010"
+      ]
+    },
+    {
+      "id": "DEP-4636",
+      "kind": "deploy",
+      "source": "change",
+      "component": "customer_notifications",
+      "ts_utc": "2026-11-30T01:59:00Z",
+      "ts_original": "2026-11-30T01:59:00Z",
+      "summary": "deploy customer_notifications v5.12.0",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "186 min before the symptom began (2026-11-30T05:05:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "customer_notifications is not upstream of ingest_trackwell",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for customer_notifications",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: customer_notifications is not upstream of ingest_trackwell",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L21"
+      ]
+    },
+    {
+      "id": "e099cda",
+      "kind": "commit",
+      "source": "change",
+      "component": "warehouse_inventory",
+      "ts_utc": "2026-11-29T23:55:00Z",
+      "ts_original": "2026-11-29T23:55:00Z",
+      "summary": "inventory report: stable sort by bin",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "310 min before the symptom began (2026-11-30T05:05:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "warehouse_inventory is not upstream of ingest_trackwell",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for warehouse_inventory",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: warehouse_inventory is not upstream of ingest_trackwell",
+      "evidence_ids": [
+        "changes.json#r0",
+        "commits/e099cda.diff#L1-L6",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "EVT-579",
+      "statement": "trackwell partner API: trackwell enforcing new per-client rate limits (external on trackwell_api) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "leading"
+    },
+    {
+      "suspect_id": "IAM-1118",
+      "statement": "remove roles/bigquery.dataEditor from sa-ingest_trackwell_del (permission on ingest_trackwell) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "DEP-4636",
+      "statement": "deploy customer_notifications v5.12.0 (deploy on customer_notifications) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "e099cda",
+      "statement": "inventory report: stable sort by bin (commit on warehouse_inventory) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "not_available",
+    "detail": "no replay material in the bundle",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "replay material",
+      "impact": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED."
+    },
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-28T23:00:00Z",
+      "ts_original": "2026-11-28T23:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-29T05:00:00Z",
+      "ts_original": "2026-11-29T05:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-29T11:00:00Z",
+      "ts_original": "2026-11-29T11:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-29T17:00:00Z",
+      "ts_original": "2026-11-29T17:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-29T23:00:00Z",
+      "ts_original": "2026-11-29T23:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-29T23:55:00Z",
+      "ts_original": "2026-11-29T23:55:00Z",
+      "source": "changes",
+      "kind": "change:commit",
+      "component": "warehouse_inventory",
+      "text": "e099cda: inventory report: stable sort by bin",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-30T01:59:00Z",
+      "ts_original": "2026-11-30T01:59:00Z",
+      "source": "changes",
+      "kind": "change:deploy",
+      "component": "customer_notifications",
+      "text": "DEP-4636: deploy customer_notifications v5.12.0",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-30T03:56:00Z",
+      "ts_original": "2026-11-30T03:56:00Z",
+      "source": "changes",
+      "kind": "change:permission",
+      "component": "ingest_trackwell",
+      "text": "IAM-1118: remove roles/bigquery.dataEditor from sa-ingest_trackwell_del",
+      "evidence_id": "changes.json#r2"
+    },
+    {
+      "ts_utc": "2026-11-30T04:00:00Z",
+      "ts_original": "2026-11-30T04:00:00Z",
+      "source": "events",
+      "kind": "external_event",
+      "component": "trackwell_api",
+      "text": "trackwell partner API: trackwell enforcing new per-client rate limits (degraded)",
+      "evidence_id": "events.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-30T04:00:00Z",
+      "ts_original": "2026-11-30T04:00:00Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "trackwell_api",
+      "text": "98x ERROR: [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-11-30T04:16:00Z",
+      "ts_original": "2026-11-30T04:16:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-30T05:00:00Z",
+      "ts_original": "2026-11-30T05:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L104"
+    },
+    {
+      "ts_utc": "2026-11-30T05:00:54Z",
+      "ts_original": "2026-11-30T05:00:54Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "trackwell_api",
+      "text": "26x ERROR: [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L105"
+    },
+    {
+      "ts_utc": "2026-11-30T05:05:00Z",
+      "ts_original": "2026-11-30T10:35:00+05:30",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "ingest_trackwell_del",
+      "text": "[ingest_trackwell_del] 403 PERMISSION_DENIED on load job",
+      "evidence_id": "logs/ingest.log#L121"
+    },
+    {
+      "ts_utc": "2026-11-30T05:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_trackwell_del",
+      "text": "ingest_trackwell_del failed: 403 PERMISSION_DENIED: sa-ingest_trackwell_del lacks bigquery.tables.updateData",
+      "evidence_id": "runs/job_runs.csv#L1010"
+    },
+    {
+      "ts_utc": "2026-11-30T05:30:00Z",
+      "ts_original": "2026-11-30T11:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "ingest_trackwell_del",
+      "text": "JobFailed ingest_trackwell_del",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-30T05:45:00Z",
+      "ts_original": "2026-11-30T05:45:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "billing_extract",
+      "text": "FreshnessLag: billing_extract data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-30T06:05:00Z",
+      "ts_original": "2026-11-30T11:35:00+05:30",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "ingest_trackwell_del",
+      "text": "[ingest_trackwell_del] 403 PERMISSION_DENIED on load job",
+      "evidence_id": "logs/ingest.log#L126"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "scan_landing",
+      "event_normalizer",
+      "delivery_events",
+      "otd_kpi",
+      "billing_extract",
+      "customer_notifications"
+    ],
+    "count": 6,
+    "basis": "downstream of ingest_trackwell in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L21"
+    ]
+  },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "trackwell_api",
+        "hops": 1
+      }
+    ],
+    "downstream": [
+      {
+        "component": "scan_landing",
+        "hops": 1
+      },
+      {
+        "component": "event_normalizer",
+        "hops": 2
+      },
+      {
+        "component": "delivery_events",
+        "hops": 3
+      },
+      {
+        "component": "otd_kpi",
+        "hops": 4
+      },
+      {
+        "component": "billing_extract",
+        "hops": 5
+      },
+      {
+        "component": "customer_notifications",
+        "hops": 5
+      }
+    ],
+    "basis": "lineage around ingest_trackwell"
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "duplicates": [],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "EVT-579 caused the symptom",
+      "basis": "SUSPECTED: consistent with the evidence but not proven by replay"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"id\": \"ALR-132ac5\", \"job\": \"ingest_trackwell_del\", \"message\": \"403 PERMISSION_DENIED: sa-ingest_trackwell_del lacks bigquery.tables.updateData\", \"name\": \"JobFailed ingest_trackwell_del\", \"observed_at\": \"2026-11-30T11:00:00+05:30\", \"status\": \"failed\", \"type\": \"job_failure\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:runs:ingest_trackwell_del",
+      "source": "derived",
+      "kind": "derived",
+      "text": "ingest_trackwell_del: 1 of last 6 runs failed; historical failure rate 0% over 145 runs",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "runs/job_runs.csv#L1010"
+      ]
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_trackwell_del,2026-11-30T05:05:00Z,2026-11-30T05:13:00Z,failed,0,\"403 PERMISSION_DENIED: sa-ingest_trackwell_del lacks bigquery.tables.updateData\",DEL",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_trackwell_mum,2026-11-30T04:05:00Z,2026-11-30T04:10:00Z,success,448,,MUM",
+        "event_normalizer,2026-11-30T04:17:00Z,2026-11-30T04:21:00Z,success,,,",
+        "otd_kpi,2026-11-30T04:25:00Z,2026-11-30T04:29:00Z,success,,,",
+        "ingest_trackwell_del,2026-11-30T05:05:00Z,2026-11-30T05:13:00Z,failed,0,\"403 PERMISSION_DENIED: sa-ingest_trackwell_del lacks bigquery.tables.updateData\",DEL",
+        "ingest_trackwell_pnq,2026-11-30T05:05:00Z,2026-11-30T05:08:00Z,success,428,,PNQ",
+        "ingest_trackwell_blr,2026-11-30T05:05:00Z,2026-11-30T05:08:00Z,success,474,,BLR",
+        "ingest_trackwell_mum,2026-11-30T05:05:00Z,2026-11-30T05:10:00Z,success,482,,MUM"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "events.json#r0",
+      "source": "events.json",
+      "kind": "record",
+      "text": "{\"component\": \"trackwell_api\", \"end\": null, \"id\": \"EVT-579\", \"scope\": [\"DEL\"], \"service\": \"trackwell partner API\", \"start\": \"2026-11-30T04:00:00Z\", \"status\": \"degraded\", \"summary\": \"trackwell enforcing new per-client rate limits\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13424",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-30T04:30:00Z,delivered_rows,scan_landing,DEL,0.0000",
+      "line_start": 13424,
+      "line_end": 13424,
+      "context_start": 13421,
+      "context": [
+        "2026-11-30T03:30:00Z,delivery_slack_min,delivery_events,MUM,143.6214",
+        "2026-11-30T04:30:00Z,on_time_share,otd_kpi,DEL,0.0000",
+        "2026-11-30T04:30:00Z,rows_landed,scan_landing,DEL,0.0000",
+        "2026-11-30T04:30:00Z,delivered_rows,scan_landing,DEL,0.0000",
+        "2026-11-30T04:30:00Z,null_ts_rate,scan_landing,DEL,0.0007",
+        "2026-11-30T04:30:00Z,delivery_slack_min,delivery_events,DEL,-4.0912",
+        "2026-11-30T04:30:00Z,on_time_share,otd_kpi,PNQ,0.9592"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-30T05:30:00Z,delivered_rows,scan_landing,DEL,0.0000",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-11-30T04:30:00Z,delivery_slack_min,delivery_events,MUM,145.6838",
+        "2026-11-30T05:30:00Z,on_time_share,otd_kpi,DEL,0.0000",
+        "2026-11-30T05:30:00Z,rows_landed,scan_landing,DEL,0.0000",
+        "2026-11-30T05:30:00Z,delivered_rows,scan_landing,DEL,0.0000",
+        "2026-11-30T05:30:00Z,null_ts_rate,scan_landing,DEL,0.0019",
+        "2026-11-30T05:30:00Z,delivery_slack_min,delivery_events,DEL,-1.3095",
+        "2026-11-30T05:30:00Z,on_time_share,otd_kpi,PNQ,0.9552"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L21",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: trackwell_api\n  to: ingest_trackwell\n- from: ingest_trackwell\n  to: scan_landing\n- from: scan_landing\n  to: event_normalizer\n- from: event_normalizer\n  to: delivery_events\n- from: delivery_events\n  to: otd_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: otd_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: otd_kpi\n  to: billing_extract\n- from: otd_kpi\n  to: customer_notifications",
+      "line_start": 1,
+      "line_end": 21,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: trackwell_api",
+        "  to: ingest_trackwell",
+        "- from: ingest_trackwell",
+        "  to: scan_landing",
+        "- from: scan_landing",
+        "  to: event_normalizer",
+        "- from: event_normalizer",
+        "  to: delivery_events",
+        "- from: delivery_events",
+        "  to: otd_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: otd_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: otd_kpi",
+        "  to: billing_extract",
+        "- from: otd_kpi",
+        "  to: customer_notifications"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T04:00:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-29T11:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T17:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T04:00:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T04:00:46Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:01:14Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:01:15Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L68",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T04:32:23Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+      "line_start": 68,
+      "line_end": 68,
+      "context_start": 65,
+      "context": [
+        "2026-11-30T04:31:09Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:31:54Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:32:05Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:32:23Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:32:48Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:33:20Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:33:44Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L130",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T05:30:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+      "line_start": 130,
+      "line_end": 130,
+      "context_start": 127,
+      "context": [
+        "2026-11-30T05:22:30Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T05:24:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T05:25:48Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T05:30:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L7",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T04:00:46Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "2026-11-29T17:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T04:00:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T04:00:46Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:01:14Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:01:15Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T04:01:28Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L8",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T04:01:14Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+      "line_start": 8,
+      "line_end": 8,
+      "context_start": 5,
+      "context": [
+        "2026-11-29T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T04:00:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T04:00:46Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:01:14Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:01:15Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T04:01:28Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:02:05Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L9",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T04:01:15Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+      "line_start": 9,
+      "line_end": 9,
+      "context_start": 6,
+      "context": [
+        "2026-11-30T04:00:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T04:00:46Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:01:14Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:01:15Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T04:01:28Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:02:05Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:03:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L10",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T04:01:28Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-11-30T04:00:46Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:01:14Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:01:15Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T04:01:28Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:02:05Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:03:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T04:03:12Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1005",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_trackwell_pnq,2026-11-30T04:05:00Z,2026-11-30T04:11:00Z,success,453,,PNQ",
+      "line_start": 1005,
+      "line_end": 1005,
+      "context_start": 1002,
+      "context": [
+        "event_normalizer,2026-11-30T03:17:00Z,2026-11-30T03:19:00Z,success,,,",
+        "otd_kpi,2026-11-30T03:25:00Z,2026-11-30T03:27:00Z,success,,,",
+        "ingest_trackwell_del,2026-11-30T04:05:00Z,2026-11-30T04:11:00Z,success,440,,DEL",
+        "ingest_trackwell_pnq,2026-11-30T04:05:00Z,2026-11-30T04:11:00Z,success,453,,PNQ",
+        "ingest_trackwell_blr,2026-11-30T04:05:00Z,2026-11-30T04:10:00Z,success,427,,BLR",
+        "ingest_trackwell_mum,2026-11-30T04:05:00Z,2026-11-30T04:10:00Z,success,448,,MUM",
+        "event_normalizer,2026-11-30T04:17:00Z,2026-11-30T04:21:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r2",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_3>\", \"component\": \"ingest_trackwell\", \"id\": \"IAM-1118\", \"kind\": \"permission\", \"scope\": [\"DEL\"], \"summary\": \"remove roles/bigquery.dataEditor from sa-ingest_trackwell_del\", \"ts\": \"2026-11-30T03:56:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L121",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-30T10:35:00+05:30 ERROR [ingest_trackwell_del] 403 PERMISSION_DENIED on load job",
+      "line_start": 121,
+      "line_end": 121,
+      "context_start": 118,
+      "context": [
+        "2026-11-30T09:36:00+05:30 INFO [ingest_trackwell_pnq] loaded batch rows=447 window=60m",
+        "2026-11-30T09:36:00+05:30 INFO [ingest_trackwell_blr] loaded batch rows=445 window=60m",
+        "2026-11-30T09:36:00+05:30 INFO [ingest_trackwell_mum] loaded batch rows=432 window=60m",
+        "2026-11-30T10:35:00+05:30 ERROR [ingest_trackwell_del] 403 PERMISSION_DENIED on load job",
+        "2026-11-30T10:36:00+05:30 INFO [ingest_trackwell_del] loaded batch rows=406 window=60m",
+        "2026-11-30T10:36:00+05:30 INFO [ingest_trackwell_pnq] loaded batch rows=425 window=60m",
+        "2026-11-30T10:36:00+05:30 INFO [ingest_trackwell_blr] loaded batch rows=405 window=60m"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L126",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-30T11:35:00+05:30 ERROR [ingest_trackwell_del] 403 PERMISSION_DENIED on load job",
+      "line_start": 126,
+      "line_end": 126,
+      "context_start": 123,
+      "context": [
+        "2026-11-30T10:36:00+05:30 INFO [ingest_trackwell_pnq] loaded batch rows=425 window=60m",
+        "2026-11-30T10:36:00+05:30 INFO [ingest_trackwell_blr] loaded batch rows=405 window=60m",
+        "2026-11-30T10:36:00+05:30 INFO [ingest_trackwell_mum] loaded batch rows=420 window=60m",
+        "2026-11-30T11:35:00+05:30 ERROR [ingest_trackwell_del] 403 PERMISSION_DENIED on load job",
+        "2026-11-30T12:35:00+05:30 ERROR [ingest_trackwell_del] 403 PERMISSION_DENIED on load job"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L127",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-30T12:35:00+05:30 ERROR [ingest_trackwell_del] 403 PERMISSION_DENIED on load job",
+      "line_start": 127,
+      "line_end": 127,
+      "context_start": 124,
+      "context": [
+        "2026-11-30T10:36:00+05:30 INFO [ingest_trackwell_blr] loaded batch rows=405 window=60m",
+        "2026-11-30T10:36:00+05:30 INFO [ingest_trackwell_mum] loaded batch rows=420 window=60m",
+        "2026-11-30T11:35:00+05:30 ERROR [ingest_trackwell_del] 403 PERMISSION_DENIED on load job",
+        "2026-11-30T12:35:00+05:30 ERROR [ingest_trackwell_del] 403 PERMISSION_DENIED on load job"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#L24",
+      "source": "changes.json",
+      "kind": "lines",
+      "text": "    \"summary\": \"remove roles/bigquery.dataEditor from sa-ingest_trackwell_del\",",
+      "line_start": 24,
+      "line_end": 24,
+      "context_start": 21,
+      "context": [
+        "    \"ts\": \"2026-11-30T03:56:00Z\",",
+        "    \"kind\": \"permission\",",
+        "    \"component\": \"ingest_trackwell\",",
+        "    \"summary\": \"remove roles/bigquery.dataEditor from sa-ingest_trackwell_del\",",
+        "    \"author\": \"<EMAIL_3>\",",
+        "    \"scope\": [",
+        "      \"DEL\""
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"customer_notifications\", \"id\": \"DEP-4636\", \"kind\": \"deploy\", \"summary\": \"deploy customer_notifications v5.12.0\", \"ts\": \"2026-11-30T01:59:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"warehouse_inventory\", \"diff_file\": \"commits/e099cda.diff\", \"id\": \"e099cda\", \"kind\": \"commit\", \"summary\": \"inventory report: stable sort by bin\", \"ts\": \"2026-11-29T23:55:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "commits/e099cda.diff#L1-L6",
+      "source": "commits/e099cda.diff",
+      "kind": "lines",
+      "text": "diff --git a/inventory/report.py b/inventory/report.py\n--- a/inventory/report.py\n+++ b/inventory/report.py\n@@ -10,7 +10,7 @@ def build_report(rows):\n-    rows = sorted(rows, key=lambda r: r.sku)\n+    rows = sorted(rows, key=lambda r: (r.sku, r.bin))",
+      "line_start": 1,
+      "line_end": 6,
+      "context_start": 1,
+      "context": [
+        "diff --git a/inventory/report.py b/inventory/report.py",
+        "--- a/inventory/report.py",
+        "+++ b/inventory/report.py",
+        "@@ -10,7 +10,7 @@ def build_report(rows):",
+        "-    rows = sorted(rows, key=lambda r: r.sku)",
+        "+    rows = sorted(rows, key=lambda r: (r.sku, r.bin))"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-28T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T05:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T11:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T17:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-29T05:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T05:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T11:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T17:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-29T11:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T05:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T11:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T17:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T04:00:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-29T17:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T05:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T11:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T17:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T04:00:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T04:00:46Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-29T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-29T05:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T11:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T17:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T23:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T04:00:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T04:00:46Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:01:14Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-30T04:16:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L104",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T05:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 104,
+      "line_end": 104,
+      "context_start": 101,
+      "context": [
+        "2026-11-30T04:58:08Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 2/3)",
+        "2026-11-30T04:58:58Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:59:48Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T05:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T05:00:54Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T05:03:38Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T05:03:58Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L105",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-30T05:00:54Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+      "line_start": 105,
+      "line_end": 105,
+      "context_start": 102,
+      "context": [
+        "2026-11-30T04:58:58Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T04:59:48Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T05:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-30T05:00:54Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)",
+        "2026-11-30T05:03:38Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T05:03:58Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 3/3)",
+        "2026-11-30T05:04:30Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=DEL (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"billing_extract\", \"fired_at\": \"2026-11-30T05:45:00Z\", \"message\": \"billing_extract data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": true, \"owner\": \"team-billing\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"delivery_events\", \"customer_facing\": false, \"owner\": \"team-delivery\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r3",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"event_normalizer\", \"customer_facing\": false, \"owner\": \"team-event\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r4",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ingest_trackwell\", \"customer_facing\": false, \"owner\": \"team-ingest\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r6",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"otd_kpi\", \"customer_facing\": false, \"owner\": \"team-otd\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r9",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"scan_landing\", \"customer_facing\": false, \"owner\": \"team-scan\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": true, \"owner\": \"team-billing\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"delivery_events\", \"customer_facing\": false, \"owner\": \"team-delivery\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r3",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"event_normalizer\", \"customer_facing\": false, \"owner\": \"team-event\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
+    "tool_calls": 5,
+    "sandbox_runs": 0,
+    "wall_seconds": 0.846,
+    "cpu_seconds": 0.846,
+    "peak_memory_mb": 101.3,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "f93c6e4a3b253573",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.3",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "c6d65918993df237",
+    "git_commit": "7f6322bcc2da"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "commits/e099cda.diff",
+        "kind": "diff",
+        "reason": "unified diff content"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "events.json",
+        "kind": "events",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (130 timestamped lines)"
+      },
+      {
+        "path": "logs/deploy.log",
+        "kind": "logs",
+        "reason": "json; content"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (127 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 3
+    }
+  },
+  "recommendation": {
+    "decision": "confirm_first",
+    "headline": "Confirm that EVT-579 is the cause. If it is: slow down requests to trackwell_api, then fetch the missed data again. It could not be rehearsed, so check it on a small part first.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "First confirm that EVT-579 is the cause. IAM-1118 fits the evidence just as well.",
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "EVT-579 is the cause (SUSPECTED): tied on evidence with IAM-1118, which is not ruled out; no complete replay; control comparison backs it: in-scope jobs failed 50% of runs; similar jobs outside scope failed 0%",
+        "evidence_ids": [
+          "events.json#r0",
+          "lineage.yaml#L1-L21"
+        ]
+      },
+      {
+        "text": "Slow down requests to trackwell_api, then fetch the missed data again: the provider now accepts fewer requests, so asking more slowly and fetching the missed data again is in our hands; retrying harder would make it worse",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "reduce_load",
+        "change_type": "configuration",
+        "title": "Slow down requests to trackwell_api, then fetch the missed data again",
+        "why": "the provider now accepts fewer requests, so asking more slowly and fetching the missed data again is in our hands; retrying harder would make it worse",
+        "fixes": "EVT-579",
+        "component": "trackwell_api",
+        "repository_path": null,
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Lower the request rate to trackwell_api below the limit that the provider now enforces, and wait longer after each refusal",
+          "Fetch the data missed since 2026-11-30T05:05:00Z again, slowly",
+          "Ask the provider for the agreed limit, or for a higher one"
+        ],
+        "patch": null,
+        "lines_changed": null,
+        "made_by": "our team",
+        "owner": "team-trackwell",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no rehearsal: no replay material in the bundle",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [
+      {
+        "title": "Wait for trackwell_api's provider to recover, then load the missed data",
+        "fixes": "EVT-579",
+        "outcome": "Kept as the second choice. It fits when the fault is in the provider's service, so nothing on our side can repair it.",
+        "recovery": null,
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      },
+      {
+        "title": "Act on IAM-1118 instead (remove roles/bigquery.dataEditor from sa-ingest_trackwell_del)",
+        "fixes": "IAM-1118",
+        "outcome": "Not the cause: the evidence against the recommended target is stronger.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r2",
+          "logs/ingest.log#L121"
+        ]
+      },
+      {
+        "title": "Act on e099cda instead (inventory report: stable sort by bin)",
+        "fixes": "e099cda",
+        "outcome": "Not the cause: warehouse_inventory is not upstream of ingest_trackwell.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "commits/e099cda.diff#L1-L6"
+        ]
+      },
+      {
+        "title": "Act on DEP-4636 instead (deploy customer_notifications v5.12.0)",
+        "fixes": "DEP-4636",
+        "outcome": "Not the cause: customer_notifications is not upstream of ingest_trackwell.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r1",
+          "lineage.yaml#L1-L21"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "HIGH",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "the cause is SUSPECTED, not proven",
+        "the change could not be rehearsed",
+        "critical or customer-facing: billing_extract, customer_notifications"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Slower fetching can make the data arrive later.",
+        "mitigation": "Fetch the most urgent data first, and compare the finish time with the deadline.",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      },
+      {
+        "risk": "The provider may lower the limit again.",
+        "mitigation": "Ask the provider for the agreed limit in writing.",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-30T05:05:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in trackwell_api; 1 component(s) after it have to be recalculated; scan_landing, event_normalizer, delivery_events, otd_kpi, billing_extract, customer_notifications read the corrected numbers.",
+      "components": [
+        {
+          "component": "trackwell_api",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-trackwell"
+        },
+        {
+          "component": "ingest_trackwell",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-ingest"
+        },
+        {
+          "component": "scan_landing",
+          "role": "reads the result",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scan"
+        },
+        {
+          "component": "event_normalizer",
+          "role": "reads the result",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-event"
+        },
+        {
+          "component": "delivery_events",
+          "role": "reads the result",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-delivery"
+        },
+        {
+          "component": "otd_kpi",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-otd"
+        },
+        {
+          "component": "billing_extract",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": true,
+          "sla": "hourly",
+          "owner": "team-billing"
+        },
+        {
+          "component": "customer_notifications",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-customer"
+        }
+      ],
+      "recalculate_from_utc": "2026-11-30T05:05:00Z",
+      "recalculate_in_order": [
+        "ingest_trackwell",
+        "scan_landing",
+        "event_normalizer",
+        "delivery_events",
+        "otd_kpi",
+        "billing_extract",
+        "customer_notifications"
+      ],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "The incident stays open at SEV2, 0.4 h old when the alert fired, and scan_landing, event_normalizer, delivery_events, otd_kpi, billing_extract, customer_notifications keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L21",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r1",
+        "catalog/services.yaml#r2",
+        "catalog/services.yaml#r3"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Try the change on a test environment or on the smallest part first",
+        "pass_if": "The checks below pass there",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "Run ingest_trackwell_del",
+        "pass_if": "The next three runs succeed",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of trackwell_api",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13424",
+          "metrics/metrics.csv#L13444"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the parts that were healthy all along",
+        "pass_if": "They stay in their normal range",
+        "evidence_ids": [
+          "runs/job_runs.csv#L1010",
+          "runs/job_runs.csv#L1005"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Count the error lines from trackwell_api",
+        "pass_if": "They stop, or fall back to the usual few",
+        "evidence_ids": [
+          "logs/api_client.log#L6"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Confirm that no request is refused for a full hour.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare the alert with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Set the request rate back to its present value",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": null,
+      "returns_to": "The state at the time of the alert, which is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": [
+      {
+        "text": "Rule out IAM-1118 (“remove roles/bigquery.dataEditor from sa-ingest_trackwell_del”). It fits the evidence just as well as EVT-579.",
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "text": "Undo EVT-579 on a test environment, or on the smallest live part, and see if the metric recovers.",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      }
+    ]
+  },
+  "changes_applied": false,
+  "review_request": null,
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
+  }
+}

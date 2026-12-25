@@ -1,0 +1,1941 @@
+{
+  "schema_version": "2.0",
+  "incident": {
+    "id": "h5_gcp_degraded",
+    "bundle": "h5_gcp_degraded",
+    "signal": {
+      "kind": "metric",
+      "name": "on_time_share below threshold",
+      "component": "otd_kpi",
+      "metric": "on_time_share",
+      "segment": "BLR",
+      "value": 0.0,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-13T06:30:00Z",
+      "observed_at_original": "2026-11-13T12:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-25T11:34:50.120199Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "value 0 vs baseline median 0.9895 (same hour of day, n=28), robust z=-190.7",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:on_time_share@otd_kpi[BLR]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "gcp",
+    "name": "GCP service degradation or misconfiguration",
+    "basis": "class of the root cause GCP-76372"
+  },
+  "severity": {
+    "level": "SEV1",
+    "reason": "relative deviation 100%; SLA/threshold breached; 2 downstream component(s); business impact: customer_notifications (tier2, customer-facing, SLA 99.5% by 09:00 IST), otd_kpi (tier2, SLA 99.5% by 09:00 IST), sla_report (tier1, customer-facing, SLA hourly); disrupted for 1.0 h before the signal; data freshness: stalest upstream input ingest_routeiq_hyd last refreshed 0.3 h before the signal",
+    "business_impact": [
+      {
+        "component": "customer_notifications",
+        "tier": "tier2",
+        "customer_facing": true,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r0"
+      },
+      {
+        "component": "otd_kpi",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r4"
+      },
+      {
+        "component": "sla_report",
+        "tier": "tier1",
+        "customer_facing": true,
+        "sla": "hourly",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r10"
+      }
+    ],
+    "duration_hours": 1.0,
+    "data_freshness": {
+      "job": "ingest_routeiq_hyd",
+      "last_success_utc": "2026-11-13T06:10:00Z",
+      "age_hours": 0.33,
+      "text": "stalest upstream input ingest_routeiq_hyd last refreshed 0.3 h before the signal",
+      "evidence_id": "runs/job_runs.csv#L1012"
+    },
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L21",
+      "catalog/services.yaml#r0",
+      "catalog/services.yaml#r4",
+      "catalog/services.yaml#r10",
+      "runs/job_runs.csv#L1012"
+    ]
+  },
+  "first_affected_component": {
+    "name": "ingest_routeiq",
+    "basis": "component of the root cause (SUPPORTED)"
+  },
+  "symptom": {
+    "text": "on_time_share for BLR = 0 (threshold 0.9) at 2026-11-13T12:00:00+05:30",
+    "series": "on_time_share@otd_kpi[BLR]",
+    "onset_utc": "2026-11-13T05:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.98955,
+      "scale": 0.005189,
+      "robust_z": -190.7,
+      "weekday": {
+        "n": 4,
+        "median": 0.99285,
+        "robust_z": -199.96
+      }
+    },
+    "relative_deviation": -1.0
+  },
+  "root_cause": {
+    "suspect_id": "GCP-76372",
+    "kind": "external",
+    "component": "ingest_routeiq",
+    "summary": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1",
+    "what": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1",
+    "where": "ingest_routeiq",
+    "why": "timing: 11 min before the symptom began (2026-11-13T05:30:00Z); lineage: ingest_routeiq is 4 step(s) upstream of otd_kpi; output: delivered_rows@scans_landing[BLR] turned abnormal at 2026-11-13T05:30:00Z (peak z 32.54); control: in-scope BLR, DEL broke; out-of-scope CHN, HYD stayed healthy; runs: 2 failed runs of ingest_routeiq_blr after this change (DEADLINE_EXCEEDED: insertAll timed out after 600s). Confidence rule: no complete replay; control comparison backs it: in-scope BLR, DEL broke; out-of-scope CHN, HYD stayed healthy",
+    "evidence_ids": [
+      "events.json#r0"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-11-13T05:19:00Z: Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1",
+      "evidence_ids": [
+        "events.json#r0"
+      ]
+    },
+    {
+      "text": "Output of ingest_routeiq changed: delivered_rows@scans_landing[BLR] turned abnormal at 2026-11-13T05:30:00Z (peak z 32.54)",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444"
+      ]
+    },
+    {
+      "text": "Lineage carries the change downstream: ingest_routeiq is 4 step(s) upstream of otd_kpi",
+      "evidence_ids": [
+        "lineage.yaml#L1-L21"
+      ]
+    },
+    {
+      "text": "Symptom: on_time_share for BLR = 0 (threshold 0.9) at 2026-11-13T12:00:00+05:30",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "SUPPORTED",
+    "rule": "no complete replay; control comparison backs it: in-scope BLR, DEL broke; out-of-scope CHN, HYD stayed healthy",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "data:scans_landing",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-13T05:30:00Z (peak z 32.54); rows_landed@scans_landing[BLR] abnormal since 2026-11-13T05:30:00Z (peak z 39.12)",
+      "reason": "this output shift is an effect of the root cause GCP-76372, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scans_landing",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15"
+      ]
+    },
+    {
+      "suspect_id": "CFG-2806",
+      "summary": "ingestion batch window changed from 60 to 30 minutes",
+      "reason": "output: delivered_rows@scans_landing[BLR] stayed normal for 3.5 h after this change before turning abnormal",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444"
+      ]
+    },
+    {
+      "suspect_id": "CFG-4084",
+      "summary": "parser log level DEBUG -> INFO",
+      "reason": "timing: happened 22 min after the symptom began (2026-11-13T05:30:00Z)",
+      "evidence_ids": [
+        "changes.json#r2",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13426",
+        "metrics/metrics.csv#L13446"
+      ]
+    },
+    {
+      "suspect_id": "DEP-9097",
+      "summary": "deploy customer_notifications v3.12.0",
+      "reason": "lineage: customer_notifications is not upstream of otd_kpi",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "GCP-76372",
+      "kind": "external",
+      "source": "event",
+      "component": "ingest_routeiq",
+      "ts_utc": "2026-11-13T05:19:00Z",
+      "ts_original": "2026-11-13T05:19:00Z",
+      "summary": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1",
+      "playbook": "gcp",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "11 min before the symptom began (2026-11-13T05:30:00Z)",
+          "evidence_ids": [
+            "events.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_routeiq is 4 step(s) upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scans_landing[BLR] turned abnormal at 2026-11-13T05:30:00Z (peak z 32.54)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope BLR, DEL broke; out-of-scope CHN, HYD stayed healthy",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13422",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13457",
+            "metrics/metrics.csv#L13452"
+          ]
+        },
+        "runs": {
+          "result": "for",
+          "detail": "2 failed runs of ingest_routeiq_blr after this change (DEADLINE_EXCEEDED: insertAll timed out after 600s)",
+          "evidence_ids": [
+            "runs/job_runs.csv#L1010",
+            "runs/job_runs.csv#L1011"
+          ]
+        }
+      },
+      "score": 9.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "no complete replay; control comparison backs it: in-scope BLR, DEL broke; out-of-scope CHN, HYD stayed healthy",
+      "evidence_ids": [
+        "events.json#r0",
+        "runs/job_runs.csv#L1010",
+        "runs/job_runs.csv#L1011",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13422",
+        "metrics/metrics.csv#L13442"
+      ]
+    },
+    {
+      "id": "data:scans_landing",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "scans_landing",
+      "ts_utc": "2026-11-13T05:30:00Z",
+      "ts_original": "2026-11-13T05:30:00Z",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-13T05:30:00Z (peak z 32.54); rows_landed@scans_landing[BLR] abnormal since 2026-11-13T05:30:00Z (peak z 39.12)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-11-13T05:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scans_landing is 3 step(s) upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:scans_landing"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "this output shift is an effect of the root cause GCP-76372, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scans_landing",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15",
+        "metrics/metrics.csv#L20",
+        "metrics/metrics.csv#L25",
+        "metrics/metrics.csv#L30",
+        "metrics/metrics.csv#L35"
+      ]
+    },
+    {
+      "id": "CFG-2806",
+      "kind": "config",
+      "source": "change",
+      "component": "ingest_routeiq",
+      "ts_utc": "2026-11-13T01:57:00Z",
+      "ts_original": "2026-11-13T01:57:00Z",
+      "summary": "ingestion batch window changed from 60 to 30 minutes",
+      "playbook": "infra_config",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "213 min before the symptom began (2026-11-13T05:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_routeiq is 4 step(s) upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "against",
+          "detail": "delivered_rows@scans_landing[BLR] stayed normal for 3.5 h after this change before turning abnormal",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "for",
+          "detail": "2 failed runs of ingest_routeiq_blr after this change (DEADLINE_EXCEEDED: insertAll timed out after 600s)",
+          "evidence_ids": [
+            "runs/job_runs.csv#L1010",
+            "runs/job_runs.csv#L1011"
+          ]
+        }
+      },
+      "score": 2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "output: delivered_rows@scans_landing[BLR] stayed normal for 3.5 h after this change before turning abnormal",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "runs/job_runs.csv#L1010",
+        "runs/job_runs.csv#L1011"
+      ]
+    },
+    {
+      "id": "CFG-4084",
+      "kind": "config",
+      "source": "change",
+      "component": "scan_normaliser",
+      "ts_utc": "2026-11-13T05:52:00Z",
+      "ts_original": "2026-11-13T05:52:00Z",
+      "summary": "parser log level DEBUG -> INFO",
+      "playbook": "infra_config",
+      "checks": {
+        "timing": {
+          "result": "against",
+          "detail": "happened 22 min after the symptom began (2026-11-13T05:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r2"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scan_normaliser is 2 step(s) upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivery_slack_min@delivery_events[BLR] turned abnormal at 2026-11-13T05:30:00Z (peak z 72.53)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13426",
+            "metrics/metrics.csv#L13446"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 0.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "timing: happened 22 min after the symptom began (2026-11-13T05:30:00Z)",
+      "evidence_ids": [
+        "changes.json#r2",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13426",
+        "metrics/metrics.csv#L13446"
+      ]
+    },
+    {
+      "id": "DEP-9097",
+      "kind": "deploy",
+      "source": "change",
+      "component": "customer_notifications",
+      "ts_utc": "2026-11-13T04:31:00Z",
+      "ts_original": "2026-11-13T04:31:00Z",
+      "summary": "deploy customer_notifications v3.12.0",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "59 min before the symptom began (2026-11-13T05:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "customer_notifications is not upstream of otd_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for customer_notifications",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: customer_notifications is not upstream of otd_kpi",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L21"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "GCP-76372",
+      "statement": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1 (external on ingest_routeiq) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "data:scans_landing",
+      "statement": "output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-13T05:30:00Z (peak z 32.54); rows_landed@scans_landing[BLR] abnormal since 2026-11-13T05:30:00Z (peak z 39.12) (data on scans_landing) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "CFG-2806",
+      "statement": "ingestion batch window changed from 60 to 30 minutes (config on ingest_routeiq) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "CFG-4084",
+      "statement": "parser log level DEBUG -> INFO (config on scan_normaliser) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "DEP-9097",
+      "statement": "deploy customer_notifications v3.12.0 (deploy on customer_notifications) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "not_available",
+    "detail": "no replay material in the bundle",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "replay material",
+      "impact": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED."
+    },
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-12T00:00:00Z",
+      "ts_original": "2026-11-12T00:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-12T06:00:00Z",
+      "ts_original": "2026-11-12T06:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-12T12:00:00Z",
+      "ts_original": "2026-11-12T12:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-12T18:00:00Z",
+      "ts_original": "2026-11-12T18:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-13T00:00:00Z",
+      "ts_original": "2026-11-13T00:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-13T01:57:00Z",
+      "ts_original": "2026-11-13T01:57:00Z",
+      "source": "changes",
+      "kind": "change:config",
+      "component": "ingest_routeiq",
+      "text": "CFG-2806: ingestion batch window changed from 60 to 30 minutes",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-13T04:31:00Z",
+      "ts_original": "2026-11-13T04:31:00Z",
+      "source": "changes",
+      "kind": "change:deploy",
+      "component": "customer_notifications",
+      "text": "DEP-9097: deploy customer_notifications v3.12.0",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-13T04:40:00Z",
+      "ts_original": "2026-11-13T10:10:00+05:30",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "ingest_routeiq_blr",
+      "text": "[ingest_routeiq_blr] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=422 window=60m",
+      "evidence_id": "logs/ingest.log#L117"
+    },
+    {
+      "ts_utc": "2026-11-13T05:17:00Z",
+      "ts_original": "2026-11-13T05:17:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-13T05:19:00Z",
+      "ts_original": "2026-11-13T05:19:00Z",
+      "source": "events",
+      "kind": "external_event",
+      "component": "ingest_routeiq",
+      "text": "Google Cloud BigQuery: Elevated error rates for streaming inserts in asia-south1 (degraded)",
+      "evidence_id": "events.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-13T05:30:00Z",
+      "ts_original": "2026-11-13T05:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "scans_landing",
+      "text": "output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-13T05:30:00Z (peak z 32.54); rows_landed@scans_landing[BLR] abnormal since 2026-11-13T05:30:00Z (peak z 39.12)",
+      "evidence_id": "derived:shift:scans_landing"
+    },
+    {
+      "ts_utc": "2026-11-13T05:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "otd_kpi",
+      "text": "on_time_share@otd_kpi[BLR] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-13T05:52:00Z",
+      "ts_original": "2026-11-13T05:52:00Z",
+      "source": "changes",
+      "kind": "change:config",
+      "component": "scan_normaliser",
+      "text": "CFG-4084: parser log level DEBUG -> INFO",
+      "evidence_id": "changes.json#r2"
+    },
+    {
+      "ts_utc": "2026-11-13T06:00:00Z",
+      "ts_original": "2026-11-13T06:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "routeiq_api",
+      "text": "[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L7"
+    },
+    {
+      "ts_utc": "2026-11-13T06:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_routeiq_blr",
+      "text": "ingest_routeiq_blr failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L1010"
+    },
+    {
+      "ts_utc": "2026-11-13T06:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_routeiq_del",
+      "text": "ingest_routeiq_del failed: DEADLINE_EXCEEDED: insertAll timed out after 600s",
+      "evidence_id": "runs/job_runs.csv#L1011"
+    },
+    {
+      "ts_utc": "2026-11-13T06:30:00Z",
+      "ts_original": "2026-11-13T12:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "otd_kpi",
+      "text": "on_time_share below threshold",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-13T06:40:00Z",
+      "ts_original": "2026-11-13T06:40:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "sla_report",
+      "text": "FreshnessLag: sla_report data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "customer_notifications",
+      "sla_report"
+    ],
+    "count": 2,
+    "basis": "downstream of otd_kpi in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L21"
+    ]
+  },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "delivery_events",
+        "hops": 1
+      },
+      {
+        "component": "promises",
+        "hops": 1
+      },
+      {
+        "component": "promise_service",
+        "hops": 2
+      },
+      {
+        "component": "scan_normaliser",
+        "hops": 2
+      },
+      {
+        "component": "scans_landing",
+        "hops": 3
+      },
+      {
+        "component": "ingest_routeiq",
+        "hops": 4
+      },
+      {
+        "component": "routeiq_api",
+        "hops": 5
+      }
+    ],
+    "downstream": [
+      {
+        "component": "customer_notifications",
+        "hops": 1
+      },
+      {
+        "component": "sla_report",
+        "hops": 1
+      }
+    ],
+    "basis": "lineage around otd_kpi"
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "duplicates": [],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "GCP-76372 caused the symptom",
+      "basis": "SUPPORTED: consistent with the evidence but not proven by replay"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"otd_kpi\", \"condition\": \"below\", \"id\": \"ALR-984131\", \"metric\": \"on_time_share\", \"name\": \"on_time_share below threshold\", \"observed_at\": \"2026-11-13T12:00:00+05:30\", \"segment\": \"BLR\", \"threshold\": 0.9, \"value\": 0.0}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:on_time_share@otd_kpi[BLR]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for on_time_share@otd_kpi[BLR] at 2026-11-13T06:30:00Z: same hour of day median=0.9895 scale=0.00519 n=28; observed=0; same weekday median=0.9929 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-13T06:30:00Z,on_time_share,otd_kpi,BLR,0.0000",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-13T05:30:00Z,delivered_rows,scans_landing,CHN,190.2698",
+        "2026-11-13T05:30:00Z,null_ts_rate,scans_landing,CHN,0.0004",
+        "2026-11-13T05:30:00Z,delivery_slack_min,delivery_events,CHN,139.5257",
+        "2026-11-13T06:30:00Z,on_time_share,otd_kpi,BLR,0.0000",
+        "2026-11-13T06:30:00Z,rows_landed,scans_landing,BLR,0.0000",
+        "2026-11-13T06:30:00Z,delivered_rows,scans_landing,BLR,0.0000",
+        "2026-11-13T06:30:00Z,null_ts_rate,scans_landing,BLR,0.0008"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "events.json#r0",
+      "source": "events.json",
+      "kind": "record",
+      "text": "{\"component\": \"ingest_routeiq\", \"end\": null, \"id\": \"GCP-76372\", \"scope\": [\"BLR\", \"DEL\"], \"service\": \"Google Cloud BigQuery\", \"start\": \"2026-11-13T05:19:00Z\", \"status\": \"degraded\", \"summary\": \"Elevated error rates for streaming inserts in asia-south1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13424",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-13T05:30:00Z,delivered_rows,scans_landing,BLR,0.0000",
+      "line_start": 13424,
+      "line_end": 13424,
+      "context_start": 13421,
+      "context": [
+        "2026-11-13T04:30:00Z,delivery_slack_min,delivery_events,CHN,142.0475",
+        "2026-11-13T05:30:00Z,on_time_share,otd_kpi,BLR,0.0027",
+        "2026-11-13T05:30:00Z,rows_landed,scans_landing,BLR,0.0000",
+        "2026-11-13T05:30:00Z,delivered_rows,scans_landing,BLR,0.0000",
+        "2026-11-13T05:30:00Z,null_ts_rate,scans_landing,BLR,0.0003",
+        "2026-11-13T05:30:00Z,delivery_slack_min,delivery_events,BLR,3.7833",
+        "2026-11-13T05:30:00Z,on_time_share,otd_kpi,DEL,0.0074"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-13T06:30:00Z,delivered_rows,scans_landing,BLR,0.0000",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-11-13T05:30:00Z,delivery_slack_min,delivery_events,CHN,139.5257",
+        "2026-11-13T06:30:00Z,on_time_share,otd_kpi,BLR,0.0000",
+        "2026-11-13T06:30:00Z,rows_landed,scans_landing,BLR,0.0000",
+        "2026-11-13T06:30:00Z,delivered_rows,scans_landing,BLR,0.0000",
+        "2026-11-13T06:30:00Z,null_ts_rate,scans_landing,BLR,0.0008",
+        "2026-11-13T06:30:00Z,delivery_slack_min,delivery_events,BLR,-1.6060",
+        "2026-11-13T06:30:00Z,on_time_share,otd_kpi,DEL,0.0066"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L21",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: routeiq_api\n  to: ingest_routeiq\n- from: ingest_routeiq\n  to: scans_landing\n- from: scans_landing\n  to: scan_normaliser\n- from: scan_normaliser\n  to: delivery_events\n- from: delivery_events\n  to: otd_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: otd_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: otd_kpi\n  to: sla_report\n- from: otd_kpi\n  to: customer_notifications",
+      "line_start": 1,
+      "line_end": 21,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: routeiq_api",
+        "  to: ingest_routeiq",
+        "- from: ingest_routeiq",
+        "  to: scans_landing",
+        "- from: scans_landing",
+        "  to: scan_normaliser",
+        "- from: scan_normaliser",
+        "  to: delivery_events",
+        "- from: delivery_events",
+        "  to: otd_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: otd_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: otd_kpi",
+        "  to: sla_report",
+        "- from: otd_kpi",
+        "  to: customer_notifications"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_routeiq_blr,2026-11-13T06:05:00Z,2026-11-13T06:12:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_routeiq_chn,2026-11-13T05:05:00Z,2026-11-13T05:10:00Z,success,448,,CHN",
+        "scan_normaliser,2026-11-13T05:17:00Z,2026-11-13T05:19:00Z,success,,,",
+        "otd_kpi,2026-11-13T05:25:00Z,2026-11-13T05:29:00Z,success,,,",
+        "ingest_routeiq_blr,2026-11-13T06:05:00Z,2026-11-13T06:12:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+        "ingest_routeiq_del,2026-11-13T06:05:00Z,2026-11-13T06:10:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+        "ingest_routeiq_hyd,2026-11-13T06:05:00Z,2026-11-13T06:10:00Z,success,368,,HYD",
+        "ingest_routeiq_chn,2026-11-13T06:05:00Z,2026-11-13T06:08:00Z,success,384,,CHN"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1011",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_routeiq_del,2026-11-13T06:05:00Z,2026-11-13T06:10:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+      "line_start": 1011,
+      "line_end": 1011,
+      "context_start": 1008,
+      "context": [
+        "scan_normaliser,2026-11-13T05:17:00Z,2026-11-13T05:19:00Z,success,,,",
+        "otd_kpi,2026-11-13T05:25:00Z,2026-11-13T05:29:00Z,success,,,",
+        "ingest_routeiq_blr,2026-11-13T06:05:00Z,2026-11-13T06:12:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+        "ingest_routeiq_del,2026-11-13T06:05:00Z,2026-11-13T06:10:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+        "ingest_routeiq_hyd,2026-11-13T06:05:00Z,2026-11-13T06:10:00Z,success,368,,HYD",
+        "ingest_routeiq_chn,2026-11-13T06:05:00Z,2026-11-13T06:08:00Z,success,384,,CHN",
+        "scan_normaliser,2026-11-13T06:17:00Z,2026-11-13T06:18:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13422",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-13T05:30:00Z,on_time_share,otd_kpi,BLR,0.0027",
+      "line_start": 13422,
+      "line_end": 13422,
+      "context_start": 13419,
+      "context": [
+        "2026-11-13T04:30:00Z,delivered_rows,scans_landing,CHN,191.3418",
+        "2026-11-13T04:30:00Z,null_ts_rate,scans_landing,CHN,0.0005",
+        "2026-11-13T04:30:00Z,delivery_slack_min,delivery_events,CHN,142.0475",
+        "2026-11-13T05:30:00Z,on_time_share,otd_kpi,BLR,0.0027",
+        "2026-11-13T05:30:00Z,rows_landed,scans_landing,BLR,0.0000",
+        "2026-11-13T05:30:00Z,delivered_rows,scans_landing,BLR,0.0000",
+        "2026-11-13T05:30:00Z,null_ts_rate,scans_landing,BLR,0.0003"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13457",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-13T06:30:00Z,on_time_share,otd_kpi,CHN,0.9529",
+      "line_start": 13457,
+      "line_end": 13457,
+      "context_start": 13454,
+      "context": [
+        "2026-11-13T06:30:00Z,delivered_rows,scans_landing,HYD,180.1682",
+        "2026-11-13T06:30:00Z,null_ts_rate,scans_landing,HYD,0.0012",
+        "2026-11-13T06:30:00Z,delivery_slack_min,delivery_events,HYD,152.4680",
+        "2026-11-13T06:30:00Z,on_time_share,otd_kpi,CHN,0.9529",
+        "2026-11-13T06:30:00Z,rows_landed,scans_landing,CHN,384.4857",
+        "2026-11-13T06:30:00Z,delivered_rows,scans_landing,CHN,191.3836",
+        "2026-11-13T06:30:00Z,null_ts_rate,scans_landing,CHN,0.0011"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13452",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-13T06:30:00Z,on_time_share,otd_kpi,HYD,0.9755",
+      "line_start": 13452,
+      "line_end": 13452,
+      "context_start": 13449,
+      "context": [
+        "2026-11-13T06:30:00Z,delivered_rows,scans_landing,DEL,0.0000",
+        "2026-11-13T06:30:00Z,null_ts_rate,scans_landing,DEL,0.0019",
+        "2026-11-13T06:30:00Z,delivery_slack_min,delivery_events,DEL,-9.0874",
+        "2026-11-13T06:30:00Z,on_time_share,otd_kpi,HYD,0.9755",
+        "2026-11-13T06:30:00Z,rows_landed,scans_landing,HYD,373.3120",
+        "2026-11-13T06:30:00Z,delivered_rows,scans_landing,HYD,180.1682",
+        "2026-11-13T06:30:00Z,null_ts_rate,scans_landing,HYD,0.0012"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:scans_landing",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of scans_landing changed: delivered_rows@scans_landing[BLR] abnormal since 2026-11-13T05:30:00Z (peak z 32.54); rows_landed@scans_landing[BLR] abnormal since 2026-11-13T05:30:00Z (peak z 39.12)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13423",
+        "metrics/metrics.csv#L13443"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L5",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-16T06:30:00Z,null_ts_rate,scans_landing,BLR,0.0000",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-10-16T06:30:00Z,on_time_share,otd_kpi,BLR,0.9813",
+        "2026-10-16T06:30:00Z,rows_landed,scans_landing,BLR,443.5921",
+        "2026-10-16T06:30:00Z,delivered_rows,scans_landing,BLR,218.4247",
+        "2026-10-16T06:30:00Z,null_ts_rate,scans_landing,BLR,0.0000",
+        "2026-10-16T06:30:00Z,delivery_slack_min,delivery_events,BLR,176.0115",
+        "2026-10-16T06:30:00Z,on_time_share,otd_kpi,DEL,0.9664",
+        "2026-10-16T06:30:00Z,rows_landed,scans_landing,DEL,420.4895"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L10",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-16T06:30:00Z,null_ts_rate,scans_landing,DEL,0.0055",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-10-16T06:30:00Z,on_time_share,otd_kpi,DEL,0.9664",
+        "2026-10-16T06:30:00Z,rows_landed,scans_landing,DEL,420.4895",
+        "2026-10-16T06:30:00Z,delivered_rows,scans_landing,DEL,219.1970",
+        "2026-10-16T06:30:00Z,null_ts_rate,scans_landing,DEL,0.0055",
+        "2026-10-16T06:30:00Z,delivery_slack_min,delivery_events,DEL,152.8414",
+        "2026-10-16T06:30:00Z,on_time_share,otd_kpi,HYD,0.9649",
+        "2026-10-16T06:30:00Z,rows_landed,scans_landing,HYD,361.6948"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L15",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-16T06:30:00Z,null_ts_rate,scans_landing,HYD,0.0039",
+      "line_start": 15,
+      "line_end": 15,
+      "context_start": 12,
+      "context": [
+        "2026-10-16T06:30:00Z,on_time_share,otd_kpi,HYD,0.9649",
+        "2026-10-16T06:30:00Z,rows_landed,scans_landing,HYD,361.6948",
+        "2026-10-16T06:30:00Z,delivered_rows,scans_landing,HYD,186.3474",
+        "2026-10-16T06:30:00Z,null_ts_rate,scans_landing,HYD,0.0039",
+        "2026-10-16T06:30:00Z,delivery_slack_min,delivery_events,HYD,154.2416",
+        "2026-10-16T06:30:00Z,on_time_share,otd_kpi,CHN,0.9500",
+        "2026-10-16T06:30:00Z,rows_landed,scans_landing,CHN,397.0889"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L20",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-16T06:30:00Z,null_ts_rate,scans_landing,CHN,0.0036",
+      "line_start": 20,
+      "line_end": 20,
+      "context_start": 17,
+      "context": [
+        "2026-10-16T06:30:00Z,on_time_share,otd_kpi,CHN,0.9500",
+        "2026-10-16T06:30:00Z,rows_landed,scans_landing,CHN,397.0889",
+        "2026-10-16T06:30:00Z,delivered_rows,scans_landing,CHN,189.4111",
+        "2026-10-16T06:30:00Z,null_ts_rate,scans_landing,CHN,0.0036",
+        "2026-10-16T06:30:00Z,delivery_slack_min,delivery_events,CHN,138.5077",
+        "2026-10-16T07:30:00Z,on_time_share,otd_kpi,BLR,0.9914",
+        "2026-10-16T07:30:00Z,rows_landed,scans_landing,BLR,431.5384"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L25",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-16T07:30:00Z,null_ts_rate,scans_landing,BLR,0.0006",
+      "line_start": 25,
+      "line_end": 25,
+      "context_start": 22,
+      "context": [
+        "2026-10-16T07:30:00Z,on_time_share,otd_kpi,BLR,0.9914",
+        "2026-10-16T07:30:00Z,rows_landed,scans_landing,BLR,431.5384",
+        "2026-10-16T07:30:00Z,delivered_rows,scans_landing,BLR,220.6102",
+        "2026-10-16T07:30:00Z,null_ts_rate,scans_landing,BLR,0.0006",
+        "2026-10-16T07:30:00Z,delivery_slack_min,delivery_events,BLR,178.4397",
+        "2026-10-16T07:30:00Z,on_time_share,otd_kpi,DEL,0.9621",
+        "2026-10-16T07:30:00Z,rows_landed,scans_landing,DEL,432.7658"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L30",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-16T07:30:00Z,null_ts_rate,scans_landing,DEL,0.0005",
+      "line_start": 30,
+      "line_end": 30,
+      "context_start": 27,
+      "context": [
+        "2026-10-16T07:30:00Z,on_time_share,otd_kpi,DEL,0.9621",
+        "2026-10-16T07:30:00Z,rows_landed,scans_landing,DEL,432.7658",
+        "2026-10-16T07:30:00Z,delivered_rows,scans_landing,DEL,214.1198",
+        "2026-10-16T07:30:00Z,null_ts_rate,scans_landing,DEL,0.0005",
+        "2026-10-16T07:30:00Z,delivery_slack_min,delivery_events,DEL,154.7441",
+        "2026-10-16T07:30:00Z,on_time_share,otd_kpi,HYD,0.9780",
+        "2026-10-16T07:30:00Z,rows_landed,scans_landing,HYD,370.3089"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L35",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-16T07:30:00Z,null_ts_rate,scans_landing,HYD,0.0017",
+      "line_start": 35,
+      "line_end": 35,
+      "context_start": 32,
+      "context": [
+        "2026-10-16T07:30:00Z,on_time_share,otd_kpi,HYD,0.9780",
+        "2026-10-16T07:30:00Z,rows_landed,scans_landing,HYD,370.3089",
+        "2026-10-16T07:30:00Z,delivered_rows,scans_landing,HYD,183.0376",
+        "2026-10-16T07:30:00Z,null_ts_rate,scans_landing,HYD,0.0017",
+        "2026-10-16T07:30:00Z,delivery_slack_min,delivery_events,HYD,154.8027",
+        "2026-10-16T07:30:00Z,on_time_share,otd_kpi,CHN,0.9492",
+        "2026-10-16T07:30:00Z,rows_landed,scans_landing,CHN,372.7204"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"ingest_routeiq\", \"id\": \"CFG-2806\", \"kind\": \"config\", \"new_value\": \"30\", \"old_value\": \"60\", \"summary\": \"ingestion batch window changed from 60 to 30 minutes\", \"ts\": \"2026-11-13T01:57:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r2",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_3>\", \"component\": \"scan_normaliser\", \"id\": \"CFG-4084\", \"kind\": \"config\", \"new_value\": \"INFO\", \"old_value\": \"DEBUG\", \"summary\": \"parser log level DEBUG -> INFO\", \"ts\": \"2026-11-13T05:52:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13426",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-13T05:30:00Z,delivery_slack_min,delivery_events,BLR,3.7833",
+      "line_start": 13426,
+      "line_end": 13426,
+      "context_start": 13423,
+      "context": [
+        "2026-11-13T05:30:00Z,rows_landed,scans_landing,BLR,0.0000",
+        "2026-11-13T05:30:00Z,delivered_rows,scans_landing,BLR,0.0000",
+        "2026-11-13T05:30:00Z,null_ts_rate,scans_landing,BLR,0.0003",
+        "2026-11-13T05:30:00Z,delivery_slack_min,delivery_events,BLR,3.7833",
+        "2026-11-13T05:30:00Z,on_time_share,otd_kpi,DEL,0.0074",
+        "2026-11-13T05:30:00Z,rows_landed,scans_landing,DEL,0.0000",
+        "2026-11-13T05:30:00Z,delivered_rows,scans_landing,DEL,0.0000"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13446",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-13T06:30:00Z,delivery_slack_min,delivery_events,BLR,-1.6060",
+      "line_start": 13446,
+      "line_end": 13446,
+      "context_start": 13443,
+      "context": [
+        "2026-11-13T06:30:00Z,rows_landed,scans_landing,BLR,0.0000",
+        "2026-11-13T06:30:00Z,delivered_rows,scans_landing,BLR,0.0000",
+        "2026-11-13T06:30:00Z,null_ts_rate,scans_landing,BLR,0.0008",
+        "2026-11-13T06:30:00Z,delivery_slack_min,delivery_events,BLR,-1.6060",
+        "2026-11-13T06:30:00Z,on_time_share,otd_kpi,DEL,0.0066",
+        "2026-11-13T06:30:00Z,rows_landed,scans_landing,DEL,0.0000",
+        "2026-11-13T06:30:00Z,delivered_rows,scans_landing,DEL,0.0000"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"customer_notifications\", \"id\": \"DEP-9097\", \"kind\": \"deploy\", \"summary\": \"deploy customer_notifications v3.12.0\", \"ts\": \"2026-11-13T04:31:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-12T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-12T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-12T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-12T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-13T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-12T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-12T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-13T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-13T04:45:00Z DEBUG [routeiq_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-12T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-12T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-13T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-13T04:45:00Z DEBUG [routeiq_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-13T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-13T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-12T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-12T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-13T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-13T04:45:00Z DEBUG [routeiq_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-13T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L117",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-13T10:10:00+05:30 WARN [ingest_routeiq_blr] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=422 window=60m",
+      "line_start": 117,
+      "line_end": 117,
+      "context_start": 114,
+      "context": [
+        "2026-11-13T09:36:00+05:30 INFO [ingest_routeiq_del] loaded batch rows=452 window=60m",
+        "2026-11-13T09:36:00+05:30 INFO [ingest_routeiq_hyd] loaded batch rows=415 window=60m",
+        "2026-11-13T09:36:00+05:30 INFO [ingest_routeiq_chn] loaded batch rows=419 window=60m",
+        "2026-11-13T10:10:00+05:30 WARN [ingest_routeiq_blr] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=422 window=60m",
+        "2026-11-13T10:36:00+05:30 INFO [ingest_routeiq_del] loaded batch rows=446 window=60m",
+        "2026-11-13T10:36:00+05:30 INFO [ingest_routeiq_hyd] loaded batch rows=442 window=60m",
+        "2026-11-13T10:36:00+05:30 INFO [ingest_routeiq_chn] loaded batch rows=430 window=60m"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-13T05:17:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L7",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-13T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "2026-11-12T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-13T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-13T04:45:00Z DEBUG [routeiq_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-13T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"sla_report\", \"fired_at\": \"2026-11-13T06:40:00Z\", \"message\": \"sla_report data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r4",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"otd_kpi\", \"customer_facing\": false, \"owner\": \"team-otd\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r10",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"sla_report\", \"customer_facing\": true, \"owner\": \"team-sla\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1012",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_routeiq_hyd,2026-11-13T06:05:00Z,2026-11-13T06:10:00Z,success,368,,HYD",
+      "line_start": 1012,
+      "line_end": 1012,
+      "context_start": 1009,
+      "context": [
+        "otd_kpi,2026-11-13T05:25:00Z,2026-11-13T05:29:00Z,success,,,",
+        "ingest_routeiq_blr,2026-11-13T06:05:00Z,2026-11-13T06:12:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+        "ingest_routeiq_del,2026-11-13T06:05:00Z,2026-11-13T06:10:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+        "ingest_routeiq_hyd,2026-11-13T06:05:00Z,2026-11-13T06:10:00Z,success,368,,HYD",
+        "ingest_routeiq_chn,2026-11-13T06:05:00Z,2026-11-13T06:08:00Z,success,384,,CHN",
+        "scan_normaliser,2026-11-13T06:17:00Z,2026-11-13T06:18:00Z,success,,,",
+        "otd_kpi,2026-11-13T06:25:00Z,2026-11-13T06:28:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r4",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"otd_kpi\", \"customer_facing\": false, \"owner\": \"team-otd\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r10",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"sla_report\", \"customer_facing\": true, \"owner\": \"team-sla\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1012",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_routeiq_hyd,2026-11-13T06:05:00Z,2026-11-13T06:10:00Z,success,368,,HYD",
+      "line_start": 1012,
+      "line_end": 1012,
+      "context_start": 1009,
+      "context": [
+        "otd_kpi,2026-11-13T05:25:00Z,2026-11-13T05:29:00Z,success,,,",
+        "ingest_routeiq_blr,2026-11-13T06:05:00Z,2026-11-13T06:12:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",BLR",
+        "ingest_routeiq_del,2026-11-13T06:05:00Z,2026-11-13T06:10:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+        "ingest_routeiq_hyd,2026-11-13T06:05:00Z,2026-11-13T06:10:00Z,success,368,,HYD",
+        "ingest_routeiq_chn,2026-11-13T06:05:00Z,2026-11-13T06:08:00Z,success,384,,CHN",
+        "scan_normaliser,2026-11-13T06:17:00Z,2026-11-13T06:18:00Z,success,,,",
+        "otd_kpi,2026-11-13T06:25:00Z,2026-11-13T06:28:00Z,success,,,"
+      ],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
+    "tool_calls": 5,
+    "sandbox_runs": 0,
+    "wall_seconds": 0.883,
+    "cpu_seconds": 0.876,
+    "peak_memory_mb": 101.3,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "f93c6e4a3b253573",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.3",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "537d6b21113cf9a6",
+    "git_commit": "7f6322bcc2da"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "config/credentials.env",
+        "kind": "config",
+        "reason": "name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "events.json",
+        "kind": "events",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (7 timestamped lines)"
+      },
+      {
+        "path": "logs/deploy.log",
+        "kind": "logs",
+        "reason": "json; content"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 4,
+      "PERSON": 1,
+      "PHONE": 1,
+      "SECRET": 1,
+      "TOKEN": 1
+    }
+  },
+  "recommendation": {
+    "decision": "wait",
+    "headline": "Wait for ingest_routeiq's provider to recover, then load the missed data.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "The cause is well supported but not proven. Change the smallest part first and check it before the rest.",
+      "Someone outside the team has to act, so agree on the timing with them.",
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "GCP-76372 is the cause (SUPPORTED): no complete replay; control comparison backs it: in-scope BLR, DEL broke; out-of-scope CHN, HYD stayed healthy",
+        "evidence_ids": [
+          "events.json#r0",
+          "lineage.yaml#L1-L21"
+        ]
+      },
+      {
+        "text": "Wait for ingest_routeiq's provider to recover, then load the missed data: the fault is in the provider's service, so nothing on our side is broken and a change here would not repair it",
+        "evidence_ids": [
+          "events.json#r0",
+          "runs/job_runs.csv#L1010"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "wait_for_provider",
+        "change_type": "wait",
+        "title": "Wait for ingest_routeiq's provider to recover, then load the missed data",
+        "why": "the fault is in the provider's service, so nothing on our side is broken and a change here would not repair it",
+        "fixes": "GCP-76372",
+        "component": "ingest_routeiq",
+        "repository_path": null,
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Follow the provider's event GCP-76372, and open a support case if there isn't one",
+          "Pause the affected jobs, so that they stop failing and retrying",
+          "When the event is closed, start the jobs again and load the missed data"
+        ],
+        "patch": null,
+        "lines_changed": null,
+        "made_by": "someone outside the team",
+        "owner": "team-ingest",
+        "evidence_ids": [
+          "events.json#r0",
+          "runs/job_runs.csv#L1010"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no rehearsal: no replay material in the bundle",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [
+      {
+        "title": "Act on CFG-2806 instead (ingestion batch window changed from 60 to 30 minutes)",
+        "fixes": "CFG-2806",
+        "outcome": "Not the cause: delivered_rows@scans_landing[BLR] stayed normal for 3.5 h after this change before turning abnormal.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "lineage.yaml#L1-L21"
+        ]
+      },
+      {
+        "title": "Act on CFG-4084 instead (parser log level DEBUG -> INFO)",
+        "fixes": "CFG-4084",
+        "outcome": "Not the cause: happened 22 min after the symptom began (2026-11-13T05:30:00Z).",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r2",
+          "lineage.yaml#L1-L21"
+        ]
+      },
+      {
+        "title": "Act on DEP-9097 instead (deploy customer_notifications v3.12.0)",
+        "fixes": "DEP-9097",
+        "outcome": "Not the cause: customer_notifications is not upstream of otd_kpi.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r1",
+          "lineage.yaml#L1-L21"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "HIGH",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "the cause is SUPPORTED, not proven",
+        "the change did not pass the rehearsal",
+        "critical or customer-facing: customer_notifications, sla_report",
+        "it depends on someone outside the team"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "The provider sets the timing. If a deadline is close, moving the job to a healthy region is a bigger change that needs its own review.",
+        "mitigation": "Watch the provider's status page, and set a time at which to reconsider.",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-13T05:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in ingest_routeiq; 4 component(s) after it have to be recalculated; customer_notifications, sla_report read the corrected numbers.",
+      "components": [
+        {
+          "component": "ingest_routeiq",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-ingest"
+        },
+        {
+          "component": "scans_landing",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scans"
+        },
+        {
+          "component": "scan_normaliser",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scan"
+        },
+        {
+          "component": "delivery_events",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-delivery"
+        },
+        {
+          "component": "otd_kpi",
+          "role": "recalculated",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-otd"
+        },
+        {
+          "component": "customer_notifications",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": true,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-customer"
+        },
+        {
+          "component": "sla_report",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": true,
+          "sla": "hourly",
+          "owner": "team-sla"
+        }
+      ],
+      "recalculate_from_utc": "2026-11-13T05:30:00Z",
+      "recalculate_in_order": [
+        "scans_landing",
+        "scan_normaliser",
+        "delivery_events",
+        "otd_kpi",
+        "customer_notifications",
+        "sla_report"
+      ],
+      "failed_runs_to_repeat": {
+        "ingest_routeiq_blr": 1,
+        "ingest_routeiq_del": 1
+      },
+      "if_nothing_is_done": "The incident stays open at SEV1, 1.0 h old when the alert fired, and customer_notifications, sla_report keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L21",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r4",
+        "catalog/services.yaml#r10",
+        "runs/job_runs.csv#L1012"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Try the change on a test environment or on the smallest part first",
+        "pass_if": "The checks below pass there",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "Watch on_time_share@otd_kpi[BLR]",
+        "pass_if": "At least 0.9714, the edge of the normal range for this hour, three times in a row",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:on_time_share@otd_kpi[BLR]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Run ingest_routeiq_blr, ingest_routeiq_del",
+        "pass_if": "The next three runs succeed and load the usual number of rows",
+        "evidence_ids": [
+          "runs/job_runs.csv#L1010",
+          "runs/job_runs.csv#L1011"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of ingest_routeiq",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13424",
+          "metrics/metrics.csv#L13444"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the parts that were healthy all along",
+        "pass_if": "They stay in their normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13457",
+          "metrics/metrics.csv#L13452"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Confirm on the provider's status page that the event is closed before the backfill starts.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare on_time_share@otd_kpi[BLR] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": false,
+      "roll_back_if": [],
+      "steps": [
+        "Start the paused jobs again"
+      ],
+      "patch": null,
+      "returns_to": "Nothing on our side changes, so there is nothing to undo.",
+      "limits": ""
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
+  }
+}

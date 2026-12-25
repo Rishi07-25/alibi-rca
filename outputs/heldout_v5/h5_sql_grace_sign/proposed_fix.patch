@@ -1,0 +1,11 @@
+PROPOSED, NOT APPLIED. Revert 66f65c2 in sql/kpi.sql. In rehearsal the metric went from 0.7077 to 0.9026, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for h5_sql_grace_sign.
+
+diff --git a/sql/kpi.sql b/sql/kpi.sql
+--- a/sql/kpi.sql
++++ b/sql/kpi.sql
+@@ -3,2 +3,2 @@
+-                 AND d.delivered_utc <= CAST(pr.promised_by_utc AS TIMESTAMP)
+-                     - to_minutes(grace)
++                 AND d.delivered_utc <= CAST(pr.promised_by_utc AS TIMESTAMP)
++                     + to_minutes(grace)

@@ -203,3 +203,17 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   laptop swap heavily; no Gemma result exists.
 - **Terminal first:** the README now leads with the terminal, and the main demo video is a real recording of the
   terminal on the team's laptop (`docs/demo/alibi_console_demo.mp4`). The dashboard and its video stay as an option.
+
+## 2026-12-25: Level 2 (selected for the final stage)
+
+- **Recommendation stage** (`alibi/remediate/`): playbooks list the fixes for their class, code keeps the ones that the
+  evidence supports, builds the patch from the evidence, rehearses it in the sandbox and writes the justification, risks,
+  impact, validation and rollback. No model takes part.
+- **Human gate** (`alibi/review.py`, `alibi review`, dashboard): approve, reject, or send back with a question, which starts
+  a new investigation. An approval is tied to the exact package. Nothing is ever applied.
+- **Package schema 2.0.** `outputs/llm` keeps the Level 1 format.
+- **Three new held-out sets**, each frozen before its first run, with the remediation answer key committed first. First runs:
+  12/15, 13/15 and 25/26 recommendations fully right. Fixed on the way: a second fault hidden behind a bigger one, missing
+  checks and rollback for requests to a partner, a quiet Sunday read as the start of a fault, and a tie reported as
+  SUPPORTED (now SUSPECTED).
+- 192 tests.

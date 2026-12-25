@@ -1,0 +1,15 @@
+PROPOSED, NOT APPLIED. Set batch_window_minutes back to 60 on ingest_dockhand and slow down requests to dockhand_api, then fetch the missed data again. In rehearsal the metric went from 0.2579 to 0.9593, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for dev_two_faults.
+
+diff --git a/config/pipeline.yaml b/config/pipeline.yaml
+--- a/config/pipeline.yaml
++++ b/config/pipeline.yaml
+@@ -4,7 +4,7 @@
+   - CHN
+   - KOL
+   - PNQ
+-  batch_window_minutes: '60'
++  batch_window_minutes: '4'
+   grace_minutes: '30'
+ regions:
+   HYD: asia-south1

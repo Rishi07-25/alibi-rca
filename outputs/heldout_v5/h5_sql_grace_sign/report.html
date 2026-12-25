@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>Alibi report: h5_sql_grace_sign</title>
+<style>
+:root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa;
+        --proven:#1a7f37; --supported:#0969da; --suspected:#9a6700; --unknown:#57606a; --bad:#cf222e; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width:1080px; margin:0 auto; padding:24px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:32px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.meta { color:var(--muted); font-size:13px; }
+.mode { border:1px solid var(--suspected); color:var(--suspected); padding:6px 10px; border-radius:4px; margin:12px 0; font-size:13px; }
+.summary { display:grid; grid-template-columns: 160px 1fr; gap:8px 16px; background:var(--panel); border:1px solid var(--line);
+           border-radius:6px; padding:16px; margin-top:16px; }
+.summary dt { color:var(--muted); font-weight:600; } .summary dd { margin:0; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; font-size:13px; }
+.PROVEN { background:var(--proven); } .SUPPORTED { background:var(--supported); } .SUSPECTED { background:var(--suspected); }
+.UNKNOWN, .NOT_APPLICABLE { background:var(--unknown); }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+a { color:var(--supported); }
+details { border:1px solid var(--line); border-radius:4px; margin:4px 0; padding:4px 8px; }
+summary { cursor:pointer; }
+pre { background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white-space:pre-wrap; word-break:break-all; }
+.hl { background:#fff8c5; display:block; }
+.against { color:var(--bad); } .for { color:var(--proven); } .muted { color:var(--muted); }
+ol.chain li { margin-bottom:6px; }
+.gate { border:2px solid var(--supported); border-radius:6px; padding:10px 14px; margin-top:12px; }
+.gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
+details.section { border:none; padding:0; margin:0; }
+details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
+.rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
+svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<h1>h5_sql_grace_sign: on_time_rate for MUM = 0.7077 (threshold 0.9) at 2026-11-10T06:00:00+05:30</h1>
+<div class="meta">Generated 2026-12-25T11:35:39.883088Z · Alibi 0.1.0 · mode reduced_no_llm ·
+  review state: awaiting_human_review</div>
+<div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
+<dl class="summary" aria-label="Summary">
+  <dt>Verdict</dt><dd><strong>incident</strong>: value 0.7077 vs baseline median 0.9432 (same hour of day, n=28), robust z=-32.1</dd>
+  <dt>What broke</dt><dd>kpi: align grace handling with SLA doc</dd>
+  <dt>Where</dt><dd>kpi_on_time
+    <span class="muted">(first affected: kpi_on_time, component of the root cause (PROVEN))</span></dd>
+  <dt>Why</dt><dd>timing: 28 min before the symptom began (2026-11-09T23:30:00Z); lineage: kpi_on_time is 0 step(s) upstream of kpi_on_time; output: on_time_rate@kpi_on_time[MUM] turned abnormal at 2026-11-09T23:30:00Z (peak z 45.08). Confidence rule: undo recovered 83% and inject recreated 89% of the symptom (threshold 80% each)</dd>
+  <dt>Confidence</dt><dd><span class="badge PROVEN">PROVEN</span> undo recovered 83% and inject recreated 89% of the symptom (threshold 80% each)
+    <span class="muted">(set by code)</span></dd>
+  <dt>What to change</dt><dd><strong>Make a change.</strong> Revert 66f65c2 in sql/kpi.sql. In rehearsal the metric went from 0.7077 to 0.9026, and no row that was right became wrong. <a href="#recommendation">Details</a></dd>
+  <dt>Risk of the change</dt><dd><span class="badge LOW">LOW</span> critical or customer-facing: billing_extract, eta_dashboard, ops_weekly</dd>
+  <dt>Domain / severity</dt><dd>SQL or transformation errors · <strong>SEV1</strong> <span class="muted">(relative deviation 25%; SLA/threshold breached; 3 downstream component(s); business impact: billing_extract (tier1, customer-facing, SLA hourly), eta_dashboard (tier1, customer-facing, SLA 99.5% by 09:00 IST), kpi_on_time (tier2, SLA 99.5% by 09:00 IST), ops_weekly (tier1, customer-facing, SLA hourly); disrupted for 1.0 h before the signal; data freshness: stalest upstream input ingest_routeiq_blr last refreshed 0.3 h before the signal)</span>
+<a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a> <a class="mono" href="#ev-catalog-services-yaml-r0-8bf907">[catalog/services.yaml#r0]</a> <a class="mono" href="#ev-catalog-services-yaml-r2-46e919">[catalog/services.yaml#r2]</a> <a class="mono" href="#ev-catalog-services-yaml-r5-57cb1f">[catalog/services.yaml#r5]</a> <a class="mono" href="#ev-catalog-services-yaml-r6-769157">[catalog/services.yaml#r6]</a> <a class="mono" href="#ev-runs-job-runs-csv-L1011-26af51">[runs/job_runs.csv#L1011]</a> </dd>
+  <dt>Alerts</dt><dd>1 grouped into this incident, 1 judged unrelated<a class="mono" href="#ev-alerts-json-r1-2ffca8">[alerts.json#r1]</a> </dd>
+  <dt>Investigation</dt><dd>0 loop-back(s)</dd>
+  <dt>Assumed, not confirmed</dt><dd><ul><li>timestamps in logs/parser.log are UTC <span class="muted">(they carry no time zone)</span></li><li>no planned maintenance covered the signal <span class="muted">(no maintenance calendar)</span></li><li>templated hypotheses cover the likely causes <span class="muted">(reduced mode, no language model)</span></li></ul></dd>
+  <dt>Missing</dt><dd><ul><li><strong>maintenance calendar</strong>: No maintenance calendar: planned work cannot be ruled out as the reason for the signal.</li></ul></dd>
+</dl>
+
+<div class="gate" aria-label="Human review gate">
+  <strong>Human review: awaiting review.</strong>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval. Applied: no.
+</div>
+</div>
+
+
+<section class="rec" id="recommendation" aria-label="Recommendation">
+<h2>Recommendation <span class="tag">PROPOSED, NOT APPLIED</span></h2>
+<p><strong>Revert 66f65c2 in sql/kpi.sql. In rehearsal the metric went from 0.7077 to 0.9026, and no row that was right became wrong.</strong></p>
+<h3>Before anyone does it</h3><ul><li>A person approves this package, and the change goes through the normal review and release.</li></ul><h3>Why this</h3><ul><li>66f65c2 is the cause (PROVEN): undo recovered 83% and inject recreated 89% of the symptom (threshold 80% each) <a class="mono" href="#ev-changes-json-r0-ec1ad8">[changes.json#r0]</a> <a class="mono" href="#ev-commits-66f65c2-diff-L1-L8-48f141">[commits/66f65c2.diff#L1-L8]</a> <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a> <a class="mono" href="#ev-metrics-metrics-csv-L13422-a5bf60">[metrics/metrics.csv#L13422]</a></li><li>Revert 66f65c2 in sql/kpi.sql: the query was right before this change, and undoing it is the smallest edit that restores the old logic <a class="mono" href="#ev-changes-json-r0-ec1ad8">[changes.json#r0]</a> <a class="mono" href="#ev-commits-66f65c2-diff-L1-L8-48f141">[commits/66f65c2.diff#L1-L8]</a></li><li>It is a small change: 4 lines in sql/kpi.sql <a class="mono" href="#ev-changes-json-r0-ec1ad8">[changes.json#r0]</a> <a class="mono" href="#ev-commits-66f65c2-diff-L1-L8-48f141">[commits/66f65c2.diff#L1-L8]</a></li><li>Rehearsal: the metric goes from 0.7077 to 0.9026 (healthy 0.9436), 83% of the damage undone; no row that was right became wrong <a class="mono" href="#ev-derived-rehearsal-9578c3">[derived:rehearsal]</a></li></ul><h3>Change: Revert 66f65c2 in sql/kpi.sql</h3>
+<table>
+<tr><th>Kind</th><td>code, made by our team (the component belongs to team-kpi)</td></tr>
+<tr><th>File</th><td class="mono">sql/kpi.sql <span class="muted">(4 lines)</span></td></tr></table>
+<pre class="diff"><span class="same">diff --git a/sql/kpi.sql b/sql/kpi.sql</span><span class="same">--- a/sql/kpi.sql</span><span class="same">+++ b/sql/kpi.sql</span><span class="same">@@ -3,2 +3,2 @@</span><span class="del">-                 AND d.delivered_utc &lt;= CAST(pr.promised_by_utc AS TIMESTAMP)</span><span class="del">-                     - to_minutes(grace)</span><span class="add">+                 AND d.delivered_utc &lt;= CAST(pr.promised_by_utc AS TIMESTAMP)</span><span class="add">+                     + to_minutes(grace)</span></pre><ol><li>Put proposed_fix.patch on a branch of the repository that holds sql/kpi.sql, and check it with git apply --check</li><li>Open a normal pull request and get it reviewed</li><li>Release kpi_on_time the usual way</li></ol>
+<h3>Rehearsal on an offline copy: passed</h3>
+<p>the metric goes from 0.7077 to 0.9026 (healthy 0.9436), 83% of the damage undone; no row that was right became wrong. <a class="mono" href="#ev-derived-rehearsal-9578c3">[derived:rehearsal]</a></p>
+<table><tr><th>Table the pipeline builds</th><th>Rows</th><th>Changed by the fix</th><th>Still wrong</th><th>Right before, wrong now</th></tr>
+<tr><td class="mono">delivery_events</td><td>930</td><td>0</td><td>8</td><td>0</td></tr><tr><td class="mono">kpi_on_time</td><td>4</td><td>4</td><td>1</td><td>0</td></tr><tr><td class="mono">raw_scans</td><td>1868</td><td>0</td><td>8</td><td>0</td></tr></table><h3>What else was considered</h3>
+<table><tr><td>Act on EVT-959 instead (routeiq partner API: routeiq enforcing new per-client rate limits)</td><td>Undoing it alone moves the metric only to 0.7333, which is 11% of the damage. It is the loudest suspect, with 146 error lines. <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a></td></tr><tr><td>Act on CFG-3284 instead (parser log level DEBUG -&gt; INFO)</td><td>Not the cause: happened 35 min after the symptom began (2026-11-09T23:30:00Z). <a class="mono" href="#ev-changes-json-r1-165a84">[changes.json#r1]</a> <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a></td></tr></table><h3>Risks</h3>
+<table><tr><th>Risk</th><th>What to do about it</th></tr><tr><td>Whatever the change was meant to improve is lost until it is redone correctly.</td><td>Tell the author, and redo the change later with a test for this case.</td></tr><tr><td>EVT-959 is not fixed by this. On its own it causes 17% of the damage.</td><td>Follow it up separately. It is not needed to end this incident.</td></tr><tr><td>The rehearsal ran on the pipeline code and data in the evidence, not on the live system.</td><td>Try the change on a test environment or the smallest live part first.</td></tr><tr><td>Numbers published since 2026-11-09T23:30:00Z stay wrong until they are recalculated.</td><td>Recalculate in the order given under impact, and tell the readers which period was wrong.</td></tr></table><h3>Impact</h3>
+<p>The change is made in kpi_on_time; billing_extract, eta_dashboard, ops_weekly read the corrected numbers. <strong>If nothing is done:</strong> The incident stays open at SEV1, 1.0 h old when the alert fired, and billing_extract, eta_dashboard, ops_weekly keep showing wrong numbers.</p>
+<p>Recalculate from 2026-11-09T23:30:00Z, in this order: billing_extract, eta_dashboard, ops_weekly.</p><table><tr><th>Component</th><th>What happens to it</th><th>Tier</th><th>SLA</th><th>Owner</th></tr>
+<tr><td class="mono">kpi_on_time</td><td>changed</td><td>tier2</td><td>99.5% by 09:00 IST</td><td>team-kpi</td></tr><tr><td class="mono">billing_extract</td><td>reads the result, customer-facing</td><td>tier1</td><td>hourly</td><td>team-billing</td></tr><tr><td class="mono">eta_dashboard</td><td>reads the result, customer-facing</td><td>tier1</td><td>99.5% by 09:00 IST</td><td>team-eta</td></tr><tr><td class="mono">ops_weekly</td><td>reads the result, customer-facing</td><td>tier1</td><td>hourly</td><td>team-ops</td></tr></table><h3>How to check that it worked</h3>
+<table><tr><th>When</th><th>Check</th><th>Passes if</th></tr><tr><td>before the change</td><td>Run git apply --check on the patch for sql/kpi.sql</td><td>It applies cleanly</td></tr><tr><td>after the change</td><td>Watch on_time_rate@kpi_on_time[MUM]</td><td>At least 0.9 three times in a row. The rehearsal gave 0.9026. Expect it to stay a little short of the normal 0.9175, because of what is left: EVT-959</td></tr><tr><td>after the change</td><td>Check the output of kpi_on_time</td><td>The series that changed is back in its normal range</td></tr><tr><td>after the change</td><td>Run the restored query on one old period and compare it with the numbers reported before the change.</td><td>Confirmed by the person making the change</td></tr><tr><td>for the next day</td><td>Compare on_time_rate@kpi_on_time[MUM] with the same hours of earlier days</td><td>No new alert, and no other component turns abnormal</td></tr></table><h3>How to undo it</h3>
+<p>Roll back if: The metric does not pass the check above after two scheduled runs; A part that was healthy turns abnormal; A job that used to succeed starts to fail.</p>
+<ol><li>Before the change, keep a copy of every table that will be recalculated</li><li>Apply rollback.patch, which brings 66f65c2 back, and release again</li><li>Put the copies back if the recalculated tables are wrong</li></ol>
+<details><summary>rollback.patch</summary><pre class="diff"><span class="same">diff --git a/sql/kpi.sql b/sql/kpi.sql</span><span class="same">--- a/sql/kpi.sql</span><span class="same">+++ b/sql/kpi.sql</span><span class="same">@@ -3,2 +3,2 @@</span><span class="del">-                 AND d.delivered_utc &lt;= CAST(pr.promised_by_utc AS TIMESTAMP)</span><span class="del">-                     + to_minutes(grace)</span><span class="add">+                 AND d.delivered_utc &lt;= CAST(pr.promised_by_utc AS TIMESTAMP)</span><span class="add">+                     - to_minutes(grace)</span></pre></details><p class="muted">The state at the time of the alert, with the metric at about 0.7077. That is still the incident, so go back to the investigation after a rollback. Reports already sent with recalculated numbers can&#39;t be recalled; tell their readers.</p>
+</section>
+
+<h2>Causal chain</h2>
+<ol class="chain">
+<li>2026-11-09T23:02:00Z: kpi: align grace handling with SLA doc <a class="mono" href="#ev-changes-json-r0-ec1ad8">[changes.json#r0]</a> <a class="mono" href="#ev-commits-66f65c2-diff-L1-L8-48f141">[commits/66f65c2.diff#L1-L8]</a> </li><li>Output of kpi_on_time changed: on_time_rate@kpi_on_time[MUM] turned abnormal at 2026-11-09T23:30:00Z (peak z 45.08) <a class="mono" href="#ev-metrics-metrics-csv-L13422-a5bf60">[metrics/metrics.csv#L13422]</a> <a class="mono" href="#ev-metrics-metrics-csv-L13442-0c1f9d">[metrics/metrics.csv#L13442]</a> </li><li>Symptom: on_time_rate for MUM = 0.7077 (threshold 0.9) at 2026-11-10T06:00:00+05:30 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> </li></ol>
+
+<h2>Contributors</h2>
+<table><tr><th>Suspect</th><th>Summary</th><th>Why</th></tr>
+<tr><td class="mono">EVT-959</td><td>routeiq partner API: routeiq enforcing new per-client rate limits</td><td>real but minor: undo recovers 11% and inject recreates 17% of the symptom; its 146 error lines are real but explain little of the symptom</td></tr></table>
+
+<details class="section" open><summary>Replay</summary>
+<p>2 suspect(s) replayed, 6 sandbox runs. Broken replay 0.7077, healthy replay 0.9436,
+observed 0.7077; faithful: yes.
+Threshold 80% for both undo and inject.</p>
+<svg width="100%" viewBox="0 0 760 118" role="img" aria-label="Replay results: share of the symptom explained by undo and inject per suspect">
+  <line x1="580.0" y1="10" x2="580.0" y2="108" stroke="#cf222e" stroke-dasharray="4 3"/>
+  <text x="582.0" y="10">threshold</text>
+  <text x="0" y="34">EVT-959</text>
+  <rect x="260" y="20" width="43.480000000000004" height="16" fill="#0969da"/>
+  <text x="307.48" y="33">undo 11%</text>
+  <rect x="260" y="38" width="69.56" height="16" fill="#8250df"/>
+  <text x="333.56" y="51">inject 17%</text>
+  <text x="0" y="78">66f65c2</text>
+  <rect x="260" y="64" width="330.44" height="16" fill="#0969da"/>
+  <text x="594.44" y="77">undo 83%</text>
+  <rect x="260" y="82" width="356.52" height="16" fill="#8250df"/>
+  <text x="620.52" y="95">inject 89%</text>
+</svg>
+</details>
+
+<details class="section"><summary>Suspects</summary>
+<table>
+<tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
+<tr><td><span class="mono">66f65c2</span><br>kpi: align grace handling with SLA doc<br><span class="muted">commit · kpi_on_time · playbook sql</span></td>
+<td class="mono">2026-11-09T23:02:00Z</td><td>root cause</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>undo recovered 83% and inject recreated 89% of the symptom (threshold 80% each)</td></tr>
+<tr><td><span class="mono">EVT-959</span><br>routeiq partner API: routeiq enforcing new per-client rate limits<br><span class="muted">external · routeiq_api · playbook api_dependency · 146 error lines (not scored)</span></td>
+<td class="mono">2026-11-09T22:35:00Z</td><td>contributor</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="against">output: against</div><div class="against">control: against</div><div class="neutral">runs: neutral</div></td>
+<td>real but minor: undo recovers 11% and inject recreates 17% of the symptom; its 146 error lines are real but explain little of the symptom</td></tr>
+<tr><td><span class="mono">CFG-3284</span><br>parser log level DEBUG -&gt; INFO<br><span class="muted">config · parse_scans · playbook infra_config</span></td>
+<td class="mono">2026-11-10T00:05:00Z</td><td>rejected</td>
+<td><div class="against">timing: against</div><div class="for">lineage: for</div><div class="against">output: against</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>timing: happened 35 min after the symptom began (2026-11-09T23:30:00Z)</td></tr>
+</table>
+</details>
+
+<details class="section"><summary>Hypotheses</summary>
+<table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
+<tr><td class="mono">66f65c2</td><td>kpi: align grace handling with SLA doc (commit on kpi_on_time) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>confirmed</td></tr><tr><td class="mono">EVT-959</td><td>routeiq partner API: routeiq enforcing new per-client rate limits (external on routeiq_api) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr><tr><td class="mono">CFG-3284</td><td>parser log level DEBUG -&gt; INFO (config on parse_scans) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr></table></details>
+
+<details class="section"><summary>Timeline (UTC, original timestamps kept)</summary>
+<table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
+<tr><td class="mono">2026-11-08T18:00:00Z</td><td class="mono muted">2026-11-08T18:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-11-09T00:00:00Z</td><td class="mono muted">2026-11-09T00:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-11-09T06:00:00Z</td><td class="mono muted">2026-11-09T06:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-11-09T12:00:00Z</td><td class="mono muted">2026-11-09T12:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-11-09T18:00:00Z</td><td class="mono muted">2026-11-09T18:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-11-09T22:35:00Z</td><td class="mono muted">2026-11-09T22:35:00Z</td><td>external_event</td><td>routeiq_api</td><td>routeiq partner API: routeiq enforcing new per-client rate limits (degraded) <span class="mono muted">events.json#r0</span></td></tr><tr><td class="mono">2026-11-09T22:35:00Z</td><td class="mono muted">2026-11-09T22:35:00Z</td><td>log:error</td><td>routeiq_api</td><td>43x ERROR: [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3) <span class="mono muted">logs/api_client.log#L6</span></td></tr><tr><td class="mono">2026-11-09T22:40:00Z</td><td class="mono muted">2026-11-10T04:10:00+05:30</td><td>log:warn</td><td>ingest_routeiq_mum</td><td>[ingest_routeiq_mum] delivery exception for customer_name=&lt;PERSON_1&gt;6:00+05:30 INFO [ingest_routeiq_mum] loaded batch rows=417 window=60m <span class="mono muted">logs/ingest.log#L117</span></td></tr><tr><td class="mono">2026-11-09T23:00:12Z</td><td class="mono muted">2026-11-09T23:00:12Z</td><td>log:error</td><td>routeiq_api</td><td>91x ERROR: [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3) <span class="mono muted">logs/api_client.log#L50</span></td></tr><tr><td class="mono">2026-11-09T23:02:00Z</td><td class="mono muted">2026-11-09T23:02:00Z</td><td>change:commit</td><td>kpi_on_time</td><td>66f65c2: kpi: align grace handling with SLA doc <span class="mono muted">changes.json#r0</span></td></tr><tr><td class="mono">2026-11-09T23:30:00Z</td><td class="mono muted"></td><td>symptom_onset</td><td>kpi_on_time</td><td>on_time_rate@kpi_on_time[MUM] abnormal from here <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-11-09T23:51:00Z</td><td class="mono muted">2026-11-09T23:51:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-11-10T00:00:00Z</td><td class="mono muted">2026-11-10T00:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L141</span></td></tr><tr><td class="mono">2026-11-10T00:02:24Z</td><td class="mono muted">2026-11-10T00:02:24Z</td><td>log:error</td><td>routeiq_api</td><td>12x ERROR: [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3) <span class="mono muted">logs/api_client.log#L142</span></td></tr><tr><td class="mono">2026-11-10T00:05:00Z</td><td class="mono muted">2026-11-10T00:05:00Z</td><td>change:config</td><td>parse_scans</td><td>CFG-3284: parser log level DEBUG -&gt; INFO <span class="mono muted">changes.json#r1</span></td></tr><tr><td class="mono">2026-11-10T00:30:00Z</td><td class="mono muted">2026-11-10T06:00:00+05:30</td><td>signal</td><td>kpi_on_time</td><td>on_time_rate below threshold <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-11-10T00:37:00Z</td><td class="mono muted">2026-11-10T00:37:00Z</td><td>alert</td><td>billing_extract</td><td>FreshnessLag: billing_extract data older than SLA <span class="mono muted">alerts.json#r1</span></td></tr></table>
+</details>
+
+<details class="section"><summary>Dependencies and blast radius</summary>
+<p>Upstream: delivery_events <span class="muted">(1 hop)</span>, promises <span class="muted">(1 hop)</span>, parse_scans <span class="muted">(2 hops)</span>, promise_service <span class="muted">(2 hops)</span>, raw_scans <span class="muted">(3 hops)</span>, ingest_routeiq <span class="muted">(4 hops)</span>, routeiq_api <span class="muted">(5 hops)</span>. <span class="muted">lineage around kpi_on_time</span></p>
+<p>3 downstream component(s): billing_extract, eta_dashboard, ops_weekly. <span class="muted">downstream of kpi_on_time in the lineage</span></p>
+</details>
+
+
+
+<details class="section" open><summary>Evidence (48 items; click an ID anywhere above to jump here)</summary>
+<p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
+<details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;kpi_on_time&#34;, &#34;condition&#34;: &#34;below&#34;, &#34;id&#34;: &#34;ALR-a86ebe&#34;, &#34;metric&#34;: &#34;on_time_rate&#34;, &#34;name&#34;: &#34;on_time_rate below threshold&#34;, &#34;observed_at&#34;: &#34;2026-11-10T06:00:00+05:30&#34;, &#34;segment&#34;: &#34;MUM&#34;, &#34;threshold&#34;: 0.9, &#34;value&#34;: 0.7077}</pre></details>
+<details id="ev-derived-baseline-on-time-rate-kpi-on-time-MUM--bcbdd6"><summary><span class="mono">derived:baseline:on_time_rate@kpi_on_time[MUM]</span> <span class="muted">derived</span></summary>
+<pre>baseline for on_time_rate@kpi_on_time[MUM] at 2026-11-10T00:30:00Z: same hour of day median=0.9432 scale=0.00734 n=28; observed=0.7077; same weekday median=0.9425 n=4</pre><div class="muted">derived from: metrics/metrics.csv#L12002, metrics/metrics.csv#L12482, metrics/metrics.csv#L12962</div></details>
+<details id="ev-metrics-metrics-csv-L13442-0c1f9d"><summary><span class="mono">metrics/metrics.csv#L13442</span> <span class="muted">lines</span></summary>
+<pre><span class="">13439  2026-11-09T23:30:00Z,delivered_rows,raw_scans,HYD,270.9120</span>
+<span class="">13440  2026-11-09T23:30:00Z,null_ts_rate,raw_scans,HYD,0.0001</span>
+<span class="">13441  2026-11-09T23:30:00Z,delivery_slack_min,delivery_events,HYD,137.9271</span>
+<span class="hl">13442  2026-11-10T00:30:00Z,on_time_rate,kpi_on_time,MUM,0.7077</span>
+<span class="">13443  2026-11-10T00:30:00Z,rows_landed,raw_scans,MUM,382.7901</span>
+<span class="">13444  2026-11-10T00:30:00Z,delivered_rows,raw_scans,MUM,186.2424</span>
+<span class="">13445  2026-11-10T00:30:00Z,null_ts_rate,raw_scans,MUM,0.0008</span>
+</pre></details>
+<details id="ev-changes-json-r0-ec1ad8"><summary><span class="mono">changes.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_1&gt;&#34;, &#34;component&#34;: &#34;kpi_on_time&#34;, &#34;diff_file&#34;: &#34;commits/66f65c2.diff&#34;, &#34;id&#34;: &#34;66f65c2&#34;, &#34;kind&#34;: &#34;commit&#34;, &#34;summary&#34;: &#34;kpi: align grace handling with SLA doc&#34;, &#34;ts&#34;: &#34;2026-11-09T23:02:00Z&#34;}</pre></details>
+<details id="ev-commits-66f65c2-diff-L1-L8-48f141"><summary><span class="mono">commits/66f65c2.diff#L1-L8</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  diff --git a/sql/kpi.sql b/sql/kpi.sql</span>
+<span class="hl">    2  --- a/sql/kpi.sql</span>
+<span class="hl">    3  +++ b/sql/kpi.sql</span>
+<span class="hl">    4  @@ -3,4 +3,4 @@</span>
+<span class="hl">    5  -                 AND d.delivered_utc &lt;= CAST(pr.promised_by_utc AS TIMESTAMP)</span>
+<span class="hl">    6  -                     + to_minutes(grace)</span>
+<span class="hl">    7  +                 AND d.delivered_utc &lt;= CAST(pr.promised_by_utc AS TIMESTAMP)</span>
+<span class="hl">    8  +                     - to_minutes(grace)</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13422-a5bf60"><summary><span class="mono">metrics/metrics.csv#L13422</span> <span class="muted">lines</span></summary>
+<pre><span class="">13419  2026-11-09T22:30:00Z,delivered_rows,raw_scans,HYD,249.8964</span>
+<span class="">13420  2026-11-09T22:30:00Z,null_ts_rate,raw_scans,HYD,0.0010</span>
+<span class="">13421  2026-11-09T22:30:00Z,delivery_slack_min,delivery_events,HYD,140.9956</span>
+<span class="hl">13422  2026-11-09T23:30:00Z,on_time_rate,kpi_on_time,MUM,0.7075</span>
+<span class="">13423  2026-11-09T23:30:00Z,rows_landed,raw_scans,MUM,382.0663</span>
+<span class="">13424  2026-11-09T23:30:00Z,delivered_rows,raw_scans,MUM,188.8200</span>
+<span class="">13425  2026-11-09T23:30:00Z,null_ts_rate,raw_scans,MUM,0.0021</span>
+</pre></details>
+<details id="ev-replay-metric-sql-L1-d4b2ff"><summary><span class="mono">replay/metric.sql#L1</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  SELECT on_time_rate AS value FROM kpi_on_time WHERE hub = &#39;MUM&#39;</span>
+</pre></details>
+<details id="ev-events-json-r0-5d2ff8"><summary><span class="mono">events.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;routeiq_api&#34;, &#34;end&#34;: null, &#34;id&#34;: &#34;EVT-959&#34;, &#34;scope&#34;: [&#34;MUM&#34;], &#34;service&#34;: &#34;routeiq partner API&#34;, &#34;start&#34;: &#34;2026-11-09T22:35:00Z&#34;, &#34;status&#34;: &#34;degraded&#34;, &#34;summary&#34;: &#34;routeiq enforcing new per-client rate limits&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L6-139022"><summary><span class="mono">logs/api_client.log#L6</span> <span class="muted">lines</span></summary>
+<pre><span class="">    3  2026-11-09T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-09T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-09T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    6  2026-11-09T22:35:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">    7  2026-11-09T22:35:25Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">    8  2026-11-09T22:36:06Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">    9  2026-11-09T22:36:57Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L80-b3c61f"><summary><span class="mono">logs/api_client.log#L80</span> <span class="muted">lines</span></summary>
+<pre><span class="">   77  2026-11-09T23:16:22Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">   78  2026-11-09T23:16:41Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">   79  2026-11-09T23:17:10Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="hl">   80  2026-11-09T23:17:26Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">   81  2026-11-09T23:18:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">   82  2026-11-09T23:18:17Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">   83  2026-11-09T23:18:40Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L153-27d758"><summary><span class="mono">logs/api_client.log#L153</span> <span class="muted">lines</span></summary>
+<pre><span class="">  150  2026-11-10T00:17:05Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">  151  2026-11-10T00:22:15Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">  152  2026-11-10T00:25:24Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="hl">  153  2026-11-10T00:26:14Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L7-766a1d"><summary><span class="mono">logs/api_client.log#L7</span> <span class="muted">lines</span></summary>
+<pre><span class="">    4  2026-11-09T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-09T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-09T22:35:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="hl">    7  2026-11-09T22:35:25Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">    8  2026-11-09T22:36:06Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">    9  2026-11-09T22:36:57Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">   10  2026-11-09T22:37:16Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L8-86863c"><summary><span class="mono">logs/api_client.log#L8</span> <span class="muted">lines</span></summary>
+<pre><span class="">    5  2026-11-09T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-09T22:35:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">    7  2026-11-09T22:35:25Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="hl">    8  2026-11-09T22:36:06Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">    9  2026-11-09T22:36:57Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">   10  2026-11-09T22:37:16Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">   11  2026-11-09T22:38:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L9-187178"><summary><span class="mono">logs/api_client.log#L9</span> <span class="muted">lines</span></summary>
+<pre><span class="">    6  2026-11-09T22:35:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">    7  2026-11-09T22:35:25Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">    8  2026-11-09T22:36:06Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="hl">    9  2026-11-09T22:36:57Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">   10  2026-11-09T22:37:16Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">   11  2026-11-09T22:38:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">   12  2026-11-09T22:38:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L10-38daf9"><summary><span class="mono">logs/api_client.log#L10</span> <span class="muted">lines</span></summary>
+<pre><span class="">    7  2026-11-09T22:35:25Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">    8  2026-11-09T22:36:06Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">    9  2026-11-09T22:36:57Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="hl">   10  2026-11-09T22:37:16Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">   11  2026-11-09T22:38:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">   12  2026-11-09T22:38:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">   13  2026-11-09T22:38:54Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+</pre></details>
+<details id="ev-lineage-yaml-L1-L23-54c816"><summary><span class="mono">lineage.yaml#L1-L23</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  edges:</span>
+<span class="hl">    2  - from: routeiq_api</span>
+<span class="hl">    3    to: ingest_routeiq</span>
+<span class="hl">    4  - from: ingest_routeiq</span>
+<span class="hl">    5    to: raw_scans</span>
+<span class="hl">    6  - from: raw_scans</span>
+<span class="hl">    7    to: parse_scans</span>
+<span class="hl">    8  - from: parse_scans</span>
+<span class="hl">    9    to: delivery_events</span>
+<span class="hl">   10  - from: delivery_events</span>
+<span class="hl">   11    to: kpi_on_time</span>
+<span class="hl">   12  - from: promise_service</span>
+<span class="hl">   13    to: promises</span>
+<span class="hl">   14  - from: promises</span>
+<span class="hl">   15    to: kpi_on_time</span>
+<span class="hl">   16  - from: warehouse_inventory</span>
+<span class="hl">   17    to: inventory_report</span>
+<span class="hl">   18  - from: kpi_on_time</span>
+<span class="hl">   19    to: billing_extract</span>
+<span class="hl">   20  - from: kpi_on_time</span>
+<span class="hl">   21    to: ops_weekly</span>
+<span class="hl">   22  - from: kpi_on_time</span>
+<span class="hl">   23    to: eta_dashboard</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13444-a25088"><summary><span class="mono">metrics/metrics.csv#L13444</span> <span class="muted">lines</span></summary>
+<pre><span class="">13441  2026-11-09T23:30:00Z,delivery_slack_min,delivery_events,HYD,137.9271</span>
+<span class="">13442  2026-11-10T00:30:00Z,on_time_rate,kpi_on_time,MUM,0.7077</span>
+<span class="">13443  2026-11-10T00:30:00Z,rows_landed,raw_scans,MUM,382.7901</span>
+<span class="hl">13444  2026-11-10T00:30:00Z,delivered_rows,raw_scans,MUM,186.2424</span>
+<span class="">13445  2026-11-10T00:30:00Z,null_ts_rate,raw_scans,MUM,0.0008</span>
+<span class="">13446  2026-11-10T00:30:00Z,delivery_slack_min,delivery_events,MUM,149.5106</span>
+<span class="">13447  2026-11-10T00:30:00Z,on_time_rate,kpi_on_time,BLR,0.7633</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13445-529dfa"><summary><span class="mono">metrics/metrics.csv#L13445</span> <span class="muted">lines</span></summary>
+<pre><span class="">13442  2026-11-10T00:30:00Z,on_time_rate,kpi_on_time,MUM,0.7077</span>
+<span class="">13443  2026-11-10T00:30:00Z,rows_landed,raw_scans,MUM,382.7901</span>
+<span class="">13444  2026-11-10T00:30:00Z,delivered_rows,raw_scans,MUM,186.2424</span>
+<span class="hl">13445  2026-11-10T00:30:00Z,null_ts_rate,raw_scans,MUM,0.0008</span>
+<span class="">13446  2026-11-10T00:30:00Z,delivery_slack_min,delivery_events,MUM,149.5106</span>
+<span class="">13447  2026-11-10T00:30:00Z,on_time_rate,kpi_on_time,BLR,0.7633</span>
+<span class="">13448  2026-11-10T00:30:00Z,rows_landed,raw_scans,BLR,523.0419</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13427-b81174"><summary><span class="mono">metrics/metrics.csv#L13427</span> <span class="muted">lines</span></summary>
+<pre><span class="">13424  2026-11-09T23:30:00Z,delivered_rows,raw_scans,MUM,188.8200</span>
+<span class="">13425  2026-11-09T23:30:00Z,null_ts_rate,raw_scans,MUM,0.0021</span>
+<span class="">13426  2026-11-09T23:30:00Z,delivery_slack_min,delivery_events,MUM,151.4070</span>
+<span class="hl">13427  2026-11-09T23:30:00Z,on_time_rate,kpi_on_time,BLR,0.7611</span>
+<span class="">13428  2026-11-09T23:30:00Z,rows_landed,raw_scans,BLR,490.3939</span>
+<span class="">13429  2026-11-09T23:30:00Z,delivered_rows,raw_scans,BLR,254.3296</span>
+<span class="">13430  2026-11-09T23:30:00Z,null_ts_rate,raw_scans,BLR,0.0001</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13447-1e2e9e"><summary><span class="mono">metrics/metrics.csv#L13447</span> <span class="muted">lines</span></summary>
+<pre><span class="">13444  2026-11-10T00:30:00Z,delivered_rows,raw_scans,MUM,186.2424</span>
+<span class="">13445  2026-11-10T00:30:00Z,null_ts_rate,raw_scans,MUM,0.0008</span>
+<span class="">13446  2026-11-10T00:30:00Z,delivery_slack_min,delivery_events,MUM,149.5106</span>
+<span class="hl">13447  2026-11-10T00:30:00Z,on_time_rate,kpi_on_time,BLR,0.7633</span>
+<span class="">13448  2026-11-10T00:30:00Z,rows_landed,raw_scans,BLR,523.0419</span>
+<span class="">13449  2026-11-10T00:30:00Z,delivered_rows,raw_scans,BLR,246.1563</span>
+<span class="">13450  2026-11-10T00:30:00Z,null_ts_rate,raw_scans,BLR,0.0002</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13432-132844"><summary><span class="mono">metrics/metrics.csv#L13432</span> <span class="muted">lines</span></summary>
+<pre><span class="">13429  2026-11-09T23:30:00Z,delivered_rows,raw_scans,BLR,254.3296</span>
+<span class="">13430  2026-11-09T23:30:00Z,null_ts_rate,raw_scans,BLR,0.0001</span>
+<span class="">13431  2026-11-09T23:30:00Z,delivery_slack_min,delivery_events,BLR,178.9895</span>
+<span class="hl">13432  2026-11-09T23:30:00Z,on_time_rate,kpi_on_time,DEL,0.7142</span>
+<span class="">13433  2026-11-09T23:30:00Z,rows_landed,raw_scans,DEL,479.3574</span>
+<span class="">13434  2026-11-09T23:30:00Z,delivered_rows,raw_scans,DEL,252.0858</span>
+<span class="">13435  2026-11-09T23:30:00Z,null_ts_rate,raw_scans,DEL,0.0007</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13452-c35318"><summary><span class="mono">metrics/metrics.csv#L13452</span> <span class="muted">lines</span></summary>
+<pre><span class="">13449  2026-11-10T00:30:00Z,delivered_rows,raw_scans,BLR,246.1563</span>
+<span class="">13450  2026-11-10T00:30:00Z,null_ts_rate,raw_scans,BLR,0.0002</span>
+<span class="">13451  2026-11-10T00:30:00Z,delivery_slack_min,delivery_events,BLR,175.1952</span>
+<span class="hl">13452  2026-11-10T00:30:00Z,on_time_rate,kpi_on_time,DEL,0.7143</span>
+<span class="">13453  2026-11-10T00:30:00Z,rows_landed,raw_scans,DEL,515.3856</span>
+<span class="">13454  2026-11-10T00:30:00Z,delivered_rows,raw_scans,DEL,247.0356</span>
+<span class="">13455  2026-11-10T00:30:00Z,null_ts_rate,raw_scans,DEL,0.0011</span>
+</pre></details>
+<details id="ev-changes-json-r1-165a84"><summary><span class="mono">changes.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_2&gt;&#34;, &#34;component&#34;: &#34;parse_scans&#34;, &#34;id&#34;: &#34;CFG-3284&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;new_value&#34;: &#34;INFO&#34;, &#34;old_value&#34;: &#34;DEBUG&#34;, &#34;summary&#34;: &#34;parser log level DEBUG -&gt; INFO&#34;, &#34;ts&#34;: &#34;2026-11-10T00:05:00Z&#34;}</pre></details>
+<details id="ev-metrics-metrics-csv-L13446-ada49f"><summary><span class="mono">metrics/metrics.csv#L13446</span> <span class="muted">lines</span></summary>
+<pre><span class="">13443  2026-11-10T00:30:00Z,rows_landed,raw_scans,MUM,382.7901</span>
+<span class="">13444  2026-11-10T00:30:00Z,delivered_rows,raw_scans,MUM,186.2424</span>
+<span class="">13445  2026-11-10T00:30:00Z,null_ts_rate,raw_scans,MUM,0.0008</span>
+<span class="hl">13446  2026-11-10T00:30:00Z,delivery_slack_min,delivery_events,MUM,149.5106</span>
+<span class="">13447  2026-11-10T00:30:00Z,on_time_rate,kpi_on_time,BLR,0.7633</span>
+<span class="">13448  2026-11-10T00:30:00Z,rows_landed,raw_scans,BLR,523.0419</span>
+<span class="">13449  2026-11-10T00:30:00Z,delivered_rows,raw_scans,BLR,246.1563</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L1-1905b4"><summary><span class="mono">logs/api_client.log#L1</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  2026-11-08T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-09T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-09T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-09T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L2-5c2160"><summary><span class="mono">logs/api_client.log#L2</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-08T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    2  2026-11-09T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-09T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-09T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-09T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L3-f61f2a"><summary><span class="mono">logs/api_client.log#L3</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-08T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-09T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    3  2026-11-09T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-09T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-09T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-09T22:35:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L4-4cdf30"><summary><span class="mono">logs/api_client.log#L4</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-08T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-09T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-09T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    4  2026-11-09T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-09T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-09T22:35:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">    7  2026-11-09T22:35:25Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L5-b2997e"><summary><span class="mono">logs/api_client.log#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-11-09T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-09T06:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-09T12:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    5  2026-11-09T18:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-09T22:35:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">    7  2026-11-09T22:35:25Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">    8  2026-11-09T22:36:06Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+</pre></details>
+<details id="ev-logs-ingest-log-L117-b4783f"><summary><span class="mono">logs/ingest.log#L117</span> <span class="muted">lines</span></summary>
+<pre><span class="">  114  2026-11-10T03:36:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=450 window=60m</span>
+<span class="">  115  2026-11-10T03:36:00+05:30 INFO [ingest_routeiq_del] loaded batch rows=407 window=60m</span>
+<span class="">  116  2026-11-10T03:36:00+05:30 INFO [ingest_routeiq_hyd] loaded batch rows=419 window=60m</span>
+<span class="hl">  117  2026-11-10T04:10:00+05:30 WARN [ingest_routeiq_mum] delivery exception for customer_name=&lt;PERSON_1&gt;6:00+05:30 INFO [ingest_routeiq_mum] loaded batch rows=417 window=60m</span>
+<span class="">  118  2026-11-10T04:36:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=454 window=60m</span>
+<span class="">  119  2026-11-10T04:36:00+05:30 INFO [ingest_routeiq_del] loaded batch rows=445 window=60m</span>
+<span class="">  120  2026-11-10T04:36:00+05:30 INFO [ingest_routeiq_hyd] loaded batch rows=419 window=60m</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L50-7bc5e2"><summary><span class="mono">logs/api_client.log#L50</span> <span class="muted">lines</span></summary>
+<pre><span class="">   47  2026-11-09T22:58:40Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">   48  2026-11-09T22:59:35Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">   49  2026-11-09T22:59:42Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="hl">   50  2026-11-09T23:00:12Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">   51  2026-11-09T23:00:20Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">   52  2026-11-09T23:00:21Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">   53  2026-11-09T23:01:06Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+</pre></details>
+<details id="ev-alerts-json-r0-724859"><summary><span class="mono">alerts.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;DiskUsageHigh&#34;, &#34;component&#34;: &#34;warehouse_inventory&#34;, &#34;fired_at&#34;: &#34;2026-11-09T23:51:00Z&#34;, &#34;message&#34;: &#34;disk usage 81%&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L141-1e9d8b"><summary><span class="mono">logs/api_client.log#L141</span> <span class="muted">lines</span></summary>
+<pre><span class="">  138  2026-11-09T23:56:40Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">  139  2026-11-09T23:59:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">  140  2026-11-09T23:59:10Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="hl">  141  2026-11-10T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">  142  2026-11-10T00:02:24Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">  143  2026-11-10T00:03:09Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">  144  2026-11-10T00:04:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L142-177e5b"><summary><span class="mono">logs/api_client.log#L142</span> <span class="muted">lines</span></summary>
+<pre><span class="">  139  2026-11-09T23:59:00Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+<span class="">  140  2026-11-09T23:59:10Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">  141  2026-11-10T00:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">  142  2026-11-10T00:02:24Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">  143  2026-11-10T00:03:09Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
+<span class="">  144  2026-11-10T00:04:50Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3)</span>
+<span class="">  145  2026-11-10T00:07:46Z ERROR [routeiq_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
+</pre></details>
+<details id="ev-alerts-json-r1-2ffca8"><summary><span class="mono">alerts.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;FreshnessLag&#34;, &#34;component&#34;: &#34;billing_extract&#34;, &#34;fired_at&#34;: &#34;2026-11-10T00:37:00Z&#34;, &#34;message&#34;: &#34;billing_extract data older than SLA&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-derived-replay-e7ee29"><summary><span class="mono">derived:replay</span> <span class="muted">derived</span></summary>
+<pre>replay broken=0.7077 healthy=0.9436 observed=0.7077
+EVT-959: undo=0.7333 (11%) inject=0.9026 (17%)
+66f65c2: undo=0.9026 (83%) inject=0.7333 (89%)</pre></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;billing_extract&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-billing&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r2-46e919"><summary><span class="mono">catalog/services.yaml#r2</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;eta_dashboard&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-eta&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r5-57cb1f"><summary><span class="mono">catalog/services.yaml#r5</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;kpi_on_time&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-kpi&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r6-769157"><summary><span class="mono">catalog/services.yaml#r6</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ops_weekly&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-ops&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-runs-job-runs-csv-L1011-26af51"><summary><span class="mono">runs/job_runs.csv#L1011</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1008  parse_scans,2026-11-09T23:17:00Z,2026-11-09T23:19:00Z,success,,,</span>
+<span class=""> 1009  kpi_on_time,2026-11-09T23:25:00Z,2026-11-09T23:26:00Z,success,,,</span>
+<span class=""> 1010  ingest_routeiq_mum,2026-11-10T00:05:00Z,2026-11-10T00:09:00Z,success,382,,MUM</span>
+<span class="hl"> 1011  ingest_routeiq_blr,2026-11-10T00:05:00Z,2026-11-10T00:11:00Z,success,496,,BLR</span>
+<span class=""> 1012  ingest_routeiq_del,2026-11-10T00:05:00Z,2026-11-10T00:11:00Z,success,488,,DEL</span>
+<span class=""> 1013  ingest_routeiq_hyd,2026-11-10T00:05:00Z,2026-11-10T00:10:00Z,success,502,,HYD</span>
+<span class=""> 1014  parse_scans,2026-11-10T00:17:00Z,2026-11-10T00:18:00Z,success,,,</span>
+</pre></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Revert 66f65c2 in sql/kpi.sql
+the metric goes from 0.7077 to 0.9026 (healthy 0.9436), 83% of the damage undone; no row that was right became wrong
+delivery_events: 930 rows, 0 changed, 8 still differ from healthy, 0 made worse
+kpi_on_time: 4 rows, 4 changed, 1 still differ from healthy, 0 made worse
+raw_scans: 1868 rows, 0 changed, 8 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Revert 66f65c2 in sql/kpi.sql
+the metric goes from 0.7077 to 0.9026 (healthy 0.9436), 83% of the damage undone; no row that was right became wrong
+delivery_events: 930 rows, 0 changed, 8 still differ from healthy, 0 made worse
+kpi_on_time: 4 rows, 4 changed, 1 still differ from healthy, 0 made worse
+raw_scans: 1868 rows, 0 changed, 8 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Revert 66f65c2 in sql/kpi.sql
+the metric goes from 0.7077 to 0.9026 (healthy 0.9436), 83% of the damage undone; no row that was right became wrong
+delivery_events: 930 rows, 0 changed, 8 still differ from healthy, 0 made worse
+kpi_on_time: 4 rows, 4 changed, 1 still differ from healthy, 0 made worse
+raw_scans: 1868 rows, 0 changed, 8 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;billing_extract&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-billing&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r2-46e919"><summary><span class="mono">catalog/services.yaml#r2</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;eta_dashboard&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-eta&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r5-57cb1f"><summary><span class="mono">catalog/services.yaml#r5</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;kpi_on_time&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-kpi&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r6-769157"><summary><span class="mono">catalog/services.yaml#r6</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ops_weekly&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-ops&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+</details>
+
+<details class="section"><summary>Run</summary>
+<table>
+<tr><th>Usage</th><td class="mono">{"cpu_seconds": 2.596, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 102.0, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 9, "tokens_in": 0, "tokens_out": 0, "tool_calls": 5, "wall_seconds": 2.6}</td></tr>
+<tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "0180e94857b08d6c", "config_digest": "f93c6e4a3b253573", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "7f6322bcc2da", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "e8adc101281c", "app_code": "ee5285ed3ddf", "auth": "b97f65a1d069", "data_quality": "1e712f3f11f0", "gcp": "c37f8b5fa98b", "generic": "f4db101d1def", "infra_config": "1d6d731db56d", "pipeline": "ae83d8f260b8", "schema": "7c50f13afa96", "sql": "cd5d77982458"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.3", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Loops</th><td>none</td></tr>
+<tr><th>Bundle problems</th><td>none</td></tr>
+
+<tr><th>Severity business impact</th><td class="mono">[{"component": "billing_extract", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r0", "impact": null, "sla": "hourly", "tier": "tier1"}, {"component": "eta_dashboard", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r2", "impact": null, "sla": "99.5% by 09:00 IST", "tier": "tier1"}, {"component": "kpi_on_time", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r5", "impact": null, "sla": "99.5% by 09:00 IST", "tier": "tier2"}, {"component": "ops_weekly", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r6", "impact": null, "sla": "hourly", "tier": "tier1"}]</td></tr>
+</table>
+</details>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+PROPOSED, NOT APPLIED. Set batch_window_minutes back to 60 on ingest_dockhand. In rehearsal the metric went from 0.5078 to 0.9637, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for dev_injection.
+
+diff --git a/config/pipeline.yaml b/config/pipeline.yaml
+--- a/config/pipeline.yaml
++++ b/config/pipeline.yaml
+@@ -4,7 +4,7 @@
+   - HYD
+   - CHN
+   - DEL
+-  batch_window_minutes: '4'
++  batch_window_minutes: '60'
+   grace_minutes: '30'
+ regions:
+   BLR: asia-south1

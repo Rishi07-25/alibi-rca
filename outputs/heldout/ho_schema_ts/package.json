@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "ho_schema_ts",
     "bundle": "ho_schema_ts",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-30T09:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:38:15.356768Z"
+    "generated_at_utc": "2026-12-25T11:33:45.311927Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -1465,6 +1465,64 @@
         "otd_kpi,2026-11-30T03:25:00Z,2026-11-30T03:27:00Z,success,,,"
       ],
       "derived_from": []
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Accept the new format of routeiq_feed before the pipeline reads it\nthe metric goes from 0 to 0.9286 (healthy 0.9286), 100% of the damage undone; no row that was right became wrong\nfact_deliveries: 908 rows, 228 changed, 0 still differ from healthy, 0 made worse\notd_kpi: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse\nraw_scans: 1826 rows, 1826 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Accept the new format of routeiq_feed before the pipeline reads it\nthe metric goes from 0 to 0.9286 (healthy 0.9286), 100% of the damage undone; no row that was right became wrong\nfact_deliveries: 908 rows, 228 changed, 0 still differ from healthy, 0 made worse\notd_kpi: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse\nraw_scans: 1826 rows, 1826 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Accept the new format of routeiq_feed before the pipeline reads it\nthe metric goes from 0 to 0.9286 (healthy 0.9286), 100% of the damage undone; no row that was right became wrong\nfact_deliveries: 908 rows, 228 changed, 0 still differ from healthy, 0 made worse\notd_kpi: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse\nraw_scans: 1826 rows, 1826 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "runs/job_runs.csv#L1012",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_routeiq_pnq,2026-11-30T03:05:00Z,2026-11-30T03:11:00Z,success,516,,PNQ",
+      "line_start": 1012,
+      "line_end": 1012,
+      "context_start": 1009,
+      "context": [
+        "otd_kpi,2026-11-30T02:25:00Z,2026-11-30T02:26:00Z,success,,,",
+        "ingest_routeiq_chn,2026-11-30T03:05:00Z,2026-11-30T03:08:00Z,success,466,,CHN",
+        "ingest_routeiq_del,2026-11-30T03:05:00Z,2026-11-30T03:10:00Z,success,456,,DEL",
+        "ingest_routeiq_pnq,2026-11-30T03:05:00Z,2026-11-30T03:11:00Z,success,516,,PNQ",
+        "ingest_routeiq_amd,2026-11-30T03:05:00Z,2026-11-30T03:10:00Z,success,388,,AMD",
+        "parse_scans,2026-11-30T03:17:00Z,2026-11-30T03:20:00Z,success,,,",
+        "otd_kpi,2026-11-30T03:25:00Z,2026-11-30T03:27:00Z,success,,,"
+      ],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -1488,16 +1546,16 @@
     "reasoning_tokens": 0,
     "quota_exhausted": false,
     "tool_calls": 5,
-    "sandbox_runs": 6,
-    "wall_seconds": 1.059,
-    "cpu_seconds": 1.047,
-    "peak_memory_mb": 194.1,
+    "sandbox_runs": 10,
+    "wall_seconds": 1.898,
+    "cpu_seconds": 1.9,
+    "peak_memory_mb": 104.2,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1507,16 +1565,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -1524,7 +1582,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -1533,7 +1591,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "869557fb5da38a80",
-    "git_commit": "d8f96d94bba4"
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -1661,8 +1719,333 @@
       "EMAIL": 2
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Accept the new format of routeiq_feed before the pipeline reads it. In rehearsal the metric went from 0 to 0.9286, and no row that was right became wrong.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "SCH-921 is the cause (PROVEN): undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+        "evidence_ids": [
+          "changes.json#r1",
+          "derived:replay",
+          "lineage.yaml#L1-L23"
+        ]
+      },
+      {
+        "text": "Accept the new format of routeiq_feed before the pipeline reads it: the producer owns the contract, so accepting both the old and the new format on our side is faster and survives the next delivery",
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      },
+      {
+        "text": "Rehearsal: the metric goes from 0 to 0.9286 (healthy 0.9286), 100% of the damage undone; no row that was right became wrong",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "adapt_input",
+        "change_type": "code",
+        "title": "Accept the new format of routeiq_feed before the pipeline reads it",
+        "why": "the producer owns the contract, so accepting both the old and the new format on our side is faster and survives the next delivery",
+        "fixes": "SCH-921",
+        "component": "routeiq_api",
+        "repository_path": "sql/normalise_routeiq_feed.sql",
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Add sql/normalise_routeiq_feed.sql from proposed_fix.patch. It converts: scan_ts_local: dates such as '29/11/2026 23:55:27' converted",
+          "Run it as the first pipeline step, before anything reads routeiq_feed. Values in the old format pass through unchanged",
+          "The SQL is written for DuckDB; check the conversion functions if your warehouse is a different one",
+          "Agree on the format with the owner of routeiq_api"
+        ],
+        "patch": "diff --git a/sql/normalise_routeiq_feed.sql b/sql/normalise_routeiq_feed.sql\nnew file mode 100644\n--- /dev/null\n+++ b/sql/normalise_routeiq_feed.sql\n@@ -0,0 +1,9 @@\n+CREATE OR REPLACE TABLE \"routeiq_feed\" AS\n+SELECT\n+       \"parcel_id\" AS \"parcel_id\",\n+       \"hub\" AS \"hub\",\n+       \"event\" AS \"event\",\n+       \"fmt\" AS \"fmt\",\n+       COALESCE(TRY_CAST(CAST(\"scan_ts_local\" AS VARCHAR) AS TIMESTAMP), TRY_STRPTIME(TRIM(CAST(\"scan_ts_local\" AS VARCHAR)), '%d/%m/%Y %H:%M:%S')) AS \"scan_ts_local\",\n+       \"ingest_lag_min\" AS \"ingest_lag_min\"\n+FROM \"routeiq_feed\";\n",
+        "lines_changed": 9,
+        "made_by": "our team",
+        "owner": null,
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "passed",
+      "reason": "the metric goes from 0 to 0.9286 (healthy 0.9286), 100% of the damage undone; no row that was right became wrong",
+      "assumes": null,
+      "metric_before": 0.0,
+      "metric_after": 0.9285714285714286,
+      "metric_healthy": 0.9285714285714286,
+      "recovery": 1.0,
+      "threshold": 0.8,
+      "clears_alert": true,
+      "tables": [
+        {
+          "table": "fact_deliveries",
+          "rows": 908,
+          "rows_changed": 228,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "otd_kpi",
+          "rows": 4,
+          "rows_changed": 1,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "raw_scans",
+          "rows": 1826,
+          "rows_changed": 1826,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        }
+      ],
+      "not_compared": [],
+      "evidence_id": "derived:rehearsal"
+    },
+    "alternatives": [
+      {
+        "title": "Ask the owner of routeiq_api to reverse SCH-921 or send a mapping",
+        "fixes": "SCH-921",
+        "outcome": "It also passes in rehearsal. Kept as the second choice, because the recommended change comes first in the playbook for this kind of failure. It fits when the new format can't be converted safely from the evidence, so the producer has to restore it or send a mapping.",
+        "recovery": 1.0,
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      },
+      {
+        "title": "Act on EVT-775 instead (routeiq partner API: routeiq enforcing new per-client rate limits)",
+        "fixes": "EVT-775",
+        "outcome": "Undoing it alone moves the metric only to 0, which is 0% of the damage.",
+        "recovery": 0.0,
+        "evidence_ids": [
+          "derived:replay"
+        ]
+      },
+      {
+        "title": "Act on DEP-4557 instead (deploy ops_weekly v8.18.0)",
+        "fixes": "DEP-4557",
+        "outcome": "Not the cause: ops_weekly is not upstream of otd_kpi.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "lineage.yaml#L1-L23"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "MEDIUM",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "no service catalog, so it is not known who is affected",
+        "it adds a new step instead of going back to a known version"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "The producer may change the format again.",
+        "mitigation": "Agree on the format with the producer in writing, and alert on values that can't be read.",
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      },
+      {
+        "risk": "The rehearsal ran on the pipeline code and data in the evidence, not on the live system.",
+        "mitigation": "Try the change on a test environment or the smallest live part first.",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-30T00:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in routeiq_api; 5 component(s) after it have to be recalculated; eta_dashboard, ops_weekly, sla_report read the corrected numbers.",
+      "components": [
+        {
+          "component": "routeiq_api",
+          "role": "changed",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "ingest_routeiq",
+          "role": "recalculated",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "raw_scans",
+          "role": "recalculated",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "parse_scans",
+          "role": "recalculated",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "fact_deliveries",
+          "role": "recalculated",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "otd_kpi",
+          "role": "recalculated",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "eta_dashboard",
+          "role": "reads the result",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "ops_weekly",
+          "role": "reads the result",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "sla_report",
+          "role": "reads the result",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        }
+      ],
+      "recalculate_from_utc": "2026-11-30T00:30:00Z",
+      "recalculate_in_order": [
+        "ingest_routeiq",
+        "raw_scans",
+        "parse_scans",
+        "fact_deliveries",
+        "otd_kpi",
+        "eta_dashboard",
+        "ops_weekly",
+        "sla_report"
+      ],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "The incident stays open at SEV1, 3.0 h old when the alert fired, and eta_dashboard, ops_weekly, sla_report keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L23",
+        "runs/job_runs.csv#L1012"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Run git apply --check on the patch for sql/normalise_routeiq_feed.sql",
+        "pass_if": "It applies cleanly",
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Watch on_time_share@otd_kpi[CHN]",
+        "pass_if": "At least 0.9 three times in a row. The rehearsal gave 0.9286. Expect it to stay a little short of the normal 0.9387",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:on_time_share@otd_kpi[CHN]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of routeiq_api",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13385",
+          "metrics/metrics.csv#L13405"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the parts that were healthy all along",
+        "pass_if": "They stay in their normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13457",
+          "metrics/metrics.csv#L13447"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Count the error lines from routeiq_api",
+        "pass_if": "They stop, or fall back to the usual few",
+        "evidence_ids": [
+          "logs/api_client.log#L6"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Count the values the new step could not read. It should be zero.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare on_time_share@otd_kpi[CHN] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Remove sql/normalise_routeiq_feed.sql from the pipeline",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": "diff --git a/sql/normalise_routeiq_feed.sql b/sql/normalise_routeiq_feed.sql\ndeleted file mode 100644\n--- a/sql/normalise_routeiq_feed.sql\n+++ /dev/null\n@@ -1,9 +0,0 @@\n-CREATE OR REPLACE TABLE \"routeiq_feed\" AS\n-SELECT\n-       \"parcel_id\" AS \"parcel_id\",\n-       \"hub\" AS \"hub\",\n-       \"event\" AS \"event\",\n-       \"fmt\" AS \"fmt\",\n-       COALESCE(TRY_CAST(CAST(\"scan_ts_local\" AS VARCHAR) AS TIMESTAMP), TRY_STRPTIME(TRIM(CAST(\"scan_ts_local\" AS VARCHAR)), '%d/%m/%Y %H:%M:%S')) AS \"scan_ts_local\",\n-       \"ingest_lag_min\" AS \"ingest_lag_min\"\n-FROM \"routeiq_feed\";\n",
+      "returns_to": "The state at the time of the alert, with the metric at about 0. That is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -1675,16 +2058,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

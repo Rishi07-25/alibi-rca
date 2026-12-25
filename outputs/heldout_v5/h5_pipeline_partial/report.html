@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>Alibi report: h5_pipeline_partial</title>
+<style>
+:root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa;
+        --proven:#1a7f37; --supported:#0969da; --suspected:#9a6700; --unknown:#57606a; --bad:#cf222e; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width:1080px; margin:0 auto; padding:24px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:32px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.meta { color:var(--muted); font-size:13px; }
+.mode { border:1px solid var(--suspected); color:var(--suspected); padding:6px 10px; border-radius:4px; margin:12px 0; font-size:13px; }
+.summary { display:grid; grid-template-columns: 160px 1fr; gap:8px 16px; background:var(--panel); border:1px solid var(--line);
+           border-radius:6px; padding:16px; margin-top:16px; }
+.summary dt { color:var(--muted); font-weight:600; } .summary dd { margin:0; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; font-size:13px; }
+.PROVEN { background:var(--proven); } .SUPPORTED { background:var(--supported); } .SUSPECTED { background:var(--suspected); }
+.UNKNOWN, .NOT_APPLICABLE { background:var(--unknown); }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+a { color:var(--supported); }
+details { border:1px solid var(--line); border-radius:4px; margin:4px 0; padding:4px 8px; }
+summary { cursor:pointer; }
+pre { background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white-space:pre-wrap; word-break:break-all; }
+.hl { background:#fff8c5; display:block; }
+.against { color:var(--bad); } .for { color:var(--proven); } .muted { color:var(--muted); }
+ol.chain li { margin-bottom:6px; }
+.gate { border:2px solid var(--supported); border-radius:6px; padding:10px 14px; margin-top:12px; }
+.gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
+details.section { border:none; padding:0; margin:0; }
+details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
+.rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
+svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<h1>h5_pipeline_partial: otd_rate for PNQ = 0.4341 (threshold 0.9) at 2026-12-04T08:00:00+05:30</h1>
+<div class="meta">Generated 2026-12-25T11:35:07.001497Z · Alibi 0.1.0 · mode reduced_no_llm ·
+  review state: awaiting_human_review</div>
+<div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
+<dl class="summary" aria-label="Summary">
+  <dt>Verdict</dt><dd><strong>incident</strong>: value 0.4341 vs baseline median 0.9919 (same hour of day, n=28), robust z=-106.0</dd>
+  <dt>What broke</dt><dd>scheduler: event_normalizer no longer waits for ingest_trackwell_pnq completion</dd>
+  <dt>Where</dt><dd>ingest_trackwell
+    <span class="muted">(first affected: ingest_trackwell, component of the root cause (PROVEN))</span></dd>
+  <dt>Why</dt><dd>timing: 19 min before the symptom began (2026-12-04T01:30:00Z); lineage: ingest_trackwell is 4 step(s) upstream of kpi_on_time; output: delivered_rows@scan_landing[PNQ] turned abnormal at 2026-12-04T01:30:00Z (peak z 20.28); control: in-scope PNQ broke; out-of-scope AMD, BLR, MUM stayed healthy. Confidence rule: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)</dd>
+  <dt>Confidence</dt><dd><span class="badge PROVEN">PROVEN</span> undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)
+    <span class="muted">(set by code)</span></dd>
+  <dt>What to change</dt><dd><strong>Make a change.</strong> Reverse SCH-DAG-168 on ingest_trackwell. In rehearsal the metric went from 0.4341 to 0.9505, and no row that was right became wrong. <a href="#recommendation">Details</a></dd>
+  <dt>Risk of the change</dt><dd><span class="badge LOW">LOW</span> critical or customer-facing: billing_extract, eta_dashboard</dd>
+  <dt>Domain / severity</dt><dd>Infrastructure or configuration changes · <strong>SEV1</strong> <span class="muted">(relative deviation 56%; SLA/threshold breached; 3 downstream component(s); business impact: billing_extract (tier1, SLA daily 06:00 IST), eta_dashboard (tier1, SLA hourly), kpi_on_time (tier2, SLA daily 06:00 IST), ops_weekly (tier2, SLA hourly); disrupted for 1.0 h before the signal; data freshness: stalest upstream input ingest_trackwell_blr last refreshed 0.3 h before the signal)</span>
+<a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a> <a class="mono" href="#ev-catalog-services-yaml-r0-8bf907">[catalog/services.yaml#r0]</a> <a class="mono" href="#ev-catalog-services-yaml-r2-46e919">[catalog/services.yaml#r2]</a> <a class="mono" href="#ev-catalog-services-yaml-r6-769157">[catalog/services.yaml#r6]</a> <a class="mono" href="#ev-catalog-services-yaml-r7-62a024">[catalog/services.yaml#r7]</a> <a class="mono" href="#ev-runs-job-runs-csv-L1012-4783dc">[runs/job_runs.csv#L1012]</a> </dd>
+  <dt>Alerts</dt><dd>1 grouped into this incident, 1 judged unrelated<a class="mono" href="#ev-alerts-json-r1-2ffca8">[alerts.json#r1]</a> </dd>
+  <dt>Investigation</dt><dd>0 loop-back(s)</dd>
+  <dt>Assumed, not confirmed</dt><dd><ul><li>timestamps in logs/parser.log are UTC <span class="muted">(they carry no time zone)</span></li><li>no planned maintenance covered the signal <span class="muted">(no maintenance calendar)</span></li><li>templated hypotheses cover the likely causes <span class="muted">(reduced mode, no language model)</span></li></ul></dd>
+  <dt>Missing</dt><dd><ul><li><strong>maintenance calendar</strong>: No maintenance calendar: planned work cannot be ruled out as the reason for the signal.</li></ul></dd>
+</dl>
+
+<div class="gate" aria-label="Human review gate">
+  <strong>Human review: awaiting review.</strong>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval. Applied: no.
+</div>
+</div>
+
+
+<section class="rec" id="recommendation" aria-label="Recommendation">
+<h2>Recommendation <span class="tag">PROPOSED, NOT APPLIED</span></h2>
+<p><strong>Reverse SCH-DAG-168 on ingest_trackwell. In rehearsal the metric went from 0.4341 to 0.9505, and no row that was right became wrong.</strong></p>
+<h3>Before anyone does it</h3><ul><li>A person approves this package, and the change goes through the normal review and release.</li></ul><h3>Why this</h3><ul><li>SCH-DAG-168 is the cause (PROVEN): undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each) <a class="mono" href="#ev-changes-json-r1-165a84">[changes.json#r1]</a> <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a> <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a></li><li>Reverse SCH-DAG-168 on ingest_trackwell: the old value is not on record, so its owner has to look it up and restore it <a class="mono" href="#ev-changes-json-r1-165a84">[changes.json#r1]</a></li><li>Rehearsal: the metric goes from 0.4341 to 0.9505 (healthy 0.9505), 100% of the damage undone; no row that was right became wrong <a class="mono" href="#ev-derived-rehearsal-9578c3">[derived:rehearsal]</a></li></ul><h3>Change: Reverse SCH-DAG-168 on ingest_trackwell</h3>
+<table>
+<tr><th>Kind</th><td>configuration, made by our team (the component belongs to team-ingest)</td></tr>
+</table>
+<ol><li>Look up what SCH-DAG-168 replaced. The record says: “scheduler: event_normalizer no longer waits for ingest_trackwell_pnq completion”</li><li>Put back only that, and get it reviewed</li></ol>
+<h3>Rehearsal on an offline copy: passed</h3>
+<p>the metric goes from 0.4341 to 0.9505 (healthy 0.9505), 100% of the damage undone; no row that was right became wrong. <a class="mono" href="#ev-derived-rehearsal-9578c3">[derived:rehearsal]</a></p>
+<table><tr><th>Table the pipeline builds</th><th>Rows</th><th>Changed by the fix</th><th>Still wrong</th><th>Right before, wrong now</th></tr>
+<tr><td class="mono">delivery_events</td><td>770</td><td>95</td><td>0</td><td>0</td></tr><tr><td class="mono">kpi_on_time</td><td>4</td><td>1</td><td>0</td><td>0</td></tr><tr><td class="mono">scan_landing</td><td>1547</td><td>95</td><td>0</td><td>0</td></tr></table><h3>What else was considered</h3>
+<table><tr><td>Act on EVT-432 instead (trackwell partner API: trackwell enforcing new per-client rate limits)</td><td>Undoing it alone moves the metric only to 0.4341, which is 0% of the damage. It is the loudest suspect, with 121 error lines. <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a></td></tr><tr><td>Act on CFG-4374 instead (ingestion batch window changed from 60 to 30 minutes)</td><td>Undoing it alone moves the metric only to 0.4341, which is 0% of the damage. <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a></td></tr><tr><td>Act on CFG-6041 instead (parser log level DEBUG -&gt; INFO)</td><td>Not the cause: happened 38 min after the symptom began (2026-12-04T01:30:00Z). <a class="mono" href="#ev-changes-json-r2-54324d">[changes.json#r2]</a> <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a></td></tr></table><h3>Risks</h3>
+<table><tr><th>Risk</th><th>What to do about it</th></tr><tr><td>Restoring the wrong value would hide the fault instead of fixing it.</td><td>Read the old value from version history or the owner; do not guess it.</td></tr><tr><td>The rehearsal ran on the pipeline code and data in the evidence, not on the live system.</td><td>Try the change on a test environment or the smallest live part first.</td></tr><tr><td>Numbers published since 2026-12-04T01:30:00Z stay wrong until they are recalculated.</td><td>Recalculate in the order given under impact, and tell the readers which period was wrong.</td></tr></table><h3>Impact</h3>
+<p>The change is made in ingest_trackwell; 4 component(s) after it have to be recalculated; billing_extract, eta_dashboard, ops_weekly read the corrected numbers. <strong>If nothing is done:</strong> The incident stays open at SEV1, 1.0 h old when the alert fired, and billing_extract, eta_dashboard, ops_weekly keep showing wrong numbers.</p>
+<p>Recalculate from 2026-12-04T01:30:00Z, in this order: scan_landing, event_normalizer, delivery_events, kpi_on_time, billing_extract, eta_dashboard, ops_weekly.</p><table><tr><th>Component</th><th>What happens to it</th><th>Tier</th><th>SLA</th><th>Owner</th></tr>
+<tr><td class="mono">ingest_trackwell</td><td>changed</td><td>tier3</td><td></td><td>team-ingest</td></tr><tr><td class="mono">scan_landing</td><td>recalculated</td><td>tier3</td><td></td><td>team-scan</td></tr><tr><td class="mono">event_normalizer</td><td>recalculated</td><td>tier3</td><td></td><td>team-event</td></tr><tr><td class="mono">delivery_events</td><td>recalculated</td><td>tier3</td><td></td><td>team-delivery</td></tr><tr><td class="mono">kpi_on_time</td><td>recalculated</td><td>tier2</td><td>daily 06:00 IST</td><td>team-kpi</td></tr><tr><td class="mono">billing_extract</td><td>reads the result</td><td>tier1</td><td>daily 06:00 IST</td><td>team-billing</td></tr><tr><td class="mono">eta_dashboard</td><td>reads the result</td><td>tier1</td><td>hourly</td><td>team-eta</td></tr><tr><td class="mono">ops_weekly</td><td>reads the result</td><td>tier2</td><td>hourly</td><td>team-ops</td></tr></table><h3>How to check that it worked</h3>
+<table><tr><th>When</th><th>Check</th><th>Passes if</th></tr><tr><td>after the change</td><td>Watch otd_rate@kpi_on_time[PNQ]</td><td>At least 0.9 three times in a row. The rehearsal gave 0.9505. Expect it to stay a little short of the normal 0.9734</td></tr><tr><td>after the change</td><td>Check the output of ingest_trackwell</td><td>The series that changed is back in its normal range</td></tr><tr><td>after the change</td><td>Check the parts that were healthy all along</td><td>They stay in their normal range</td></tr><tr><td>for the next day</td><td>Compare otd_rate@kpi_on_time[PNQ] with the same hours of earlier days</td><td>No new alert, and no other component turns abnormal</td></tr></table><h3>How to undo it</h3>
+<p>Roll back if: The metric does not pass the check above after two scheduled runs; A part that was healthy turns abnormal; A job that used to succeed starts to fail.</p>
+<ol><li>Before the change, keep a copy of every table that will be recalculated</li><li>Make the change in SCH-DAG-168 again</li><li>Put the copies back if the recalculated tables are wrong</li></ol>
+<p class="muted">The state at the time of the alert, with the metric at about 0.4341. That is still the incident, so go back to the investigation after a rollback. Reports already sent with recalculated numbers can&#39;t be recalled; tell their readers.</p>
+</section>
+
+<h2>Causal chain</h2>
+<ol class="chain">
+<li>2026-12-04T01:11:00Z: scheduler: event_normalizer no longer waits for ingest_trackwell_pnq completion <a class="mono" href="#ev-changes-json-r1-165a84">[changes.json#r1]</a> </li><li>Output of ingest_trackwell changed: delivered_rows@scan_landing[PNQ] turned abnormal at 2026-12-04T01:30:00Z (peak z 20.28) <a class="mono" href="#ev-metrics-metrics-csv-L13424-91c6fc">[metrics/metrics.csv#L13424]</a> <a class="mono" href="#ev-metrics-metrics-csv-L13444-a25088">[metrics/metrics.csv#L13444]</a> </li><li>Lineage carries the change downstream: ingest_trackwell is 4 step(s) upstream of kpi_on_time <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a> </li><li>Symptom: otd_rate for PNQ = 0.4341 (threshold 0.9) at 2026-12-04T08:00:00+05:30 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> </li></ol>
+
+
+<details class="section" open><summary>Replay</summary>
+<p>3 suspect(s) replayed, 8 sandbox runs. Broken replay 0.4341, healthy replay 0.9505,
+observed 0.4341; faithful: yes.
+Threshold 80% for both undo and inject.</p>
+<svg width="100%" viewBox="0 0 760 162" role="img" aria-label="Replay results: share of the symptom explained by undo and inject per suspect">
+  <line x1="580.0" y1="10" x2="580.0" y2="152" stroke="#cf222e" stroke-dasharray="4 3"/>
+  <text x="582.0" y="10">threshold</text>
+  <text x="0" y="34">CFG-4374</text>
+  <rect x="260" y="20" width="0.0" height="16" fill="#0969da"/>
+  <text x="264.0" y="33">undo 0%</text>
+  <rect x="260" y="38" width="0.0" height="16" fill="#8250df"/>
+  <text x="264.0" y="51">inject 0%</text>
+  <text x="0" y="78">EVT-432</text>
+  <rect x="260" y="64" width="0.0" height="16" fill="#0969da"/>
+  <text x="264.0" y="77">undo 0%</text>
+  <rect x="260" y="82" width="0.0" height="16" fill="#8250df"/>
+  <text x="264.0" y="95">inject 0%</text>
+  <text x="0" y="122">SCH-DAG-168</text>
+  <rect x="260" y="108" width="400.0" height="16" fill="#0969da"/>
+  <text x="664.0" y="121">undo 100%</text>
+  <rect x="260" y="126" width="400.0" height="16" fill="#8250df"/>
+  <text x="664.0" y="139">inject 100%</text>
+</svg>
+</details>
+
+<details class="section"><summary>Suspects</summary>
+<table>
+<tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
+<tr><td><span class="mono">SCH-DAG-168</span><br>scheduler: event_normalizer no longer waits for ingest_trackwell_pnq completion<br><span class="muted">config · ingest_trackwell · playbook infra_config</span></td>
+<td class="mono">2026-12-04T01:11:00Z</td><td>root cause</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="for">control: for</div><div class="neutral">runs: neutral</div></td>
+<td>undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)</td></tr>
+<tr><td><span class="mono">EVT-432</span><br>trackwell partner API: trackwell enforcing new per-client rate limits<br><span class="muted">external · trackwell_api · playbook api_dependency · 121 error lines (not scored)</span></td>
+<td class="mono">2026-12-04T00:31:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="for">control: for</div><div class="neutral">runs: neutral</div></td>
+<td>has an alibi: undo recovers 0%, inject recreates 0% of the symptom</td></tr>
+<tr><td><span class="mono">data:scan_landing</span><br>output data of scan_landing shifted: delivered_rows@scan_landing[PNQ] abnormal since 2026-12-04T01:30:00Z (peak z 20.28); rows_landed@scan_landing[PNQ] abnormal since 2026-12-04T01:30:00Z (peak z 9.34)<br><span class="muted">data · scan_landing · playbook data_quality</span></td>
+<td class="mono">2026-12-04T01:30:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>this output shift is an effect of the root cause SCH-DAG-168, which is upstream of it</td></tr>
+<tr><td><span class="mono">CFG-4374</span><br>ingestion batch window changed from 60 to 30 minutes<br><span class="muted">config · ingest_trackwell · playbook infra_config</span></td>
+<td class="mono">2026-12-03T20:49:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="against">output: against</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>has an alibi: undo recovers 0%, inject recreates 0% of the symptom</td></tr>
+<tr><td><span class="mono">CFG-6041</span><br>parser log level DEBUG -&gt; INFO<br><span class="muted">config · event_normalizer · playbook infra_config</span></td>
+<td class="mono">2026-12-04T02:08:00Z</td><td>rejected</td>
+<td><div class="against">timing: against</div><div class="for">lineage: for</div><div class="against">output: against</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>timing: happened 38 min after the symptom began (2026-12-04T01:30:00Z)</td></tr>
+</table>
+</details>
+
+<details class="section"><summary>Hypotheses</summary>
+<table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
+<tr><td class="mono">SCH-DAG-168</td><td>scheduler: event_normalizer no longer waits for ingest_trackwell_pnq completion (config on ingest_trackwell) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>confirmed</td></tr><tr><td class="mono">EVT-432</td><td>trackwell partner API: trackwell enforcing new per-client rate limits (external on trackwell_api) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr><tr><td class="mono">data:scan_landing</td><td>output data of scan_landing shifted: delivered_rows@scan_landing[PNQ] abnormal since 2026-12-04T01:30:00Z (peak z 20.28); rows_landed@scan_landing[PNQ] abnormal since 2026-12-04T01:30:00Z (peak z 9.34) (data on scan_landing) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr><tr><td class="mono">CFG-4374</td><td>ingestion batch window changed from 60 to 30 minutes (config on ingest_trackwell) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr><tr><td class="mono">CFG-6041</td><td>parser log level DEBUG -&gt; INFO (config on event_normalizer) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr></table></details>
+
+<details class="section"><summary>Timeline (UTC, original timestamps kept)</summary>
+<table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
+<tr><td class="mono">2026-12-02T20:00:00Z</td><td class="mono muted">2026-12-02T20:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-12-03T02:00:00Z</td><td class="mono muted">2026-12-03T02:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-12-03T08:00:00Z</td><td class="mono muted">2026-12-03T08:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-12-03T14:00:00Z</td><td class="mono muted">2026-12-03T14:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-12-03T20:00:00Z</td><td class="mono muted">2026-12-03T20:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-12-03T20:49:00Z</td><td class="mono muted">2026-12-03T20:49:00Z</td><td>change:config</td><td>ingest_trackwell</td><td>CFG-4374: ingestion batch window changed from 60 to 30 minutes <span class="mono muted">changes.json#r0</span></td></tr><tr><td class="mono">2026-12-04T00:31:00Z</td><td class="mono muted">2026-12-04T00:31:00Z</td><td>external_event</td><td>trackwell_api</td><td>trackwell partner API: trackwell enforcing new per-client rate limits (degraded) <span class="mono muted">events.json#r0</span></td></tr><tr><td class="mono">2026-12-04T00:31:00Z</td><td class="mono muted">2026-12-04T00:31:00Z</td><td>log:error</td><td>trackwell_api</td><td>50x ERROR: [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3) <span class="mono muted">logs/api_client.log#L6</span></td></tr><tr><td class="mono">2026-12-04T01:00:00Z</td><td class="mono muted">2026-12-04T01:00:00Z</td><td>log:error</td><td>trackwell_api</td><td>70x ERROR: [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3) <span class="mono muted">logs/api_client.log#L56</span></td></tr><tr><td class="mono">2026-12-04T01:11:00Z</td><td class="mono muted">2026-12-04T01:11:00Z</td><td>change:config</td><td>ingest_trackwell</td><td>SCH-DAG-168: scheduler: event_normalizer no longer waits for ingest_trackwell_pnq completion <span class="mono muted">changes.json#r1</span></td></tr><tr><td class="mono">2026-12-04T01:30:00Z</td><td class="mono muted">2026-12-04T01:30:00Z</td><td>metric_shift</td><td>scan_landing</td><td>output data of scan_landing shifted: delivered_rows@scan_landing[PNQ] abnormal since 2026-12-04T01:30:00Z (peak z 20.28); rows_landed@scan_landing[PNQ] abnormal since 2026-12-04T01:30:00Z (peak z 9.34) <span class="mono muted">derived:shift:scan_landing</span></td></tr><tr><td class="mono">2026-12-04T01:30:00Z</td><td class="mono muted"></td><td>symptom_onset</td><td>kpi_on_time</td><td>otd_rate@kpi_on_time[PNQ] abnormal from here <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-12-04T01:42:00Z</td><td class="mono muted">2026-12-04 01:42:00</td><td>log:warn</td><td>event_normalizer</td><td>event_normalizer: input partition for hub PNQ not finalised at start; continuing <span class="mono muted">logs/parser.log#L31</span></td></tr><tr><td class="mono">2026-12-04T01:50:00Z</td><td class="mono muted">2026-12-04T01:50:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-12-04T02:00:00Z</td><td class="mono muted">2026-12-04T02:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L126</span></td></tr><tr><td class="mono">2026-12-04T02:01:00Z</td><td class="mono muted">2026-12-04T02:01:00Z</td><td>log:error</td><td>trackwell_api</td><td>[trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3) <span class="mono muted">logs/api_client.log#L127</span></td></tr><tr><td class="mono">2026-12-04T02:08:00Z</td><td class="mono muted">2026-12-04T02:08:00Z</td><td>change:config</td><td>event_normalizer</td><td>CFG-6041: parser log level DEBUG -&gt; INFO <span class="mono muted">changes.json#r2</span></td></tr><tr><td class="mono">2026-12-04T02:30:00Z</td><td class="mono muted">2026-12-04T08:00:00+05:30</td><td>signal</td><td>kpi_on_time</td><td>otd_rate below threshold <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-12-04T02:38:00Z</td><td class="mono muted">2026-12-04T02:38:00Z</td><td>alert</td><td>ops_weekly</td><td>FreshnessLag: ops_weekly data older than SLA <span class="mono muted">alerts.json#r1</span></td></tr><tr><td class="mono">2026-12-04T02:42:00Z</td><td class="mono muted">2026-12-04 02:42:00</td><td>log:warn</td><td>event_normalizer</td><td>event_normalizer: input partition for hub PNQ not finalised at start; continuing <span class="mono muted">logs/parser.log#L33</span></td></tr></table>
+</details>
+
+<details class="section"><summary>Dependencies and blast radius</summary>
+<p>Upstream: delivery_events <span class="muted">(1 hop)</span>, promises <span class="muted">(1 hop)</span>, event_normalizer <span class="muted">(2 hops)</span>, promise_service <span class="muted">(2 hops)</span>, scan_landing <span class="muted">(3 hops)</span>, ingest_trackwell <span class="muted">(4 hops)</span>, trackwell_api <span class="muted">(5 hops)</span>. <span class="muted">lineage around kpi_on_time</span></p>
+<p>3 downstream component(s): billing_extract, eta_dashboard, ops_weekly. <span class="muted">downstream of kpi_on_time in the lineage</span></p>
+</details>
+
+
+
+<details class="section" open><summary>Evidence (53 items; click an ID anywhere above to jump here)</summary>
+<p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
+<details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;kpi_on_time&#34;, &#34;condition&#34;: &#34;below&#34;, &#34;id&#34;: &#34;ALR-430c8e&#34;, &#34;metric&#34;: &#34;otd_rate&#34;, &#34;name&#34;: &#34;otd_rate below threshold&#34;, &#34;observed_at&#34;: &#34;2026-12-04T08:00:00+05:30&#34;, &#34;segment&#34;: &#34;PNQ&#34;, &#34;threshold&#34;: 0.9, &#34;value&#34;: 0.4341}</pre></details>
+<details id="ev-derived-baseline-otd-rate-kpi-on-time-PNQ--2591a3"><summary><span class="mono">derived:baseline:otd_rate@kpi_on_time[PNQ]</span> <span class="muted">derived</span></summary>
+<pre>baseline for otd_rate@kpi_on_time[PNQ] at 2026-12-04T02:30:00Z: same hour of day median=0.9919 scale=0.00526 n=28; observed=0.4341; same weekday median=0.9929 n=4</pre><div class="muted">derived from: metrics/metrics.csv#L12002, metrics/metrics.csv#L12482, metrics/metrics.csv#L12962</div></details>
+<details id="ev-metrics-metrics-csv-L13442-0c1f9d"><summary><span class="mono">metrics/metrics.csv#L13442</span> <span class="muted">lines</span></summary>
+<pre><span class="">13439  2026-12-04T01:30:00Z,delivered_rows,scan_landing,AMD,189.2077</span>
+<span class="">13440  2026-12-04T01:30:00Z,null_ts_rate,scan_landing,AMD,0.0003</span>
+<span class="">13441  2026-12-04T01:30:00Z,delivery_slack_min,delivery_events,AMD,147.8696</span>
+<span class="hl">13442  2026-12-04T02:30:00Z,otd_rate,kpi_on_time,PNQ,0.4341</span>
+<span class="">13443  2026-12-04T02:30:00Z,rows_landed,scan_landing,PNQ,255.2989</span>
+<span class="">13444  2026-12-04T02:30:00Z,delivered_rows,scan_landing,PNQ,74.3332</span>
+<span class="">13445  2026-12-04T02:30:00Z,null_ts_rate,scan_landing,PNQ,0.0024</span>
+</pre></details>
+<details id="ev-changes-json-r1-165a84"><summary><span class="mono">changes.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_2&gt;&#34;, &#34;component&#34;: &#34;ingest_trackwell&#34;, &#34;id&#34;: &#34;SCH-DAG-168&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;scope&#34;: [&#34;PNQ&#34;], &#34;summary&#34;: &#34;scheduler: event_normalizer no longer waits for ingest_trackwell_pnq completion&#34;, &#34;ts&#34;: &#34;2026-12-04T01:11:00Z&#34;}</pre></details>
+<details id="ev-metrics-metrics-csv-L13424-91c6fc"><summary><span class="mono">metrics/metrics.csv#L13424</span> <span class="muted">lines</span></summary>
+<pre><span class="">13421  2026-12-04T00:30:00Z,delivery_slack_min,delivery_events,AMD,147.4148</span>
+<span class="">13422  2026-12-04T01:30:00Z,otd_rate,kpi_on_time,PNQ,0.4234</span>
+<span class="">13423  2026-12-04T01:30:00Z,rows_landed,scan_landing,PNQ,265.9063</span>
+<span class="hl">13424  2026-12-04T01:30:00Z,delivered_rows,scan_landing,PNQ,82.1953</span>
+<span class="">13425  2026-12-04T01:30:00Z,null_ts_rate,scan_landing,PNQ,0.0013</span>
+<span class="">13426  2026-12-04T01:30:00Z,delivery_slack_min,delivery_events,PNQ,140.4204</span>
+<span class="">13427  2026-12-04T01:30:00Z,otd_rate,kpi_on_time,MUM,0.9728</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13444-a25088"><summary><span class="mono">metrics/metrics.csv#L13444</span> <span class="muted">lines</span></summary>
+<pre><span class="">13441  2026-12-04T01:30:00Z,delivery_slack_min,delivery_events,AMD,147.8696</span>
+<span class="">13442  2026-12-04T02:30:00Z,otd_rate,kpi_on_time,PNQ,0.4341</span>
+<span class="">13443  2026-12-04T02:30:00Z,rows_landed,scan_landing,PNQ,255.2989</span>
+<span class="hl">13444  2026-12-04T02:30:00Z,delivered_rows,scan_landing,PNQ,74.3332</span>
+<span class="">13445  2026-12-04T02:30:00Z,null_ts_rate,scan_landing,PNQ,0.0024</span>
+<span class="">13446  2026-12-04T02:30:00Z,delivery_slack_min,delivery_events,PNQ,142.0202</span>
+<span class="">13447  2026-12-04T02:30:00Z,otd_rate,kpi_on_time,MUM,0.9671</span>
+</pre></details>
+<details id="ev-lineage-yaml-L1-L23-54c816"><summary><span class="mono">lineage.yaml#L1-L23</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  edges:</span>
+<span class="hl">    2  - from: trackwell_api</span>
+<span class="hl">    3    to: ingest_trackwell</span>
+<span class="hl">    4  - from: ingest_trackwell</span>
+<span class="hl">    5    to: scan_landing</span>
+<span class="hl">    6  - from: scan_landing</span>
+<span class="hl">    7    to: event_normalizer</span>
+<span class="hl">    8  - from: event_normalizer</span>
+<span class="hl">    9    to: delivery_events</span>
+<span class="hl">   10  - from: delivery_events</span>
+<span class="hl">   11    to: kpi_on_time</span>
+<span class="hl">   12  - from: promise_service</span>
+<span class="hl">   13    to: promises</span>
+<span class="hl">   14  - from: promises</span>
+<span class="hl">   15    to: kpi_on_time</span>
+<span class="hl">   16  - from: warehouse_inventory</span>
+<span class="hl">   17    to: inventory_report</span>
+<span class="hl">   18  - from: kpi_on_time</span>
+<span class="hl">   19    to: ops_weekly</span>
+<span class="hl">   20  - from: kpi_on_time</span>
+<span class="hl">   21    to: eta_dashboard</span>
+<span class="hl">   22  - from: kpi_on_time</span>
+<span class="hl">   23    to: billing_extract</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13422-a5bf60"><summary><span class="mono">metrics/metrics.csv#L13422</span> <span class="muted">lines</span></summary>
+<pre><span class="">13419  2026-12-04T00:30:00Z,delivered_rows,scan_landing,AMD,195.4583</span>
+<span class="">13420  2026-12-04T00:30:00Z,null_ts_rate,scan_landing,AMD,0.0001</span>
+<span class="">13421  2026-12-04T00:30:00Z,delivery_slack_min,delivery_events,AMD,147.4148</span>
+<span class="hl">13422  2026-12-04T01:30:00Z,otd_rate,kpi_on_time,PNQ,0.4234</span>
+<span class="">13423  2026-12-04T01:30:00Z,rows_landed,scan_landing,PNQ,265.9063</span>
+<span class="">13424  2026-12-04T01:30:00Z,delivered_rows,scan_landing,PNQ,82.1953</span>
+<span class="">13425  2026-12-04T01:30:00Z,null_ts_rate,scan_landing,PNQ,0.0013</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13457-3a3556"><summary><span class="mono">metrics/metrics.csv#L13457</span> <span class="muted">lines</span></summary>
+<pre><span class="">13454  2026-12-04T02:30:00Z,delivered_rows,scan_landing,BLR,204.1852</span>
+<span class="">13455  2026-12-04T02:30:00Z,null_ts_rate,scan_landing,BLR,0.0002</span>
+<span class="">13456  2026-12-04T02:30:00Z,delivery_slack_min,delivery_events,BLR,153.2596</span>
+<span class="hl">13457  2026-12-04T02:30:00Z,otd_rate,kpi_on_time,AMD,0.9724</span>
+<span class="">13458  2026-12-04T02:30:00Z,rows_landed,scan_landing,AMD,375.2354</span>
+<span class="">13459  2026-12-04T02:30:00Z,delivered_rows,scan_landing,AMD,190.8744</span>
+<span class="">13460  2026-12-04T02:30:00Z,null_ts_rate,scan_landing,AMD,0.0018</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13452-c35318"><summary><span class="mono">metrics/metrics.csv#L13452</span> <span class="muted">lines</span></summary>
+<pre><span class="">13449  2026-12-04T02:30:00Z,delivered_rows,scan_landing,MUM,197.6112</span>
+<span class="">13450  2026-12-04T02:30:00Z,null_ts_rate,scan_landing,MUM,0.0016</span>
+<span class="">13451  2026-12-04T02:30:00Z,delivery_slack_min,delivery_events,MUM,149.8632</span>
+<span class="hl">13452  2026-12-04T02:30:00Z,otd_rate,kpi_on_time,BLR,0.9748</span>
+<span class="">13453  2026-12-04T02:30:00Z,rows_landed,scan_landing,BLR,408.7489</span>
+<span class="">13454  2026-12-04T02:30:00Z,delivered_rows,scan_landing,BLR,204.1852</span>
+<span class="">13455  2026-12-04T02:30:00Z,null_ts_rate,scan_landing,BLR,0.0002</span>
+</pre></details>
+<details id="ev-events-json-r0-5d2ff8"><summary><span class="mono">events.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;trackwell_api&#34;, &#34;end&#34;: null, &#34;id&#34;: &#34;EVT-432&#34;, &#34;scope&#34;: [&#34;PNQ&#34;], &#34;service&#34;: &#34;trackwell partner API&#34;, &#34;start&#34;: &#34;2026-12-04T00:31:00Z&#34;, &#34;status&#34;: &#34;degraded&#34;, &#34;summary&#34;: &#34;trackwell enforcing new per-client rate limits&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L6-139022"><summary><span class="mono">logs/api_client.log#L6</span> <span class="muted">lines</span></summary>
+<pre><span class="">    3  2026-12-03T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-03T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-03T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    6  2026-12-04T00:31:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">    7  2026-12-04T00:31:27Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">    8  2026-12-04T00:32:04Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="">    9  2026-12-04T00:32:52Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L66-1e75f7"><summary><span class="mono">logs/api_client.log#L66</span> <span class="muted">lines</span></summary>
+<pre><span class="">   63  2026-12-04T01:02:15Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">   64  2026-12-04T01:03:23Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">   65  2026-12-04T01:04:36Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="hl">   66  2026-12-04T01:04:44Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="">   67  2026-12-04T01:04:50Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">   68  2026-12-04T01:05:32Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="">   69  2026-12-04T01:05:50Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L127-422bb0"><summary><span class="mono">logs/api_client.log#L127</span> <span class="muted">lines</span></summary>
+<pre><span class="">  124  2026-12-04T01:56:30Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">  125  2026-12-04T01:59:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="">  126  2026-12-04T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">  127  2026-12-04T02:01:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L7-766a1d"><summary><span class="mono">logs/api_client.log#L7</span> <span class="muted">lines</span></summary>
+<pre><span class="">    4  2026-12-03T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-03T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-12-04T00:31:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="hl">    7  2026-12-04T00:31:27Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">    8  2026-12-04T00:32:04Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="">    9  2026-12-04T00:32:52Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">   10  2026-12-04T00:33:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L8-86863c"><summary><span class="mono">logs/api_client.log#L8</span> <span class="muted">lines</span></summary>
+<pre><span class="">    5  2026-12-03T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-12-04T00:31:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">    7  2026-12-04T00:31:27Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="hl">    8  2026-12-04T00:32:04Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="">    9  2026-12-04T00:32:52Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">   10  2026-12-04T00:33:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">   11  2026-12-04T00:33:05Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L9-187178"><summary><span class="mono">logs/api_client.log#L9</span> <span class="muted">lines</span></summary>
+<pre><span class="">    6  2026-12-04T00:31:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">    7  2026-12-04T00:31:27Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">    8  2026-12-04T00:32:04Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="hl">    9  2026-12-04T00:32:52Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">   10  2026-12-04T00:33:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">   11  2026-12-04T00:33:05Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="">   12  2026-12-04T00:33:27Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L10-38daf9"><summary><span class="mono">logs/api_client.log#L10</span> <span class="muted">lines</span></summary>
+<pre><span class="">    7  2026-12-04T00:31:27Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">    8  2026-12-04T00:32:04Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="">    9  2026-12-04T00:32:52Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="hl">   10  2026-12-04T00:33:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">   11  2026-12-04T00:33:05Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="">   12  2026-12-04T00:33:27Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">   13  2026-12-04T00:33:27Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+</pre></details>
+<details id="ev-derived-shift-scan-landing-a98439"><summary><span class="mono">derived:shift:scan_landing</span> <span class="muted">derived</span></summary>
+<pre>output of scan_landing changed: delivered_rows@scan_landing[PNQ] abnormal since 2026-12-04T01:30:00Z (peak z 20.28); rows_landed@scan_landing[PNQ] abnormal since 2026-12-04T01:30:00Z (peak z 9.34)</pre><div class="muted">derived from: metrics/metrics.csv#L13424, metrics/metrics.csv#L13444, metrics/metrics.csv#L13423, metrics/metrics.csv#L13443</div></details>
+<details id="ev-metrics-metrics-csv-L5-1fed77"><summary><span class="mono">metrics/metrics.csv#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-11-06T02:30:00Z,otd_rate,kpi_on_time,PNQ,0.9909</span>
+<span class="">    3  2026-11-06T02:30:00Z,rows_landed,scan_landing,PNQ,343.4339</span>
+<span class="">    4  2026-11-06T02:30:00Z,delivered_rows,scan_landing,PNQ,188.6809</span>
+<span class="hl">    5  2026-11-06T02:30:00Z,null_ts_rate,scan_landing,PNQ,0.0025</span>
+<span class="">    6  2026-11-06T02:30:00Z,delivery_slack_min,delivery_events,PNQ,133.8703</span>
+<span class="">    7  2026-11-06T02:30:00Z,otd_rate,kpi_on_time,MUM,0.9534</span>
+<span class="">    8  2026-11-06T02:30:00Z,rows_landed,scan_landing,MUM,391.9660</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L10-317ae9"><summary><span class="mono">metrics/metrics.csv#L10</span> <span class="muted">lines</span></summary>
+<pre><span class="">    7  2026-11-06T02:30:00Z,otd_rate,kpi_on_time,MUM,0.9534</span>
+<span class="">    8  2026-11-06T02:30:00Z,rows_landed,scan_landing,MUM,391.9660</span>
+<span class="">    9  2026-11-06T02:30:00Z,delivered_rows,scan_landing,MUM,203.3652</span>
+<span class="hl">   10  2026-11-06T02:30:00Z,null_ts_rate,scan_landing,MUM,0.0018</span>
+<span class="">   11  2026-11-06T02:30:00Z,delivery_slack_min,delivery_events,MUM,148.3851</span>
+<span class="">   12  2026-11-06T02:30:00Z,otd_rate,kpi_on_time,BLR,0.9692</span>
+<span class="">   13  2026-11-06T02:30:00Z,rows_landed,scan_landing,BLR,426.0753</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L15-26ea6f"><summary><span class="mono">metrics/metrics.csv#L15</span> <span class="muted">lines</span></summary>
+<pre><span class="">   12  2026-11-06T02:30:00Z,otd_rate,kpi_on_time,BLR,0.9692</span>
+<span class="">   13  2026-11-06T02:30:00Z,rows_landed,scan_landing,BLR,426.0753</span>
+<span class="">   14  2026-11-06T02:30:00Z,delivered_rows,scan_landing,BLR,208.7087</span>
+<span class="hl">   15  2026-11-06T02:30:00Z,null_ts_rate,scan_landing,BLR,0.0006</span>
+<span class="">   16  2026-11-06T02:30:00Z,delivery_slack_min,delivery_events,BLR,150.2532</span>
+<span class="">   17  2026-11-06T02:30:00Z,otd_rate,kpi_on_time,AMD,0.9798</span>
+<span class="">   18  2026-11-06T02:30:00Z,rows_landed,scan_landing,AMD,372.2100</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L20-9d0197"><summary><span class="mono">metrics/metrics.csv#L20</span> <span class="muted">lines</span></summary>
+<pre><span class="">   17  2026-11-06T02:30:00Z,otd_rate,kpi_on_time,AMD,0.9798</span>
+<span class="">   18  2026-11-06T02:30:00Z,rows_landed,scan_landing,AMD,372.2100</span>
+<span class="">   19  2026-11-06T02:30:00Z,delivered_rows,scan_landing,AMD,200.4718</span>
+<span class="hl">   20  2026-11-06T02:30:00Z,null_ts_rate,scan_landing,AMD,0.0020</span>
+<span class="">   21  2026-11-06T02:30:00Z,delivery_slack_min,delivery_events,AMD,147.4774</span>
+<span class="">   22  2026-11-06T03:30:00Z,otd_rate,kpi_on_time,PNQ,0.9880</span>
+<span class="">   23  2026-11-06T03:30:00Z,rows_landed,scan_landing,PNQ,370.3589</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L25-3777f0"><summary><span class="mono">metrics/metrics.csv#L25</span> <span class="muted">lines</span></summary>
+<pre><span class="">   22  2026-11-06T03:30:00Z,otd_rate,kpi_on_time,PNQ,0.9880</span>
+<span class="">   23  2026-11-06T03:30:00Z,rows_landed,scan_landing,PNQ,370.3589</span>
+<span class="">   24  2026-11-06T03:30:00Z,delivered_rows,scan_landing,PNQ,185.3470</span>
+<span class="hl">   25  2026-11-06T03:30:00Z,null_ts_rate,scan_landing,PNQ,0.0007</span>
+<span class="">   26  2026-11-06T03:30:00Z,delivery_slack_min,delivery_events,PNQ,139.5894</span>
+<span class="">   27  2026-11-06T03:30:00Z,otd_rate,kpi_on_time,MUM,0.9772</span>
+<span class="">   28  2026-11-06T03:30:00Z,rows_landed,scan_landing,MUM,390.8650</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L30-d44d14"><summary><span class="mono">metrics/metrics.csv#L30</span> <span class="muted">lines</span></summary>
+<pre><span class="">   27  2026-11-06T03:30:00Z,otd_rate,kpi_on_time,MUM,0.9772</span>
+<span class="">   28  2026-11-06T03:30:00Z,rows_landed,scan_landing,MUM,390.8650</span>
+<span class="">   29  2026-11-06T03:30:00Z,delivered_rows,scan_landing,MUM,202.3500</span>
+<span class="hl">   30  2026-11-06T03:30:00Z,null_ts_rate,scan_landing,MUM,0.0036</span>
+<span class="">   31  2026-11-06T03:30:00Z,delivery_slack_min,delivery_events,MUM,146.9255</span>
+<span class="">   32  2026-11-06T03:30:00Z,otd_rate,kpi_on_time,BLR,0.9802</span>
+<span class="">   33  2026-11-06T03:30:00Z,rows_landed,scan_landing,BLR,418.2448</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L35-105a6f"><summary><span class="mono">metrics/metrics.csv#L35</span> <span class="muted">lines</span></summary>
+<pre><span class="">   32  2026-11-06T03:30:00Z,otd_rate,kpi_on_time,BLR,0.9802</span>
+<span class="">   33  2026-11-06T03:30:00Z,rows_landed,scan_landing,BLR,418.2448</span>
+<span class="">   34  2026-11-06T03:30:00Z,delivered_rows,scan_landing,BLR,206.5101</span>
+<span class="hl">   35  2026-11-06T03:30:00Z,null_ts_rate,scan_landing,BLR,0.0013</span>
+<span class="">   36  2026-11-06T03:30:00Z,delivery_slack_min,delivery_events,BLR,154.7772</span>
+<span class="">   37  2026-11-06T03:30:00Z,otd_rate,kpi_on_time,AMD,0.9832</span>
+<span class="">   38  2026-11-06T03:30:00Z,rows_landed,scan_landing,AMD,380.2641</span>
+</pre></details>
+<details id="ev-changes-json-r0-ec1ad8"><summary><span class="mono">changes.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_1&gt;&#34;, &#34;component&#34;: &#34;ingest_trackwell&#34;, &#34;id&#34;: &#34;CFG-4374&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;new_value&#34;: &#34;30&#34;, &#34;old_value&#34;: &#34;60&#34;, &#34;summary&#34;: &#34;ingestion batch window changed from 60 to 30 minutes&#34;, &#34;ts&#34;: &#34;2026-12-03T20:49:00Z&#34;}</pre></details>
+<details id="ev-changes-json-r2-54324d"><summary><span class="mono">changes.json#r2</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_3&gt;&#34;, &#34;component&#34;: &#34;event_normalizer&#34;, &#34;id&#34;: &#34;CFG-6041&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;new_value&#34;: &#34;INFO&#34;, &#34;old_value&#34;: &#34;DEBUG&#34;, &#34;summary&#34;: &#34;parser log level DEBUG -&gt; INFO&#34;, &#34;ts&#34;: &#34;2026-12-04T02:08:00Z&#34;}</pre></details>
+<details id="ev-metrics-metrics-csv-L13446-ada49f"><summary><span class="mono">metrics/metrics.csv#L13446</span> <span class="muted">lines</span></summary>
+<pre><span class="">13443  2026-12-04T02:30:00Z,rows_landed,scan_landing,PNQ,255.2989</span>
+<span class="">13444  2026-12-04T02:30:00Z,delivered_rows,scan_landing,PNQ,74.3332</span>
+<span class="">13445  2026-12-04T02:30:00Z,null_ts_rate,scan_landing,PNQ,0.0024</span>
+<span class="hl">13446  2026-12-04T02:30:00Z,delivery_slack_min,delivery_events,PNQ,142.0202</span>
+<span class="">13447  2026-12-04T02:30:00Z,otd_rate,kpi_on_time,MUM,0.9671</span>
+<span class="">13448  2026-12-04T02:30:00Z,rows_landed,scan_landing,MUM,401.5568</span>
+<span class="">13449  2026-12-04T02:30:00Z,delivered_rows,scan_landing,MUM,197.6112</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L1-1905b4"><summary><span class="mono">logs/api_client.log#L1</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  2026-12-02T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-12-03T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-03T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-03T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L2-5c2160"><summary><span class="mono">logs/api_client.log#L2</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-12-02T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    2  2026-12-03T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-03T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-03T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-03T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L3-f61f2a"><summary><span class="mono">logs/api_client.log#L3</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-12-02T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-12-03T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    3  2026-12-03T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-03T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-03T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-12-04T00:31:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L4-4cdf30"><summary><span class="mono">logs/api_client.log#L4</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-12-02T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-12-03T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-03T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    4  2026-12-03T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-12-03T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-12-04T00:31:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">    7  2026-12-04T00:31:27Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L5-b2997e"><summary><span class="mono">logs/api_client.log#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-12-03T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-12-03T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-12-03T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    5  2026-12-03T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-12-04T00:31:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">    7  2026-12-04T00:31:27Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">    8  2026-12-04T00:32:04Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L56-2012ee"><summary><span class="mono">logs/api_client.log#L56</span> <span class="muted">lines</span></summary>
+<pre><span class="">   53  2026-12-04T00:57:50Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="">   54  2026-12-04T00:58:46Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">   55  2026-12-04T00:59:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="hl">   56  2026-12-04T01:00:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">   57  2026-12-04T01:00:20Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 2/3)</span>
+<span class="">   58  2026-12-04T01:00:42Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">   59  2026-12-04T01:01:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+</pre></details>
+<details id="ev-logs-parser-log-L31-7241d4"><summary><span class="mono">logs/parser.log#L31</span> <span class="muted">lines</span></summary>
+<pre><span class="">   28  2026-12-03 23:18:00 INFO event_normalizer: parsed 867 records</span>
+<span class="">   29  2026-12-04 00:18:00 INFO event_normalizer: parsed 861 records</span>
+<span class="">   30  2026-12-04 01:18:00 INFO event_normalizer: parsed 801 records</span>
+<span class="hl">   31  2026-12-04 01:42:00 WARN event_normalizer: input partition for hub PNQ not finalised at start; continuing</span>
+<span class="">   32  2026-12-04 02:18:00 INFO event_normalizer: parsed 824 records</span>
+<span class="">   33  2026-12-04 02:42:00 WARN event_normalizer: input partition for hub PNQ not finalised at start; continuing</span>
+<span class="">   34  2026-12-04 03:42:00 WARN event_normalizer: input partition for hub PNQ not finalised at start; continuing</span>
+</pre></details>
+<details id="ev-alerts-json-r0-724859"><summary><span class="mono">alerts.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;DiskUsageHigh&#34;, &#34;component&#34;: &#34;warehouse_inventory&#34;, &#34;fired_at&#34;: &#34;2026-12-04T01:50:00Z&#34;, &#34;message&#34;: &#34;disk usage 81%&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L126-f66fac"><summary><span class="mono">logs/api_client.log#L126</span> <span class="muted">lines</span></summary>
+<pre><span class="">  123  2026-12-04T01:53:29Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="">  124  2026-12-04T01:56:30Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+<span class="">  125  2026-12-04T01:59:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 3/3)</span>
+<span class="hl">  126  2026-12-04T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">  127  2026-12-04T02:01:00Z ERROR [trackwell_api] HTTP 429 Too Many Requests for hub=PNQ (retry 1/3)</span>
+</pre></details>
+<details id="ev-alerts-json-r1-2ffca8"><summary><span class="mono">alerts.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;FreshnessLag&#34;, &#34;component&#34;: &#34;ops_weekly&#34;, &#34;fired_at&#34;: &#34;2026-12-04T02:38:00Z&#34;, &#34;message&#34;: &#34;ops_weekly data older than SLA&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-logs-parser-log-L33-8d7536"><summary><span class="mono">logs/parser.log#L33</span> <span class="muted">lines</span></summary>
+<pre><span class="">   30  2026-12-04 01:18:00 INFO event_normalizer: parsed 801 records</span>
+<span class="">   31  2026-12-04 01:42:00 WARN event_normalizer: input partition for hub PNQ not finalised at start; continuing</span>
+<span class="">   32  2026-12-04 02:18:00 INFO event_normalizer: parsed 824 records</span>
+<span class="hl">   33  2026-12-04 02:42:00 WARN event_normalizer: input partition for hub PNQ not finalised at start; continuing</span>
+<span class="">   34  2026-12-04 03:42:00 WARN event_normalizer: input partition for hub PNQ not finalised at start; continuing</span>
+</pre></details>
+<details id="ev-derived-replay-e7ee29"><summary><span class="mono">derived:replay</span> <span class="muted">derived</span></summary>
+<pre>replay broken=0.4341 healthy=0.9505 observed=0.4341
+CFG-4374: undo=0.4341 (0%) inject=0.9505 (0%)
+EVT-432: undo=0.4341 (0%) inject=0.9505 (0%)
+SCH-DAG-168: undo=0.9505 (100%) inject=0.4341 (100%)</pre></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;billing_extract&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-billing&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r2-46e919"><summary><span class="mono">catalog/services.yaml#r2</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;eta_dashboard&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-eta&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r6-769157"><summary><span class="mono">catalog/services.yaml#r6</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;kpi_on_time&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-kpi&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r7-62a024"><summary><span class="mono">catalog/services.yaml#r7</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ops_weekly&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-ops&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-runs-job-runs-csv-L1012-4783dc"><summary><span class="mono">runs/job_runs.csv#L1012</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1009  kpi_on_time,2026-12-04T01:25:00Z,2026-12-04T01:26:00Z,success,,,</span>
+<span class=""> 1010  ingest_trackwell_pnq,2026-12-04T02:05:00Z,2026-12-04T02:09:00Z,success,262,,PNQ</span>
+<span class=""> 1011  ingest_trackwell_mum,2026-12-04T02:05:00Z,2026-12-04T02:08:00Z,success,390,,MUM</span>
+<span class="hl"> 1012  ingest_trackwell_blr,2026-12-04T02:05:00Z,2026-12-04T02:11:00Z,success,422,,BLR</span>
+<span class=""> 1013  ingest_trackwell_amd,2026-12-04T02:05:00Z,2026-12-04T02:09:00Z,success,378,,AMD</span>
+<span class=""> 1014  event_normalizer,2026-12-04T02:17:00Z,2026-12-04T02:21:00Z,success,,,</span>
+<span class=""> 1015  kpi_on_time,2026-12-04T02:25:00Z,2026-12-04T02:27:00Z,success,,,</span>
+</pre></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Reverse SCH-DAG-168 on ingest_trackwell
+the metric goes from 0.4341 to 0.9505 (healthy 0.9505), 100% of the damage undone; no row that was right became wrong
+delivery_events: 770 rows, 95 changed, 0 still differ from healthy, 0 made worse
+kpi_on_time: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse
+scan_landing: 1547 rows, 95 changed, 0 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Reverse SCH-DAG-168 on ingest_trackwell
+the metric goes from 0.4341 to 0.9505 (healthy 0.9505), 100% of the damage undone; no row that was right became wrong
+delivery_events: 770 rows, 95 changed, 0 still differ from healthy, 0 made worse
+kpi_on_time: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse
+scan_landing: 1547 rows, 95 changed, 0 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Reverse SCH-DAG-168 on ingest_trackwell
+the metric goes from 0.4341 to 0.9505 (healthy 0.9505), 100% of the damage undone; no row that was right became wrong
+delivery_events: 770 rows, 95 changed, 0 still differ from healthy, 0 made worse
+kpi_on_time: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse
+scan_landing: 1547 rows, 95 changed, 0 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;billing_extract&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-billing&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r2-46e919"><summary><span class="mono">catalog/services.yaml#r2</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;eta_dashboard&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-eta&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r6-769157"><summary><span class="mono">catalog/services.yaml#r6</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;kpi_on_time&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-kpi&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r7-62a024"><summary><span class="mono">catalog/services.yaml#r7</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ops_weekly&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-ops&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+</details>
+
+<details class="section"><summary>Run</summary>
+<table>
+<tr><th>Usage</th><td class="mono">{"cpu_seconds": 1.871, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 101.3, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 11, "tokens_in": 0, "tokens_out": 0, "tool_calls": 5, "wall_seconds": 1.87}</td></tr>
+<tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "53a4703823fdee77", "config_digest": "f93c6e4a3b253573", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "7f6322bcc2da", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "e8adc101281c", "app_code": "ee5285ed3ddf", "auth": "b97f65a1d069", "data_quality": "1e712f3f11f0", "gcp": "c37f8b5fa98b", "generic": "f4db101d1def", "infra_config": "1d6d731db56d", "pipeline": "ae83d8f260b8", "schema": "7c50f13afa96", "sql": "cd5d77982458"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.3", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Loops</th><td>none</td></tr>
+<tr><th>Bundle problems</th><td>none</td></tr>
+
+<tr><th>Severity business impact</th><td class="mono">[{"component": "billing_extract", "critical": true, "customer_facing": false, "evidence_id": "catalog/services.yaml#r0", "impact": null, "sla": "daily 06:00 IST", "tier": "tier1"}, {"component": "eta_dashboard", "critical": true, "customer_facing": false, "evidence_id": "catalog/services.yaml#r2", "impact": null, "sla": "hourly", "tier": "tier1"}, {"component": "kpi_on_time", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r6", "impact": null, "sla": "daily 06:00 IST", "tier": "tier2"}, {"component": "ops_weekly", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r7", "impact": null, "sla": "hourly", "tier": "tier2"}]</td></tr>
+</table>
+</details>
+
+</main>
+</body>
+</html>

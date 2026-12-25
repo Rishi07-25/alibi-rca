@@ -1,0 +1,2170 @@
+{
+  "schema_version": "2.0",
+  "incident": {
+    "id": "running_example",
+    "bundle": "running_example",
+    "signal": {
+      "kind": "metric",
+      "name": "on_time_share below threshold",
+      "component": "ontime_kpi",
+      "metric": "on_time_share",
+      "segment": "CHN",
+      "value": 0.2431,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-11T02:30:00Z",
+      "observed_at_original": "2026-11-11T08:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-25T11:36:09.245456Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "value 0.2431 vs baseline median 0.9665 (same hour of day, n=28), robust z=-149.7",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:on_time_share@ontime_kpi[CHN]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "app_code",
+    "name": "Framework or application-code defects",
+    "basis": "class of the root cause f240528"
+  },
+  "severity": {
+    "level": "SEV1",
+    "reason": "relative deviation 75%; SLA/threshold breached; 3 downstream component(s); business impact: billing_extract (tier1, SLA hourly), customer_notifications (tier1, SLA 99.5% by 09:00 IST), eta_dashboard (tier1, customer-facing, SLA daily 06:00 IST), ontime_kpi (tier2, SLA hourly); disrupted for 3.0 h before the signal; data freshness: stalest upstream input ingest_swiftscan_blr last refreshed 0.3 h before the signal",
+    "business_impact": [
+      {
+        "component": "billing_extract",
+        "tier": "tier1",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r0"
+      },
+      {
+        "component": "customer_notifications",
+        "tier": "tier1",
+        "customer_facing": false,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r1"
+      },
+      {
+        "component": "eta_dashboard",
+        "tier": "tier1",
+        "customer_facing": true,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r2"
+      },
+      {
+        "component": "ontime_kpi",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r8"
+      }
+    ],
+    "duration_hours": 3.0,
+    "data_freshness": {
+      "job": "ingest_swiftscan_blr",
+      "last_success_utc": "2026-11-11T02:11:00Z",
+      "age_hours": 0.32,
+      "text": "stalest upstream input ingest_swiftscan_blr last refreshed 0.3 h before the signal",
+      "evidence_id": "runs/job_runs.csv#L1013"
+    },
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L23",
+      "catalog/services.yaml#r0",
+      "catalog/services.yaml#r1",
+      "catalog/services.yaml#r2",
+      "catalog/services.yaml#r8",
+      "runs/job_runs.csv#L1013"
+    ]
+  },
+  "first_affected_component": {
+    "name": "event_normalizer",
+    "basis": "component of the root cause (PROVEN)"
+  },
+  "symptom": {
+    "text": "on_time_share for CHN = 0.2431 (threshold 0.9) at 2026-11-11T08:00:00+05:30",
+    "series": "on_time_share@ontime_kpi[CHN]",
+    "onset_utc": "2026-11-10T23:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.96645,
+      "scale": 0.004833,
+      "robust_z": -149.66,
+      "weekday": {
+        "n": 4,
+        "median": 0.9661,
+        "robust_z": -149.64
+      }
+    },
+    "relative_deviation": -0.7485
+  },
+  "root_cause": {
+    "suspect_id": "f240528",
+    "kind": "commit",
+    "component": "event_normalizer",
+    "summary": "refactor: simplify timestamp handling in parser",
+    "what": "refactor: simplify timestamp handling in parser",
+    "where": "event_normalizer",
+    "why": "timing: 30 min before the symptom began (2026-11-10T23:30:00Z); lineage: event_normalizer is 2 step(s) upstream of ontime_kpi; output: delivery_slack_min@fact_deliveries[CHN] turned abnormal at 2026-11-10T23:30:00Z (peak z 117.66); control: in-scope CHN broke; out-of-scope BLR, HYD, KOL stayed healthy. Confidence rule: undo recovered 94% and inject recreated 99% of the symptom (threshold 80% each)",
+    "evidence_ids": [
+      "changes.json#r2",
+      "commits/f240528.diff#L1-L8"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-11-10T23:00:00Z: refactor: simplify timestamp handling in parser",
+      "evidence_ids": [
+        "changes.json#r2",
+        "commits/f240528.diff#L1-L8"
+      ]
+    },
+    {
+      "text": "Output of event_normalizer changed: delivery_slack_min@fact_deliveries[CHN] turned abnormal at 2026-11-10T23:30:00Z (peak z 117.66)",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13386",
+        "metrics/metrics.csv#L13406"
+      ]
+    },
+    {
+      "text": "Lineage carries the change downstream: event_normalizer is 2 step(s) upstream of ontime_kpi",
+      "evidence_ids": [
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "text": "Symptom: on_time_share for CHN = 0.2431 (threshold 0.9) at 2026-11-11T08:00:00+05:30",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "PROVEN",
+    "rule": "undo recovered 94% and inject recreated 99% of the symptom (threshold 80% each)",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [
+    {
+      "suspect_id": "EVT-782",
+      "summary": "swiftscan partner API: swiftscan enforcing new per-client rate limits",
+      "reason": "real but minor: undo recovers 1% and inject recreates 6% of the symptom; its 141 error lines are real but explain little of the symptom"
+    }
+  ],
+  "rejected_suspects": [
+    {
+      "suspect_id": "data:fact_deliveries",
+      "summary": "output data of fact_deliveries shifted: delivery_slack_min@fact_deliveries[CHN] abnormal since 2026-11-10T23:30:00Z (peak z 117.66)",
+      "reason": "this output shift is an effect of the root cause f240528, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:fact_deliveries",
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "suspect_id": "CFG-2618",
+      "summary": "ingestion batch window changed from 60 to 30 minutes",
+      "reason": "has an alibi: undo recovers 0%, inject recreates 0% of the symptom",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13445"
+      ]
+    },
+    {
+      "suspect_id": "DEP-1388",
+      "summary": "deploy customer_notifications v9.12.0",
+      "reason": "lineage: customer_notifications is not upstream of ontime_kpi",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "f240528",
+      "kind": "commit",
+      "source": "change",
+      "component": "event_normalizer",
+      "ts_utc": "2026-11-10T23:00:00Z",
+      "ts_original": "2026-11-10T23:00:00Z",
+      "summary": "refactor: simplify timestamp handling in parser",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "30 min before the symptom began (2026-11-10T23:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r2"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "event_normalizer is 2 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivery_slack_min@fact_deliveries[CHN] turned abnormal at 2026-11-10T23:30:00Z (peak z 117.66)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13386",
+            "metrics/metrics.csv#L13406",
+            "metrics/metrics.csv#L13446"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope CHN broke; out-of-scope BLR, HYD, KOL stayed healthy",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13382",
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13457",
+            "metrics/metrics.csv#L13447"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 8.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "undo recovered 94% and inject recreated 99% of the symptom (threshold 80% each)",
+      "evidence_ids": [
+        "changes.json#r2",
+        "commits/f240528.diff#L1-L8",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13386",
+        "metrics/metrics.csv#L13406",
+        "metrics/metrics.csv#L13446",
+        "metrics/metrics.csv#L13382",
+        "metrics/metrics.csv#L13402"
+      ]
+    },
+    {
+      "id": "data:fact_deliveries",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "fact_deliveries",
+      "ts_utc": "2026-11-10T23:30:00Z",
+      "ts_original": "2026-11-10T23:30:00Z",
+      "summary": "output data of fact_deliveries shifted: delivery_slack_min@fact_deliveries[CHN] abnormal since 2026-11-10T23:30:00Z (peak z 117.66)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-11-10T23:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:fact_deliveries"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "fact_deliveries is 1 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:fact_deliveries"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "this output shift is an effect of the root cause f240528, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:fact_deliveries",
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "id": "EVT-782",
+      "kind": "external",
+      "source": "event",
+      "component": "swiftscan_api",
+      "ts_utc": "2026-11-10T22:35:00Z",
+      "ts_original": "2026-11-10T22:35:00Z",
+      "summary": "swiftscan partner API: swiftscan enforcing new per-client rate limits",
+      "playbook": "api_dependency",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "55 min before the symptom began (2026-11-10T23:30:00Z)",
+          "evidence_ids": [
+            "events.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "swiftscan_api is 5 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "against",
+          "detail": "output stayed within normal range after the change (delivered_rows@landing_scan_events[CHN], null_ts_rate@landing_scan_events[CHN], rows_landed@landing_scan_events[CHN])",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13444",
+            "metrics/metrics.csv#L13445"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope CHN broke; out-of-scope BLR, HYD, KOL stayed healthy",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13382",
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13457",
+            "metrics/metrics.csv#L13447"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 141,
+      "status": "contributor",
+      "reason": "real but minor: undo recovers 1% and inject recreates 6% of the symptom; its 141 error lines are real but explain little of the symptom",
+      "evidence_ids": [
+        "events.json#r0",
+        "logs/api_client.log#L6",
+        "logs/api_client.log#L76",
+        "logs/api_client.log#L146",
+        "logs/api_client.log#L7",
+        "logs/api_client.log#L8",
+        "logs/api_client.log#L9",
+        "logs/api_client.log#L10"
+      ]
+    },
+    {
+      "id": "CFG-2618",
+      "kind": "config",
+      "source": "change",
+      "component": "ingest_swiftscan",
+      "ts_utc": "2026-11-10T19:58:00Z",
+      "ts_original": "2026-11-10T19:58:00Z",
+      "summary": "ingestion batch window changed from 60 to 30 minutes",
+      "playbook": "infra_config",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "212 min before the symptom began (2026-11-10T23:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_swiftscan is 4 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "against",
+          "detail": "output stayed within normal range after the change (delivered_rows@landing_scan_events[CHN], null_ts_rate@landing_scan_events[CHN], rows_landed@landing_scan_events[CHN])",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13444",
+            "metrics/metrics.csv#L13445"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 1.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "has an alibi: undo recovers 0%, inject recreates 0% of the symptom",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13445"
+      ]
+    },
+    {
+      "id": "DEP-1388",
+      "kind": "deploy",
+      "source": "change",
+      "component": "customer_notifications",
+      "ts_utc": "2026-11-10T22:45:00Z",
+      "ts_original": "2026-11-10T22:45:00Z",
+      "summary": "deploy customer_notifications v9.12.0",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "45 min before the symptom began (2026-11-10T23:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "customer_notifications is not upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for customer_notifications",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: customer_notifications is not upstream of ontime_kpi",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "f240528",
+      "statement": "refactor: simplify timestamp handling in parser (commit on event_normalizer) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "data:fact_deliveries",
+      "statement": "output data of fact_deliveries shifted: delivery_slack_min@fact_deliveries[CHN] abnormal since 2026-11-10T23:30:00Z (peak z 117.66) (data on fact_deliveries) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "EVT-782",
+      "statement": "swiftscan partner API: swiftscan enforcing new per-client rate limits (external on swiftscan_api) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "CFG-2618",
+      "statement": "ingestion batch window changed from 60 to 30 minutes (config on ingest_swiftscan) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "DEP-1388",
+      "statement": "deploy customer_notifications v9.12.0 (deploy on customer_notifications) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "complete",
+    "detail": "3 suspect(s) replayed, 8 sandbox runs",
+    "threshold": 0.8,
+    "broken_value": 0.24311926605504589,
+    "healthy_value": 0.9678899082568807,
+    "observed_value": 0.2431,
+    "faithful": true,
+    "per_suspect": [
+      {
+        "suspect_id": "EVT-782",
+        "action": "replace_partition",
+        "target": "swiftscan_feed",
+        "undo_value": 0.25229357798165136,
+        "inject_value": 0.926605504587156,
+        "undo_recovery": 0.0127,
+        "inject_recreation": 0.057,
+        "passes": false
+      },
+      {
+        "suspect_id": "CFG-2618",
+        "action": "revert_config",
+        "target": "batch_window_minutes",
+        "undo_value": 0.24311926605504589,
+        "inject_value": 0.9678899082568807,
+        "undo_recovery": 0.0,
+        "inject_recreation": 0.0,
+        "passes": false
+      },
+      {
+        "suspect_id": "f240528",
+        "action": "revert_sql",
+        "target": "sql/parse.sql",
+        "undo_value": 0.926605504587156,
+        "inject_value": 0.25229357798165136,
+        "undo_recovery": 0.943,
+        "inject_recreation": 0.9873,
+        "passes": true
+      }
+    ],
+    "pairs": [],
+    "not_replayable": [
+      "DEP-1388",
+      "data:fact_deliveries"
+    ],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 8
+  },
+  "missing_evidence": [
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-09T20:00:00Z",
+      "ts_original": "2026-11-09T20:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-10T02:00:00Z",
+      "ts_original": "2026-11-10T02:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-10T08:00:00Z",
+      "ts_original": "2026-11-10T08:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-10T14:00:00Z",
+      "ts_original": "2026-11-10T14:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-10T19:58:00Z",
+      "ts_original": "2026-11-10T19:58:00Z",
+      "source": "changes",
+      "kind": "change:config",
+      "component": "ingest_swiftscan",
+      "text": "CFG-2618: ingestion batch window changed from 60 to 30 minutes",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-10T20:00:00Z",
+      "ts_original": "2026-11-10T20:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-10T22:35:00Z",
+      "ts_original": "2026-11-10T22:35:00Z",
+      "source": "events",
+      "kind": "external_event",
+      "component": "swiftscan_api",
+      "text": "swiftscan partner API: swiftscan enforcing new per-client rate limits (degraded)",
+      "evidence_id": "events.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-10T22:35:00Z",
+      "ts_original": "2026-11-10T22:35:00Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "swiftscan_api",
+      "text": "47x ERROR: [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-11-10T22:45:00Z",
+      "ts_original": "2026-11-10T22:45:00Z",
+      "source": "changes",
+      "kind": "change:deploy",
+      "component": "customer_notifications",
+      "text": "DEP-1388: deploy customer_notifications v9.12.0",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-10T23:00:00Z",
+      "ts_original": "2026-11-10T23:00:00Z",
+      "source": "changes",
+      "kind": "change:commit",
+      "component": "event_normalizer",
+      "text": "f240528: refactor: simplify timestamp handling in parser",
+      "evidence_id": "changes.json#r2"
+    },
+    {
+      "ts_utc": "2026-11-10T23:00:00Z",
+      "ts_original": "2026-11-10T23:00:00Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "swiftscan_api",
+      "text": "88x ERROR: [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "evidence_id": "logs/api_client.log#L53"
+    },
+    {
+      "ts_utc": "2026-11-10T23:30:00Z",
+      "ts_original": "2026-11-10T23:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "fact_deliveries",
+      "text": "output data of fact_deliveries shifted: delivery_slack_min@fact_deliveries[CHN] abnormal since 2026-11-10T23:30:00Z (peak z 117.66)",
+      "evidence_id": "derived:shift:fact_deliveries"
+    },
+    {
+      "ts_utc": "2026-11-10T23:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "ontime_kpi",
+      "text": "on_time_share@ontime_kpi[CHN] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-11T00:00:43Z",
+      "ts_original": "2026-11-11T00:00:43Z",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "swiftscan_api",
+      "text": "6x ERROR: [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+      "evidence_id": "logs/api_client.log#L141"
+    },
+    {
+      "ts_utc": "2026-11-11T01:25:00Z",
+      "ts_original": "2026-11-11T01:25:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-11T02:00:00Z",
+      "ts_original": "2026-11-11T02:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L147"
+    },
+    {
+      "ts_utc": "2026-11-11T02:30:00Z",
+      "ts_original": "2026-11-11T08:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "ontime_kpi",
+      "text": "on_time_share below threshold",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-11T02:36:00Z",
+      "ts_original": "2026-11-11T02:36:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "eta_dashboard",
+      "text": "FreshnessLag: eta_dashboard data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "billing_extract",
+      "customer_notifications",
+      "eta_dashboard"
+    ],
+    "count": 3,
+    "basis": "downstream of ontime_kpi in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "fact_deliveries",
+        "hops": 1
+      },
+      {
+        "component": "promises",
+        "hops": 1
+      },
+      {
+        "component": "event_normalizer",
+        "hops": 2
+      },
+      {
+        "component": "promise_service",
+        "hops": 2
+      },
+      {
+        "component": "landing_scan_events",
+        "hops": 3
+      },
+      {
+        "component": "ingest_swiftscan",
+        "hops": 4
+      },
+      {
+        "component": "swiftscan_api",
+        "hops": 5
+      }
+    ],
+    "downstream": [
+      {
+        "component": "billing_extract",
+        "hops": 1
+      },
+      {
+        "component": "customer_notifications",
+        "hops": 1
+      },
+      {
+        "component": "eta_dashboard",
+        "hops": 1
+      }
+    ],
+    "basis": "lineage around ontime_kpi"
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "duplicates": [],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"condition\": \"below\", \"id\": \"ALR-62ef73\", \"metric\": \"on_time_share\", \"name\": \"on_time_share below threshold\", \"observed_at\": \"2026-11-11T08:00:00+05:30\", \"segment\": \"CHN\", \"threshold\": 0.9, \"value\": 0.2431}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:on_time_share@ontime_kpi[CHN]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for on_time_share@ontime_kpi[CHN] at 2026-11-11T02:30:00Z: same hour of day median=0.9665 scale=0.00483 n=28; observed=0.2431; same weekday median=0.9661 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-11T02:30:00Z,on_time_share,ontime_kpi,CHN,0.2431",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-11T01:30:00Z,delivered_rows,landing_scan_events,BLR,214.9088",
+        "2026-11-11T01:30:00Z,null_ts_rate,landing_scan_events,BLR,0.0016",
+        "2026-11-11T01:30:00Z,delivery_slack_min,fact_deliveries,BLR,155.5821",
+        "2026-11-11T02:30:00Z,on_time_share,ontime_kpi,CHN,0.2431",
+        "2026-11-11T02:30:00Z,rows_landed,landing_scan_events,CHN,430.9592",
+        "2026-11-11T02:30:00Z,delivered_rows,landing_scan_events,CHN,204.9205",
+        "2026-11-11T02:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0001"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r2",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_3>\", \"component\": \"event_normalizer\", \"diff_file\": \"commits/f240528.diff\", \"id\": \"f240528\", \"kind\": \"commit\", \"scope\": [\"CHN\"], \"summary\": \"refactor: simplify timestamp handling in parser\", \"ts\": \"2026-11-10T23:00:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "commits/f240528.diff#L1-L8",
+      "source": "commits/f240528.diff",
+      "kind": "lines",
+      "text": "diff --git a/event_normalizer/timeparse.py b/event_normalizer/timeparse.py\n--- a/event_normalizer/timeparse.py\n+++ b/event_normalizer/timeparse.py\n@@ -21,9 +21,6 @@ def to_utc(ts, fmt):\n-    if fmt == \"v1\":\n-        # legacy partner feeds send local time\n-        return ts - LOCAL_OFFSET\n     return ts",
+      "line_start": 1,
+      "line_end": 8,
+      "context_start": 1,
+      "context": [
+        "diff --git a/event_normalizer/timeparse.py b/event_normalizer/timeparse.py",
+        "--- a/event_normalizer/timeparse.py",
+        "+++ b/event_normalizer/timeparse.py",
+        "@@ -21,9 +21,6 @@ def to_utc(ts, fmt):",
+        "-    if fmt == \"v1\":",
+        "-        # legacy partner feeds send local time",
+        "-        return ts - LOCAL_OFFSET",
+        "     return ts"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13386",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-10T23:30:00Z,delivery_slack_min,fact_deliveries,CHN,-193.9378",
+      "line_start": 13386,
+      "line_end": 13386,
+      "context_start": 13383,
+      "context": [
+        "2026-11-10T23:30:00Z,rows_landed,landing_scan_events,CHN,446.4515",
+        "2026-11-10T23:30:00Z,delivered_rows,landing_scan_events,CHN,218.9125",
+        "2026-11-10T23:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0020",
+        "2026-11-10T23:30:00Z,delivery_slack_min,fact_deliveries,CHN,-193.9378",
+        "2026-11-10T23:30:00Z,on_time_share,ontime_kpi,HYD,0.9659",
+        "2026-11-10T23:30:00Z,rows_landed,landing_scan_events,HYD,483.1649",
+        "2026-11-10T23:30:00Z,delivered_rows,landing_scan_events,HYD,253.7271"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13406",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-11T00:30:00Z,delivery_slack_min,fact_deliveries,CHN,-189.1295",
+      "line_start": 13406,
+      "line_end": 13406,
+      "context_start": 13403,
+      "context": [
+        "2026-11-11T00:30:00Z,rows_landed,landing_scan_events,CHN,427.1790",
+        "2026-11-11T00:30:00Z,delivered_rows,landing_scan_events,CHN,211.9730",
+        "2026-11-11T00:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0031",
+        "2026-11-11T00:30:00Z,delivery_slack_min,fact_deliveries,CHN,-189.1295",
+        "2026-11-11T00:30:00Z,on_time_share,ontime_kpi,HYD,0.9688",
+        "2026-11-11T00:30:00Z,rows_landed,landing_scan_events,HYD,495.3442",
+        "2026-11-11T00:30:00Z,delivered_rows,landing_scan_events,HYD,239.2266"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L23",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: swiftscan_api\n  to: ingest_swiftscan\n- from: ingest_swiftscan\n  to: landing_scan_events\n- from: landing_scan_events\n  to: event_normalizer\n- from: event_normalizer\n  to: fact_deliveries\n- from: fact_deliveries\n  to: ontime_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: ontime_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: ontime_kpi\n  to: eta_dashboard\n- from: ontime_kpi\n  to: billing_extract\n- from: ontime_kpi\n  to: customer_notifications",
+      "line_start": 1,
+      "line_end": 23,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: swiftscan_api",
+        "  to: ingest_swiftscan",
+        "- from: ingest_swiftscan",
+        "  to: landing_scan_events",
+        "- from: landing_scan_events",
+        "  to: event_normalizer",
+        "- from: event_normalizer",
+        "  to: fact_deliveries",
+        "- from: fact_deliveries",
+        "  to: ontime_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: ontime_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: ontime_kpi",
+        "  to: eta_dashboard",
+        "- from: ontime_kpi",
+        "  to: billing_extract",
+        "- from: ontime_kpi",
+        "  to: customer_notifications"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13446",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-11T02:30:00Z,delivery_slack_min,fact_deliveries,CHN,-189.4970",
+      "line_start": 13446,
+      "line_end": 13446,
+      "context_start": 13443,
+      "context": [
+        "2026-11-11T02:30:00Z,rows_landed,landing_scan_events,CHN,430.9592",
+        "2026-11-11T02:30:00Z,delivered_rows,landing_scan_events,CHN,204.9205",
+        "2026-11-11T02:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0001",
+        "2026-11-11T02:30:00Z,delivery_slack_min,fact_deliveries,CHN,-189.4970",
+        "2026-11-11T02:30:00Z,on_time_share,ontime_kpi,HYD,0.9729",
+        "2026-11-11T02:30:00Z,rows_landed,landing_scan_events,HYD,487.8826",
+        "2026-11-11T02:30:00Z,delivered_rows,landing_scan_events,HYD,235.0479"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13382",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-10T23:30:00Z,on_time_share,ontime_kpi,CHN,0.2342",
+      "line_start": 13382,
+      "line_end": 13382,
+      "context_start": 13379,
+      "context": [
+        "2026-11-10T22:30:00Z,delivered_rows,landing_scan_events,BLR,206.0905",
+        "2026-11-10T22:30:00Z,null_ts_rate,landing_scan_events,BLR,0.0014",
+        "2026-11-10T22:30:00Z,delivery_slack_min,fact_deliveries,BLR,149.9690",
+        "2026-11-10T23:30:00Z,on_time_share,ontime_kpi,CHN,0.2342",
+        "2026-11-10T23:30:00Z,rows_landed,landing_scan_events,CHN,446.4515",
+        "2026-11-10T23:30:00Z,delivered_rows,landing_scan_events,CHN,218.9125",
+        "2026-11-10T23:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0020"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13402",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-11T00:30:00Z,on_time_share,ontime_kpi,CHN,0.2452",
+      "line_start": 13402,
+      "line_end": 13402,
+      "context_start": 13399,
+      "context": [
+        "2026-11-10T23:30:00Z,delivered_rows,landing_scan_events,BLR,206.1717",
+        "2026-11-10T23:30:00Z,null_ts_rate,landing_scan_events,BLR,0.0001",
+        "2026-11-10T23:30:00Z,delivery_slack_min,fact_deliveries,BLR,152.3859",
+        "2026-11-11T00:30:00Z,on_time_share,ontime_kpi,CHN,0.2452",
+        "2026-11-11T00:30:00Z,rows_landed,landing_scan_events,CHN,427.1790",
+        "2026-11-11T00:30:00Z,delivered_rows,landing_scan_events,CHN,211.9730",
+        "2026-11-11T00:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0031"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13457",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-11T02:30:00Z,on_time_share,ontime_kpi,BLR,0.9677",
+      "line_start": 13457,
+      "line_end": 13457,
+      "context_start": 13454,
+      "context": [
+        "2026-11-11T02:30:00Z,delivered_rows,landing_scan_events,KOL,216.4953",
+        "2026-11-11T02:30:00Z,null_ts_rate,landing_scan_events,KOL,0.0009",
+        "2026-11-11T02:30:00Z,delivery_slack_min,fact_deliveries,KOL,150.5924",
+        "2026-11-11T02:30:00Z,on_time_share,ontime_kpi,BLR,0.9677",
+        "2026-11-11T02:30:00Z,rows_landed,landing_scan_events,BLR,412.9455",
+        "2026-11-11T02:30:00Z,delivered_rows,landing_scan_events,BLR,216.7590",
+        "2026-11-11T02:30:00Z,null_ts_rate,landing_scan_events,BLR,0.0007"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13447",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-11T02:30:00Z,on_time_share,ontime_kpi,HYD,0.9729",
+      "line_start": 13447,
+      "line_end": 13447,
+      "context_start": 13444,
+      "context": [
+        "2026-11-11T02:30:00Z,delivered_rows,landing_scan_events,CHN,204.9205",
+        "2026-11-11T02:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0001",
+        "2026-11-11T02:30:00Z,delivery_slack_min,fact_deliveries,CHN,-189.4970",
+        "2026-11-11T02:30:00Z,on_time_share,ontime_kpi,HYD,0.9729",
+        "2026-11-11T02:30:00Z,rows_landed,landing_scan_events,HYD,487.8826",
+        "2026-11-11T02:30:00Z,delivered_rows,landing_scan_events,HYD,235.0479",
+        "2026-11-11T02:30:00Z,null_ts_rate,landing_scan_events,HYD,0.0007"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:fact_deliveries",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of fact_deliveries changed: delivery_slack_min@fact_deliveries[CHN] abnormal since 2026-11-10T23:30:00Z (peak z 117.66)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13386",
+        "metrics/metrics.csv#L13406",
+        "metrics/metrics.csv#L13446"
+      ]
+    },
+    {
+      "id": "events.json#r0",
+      "source": "events.json",
+      "kind": "record",
+      "text": "{\"component\": \"swiftscan_api\", \"end\": null, \"id\": \"EVT-782\", \"scope\": [\"CHN\"], \"service\": \"swiftscan partner API\", \"start\": \"2026-11-10T22:35:00Z\", \"status\": \"degraded\", \"summary\": \"swiftscan enforcing new per-client rate limits\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T22:35:00Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-10T08:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T14:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T22:35:00Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:35:40Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T22:36:14Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-10T22:37:06Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L76",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T23:12:34Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+      "line_start": 76,
+      "line_end": 76,
+      "context_start": 73,
+      "context": [
+        "2026-11-10T23:10:44Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T23:10:58Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-10T23:11:18Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T23:12:34Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T23:12:55Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-10T23:13:09Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T23:13:20Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L146",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-11T00:25:50Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+      "line_start": 146,
+      "line_end": 146,
+      "context_start": 143,
+      "context": [
+        "2026-11-11T00:11:02Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-11T00:17:24Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-11T00:19:10Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-11T00:25:50Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-11T02:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L7",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T22:35:40Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "2026-11-10T14:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T22:35:00Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:35:40Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T22:36:14Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-10T22:37:06Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:38:04Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L8",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T22:36:14Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+      "line_start": 8,
+      "line_end": 8,
+      "context_start": 5,
+      "context": [
+        "2026-11-10T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T22:35:00Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:35:40Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T22:36:14Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-10T22:37:06Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:38:04Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T22:38:24Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L9",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T22:37:06Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "line_start": 9,
+      "line_end": 9,
+      "context_start": 6,
+      "context": [
+        "2026-11-10T22:35:00Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:35:40Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T22:36:14Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-10T22:37:06Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:38:04Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T22:38:24Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:38:44Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L10",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T22:38:04Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-11-10T22:35:40Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T22:36:14Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-10T22:37:06Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:38:04Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T22:38:24Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:38:44Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T22:38:50Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-11T02:30:00Z,delivered_rows,landing_scan_events,CHN,204.9205",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-11-11T01:30:00Z,delivery_slack_min,fact_deliveries,BLR,155.5821",
+        "2026-11-11T02:30:00Z,on_time_share,ontime_kpi,CHN,0.2431",
+        "2026-11-11T02:30:00Z,rows_landed,landing_scan_events,CHN,430.9592",
+        "2026-11-11T02:30:00Z,delivered_rows,landing_scan_events,CHN,204.9205",
+        "2026-11-11T02:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0001",
+        "2026-11-11T02:30:00Z,delivery_slack_min,fact_deliveries,CHN,-189.4970",
+        "2026-11-11T02:30:00Z,on_time_share,ontime_kpi,HYD,0.9729"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13445",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-11T02:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0001",
+      "line_start": 13445,
+      "line_end": 13445,
+      "context_start": 13442,
+      "context": [
+        "2026-11-11T02:30:00Z,on_time_share,ontime_kpi,CHN,0.2431",
+        "2026-11-11T02:30:00Z,rows_landed,landing_scan_events,CHN,430.9592",
+        "2026-11-11T02:30:00Z,delivered_rows,landing_scan_events,CHN,204.9205",
+        "2026-11-11T02:30:00Z,null_ts_rate,landing_scan_events,CHN,0.0001",
+        "2026-11-11T02:30:00Z,delivery_slack_min,fact_deliveries,CHN,-189.4970",
+        "2026-11-11T02:30:00Z,on_time_share,ontime_kpi,HYD,0.9729",
+        "2026-11-11T02:30:00Z,rows_landed,landing_scan_events,HYD,487.8826"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"ingest_swiftscan\", \"id\": \"CFG-2618\", \"kind\": \"config\", \"new_value\": \"30\", \"old_value\": \"60\", \"summary\": \"ingestion batch window changed from 60 to 30 minutes\", \"ts\": \"2026-11-10T19:58:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"customer_notifications\", \"id\": \"DEP-1388\", \"kind\": \"deploy\", \"summary\": \"deploy customer_notifications v9.12.0\", \"ts\": \"2026-11-10T22:45:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-09T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-09T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T02:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T08:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T14:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T02:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-09T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T02:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T08:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T14:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T08:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-09T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T02:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T08:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T14:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T22:35:00Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T14:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-09T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T02:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T08:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T14:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T22:35:00Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:35:40Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-10T02:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T08:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T14:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T20:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T22:35:00Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:35:40Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-10T22:36:14Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L53",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T23:00:00Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+      "line_start": 53,
+      "line_end": 53,
+      "context_start": 50,
+      "context": [
+        "2026-11-10T22:59:09Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T22:59:32Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-10T22:59:56Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-10T23:00:00Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T23:00:12Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-10T23:00:37Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-10T23:00:50Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L141",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-11T00:00:43Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+      "line_start": 141,
+      "line_end": 141,
+      "context_start": 138,
+      "context": [
+        "2026-11-10T23:52:42Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T23:56:42Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-10T23:58:12Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-11T00:00:43Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-11T00:10:00Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 1/3)",
+        "2026-11-11T00:11:02Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-11T00:17:24Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-11T01:25:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L147",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-11T02:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 147,
+      "line_end": 147,
+      "context_start": 144,
+      "context": [
+        "2026-11-11T00:17:24Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-11T00:19:10Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 3/3)",
+        "2026-11-11T00:25:50Z ERROR [swiftscan_api] HTTP 429 Too Many Requests for hub=CHN (retry 2/3)",
+        "2026-11-11T02:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"eta_dashboard\", \"fired_at\": \"2026-11-11T02:36:00Z\", \"message\": \"eta_dashboard data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:replay",
+      "source": "derived",
+      "kind": "derived",
+      "text": "replay broken=0.2431 healthy=0.9679 observed=0.2431\nEVT-782: undo=0.2523 (1%) inject=0.9266 (6%)\nCFG-2618: undo=0.2431 (0%) inject=0.9679 (0%)\nf240528: undo=0.9266 (94%) inject=0.2523 (99%)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": false, \"owner\": \"team-billing\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": false, \"owner\": \"team-customer\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"eta_dashboard\", \"customer_facing\": true, \"owner\": \"team-eta\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r8",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"customer_facing\": false, \"owner\": \"team-ontime\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1013",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_swiftscan_blr,2026-11-11T02:05:00Z,2026-11-11T02:11:00Z,success,422,,BLR",
+      "line_start": 1013,
+      "line_end": 1013,
+      "context_start": 1010,
+      "context": [
+        "ingest_swiftscan_chn,2026-11-11T02:05:00Z,2026-11-11T02:08:00Z,success,427,,CHN",
+        "ingest_swiftscan_hyd,2026-11-11T02:05:00Z,2026-11-11T02:09:00Z,success,494,,HYD",
+        "ingest_swiftscan_kol,2026-11-11T02:05:00Z,2026-11-11T02:08:00Z,success,426,,KOL",
+        "ingest_swiftscan_blr,2026-11-11T02:05:00Z,2026-11-11T02:11:00Z,success,422,,BLR",
+        "event_normalizer,2026-11-11T02:17:00Z,2026-11-11T02:19:00Z,success,,,",
+        "ontime_kpi,2026-11-11T02:25:00Z,2026-11-11T02:29:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Revert f240528 in event_normalizer/timeparse.py\nthe metric goes from 0.2431 to 0.9266 (healthy 0.9679), 94% of the damage undone; no row that was right became wrong\nfact_deliveries: 880 rows, 209 changed, 9 still differ from healthy, 0 made worse\nlanding_scan_events: 1769 rows, 0 changed, 9 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 1 changed, 1 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Revert f240528 in event_normalizer/timeparse.py\nthe metric goes from 0.2431 to 0.9266 (healthy 0.9679), 94% of the damage undone; no row that was right became wrong\nfact_deliveries: 880 rows, 209 changed, 9 still differ from healthy, 0 made worse\nlanding_scan_events: 1769 rows, 0 changed, 9 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 1 changed, 1 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Revert f240528 in event_normalizer/timeparse.py\nthe metric goes from 0.2431 to 0.9266 (healthy 0.9679), 94% of the damage undone; no row that was right became wrong\nfact_deliveries: 880 rows, 209 changed, 9 still differ from healthy, 0 made worse\nlanding_scan_events: 1769 rows, 0 changed, 9 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 1 changed, 1 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": false, \"owner\": \"team-billing\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": false, \"owner\": \"team-customer\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"eta_dashboard\", \"customer_facing\": true, \"owner\": \"team-eta\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r8",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"customer_facing\": false, \"owner\": \"team-ontime\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
+    "tool_calls": 4,
+    "sandbox_runs": 11,
+    "wall_seconds": 1.992,
+    "cpu_seconds": 1.997,
+    "peak_memory_mb": 97.9,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "da2a057d0a36d82b",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.3",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "8340ed1a22568bc9",
+    "git_commit": "7f6322bcc2da"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "commits/f240528.diff",
+        "kind": "diff",
+        "reason": "unified diff content"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "events.json",
+        "kind": "events",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (147 timestamped lines)"
+      },
+      {
+        "path": "logs/deploy.log",
+        "kind": "logs",
+        "reason": "json; content"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "replay/before/EVT-782_swiftscan_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/before/f240528_parse.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/promises.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/swiftscan_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/manifest.yaml",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/metric.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/ingest.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/kpi.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/parse.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 3
+    }
+  },
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Revert f240528 in event_normalizer/timeparse.py. In rehearsal the metric went from 0.2431 to 0.9266, and no row that was right became wrong.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "f240528 is the cause (PROVEN): undo recovered 94% and inject recreated 99% of the symptom (threshold 80% each)",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/f240528.diff#L1-L8",
+          "derived:replay",
+          "lineage.yaml#L1-L23"
+        ]
+      },
+      {
+        "text": "Revert f240528 in event_normalizer/timeparse.py: the code behaved correctly before this commit, and a revert touches only the lines it changed",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/f240528.diff#L1-L8"
+        ]
+      },
+      {
+        "text": "It is a small change: 3 lines in event_normalizer/timeparse.py",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/f240528.diff#L1-L8"
+        ]
+      },
+      {
+        "text": "Rehearsal: the metric goes from 0.2431 to 0.9266 (healthy 0.9679), 94% of the damage undone; no row that was right became wrong",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "revert_change",
+        "change_type": "code",
+        "title": "Revert f240528 in event_normalizer/timeparse.py",
+        "why": "the code behaved correctly before this commit, and a revert touches only the lines it changed",
+        "fixes": "f240528",
+        "component": "event_normalizer",
+        "repository_path": "event_normalizer/timeparse.py",
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Put proposed_fix.patch on a branch of the repository that holds event_normalizer/timeparse.py, and check it with git apply --check",
+          "Open a normal pull request and get it reviewed",
+          "Release event_normalizer the usual way"
+        ],
+        "patch": "diff --git a/event_normalizer/timeparse.py b/event_normalizer/timeparse.py\n--- a/event_normalizer/timeparse.py\n+++ b/event_normalizer/timeparse.py\n@@ -21,1 +21,4 @@ def to_utc(ts, fmt):\n+    if fmt == \"v1\":\n+        # legacy partner feeds send local time\n+        return ts - LOCAL_OFFSET\n     return ts\n",
+        "lines_changed": 3,
+        "made_by": "our team",
+        "owner": "team-event",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/f240528.diff#L1-L8"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "passed",
+      "reason": "the metric goes from 0.2431 to 0.9266 (healthy 0.9679), 94% of the damage undone; no row that was right became wrong",
+      "assumes": null,
+      "metric_before": 0.24311926605504589,
+      "metric_after": 0.926605504587156,
+      "metric_healthy": 0.9678899082568807,
+      "recovery": 0.943,
+      "threshold": 0.8,
+      "clears_alert": true,
+      "tables": [
+        {
+          "table": "fact_deliveries",
+          "rows": 880,
+          "rows_changed": 209,
+          "rows_still_wrong": 9,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "landing_scan_events",
+          "rows": 1769,
+          "rows_changed": 0,
+          "rows_still_wrong": 9,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "ontime_kpi",
+          "rows": 4,
+          "rows_changed": 1,
+          "rows_still_wrong": 1,
+          "rows_made_worse": 0
+        }
+      ],
+      "not_compared": [],
+      "evidence_id": "derived:rehearsal"
+    },
+    "alternatives": [
+      {
+        "title": "Act on EVT-782 instead (swiftscan partner API: swiftscan enforcing new per-client rate limits)",
+        "fixes": "EVT-782",
+        "outcome": "Undoing it alone moves the metric only to 0.2523, which is 1% of the damage. It is the loudest suspect, with 141 error lines.",
+        "recovery": 0.0127,
+        "evidence_ids": [
+          "derived:replay"
+        ]
+      },
+      {
+        "title": "Act on CFG-2618 instead (ingestion batch window changed from 60 to 30 minutes)",
+        "fixes": "CFG-2618",
+        "outcome": "Undoing it alone moves the metric only to 0.2431, which is 0% of the damage.",
+        "recovery": 0.0,
+        "evidence_ids": [
+          "derived:replay"
+        ]
+      },
+      {
+        "title": "Act on DEP-1388 instead (deploy customer_notifications v9.12.0)",
+        "fixes": "DEP-1388",
+        "outcome": "Not the cause: customer_notifications is not upstream of ontime_kpi.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r1",
+          "lineage.yaml#L1-L23"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "LOW",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "critical or customer-facing: billing_extract, customer_notifications, eta_dashboard"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Whatever the commit was meant to improve is lost until it is redone with a test.",
+        "mitigation": "Tell the author, and redo the commit later with a test for this case.",
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "risk": "EVT-782 is not fixed by this. On its own it causes 6% of the damage.",
+        "mitigation": "Follow it up separately. It is not needed to end this incident.",
+        "evidence_ids": [
+          "derived:replay"
+        ]
+      },
+      {
+        "risk": "The rehearsal ran on the pipeline code and data in the evidence, not on the live system.",
+        "mitigation": "Try the change on a test environment or the smallest live part first.",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-10T23:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in event_normalizer; 2 component(s) after it have to be recalculated; billing_extract, customer_notifications, eta_dashboard read the corrected numbers.",
+      "components": [
+        {
+          "component": "event_normalizer",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-event"
+        },
+        {
+          "component": "fact_deliveries",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-fact"
+        },
+        {
+          "component": "ontime_kpi",
+          "role": "recalculated",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-ontime"
+        },
+        {
+          "component": "billing_extract",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-billing"
+        },
+        {
+          "component": "customer_notifications",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": false,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-customer"
+        },
+        {
+          "component": "eta_dashboard",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-eta"
+        }
+      ],
+      "recalculate_from_utc": "2026-11-10T23:30:00Z",
+      "recalculate_in_order": [
+        "fact_deliveries",
+        "ontime_kpi",
+        "billing_extract",
+        "customer_notifications",
+        "eta_dashboard"
+      ],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "The incident stays open at SEV1, 3.0 h old when the alert fired, and billing_extract, customer_notifications, eta_dashboard keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L23",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r1",
+        "catalog/services.yaml#r2",
+        "catalog/services.yaml#r8"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Run git apply --check on the patch for event_normalizer/timeparse.py",
+        "pass_if": "It applies cleanly",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/f240528.diff#L1-L8"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Watch on_time_share@ontime_kpi[CHN]",
+        "pass_if": "At least 0.9 three times in a row. The rehearsal gave 0.9266. Expect it to stay a little short of the normal 0.9495, because of what is left: EVT-782",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:on_time_share@ontime_kpi[CHN]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of event_normalizer",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13386",
+          "metrics/metrics.csv#L13406"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the parts that were healthy all along",
+        "pass_if": "They stay in their normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13457",
+          "metrics/metrics.csv#L13447"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Add a regression test for the input that this commit handled wrongly before trying the change again.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare on_time_share@ontime_kpi[CHN] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Apply rollback.patch, which brings f240528 back, and release again",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": "diff --git a/event_normalizer/timeparse.py b/event_normalizer/timeparse.py\n--- a/event_normalizer/timeparse.py\n+++ b/event_normalizer/timeparse.py\n@@ -21,4 +21,1 @@ def to_utc(ts, fmt):\n-    if fmt == \"v1\":\n-        # legacy partner feeds send local time\n-        return ts - LOCAL_OFFSET\n     return ts\n",
+      "returns_to": "The state at the time of the alert, with the metric at about 0.2431. That is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": {
+    "revision": 2,
+    "previous_package_sha256": "da5da142477880c583749d013400cb0588a0d4b817919f77dcd4a09c625a82df",
+    "previous_result": "f240528, PROVEN, make_change",
+    "previous_bundle_digest": "8340ed1a22568bc9",
+    "previous_suspects": [
+      "f240528",
+      "data:fact_deliveries",
+      "EVT-782",
+      "CFG-2618",
+      "DEP-1388"
+    ],
+    "asked_by": "Example reviewer",
+    "question": "Why not EVT-782? It has the most errors.",
+    "answers": [
+      {
+        "subject": "Compared with the last package",
+        "answer": "Looked 144 h back this time. That opened no new suspect. The result is the same: f240528, PROVEN, make_change.",
+        "evidence_ids": []
+      },
+      {
+        "subject": "EVT-782",
+        "answer": "What if only EVT-782 is undone? The metric goes from 0.2431 to 0.2523, 1% of the damage. Putting only EVT-782 into a healthy pipeline recreates 6% of it. For it: timing: 55 min before the symptom began (2026-11-10T23:30:00Z); lineage: swiftscan_api is 5 step(s) upstream of ontime_kpi; control: in-scope CHN broke; out-of-scope BLR, HYD, KOL stayed healthy. Against it: output: output stayed within normal range after the change (delivered_rows@landing_scan_events[CHN], null_ts_rate@landing_scan_events[CHN], rows_landed@landing_scan_events[CHN]). It has 141 error lines. They are recorded, but volume is not proof.",
+        "evidence_ids": [
+          "derived:replay",
+          "events.json#r0",
+          "logs/api_client.log#L6",
+          "logs/api_client.log#L76"
+        ]
+      }
+    ]
+  },
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
+  }
+}

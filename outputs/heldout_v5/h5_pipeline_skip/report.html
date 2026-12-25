@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>Alibi report: h5_pipeline_skip</title>
+<style>
+:root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa;
+        --proven:#1a7f37; --supported:#0969da; --suspected:#9a6700; --unknown:#57606a; --bad:#cf222e; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width:1080px; margin:0 auto; padding:24px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:32px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.meta { color:var(--muted); font-size:13px; }
+.mode { border:1px solid var(--suspected); color:var(--suspected); padding:6px 10px; border-radius:4px; margin:12px 0; font-size:13px; }
+.summary { display:grid; grid-template-columns: 160px 1fr; gap:8px 16px; background:var(--panel); border:1px solid var(--line);
+           border-radius:6px; padding:16px; margin-top:16px; }
+.summary dt { color:var(--muted); font-weight:600; } .summary dd { margin:0; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; font-size:13px; }
+.PROVEN { background:var(--proven); } .SUPPORTED { background:var(--supported); } .SUSPECTED { background:var(--suspected); }
+.UNKNOWN, .NOT_APPLICABLE { background:var(--unknown); }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+a { color:var(--supported); }
+details { border:1px solid var(--line); border-radius:4px; margin:4px 0; padding:4px 8px; }
+summary { cursor:pointer; }
+pre { background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white-space:pre-wrap; word-break:break-all; }
+.hl { background:#fff8c5; display:block; }
+.against { color:var(--bad); } .for { color:var(--proven); } .muted { color:var(--muted); }
+ol.chain li { margin-bottom:6px; }
+.gate { border:2px solid var(--supported); border-radius:6px; padding:10px 14px; margin-top:12px; }
+.gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
+details.section { border:none; padding:0; margin:0; }
+details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
+.rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
+svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<h1>h5_pipeline_skip: on_time_share for BLR = 0 (threshold 0.9) at 2026-11-18T14:00:00+05:30</h1>
+<div class="meta">Generated 2026-12-25T11:35:10.750770Z · Alibi 0.1.0 · mode reduced_no_llm ·
+  review state: awaiting_human_review</div>
+<div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
+<dl class="summary" aria-label="Summary">
+  <dt>Verdict</dt><dd><strong>incident</strong>: value 0 vs baseline median 0.9576 (same hour of day, n=28), robust z=-143.5</dd>
+  <dt>What broke</dt><dd>scheduler: ingest_routeiq_blr sensor timeout lowered to 1m</dd>
+  <dt>Where</dt><dd>ingest_routeiq
+    <span class="muted">(first affected: ingest_routeiq, component of the root cause (SUPPORTED))</span></dd>
+  <dt>Why</dt><dd>timing: 25 min before the symptom began (2026-11-18T06:30:00Z); lineage: ingest_routeiq is 4 step(s) upstream of ontime_kpi; output: delivered_rows@scans_landing[BLR] turned abnormal at 2026-11-18T06:30:00Z (peak z 39.85); control: in-scope BLR broke; out-of-scope CHN, MUM, PNQ stayed healthy; runs: 2 failed runs of ingest_routeiq_blr after this change (upstream sensor timed out; run skipped). Confidence rule: no complete replay; control comparison backs it: in-scope BLR broke; out-of-scope CHN, MUM, PNQ stayed healthy</dd>
+  <dt>Confidence</dt><dd><span class="badge SUPPORTED">SUPPORTED</span> no complete replay; control comparison backs it: in-scope BLR broke; out-of-scope CHN, MUM, PNQ stayed healthy
+    <span class="muted">(set by code)</span></dd>
+  <dt>What to change</dt><dd><strong>Make a change.</strong> Reverse SCH-DAG-935 on ingest_routeiq. It could not be rehearsed, so check it on a small part first. <a href="#recommendation">Details</a></dd>
+  <dt>Risk of the change</dt><dd><span class="badge MEDIUM">MEDIUM</span> the cause is SUPPORTED, not proven; the change could not be rehearsed; critical or customer-facing: billing_extract, ops_weekly</dd>
+  <dt>Domain / severity</dt><dd>Data pipeline failures · <strong>SEV1</strong> <span class="muted">(relative deviation 100%; SLA/threshold breached; 2 downstream component(s); business impact: billing_extract (tier1, customer-facing, SLA 99.5% by 09:00 IST), ontime_kpi (tier2, SLA daily 06:00 IST), ops_weekly (tier1, customer-facing, SLA hourly); disrupted for 2.0 h before the signal; data freshness: stalest upstream input ingest_routeiq_pnq last refreshed 0.3 h before the signal)</span>
+<a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a> <a class="mono" href="#ev-catalog-services-yaml-r0-8bf907">[catalog/services.yaml#r0]</a> <a class="mono" href="#ev-catalog-services-yaml-r4-4ea57a">[catalog/services.yaml#r4]</a> <a class="mono" href="#ev-catalog-services-yaml-r5-57cb1f">[catalog/services.yaml#r5]</a> <a class="mono" href="#ev-runs-job-runs-csv-L1013-363507">[runs/job_runs.csv#L1013]</a> </dd>
+  <dt>Alerts</dt><dd>1 grouped into this incident, 1 judged unrelated<a class="mono" href="#ev-alerts-json-r1-2ffca8">[alerts.json#r1]</a> </dd>
+  <dt>Investigation</dt><dd>0 loop-back(s)</dd>
+  <dt>Assumed, not confirmed</dt><dd><ul><li>timestamps in logs/parser.log are UTC <span class="muted">(they carry no time zone)</span></li><li>no planned maintenance covered the signal <span class="muted">(no maintenance calendar)</span></li><li>SCH-DAG-935 caused the symptom <span class="muted">(SUPPORTED: consistent with the evidence but not proven by replay)</span></li><li>templated hypotheses cover the likely causes <span class="muted">(reduced mode, no language model)</span></li></ul></dd>
+  <dt>Missing</dt><dd><ul><li><strong>replay material</strong>: No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED.</li><li><strong>maintenance calendar</strong>: No maintenance calendar: planned work cannot be ruled out as the reason for the signal.</li></ul></dd>
+</dl>
+
+<div class="gate" aria-label="Human review gate">
+  <strong>Human review: awaiting review.</strong>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval. Applied: no.
+</div>
+</div>
+
+
+<section class="rec" id="recommendation" aria-label="Recommendation">
+<h2>Recommendation <span class="tag">PROPOSED, NOT APPLIED</span></h2>
+<p><strong>Reverse SCH-DAG-935 on ingest_routeiq. It could not be rehearsed, so check it on a small part first.</strong></p>
+<h3>Before anyone does it</h3><ul><li>The cause is well supported but not proven. Change the smallest part first and check it before the rest.</li><li>A person approves this package, and the change goes through the normal review and release.</li></ul><h3>Why this</h3><ul><li>SCH-DAG-935 is the cause (SUPPORTED): no complete replay; control comparison backs it: in-scope BLR broke; out-of-scope CHN, MUM, PNQ stayed healthy <a class="mono" href="#ev-changes-json-r1-165a84">[changes.json#r1]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a></li><li>Reverse SCH-DAG-935 on ingest_routeiq: the job was complete and on time until this change <a class="mono" href="#ev-changes-json-r1-165a84">[changes.json#r1]</a> <a class="mono" href="#ev-runs-job-runs-csv-L1004-0d6058">[runs/job_runs.csv#L1004]</a></li></ul><h3>Change: Reverse SCH-DAG-935 on ingest_routeiq</h3>
+<table>
+<tr><th>Kind</th><td>configuration, made by our team (the component belongs to team-ingest)</td></tr>
+</table>
+<ol><li>Look up what SCH-DAG-935 replaced. The record says: “scheduler: ingest_routeiq_blr sensor timeout lowered to 1m”</li><li>Put back only that, and get it reviewed</li></ol>
+<h3>Rehearsal on an offline copy: not possible</h3>
+<p>no rehearsal: no replay material in the bundle.</p>
+<h3>What else was considered</h3>
+<table><tr><td>Act on CFG-5033 instead (parser log level DEBUG -&gt; INFO)</td><td>Not the cause: happened 21 min after the symptom began (2026-11-18T06:30:00Z). <a class="mono" href="#ev-changes-json-r2-54324d">[changes.json#r2]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a></td></tr><tr><td>Act on DEP-2162 instead (deploy billing_extract v9.8.0)</td><td>Not the cause: billing_extract is not upstream of ontime_kpi. <a class="mono" href="#ev-changes-json-r0-ec1ad8">[changes.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a></td></tr></table><h3>Risks</h3>
+<table><tr><th>Risk</th><th>What to do about it</th></tr><tr><td>A longer wait or stricter dependency can make the job finish later.</td><td>Compare the finish time with the deadline for the first few runs.</td></tr><tr><td>Numbers published since 2026-11-18T06:30:00Z stay wrong until they are recalculated.</td><td>Recalculate in the order given under impact, and tell the readers which period was wrong.</td></tr></table><h3>Impact</h3>
+<p>The change is made in ingest_routeiq; 4 component(s) after it have to be recalculated; billing_extract, ops_weekly read the corrected numbers. <strong>If nothing is done:</strong> The incident stays open at SEV1, 2.0 h old when the alert fired, and billing_extract, ops_weekly keep showing wrong numbers.</p>
+<p>Recalculate from 2026-11-18T06:30:00Z, in this order: scans_landing, scan_parser, fact_deliveries, ontime_kpi, billing_extract, ops_weekly. Failed runs to repeat: ingest_routeiq_blr (2).</p><table><tr><th>Component</th><th>What happens to it</th><th>Tier</th><th>SLA</th><th>Owner</th></tr>
+<tr><td class="mono">ingest_routeiq</td><td>changed</td><td>tier3</td><td></td><td>team-ingest</td></tr><tr><td class="mono">scans_landing</td><td>recalculated</td><td>tier3</td><td></td><td>team-scans</td></tr><tr><td class="mono">scan_parser</td><td>recalculated</td><td>tier3</td><td></td><td>team-scan</td></tr><tr><td class="mono">fact_deliveries</td><td>recalculated</td><td>tier3</td><td></td><td>team-fact</td></tr><tr><td class="mono">ontime_kpi</td><td>recalculated</td><td>tier2</td><td>daily 06:00 IST</td><td>team-ontime</td></tr><tr><td class="mono">billing_extract</td><td>reads the result, customer-facing</td><td>tier1</td><td>99.5% by 09:00 IST</td><td>team-billing</td></tr><tr><td class="mono">ops_weekly</td><td>reads the result, customer-facing</td><td>tier1</td><td>hourly</td><td>team-ops</td></tr></table><h3>How to check that it worked</h3>
+<table><tr><th>When</th><th>Check</th><th>Passes if</th></tr><tr><td>before the change</td><td>Try the change on a test environment or on the smallest part first</td><td>The checks below pass there</td></tr><tr><td>after the change</td><td>Watch on_time_share@ontime_kpi[BLR]</td><td>At least 0.9342, the edge of the normal range for this hour, three times in a row</td></tr><tr><td>after the change</td><td>Run ingest_routeiq_blr</td><td>The next three runs succeed and load the usual number of rows</td></tr><tr><td>after the change</td><td>Check the output of ingest_routeiq</td><td>The series that changed is back in its normal range</td></tr><tr><td>after the change</td><td>Check the parts that were healthy all along</td><td>They stay in their normal range</td></tr><tr><td>after the change</td><td>Confirm the next run waits for all of its inputs and writes the usual number of rows.</td><td>Confirmed by the person making the change</td></tr><tr><td>for the next day</td><td>Compare on_time_share@ontime_kpi[BLR] with the same hours of earlier days</td><td>No new alert, and no other component turns abnormal</td></tr></table><h3>How to undo it</h3>
+<p>Roll back if: The metric does not pass the check above after two scheduled runs; A part that was healthy turns abnormal; A job that used to succeed starts to fail.</p>
+<ol><li>Before the change, keep a copy of every table that will be recalculated</li><li>Make the change in SCH-DAG-935 again</li><li>Put the copies back if the recalculated tables are wrong</li></ol>
+<p class="muted">The state at the time of the alert, which is still the incident, so go back to the investigation after a rollback. Reports already sent with recalculated numbers can&#39;t be recalled; tell their readers.</p>
+</section>
+
+<h2>Causal chain</h2>
+<ol class="chain">
+<li>2026-11-18T06:05:00Z: scheduler: ingest_routeiq_blr sensor timeout lowered to 1m <a class="mono" href="#ev-changes-json-r1-165a84">[changes.json#r1]</a> </li><li>Output of ingest_routeiq changed: delivered_rows@scans_landing[BLR] turned abnormal at 2026-11-18T06:30:00Z (peak z 39.85) <a class="mono" href="#ev-metrics-metrics-csv-L13404-308139">[metrics/metrics.csv#L13404]</a> <a class="mono" href="#ev-metrics-metrics-csv-L13424-91c6fc">[metrics/metrics.csv#L13424]</a> </li><li>Lineage carries the change downstream: ingest_routeiq is 4 step(s) upstream of ontime_kpi <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a> </li><li>Symptom: on_time_share for BLR = 0 (threshold 0.9) at 2026-11-18T14:00:00+05:30 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> </li></ol>
+
+
+<details class="section" open><summary>Replay</summary>
+<p>not available: no replay material in the bundle</p>
+</details>
+
+<details class="section"><summary>Suspects</summary>
+<table>
+<tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
+<tr><td><span class="mono">SCH-DAG-935</span><br>scheduler: ingest_routeiq_blr sensor timeout lowered to 1m<br><span class="muted">config · ingest_routeiq · playbook pipeline</span></td>
+<td class="mono">2026-11-18T06:05:00Z</td><td>root cause</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="for">control: for</div><div class="for">runs: for</div></td>
+<td>no complete replay; control comparison backs it: in-scope BLR broke; out-of-scope CHN, MUM, PNQ stayed healthy</td></tr>
+<tr><td><span class="mono">data:scans_landing</span><br>output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-18T06:30:00Z (peak z 39.85); rows_landed@scans_landing[BLR] abnormal since 2026-11-18T06:30:00Z (peak z 34.87)<br><span class="muted">data · scans_landing · playbook data_quality</span></td>
+<td class="mono">2026-11-18T06:30:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>this output shift is an effect of the root cause SCH-DAG-935, which is upstream of it</td></tr>
+<tr><td><span class="mono">CFG-5033</span><br>parser log level DEBUG -&gt; INFO<br><span class="muted">config · scan_parser · playbook infra_config</span></td>
+<td class="mono">2026-11-18T06:51:00Z</td><td>rejected</td>
+<td><div class="against">timing: against</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>timing: happened 21 min after the symptom began (2026-11-18T06:30:00Z)</td></tr>
+<tr><td><span class="mono">DEP-2162</span><br>deploy billing_extract v9.8.0<br><span class="muted">deploy · billing_extract · playbook app_code</span></td>
+<td class="mono">2026-11-18T05:55:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="against">lineage: against</div><div class="unknown">output: unknown</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>lineage: billing_extract is not upstream of ontime_kpi</td></tr>
+</table>
+</details>
+
+<details class="section"><summary>Hypotheses</summary>
+<table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
+<tr><td class="mono">SCH-DAG-935</td><td>scheduler: ingest_routeiq_blr sensor timeout lowered to 1m (config on ingest_routeiq) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>confirmed</td></tr><tr><td class="mono">data:scans_landing</td><td>output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-18T06:30:00Z (peak z 39.85); rows_landed@scans_landing[BLR] abnormal since 2026-11-18T06:30:00Z (peak z 34.87) (data on scans_landing) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr><tr><td class="mono">CFG-5033</td><td>parser log level DEBUG -&gt; INFO (config on scan_parser) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr><tr><td class="mono">DEP-2162</td><td>deploy billing_extract v9.8.0 (deploy on billing_extract) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: output, control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr></table></details>
+
+<details class="section"><summary>Timeline (UTC, original timestamps kept)</summary>
+<table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
+<tr><td class="mono">2026-11-17T02:00:00Z</td><td class="mono muted">2026-11-17T02:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-11-17T08:00:00Z</td><td class="mono muted">2026-11-17T08:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-11-17T14:00:00Z</td><td class="mono muted">2026-11-17T14:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-11-17T20:00:00Z</td><td class="mono muted">2026-11-17T20:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-11-18T02:00:00Z</td><td class="mono muted">2026-11-18T02:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-11-18T05:40:00Z</td><td class="mono muted">2026-11-18T11:10:00+05:30</td><td>log:warn</td><td>ingest_routeiq_blr</td><td>[ingest_routeiq_blr] delivery exception for customer_name=&lt;PERSON_1&gt;6:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=418 window=60m <span class="mono muted">logs/ingest.log#L113</span></td></tr><tr><td class="mono">2026-11-18T05:55:00Z</td><td class="mono muted">2026-11-18T05:55:00Z</td><td>change:deploy</td><td>billing_extract</td><td>DEP-2162: deploy billing_extract v9.8.0 <span class="mono muted">changes.json#r0</span></td></tr><tr><td class="mono">2026-11-18T06:05:00Z</td><td class="mono muted">2026-11-18T06:05:00Z</td><td>change:config</td><td>ingest_routeiq</td><td>SCH-DAG-935: scheduler: ingest_routeiq_blr sensor timeout lowered to 1m <span class="mono muted">changes.json#r1</span></td></tr><tr><td class="mono">2026-11-18T06:30:00Z</td><td class="mono muted">2026-11-18T06:30:00Z</td><td>metric_shift</td><td>scans_landing</td><td>output data of scans_landing shifted: delivered_rows@scans_landing[BLR] abnormal since 2026-11-18T06:30:00Z (peak z 39.85); rows_landed@scans_landing[BLR] abnormal since 2026-11-18T06:30:00Z (peak z 34.87) <span class="mono muted">derived:shift:scans_landing</span></td></tr><tr><td class="mono">2026-11-18T06:30:00Z</td><td class="mono muted"></td><td>symptom_onset</td><td>ontime_kpi</td><td>on_time_share@ontime_kpi[BLR] abnormal from here <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-11-18T06:51:00Z</td><td class="mono muted">2026-11-18T06:51:00Z</td><td>change:config</td><td>scan_parser</td><td>CFG-5033: parser log level DEBUG -&gt; INFO <span class="mono muted">changes.json#r2</span></td></tr><tr><td class="mono">2026-11-18T07:05:00Z</td><td class="mono muted"></td><td>run_failure</td><td>ingest_routeiq_blr</td><td>ingest_routeiq_blr skipped: upstream sensor timed out; run skipped <span class="mono muted">runs/job_runs.csv#L1004</span></td></tr><tr><td class="mono">2026-11-18T07:57:00Z</td><td class="mono muted">2026-11-18T07:57:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-11-18T08:00:00Z</td><td class="mono muted">2026-11-18T08:00:00Z</td><td>log:warn</td><td>routeiq_api</td><td>[routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L7</span></td></tr><tr><td class="mono">2026-11-18T08:05:00Z</td><td class="mono muted"></td><td>run_failure</td><td>ingest_routeiq_blr</td><td>ingest_routeiq_blr skipped: upstream sensor timed out; run skipped <span class="mono muted">runs/job_runs.csv#L1010</span></td></tr><tr><td class="mono">2026-11-18T08:30:00Z</td><td class="mono muted">2026-11-18T14:00:00+05:30</td><td>signal</td><td>ontime_kpi</td><td>on_time_share below threshold <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-11-18T08:42:00Z</td><td class="mono muted">2026-11-18T08:42:00Z</td><td>alert</td><td>ops_weekly</td><td>FreshnessLag: ops_weekly data older than SLA <span class="mono muted">alerts.json#r1</span></td></tr></table>
+</details>
+
+<details class="section"><summary>Dependencies and blast radius</summary>
+<p>Upstream: fact_deliveries <span class="muted">(1 hop)</span>, promises <span class="muted">(1 hop)</span>, promise_service <span class="muted">(2 hops)</span>, scan_parser <span class="muted">(2 hops)</span>, scans_landing <span class="muted">(3 hops)</span>, ingest_routeiq <span class="muted">(4 hops)</span>, routeiq_api <span class="muted">(5 hops)</span>. <span class="muted">lineage around ontime_kpi</span></p>
+<p>2 downstream component(s): billing_extract, ops_weekly. <span class="muted">downstream of ontime_kpi in the lineage</span></p>
+</details>
+
+
+
+<details class="section" open><summary>Evidence (45 items; click an ID anywhere above to jump here)</summary>
+<p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
+<details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;condition&#34;: &#34;below&#34;, &#34;id&#34;: &#34;ALR-a68538&#34;, &#34;metric&#34;: &#34;on_time_share&#34;, &#34;name&#34;: &#34;on_time_share below threshold&#34;, &#34;observed_at&#34;: &#34;2026-11-18T14:00:00+05:30&#34;, &#34;segment&#34;: &#34;BLR&#34;, &#34;threshold&#34;: 0.9, &#34;value&#34;: 0.0}</pre></details>
+<details id="ev-derived-baseline-on-time-share-ontime-kpi-BLR--1ab1e0"><summary><span class="mono">derived:baseline:on_time_share@ontime_kpi[BLR]</span> <span class="muted">derived</span></summary>
+<pre>baseline for on_time_share@ontime_kpi[BLR] at 2026-11-18T08:30:00Z: same hour of day median=0.9576 scale=0.00667 n=28; observed=0; same weekday median=0.96 n=4</pre><div class="muted">derived from: metrics/metrics.csv#L12002, metrics/metrics.csv#L12482, metrics/metrics.csv#L12962</div></details>
+<details id="ev-metrics-metrics-csv-L13442-0c1f9d"><summary><span class="mono">metrics/metrics.csv#L13442</span> <span class="muted">lines</span></summary>
+<pre><span class="">13439  2026-11-18T07:30:00Z,delivered_rows,scans_landing,PNQ,212.3903</span>
+<span class="">13440  2026-11-18T07:30:00Z,null_ts_rate,scans_landing,PNQ,0.0005</span>
+<span class="">13441  2026-11-18T07:30:00Z,delivery_slack_min,fact_deliveries,PNQ,164.0575</span>
+<span class="hl">13442  2026-11-18T08:30:00Z,on_time_share,ontime_kpi,BLR,0.0000</span>
+<span class="">13443  2026-11-18T08:30:00Z,rows_landed,scans_landing,BLR,0.0000</span>
+<span class="">13444  2026-11-18T08:30:00Z,delivered_rows,scans_landing,BLR,0.0000</span>
+<span class="">13445  2026-11-18T08:30:00Z,null_ts_rate,scans_landing,BLR,0.0014</span>
+</pre></details>
+<details id="ev-changes-json-r1-165a84"><summary><span class="mono">changes.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_2&gt;&#34;, &#34;component&#34;: &#34;ingest_routeiq&#34;, &#34;id&#34;: &#34;SCH-DAG-935&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;scope&#34;: [&#34;BLR&#34;], &#34;summary&#34;: &#34;scheduler: ingest_routeiq_blr sensor timeout lowered to 1m&#34;, &#34;ts&#34;: &#34;2026-11-18T06:05:00Z&#34;}</pre></details>
+<details id="ev-metrics-metrics-csv-L13404-308139"><summary><span class="mono">metrics/metrics.csv#L13404</span> <span class="muted">lines</span></summary>
+<pre><span class="">13401  2026-11-18T05:30:00Z,delivery_slack_min,fact_deliveries,PNQ,161.5662</span>
+<span class="">13402  2026-11-18T06:30:00Z,on_time_share,ontime_kpi,BLR,0.0000</span>
+<span class="">13403  2026-11-18T06:30:00Z,rows_landed,scans_landing,BLR,0.0000</span>
+<span class="hl">13404  2026-11-18T06:30:00Z,delivered_rows,scans_landing,BLR,0.0000</span>
+<span class="">13405  2026-11-18T06:30:00Z,null_ts_rate,scans_landing,BLR,0.0002</span>
+<span class="">13406  2026-11-18T06:30:00Z,delivery_slack_min,fact_deliveries,BLR,-1.4147</span>
+<span class="">13407  2026-11-18T06:30:00Z,on_time_share,ontime_kpi,CHN,0.9480</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13424-91c6fc"><summary><span class="mono">metrics/metrics.csv#L13424</span> <span class="muted">lines</span></summary>
+<pre><span class="">13421  2026-11-18T06:30:00Z,delivery_slack_min,fact_deliveries,PNQ,158.1037</span>
+<span class="">13422  2026-11-18T07:30:00Z,on_time_share,ontime_kpi,BLR,0.0000</span>
+<span class="">13423  2026-11-18T07:30:00Z,rows_landed,scans_landing,BLR,0.0000</span>
+<span class="hl">13424  2026-11-18T07:30:00Z,delivered_rows,scans_landing,BLR,0.0000</span>
+<span class="">13425  2026-11-18T07:30:00Z,null_ts_rate,scans_landing,BLR,0.0025</span>
+<span class="">13426  2026-11-18T07:30:00Z,delivery_slack_min,fact_deliveries,BLR,2.4318</span>
+<span class="">13427  2026-11-18T07:30:00Z,on_time_share,ontime_kpi,CHN,0.9542</span>
+</pre></details>
+<details id="ev-lineage-yaml-L1-L21-b423ef"><summary><span class="mono">lineage.yaml#L1-L21</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  edges:</span>
+<span class="hl">    2  - from: routeiq_api</span>
+<span class="hl">    3    to: ingest_routeiq</span>
+<span class="hl">    4  - from: ingest_routeiq</span>
+<span class="hl">    5    to: scans_landing</span>
+<span class="hl">    6  - from: scans_landing</span>
+<span class="hl">    7    to: scan_parser</span>
+<span class="hl">    8  - from: scan_parser</span>
+<span class="hl">    9    to: fact_deliveries</span>
+<span class="hl">   10  - from: fact_deliveries</span>
+<span class="hl">   11    to: ontime_kpi</span>
+<span class="hl">   12  - from: promise_service</span>
+<span class="hl">   13    to: promises</span>
+<span class="hl">   14  - from: promises</span>
+<span class="hl">   15    to: ontime_kpi</span>
+<span class="hl">   16  - from: warehouse_inventory</span>
+<span class="hl">   17    to: inventory_report</span>
+<span class="hl">   18  - from: ontime_kpi</span>
+<span class="hl">   19    to: ops_weekly</span>
+<span class="hl">   20  - from: ontime_kpi</span>
+<span class="hl">   21    to: billing_extract</span>
+</pre></details>
+<details id="ev-changes-json-L15-a67a6e"><summary><span class="mono">changes.json#L15</span> <span class="muted">lines</span></summary>
+<pre><span class="">   12      &#34;ts&#34;: &#34;2026-11-18T06:05:00Z&#34;,</span>
+<span class="">   13      &#34;kind&#34;: &#34;config&#34;,</span>
+<span class="">   14      &#34;component&#34;: &#34;ingest_routeiq&#34;,</span>
+<span class="hl">   15      &#34;summary&#34;: &#34;scheduler: ingest_routeiq_blr sensor timeout lowered to 1m&#34;,</span>
+<span class="">   16      &#34;author&#34;: &#34;&lt;EMAIL_2&gt;&#34;,</span>
+<span class="">   17      &#34;scope&#34;: [</span>
+<span class="">   18        &#34;BLR&#34;</span>
+</pre></details>
+<details id="ev-runs-job-runs-csv-L1004-0d6058"><summary><span class="mono">runs/job_runs.csv#L1004</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1001  ingest_routeiq_pnq,2026-11-18T06:05:00Z,2026-11-18T06:09:00Z,success,440,,PNQ</span>
+<span class=""> 1002  scan_parser,2026-11-18T06:17:00Z,2026-11-18T06:20:00Z,success,,,</span>
+<span class=""> 1003  ontime_kpi,2026-11-18T06:25:00Z,2026-11-18T06:26:00Z,success,,,</span>
+<span class="hl"> 1004  ingest_routeiq_blr,2026-11-18T07:05:00Z,2026-11-18T07:12:00Z,skipped,0,&#34;upstream sensor timed out; run skipped&#34;,BLR</span>
+<span class=""> 1005  ingest_routeiq_chn,2026-11-18T07:05:00Z,2026-11-18T07:11:00Z,success,444,,CHN</span>
+<span class=""> 1006  ingest_routeiq_mum,2026-11-18T07:05:00Z,2026-11-18T07:08:00Z,success,370,,MUM</span>
+<span class=""> 1007  ingest_routeiq_pnq,2026-11-18T07:05:00Z,2026-11-18T07:08:00Z,success,422,,PNQ</span>
+</pre></details>
+<details id="ev-runs-job-runs-csv-L1010-d63b5e"><summary><span class="mono">runs/job_runs.csv#L1010</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1007  ingest_routeiq_pnq,2026-11-18T07:05:00Z,2026-11-18T07:08:00Z,success,422,,PNQ</span>
+<span class=""> 1008  scan_parser,2026-11-18T07:17:00Z,2026-11-18T07:20:00Z,success,,,</span>
+<span class=""> 1009  ontime_kpi,2026-11-18T07:25:00Z,2026-11-18T07:26:00Z,success,,,</span>
+<span class="hl"> 1010  ingest_routeiq_blr,2026-11-18T08:05:00Z,2026-11-18T08:13:00Z,skipped,0,&#34;upstream sensor timed out; run skipped&#34;,BLR</span>
+<span class=""> 1011  ingest_routeiq_chn,2026-11-18T08:05:00Z,2026-11-18T08:08:00Z,success,444,,CHN</span>
+<span class=""> 1012  ingest_routeiq_mum,2026-11-18T08:05:00Z,2026-11-18T08:08:00Z,success,370,,MUM</span>
+<span class=""> 1013  ingest_routeiq_pnq,2026-11-18T08:05:00Z,2026-11-18T08:11:00Z,success,422,,PNQ</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13444-a25088"><summary><span class="mono">metrics/metrics.csv#L13444</span> <span class="muted">lines</span></summary>
+<pre><span class="">13441  2026-11-18T07:30:00Z,delivery_slack_min,fact_deliveries,PNQ,164.0575</span>
+<span class="">13442  2026-11-18T08:30:00Z,on_time_share,ontime_kpi,BLR,0.0000</span>
+<span class="">13443  2026-11-18T08:30:00Z,rows_landed,scans_landing,BLR,0.0000</span>
+<span class="hl">13444  2026-11-18T08:30:00Z,delivered_rows,scans_landing,BLR,0.0000</span>
+<span class="">13445  2026-11-18T08:30:00Z,null_ts_rate,scans_landing,BLR,0.0014</span>
+<span class="">13446  2026-11-18T08:30:00Z,delivery_slack_min,fact_deliveries,BLR,0.9675</span>
+<span class="">13447  2026-11-18T08:30:00Z,on_time_share,ontime_kpi,CHN,0.9590</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13402-a74a85"><summary><span class="mono">metrics/metrics.csv#L13402</span> <span class="muted">lines</span></summary>
+<pre><span class="">13399  2026-11-18T05:30:00Z,delivered_rows,scans_landing,PNQ,207.5178</span>
+<span class="">13400  2026-11-18T05:30:00Z,null_ts_rate,scans_landing,PNQ,0.0006</span>
+<span class="">13401  2026-11-18T05:30:00Z,delivery_slack_min,fact_deliveries,PNQ,161.5662</span>
+<span class="hl">13402  2026-11-18T06:30:00Z,on_time_share,ontime_kpi,BLR,0.0000</span>
+<span class="">13403  2026-11-18T06:30:00Z,rows_landed,scans_landing,BLR,0.0000</span>
+<span class="">13404  2026-11-18T06:30:00Z,delivered_rows,scans_landing,BLR,0.0000</span>
+<span class="">13405  2026-11-18T06:30:00Z,null_ts_rate,scans_landing,BLR,0.0002</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13422-a5bf60"><summary><span class="mono">metrics/metrics.csv#L13422</span> <span class="muted">lines</span></summary>
+<pre><span class="">13419  2026-11-18T06:30:00Z,delivered_rows,scans_landing,PNQ,211.9627</span>
+<span class="">13420  2026-11-18T06:30:00Z,null_ts_rate,scans_landing,PNQ,0.0009</span>
+<span class="">13421  2026-11-18T06:30:00Z,delivery_slack_min,fact_deliveries,PNQ,158.1037</span>
+<span class="hl">13422  2026-11-18T07:30:00Z,on_time_share,ontime_kpi,BLR,0.0000</span>
+<span class="">13423  2026-11-18T07:30:00Z,rows_landed,scans_landing,BLR,0.0000</span>
+<span class="">13424  2026-11-18T07:30:00Z,delivered_rows,scans_landing,BLR,0.0000</span>
+<span class="">13425  2026-11-18T07:30:00Z,null_ts_rate,scans_landing,BLR,0.0025</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13447-1e2e9e"><summary><span class="mono">metrics/metrics.csv#L13447</span> <span class="muted">lines</span></summary>
+<pre><span class="">13444  2026-11-18T08:30:00Z,delivered_rows,scans_landing,BLR,0.0000</span>
+<span class="">13445  2026-11-18T08:30:00Z,null_ts_rate,scans_landing,BLR,0.0014</span>
+<span class="">13446  2026-11-18T08:30:00Z,delivery_slack_min,fact_deliveries,BLR,0.9675</span>
+<span class="hl">13447  2026-11-18T08:30:00Z,on_time_share,ontime_kpi,CHN,0.9590</span>
+<span class="">13448  2026-11-18T08:30:00Z,rows_landed,scans_landing,CHN,433.4776</span>
+<span class="">13449  2026-11-18T08:30:00Z,delivered_rows,scans_landing,CHN,218.4826</span>
+<span class="">13450  2026-11-18T08:30:00Z,null_ts_rate,scans_landing,CHN,0.0016</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13452-c35318"><summary><span class="mono">metrics/metrics.csv#L13452</span> <span class="muted">lines</span></summary>
+<pre><span class="">13449  2026-11-18T08:30:00Z,delivered_rows,scans_landing,CHN,218.4826</span>
+<span class="">13450  2026-11-18T08:30:00Z,null_ts_rate,scans_landing,CHN,0.0016</span>
+<span class="">13451  2026-11-18T08:30:00Z,delivery_slack_min,fact_deliveries,CHN,161.6374</span>
+<span class="hl">13452  2026-11-18T08:30:00Z,on_time_share,ontime_kpi,MUM,0.9482</span>
+<span class="">13453  2026-11-18T08:30:00Z,rows_landed,scans_landing,MUM,379.1603</span>
+<span class="">13454  2026-11-18T08:30:00Z,delivered_rows,scans_landing,MUM,185.8116</span>
+<span class="">13455  2026-11-18T08:30:00Z,null_ts_rate,scans_landing,MUM,0.0023</span>
+</pre></details>
+<details id="ev-derived-shift-scans-landing-b22a26"><summary><span class="mono">derived:shift:scans_landing</span> <span class="muted">derived</span></summary>
+<pre>output of scans_landing changed: delivered_rows@scans_landing[BLR] abnormal since 2026-11-18T06:30:00Z (peak z 39.85); rows_landed@scans_landing[BLR] abnormal since 2026-11-18T06:30:00Z (peak z 34.87)</pre><div class="muted">derived from: metrics/metrics.csv#L13404, metrics/metrics.csv#L13424, metrics/metrics.csv#L13444, metrics/metrics.csv#L13403, metrics/metrics.csv#L13423, metrics/metrics.csv#L13443</div></details>
+<details id="ev-metrics-metrics-csv-L5-1fed77"><summary><span class="mono">metrics/metrics.csv#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-10-21T08:30:00Z,on_time_share,ontime_kpi,BLR,0.9506</span>
+<span class="">    3  2026-10-21T08:30:00Z,rows_landed,scans_landing,BLR,371.7954</span>
+<span class="">    4  2026-10-21T08:30:00Z,delivered_rows,scans_landing,BLR,190.5147</span>
+<span class="hl">    5  2026-10-21T08:30:00Z,null_ts_rate,scans_landing,BLR,0.0001</span>
+<span class="">    6  2026-10-21T08:30:00Z,delivery_slack_min,fact_deliveries,BLR,161.8322</span>
+<span class="">    7  2026-10-21T08:30:00Z,on_time_share,ontime_kpi,CHN,0.9707</span>
+<span class="">    8  2026-10-21T08:30:00Z,rows_landed,scans_landing,CHN,425.1023</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L10-317ae9"><summary><span class="mono">metrics/metrics.csv#L10</span> <span class="muted">lines</span></summary>
+<pre><span class="">    7  2026-10-21T08:30:00Z,on_time_share,ontime_kpi,CHN,0.9707</span>
+<span class="">    8  2026-10-21T08:30:00Z,rows_landed,scans_landing,CHN,425.1023</span>
+<span class="">    9  2026-10-21T08:30:00Z,delivered_rows,scans_landing,CHN,218.8941</span>
+<span class="hl">   10  2026-10-21T08:30:00Z,null_ts_rate,scans_landing,CHN,0.0002</span>
+<span class="">   11  2026-10-21T08:30:00Z,delivery_slack_min,fact_deliveries,CHN,160.8995</span>
+<span class="">   12  2026-10-21T08:30:00Z,on_time_share,ontime_kpi,MUM,0.9455</span>
+<span class="">   13  2026-10-21T08:30:00Z,rows_landed,scans_landing,MUM,371.7845</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L15-26ea6f"><summary><span class="mono">metrics/metrics.csv#L15</span> <span class="muted">lines</span></summary>
+<pre><span class="">   12  2026-10-21T08:30:00Z,on_time_share,ontime_kpi,MUM,0.9455</span>
+<span class="">   13  2026-10-21T08:30:00Z,rows_landed,scans_landing,MUM,371.7845</span>
+<span class="">   14  2026-10-21T08:30:00Z,delivered_rows,scans_landing,MUM,191.7204</span>
+<span class="hl">   15  2026-10-21T08:30:00Z,null_ts_rate,scans_landing,MUM,0.0025</span>
+<span class="">   16  2026-10-21T08:30:00Z,delivery_slack_min,fact_deliveries,MUM,146.7669</span>
+<span class="">   17  2026-10-21T08:30:00Z,on_time_share,ontime_kpi,PNQ,0.9758</span>
+<span class="">   18  2026-10-21T08:30:00Z,rows_landed,scans_landing,PNQ,409.6821</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L20-9d0197"><summary><span class="mono">metrics/metrics.csv#L20</span> <span class="muted">lines</span></summary>
+<pre><span class="">   17  2026-10-21T08:30:00Z,on_time_share,ontime_kpi,PNQ,0.9758</span>
+<span class="">   18  2026-10-21T08:30:00Z,rows_landed,scans_landing,PNQ,409.6821</span>
+<span class="">   19  2026-10-21T08:30:00Z,delivered_rows,scans_landing,PNQ,216.3351</span>
+<span class="hl">   20  2026-10-21T08:30:00Z,null_ts_rate,scans_landing,PNQ,0.0016</span>
+<span class="">   21  2026-10-21T08:30:00Z,delivery_slack_min,fact_deliveries,PNQ,162.0957</span>
+<span class="">   22  2026-10-21T09:30:00Z,on_time_share,ontime_kpi,BLR,0.9572</span>
+<span class="">   23  2026-10-21T09:30:00Z,rows_landed,scans_landing,BLR,383.9539</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L25-3777f0"><summary><span class="mono">metrics/metrics.csv#L25</span> <span class="muted">lines</span></summary>
+<pre><span class="">   22  2026-10-21T09:30:00Z,on_time_share,ontime_kpi,BLR,0.9572</span>
+<span class="">   23  2026-10-21T09:30:00Z,rows_landed,scans_landing,BLR,383.9539</span>
+<span class="">   24  2026-10-21T09:30:00Z,delivered_rows,scans_landing,BLR,187.9786</span>
+<span class="hl">   25  2026-10-21T09:30:00Z,null_ts_rate,scans_landing,BLR,0.0012</span>
+<span class="">   26  2026-10-21T09:30:00Z,delivery_slack_min,fact_deliveries,BLR,159.2515</span>
+<span class="">   27  2026-10-21T09:30:00Z,on_time_share,ontime_kpi,CHN,0.9561</span>
+<span class="">   28  2026-10-21T09:30:00Z,rows_landed,scans_landing,CHN,436.9539</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L30-d44d14"><summary><span class="mono">metrics/metrics.csv#L30</span> <span class="muted">lines</span></summary>
+<pre><span class="">   27  2026-10-21T09:30:00Z,on_time_share,ontime_kpi,CHN,0.9561</span>
+<span class="">   28  2026-10-21T09:30:00Z,rows_landed,scans_landing,CHN,436.9539</span>
+<span class="">   29  2026-10-21T09:30:00Z,delivered_rows,scans_landing,CHN,223.0209</span>
+<span class="hl">   30  2026-10-21T09:30:00Z,null_ts_rate,scans_landing,CHN,0.0011</span>
+<span class="">   31  2026-10-21T09:30:00Z,delivery_slack_min,fact_deliveries,CHN,162.9285</span>
+<span class="">   32  2026-10-21T09:30:00Z,on_time_share,ontime_kpi,MUM,0.9506</span>
+<span class="">   33  2026-10-21T09:30:00Z,rows_landed,scans_landing,MUM,362.4309</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L35-105a6f"><summary><span class="mono">metrics/metrics.csv#L35</span> <span class="muted">lines</span></summary>
+<pre><span class="">   32  2026-10-21T09:30:00Z,on_time_share,ontime_kpi,MUM,0.9506</span>
+<span class="">   33  2026-10-21T09:30:00Z,rows_landed,scans_landing,MUM,362.4309</span>
+<span class="">   34  2026-10-21T09:30:00Z,delivered_rows,scans_landing,MUM,190.3781</span>
+<span class="hl">   35  2026-10-21T09:30:00Z,null_ts_rate,scans_landing,MUM,0.0012</span>
+<span class="">   36  2026-10-21T09:30:00Z,delivery_slack_min,fact_deliveries,MUM,148.2911</span>
+<span class="">   37  2026-10-21T09:30:00Z,on_time_share,ontime_kpi,PNQ,0.9732</span>
+<span class="">   38  2026-10-21T09:30:00Z,rows_landed,scans_landing,PNQ,414.7876</span>
+</pre></details>
+<details id="ev-changes-json-r2-54324d"><summary><span class="mono">changes.json#r2</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_3&gt;&#34;, &#34;component&#34;: &#34;scan_parser&#34;, &#34;id&#34;: &#34;CFG-5033&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;new_value&#34;: &#34;INFO&#34;, &#34;old_value&#34;: &#34;DEBUG&#34;, &#34;summary&#34;: &#34;parser log level DEBUG -&gt; INFO&#34;, &#34;ts&#34;: &#34;2026-11-18T06:51:00Z&#34;}</pre></details>
+<details id="ev-metrics-metrics-csv-L13406-e92768"><summary><span class="mono">metrics/metrics.csv#L13406</span> <span class="muted">lines</span></summary>
+<pre><span class="">13403  2026-11-18T06:30:00Z,rows_landed,scans_landing,BLR,0.0000</span>
+<span class="">13404  2026-11-18T06:30:00Z,delivered_rows,scans_landing,BLR,0.0000</span>
+<span class="">13405  2026-11-18T06:30:00Z,null_ts_rate,scans_landing,BLR,0.0002</span>
+<span class="hl">13406  2026-11-18T06:30:00Z,delivery_slack_min,fact_deliveries,BLR,-1.4147</span>
+<span class="">13407  2026-11-18T06:30:00Z,on_time_share,ontime_kpi,CHN,0.9480</span>
+<span class="">13408  2026-11-18T06:30:00Z,rows_landed,scans_landing,CHN,464.9466</span>
+<span class="">13409  2026-11-18T06:30:00Z,delivered_rows,scans_landing,CHN,223.5012</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13426-d4c9bb"><summary><span class="mono">metrics/metrics.csv#L13426</span> <span class="muted">lines</span></summary>
+<pre><span class="">13423  2026-11-18T07:30:00Z,rows_landed,scans_landing,BLR,0.0000</span>
+<span class="">13424  2026-11-18T07:30:00Z,delivered_rows,scans_landing,BLR,0.0000</span>
+<span class="">13425  2026-11-18T07:30:00Z,null_ts_rate,scans_landing,BLR,0.0025</span>
+<span class="hl">13426  2026-11-18T07:30:00Z,delivery_slack_min,fact_deliveries,BLR,2.4318</span>
+<span class="">13427  2026-11-18T07:30:00Z,on_time_share,ontime_kpi,CHN,0.9542</span>
+<span class="">13428  2026-11-18T07:30:00Z,rows_landed,scans_landing,CHN,435.6584</span>
+<span class="">13429  2026-11-18T07:30:00Z,delivered_rows,scans_landing,CHN,228.3899</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13446-ada49f"><summary><span class="mono">metrics/metrics.csv#L13446</span> <span class="muted">lines</span></summary>
+<pre><span class="">13443  2026-11-18T08:30:00Z,rows_landed,scans_landing,BLR,0.0000</span>
+<span class="">13444  2026-11-18T08:30:00Z,delivered_rows,scans_landing,BLR,0.0000</span>
+<span class="">13445  2026-11-18T08:30:00Z,null_ts_rate,scans_landing,BLR,0.0014</span>
+<span class="hl">13446  2026-11-18T08:30:00Z,delivery_slack_min,fact_deliveries,BLR,0.9675</span>
+<span class="">13447  2026-11-18T08:30:00Z,on_time_share,ontime_kpi,CHN,0.9590</span>
+<span class="">13448  2026-11-18T08:30:00Z,rows_landed,scans_landing,CHN,433.4776</span>
+<span class="">13449  2026-11-18T08:30:00Z,delivered_rows,scans_landing,CHN,218.4826</span>
+</pre></details>
+<details id="ev-changes-json-r0-ec1ad8"><summary><span class="mono">changes.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_1&gt;&#34;, &#34;component&#34;: &#34;billing_extract&#34;, &#34;id&#34;: &#34;DEP-2162&#34;, &#34;kind&#34;: &#34;deploy&#34;, &#34;summary&#34;: &#34;deploy billing_extract v9.8.0&#34;, &#34;ts&#34;: &#34;2026-11-18T05:55:00Z&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L1-1905b4"><summary><span class="mono">logs/api_client.log#L1</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  2026-11-17T02:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-17T08:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-17T14:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-17T20:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L2-5c2160"><summary><span class="mono">logs/api_client.log#L2</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-17T02:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    2  2026-11-17T08:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-17T14:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-17T20:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-18T02:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L3-f61f2a"><summary><span class="mono">logs/api_client.log#L3</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-17T02:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-17T08:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    3  2026-11-17T14:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-17T20:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-18T02:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-18T05:45:00Z DEBUG [routeiq_api] auth header Authorization: Bearer &lt;TOKEN_1&gt; api_key=&lt;SECRET_1&gt;</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L4-4cdf30"><summary><span class="mono">logs/api_client.log#L4</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-17T02:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-17T08:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-17T14:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    4  2026-11-17T20:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-18T02:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-18T05:45:00Z DEBUG [routeiq_api] auth header Authorization: Bearer &lt;TOKEN_1&gt; api_key=&lt;SECRET_1&gt;</span>
+<span class="">    7  2026-11-18T08:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L5-b2997e"><summary><span class="mono">logs/api_client.log#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-11-17T08:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-17T14:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-17T20:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    5  2026-11-18T02:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-18T05:45:00Z DEBUG [routeiq_api] auth header Authorization: Bearer &lt;TOKEN_1&gt; api_key=&lt;SECRET_1&gt;</span>
+<span class="">    7  2026-11-18T08:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-ingest-log-L113-d26e81"><summary><span class="mono">logs/ingest.log#L113</span> <span class="muted">lines</span></summary>
+<pre><span class="">  110  2026-11-18T10:36:00+05:30 INFO [ingest_routeiq_chn] loaded batch rows=414 window=60m</span>
+<span class="">  111  2026-11-18T10:36:00+05:30 INFO [ingest_routeiq_mum] loaded batch rows=419 window=60m</span>
+<span class="">  112  2026-11-18T10:36:00+05:30 INFO [ingest_routeiq_pnq] loaded batch rows=406 window=60m</span>
+<span class="hl">  113  2026-11-18T11:10:00+05:30 WARN [ingest_routeiq_blr] delivery exception for customer_name=&lt;PERSON_1&gt;6:00+05:30 INFO [ingest_routeiq_blr] loaded batch rows=418 window=60m</span>
+<span class="">  114  2026-11-18T11:36:00+05:30 INFO [ingest_routeiq_chn] loaded batch rows=449 window=60m</span>
+<span class="">  115  2026-11-18T11:36:00+05:30 INFO [ingest_routeiq_mum] loaded batch rows=416 window=60m</span>
+<span class="">  116  2026-11-18T11:36:00+05:30 INFO [ingest_routeiq_pnq] loaded batch rows=421 window=60m</span>
+</pre></details>
+<details id="ev-alerts-json-r0-724859"><summary><span class="mono">alerts.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;DiskUsageHigh&#34;, &#34;component&#34;: &#34;warehouse_inventory&#34;, &#34;fired_at&#34;: &#34;2026-11-18T07:57:00Z&#34;, &#34;message&#34;: &#34;disk usage 81%&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L7-766a1d"><summary><span class="mono">logs/api_client.log#L7</span> <span class="muted">lines</span></summary>
+<pre><span class="">    4  2026-11-17T20:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-18T02:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-18T05:45:00Z DEBUG [routeiq_api] auth header Authorization: Bearer &lt;TOKEN_1&gt; api_key=&lt;SECRET_1&gt;</span>
+<span class="hl">    7  2026-11-18T08:00:00Z WARN [routeiq_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-alerts-json-r1-2ffca8"><summary><span class="mono">alerts.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;FreshnessLag&#34;, &#34;component&#34;: &#34;ops_weekly&#34;, &#34;fired_at&#34;: &#34;2026-11-18T08:42:00Z&#34;, &#34;message&#34;: &#34;ops_weekly data older than SLA&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;billing_extract&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-billing&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r4-4ea57a"><summary><span class="mono">catalog/services.yaml#r4</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-ontime&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r5-57cb1f"><summary><span class="mono">catalog/services.yaml#r5</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ops_weekly&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-ops&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-runs-job-runs-csv-L1013-363507"><summary><span class="mono">runs/job_runs.csv#L1013</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1010  ingest_routeiq_blr,2026-11-18T08:05:00Z,2026-11-18T08:13:00Z,skipped,0,&#34;upstream sensor timed out; run skipped&#34;,BLR</span>
+<span class=""> 1011  ingest_routeiq_chn,2026-11-18T08:05:00Z,2026-11-18T08:08:00Z,success,444,,CHN</span>
+<span class=""> 1012  ingest_routeiq_mum,2026-11-18T08:05:00Z,2026-11-18T08:08:00Z,success,370,,MUM</span>
+<span class="hl"> 1013  ingest_routeiq_pnq,2026-11-18T08:05:00Z,2026-11-18T08:11:00Z,success,422,,PNQ</span>
+<span class=""> 1014  scan_parser,2026-11-18T08:17:00Z,2026-11-18T08:21:00Z,success,,,</span>
+<span class=""> 1015  ontime_kpi,2026-11-18T08:25:00Z,2026-11-18T08:27:00Z,success,,,</span>
+</pre></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;billing_extract&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-billing&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r4-4ea57a"><summary><span class="mono">catalog/services.yaml#r4</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-ontime&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r5-57cb1f"><summary><span class="mono">catalog/services.yaml#r5</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ops_weekly&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-ops&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-runs-job-runs-csv-L1013-363507"><summary><span class="mono">runs/job_runs.csv#L1013</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1010  ingest_routeiq_blr,2026-11-18T08:05:00Z,2026-11-18T08:13:00Z,skipped,0,&#34;upstream sensor timed out; run skipped&#34;,BLR</span>
+<span class=""> 1011  ingest_routeiq_chn,2026-11-18T08:05:00Z,2026-11-18T08:08:00Z,success,444,,CHN</span>
+<span class=""> 1012  ingest_routeiq_mum,2026-11-18T08:05:00Z,2026-11-18T08:08:00Z,success,370,,MUM</span>
+<span class="hl"> 1013  ingest_routeiq_pnq,2026-11-18T08:05:00Z,2026-11-18T08:11:00Z,success,422,,PNQ</span>
+<span class=""> 1014  scan_parser,2026-11-18T08:17:00Z,2026-11-18T08:21:00Z,success,,,</span>
+<span class=""> 1015  ontime_kpi,2026-11-18T08:25:00Z,2026-11-18T08:27:00Z,success,,,</span>
+</pre></details>
+</details>
+
+<details class="section"><summary>Run</summary>
+<table>
+<tr><th>Usage</th><td class="mono">{"cpu_seconds": 0.864, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 102.0, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 0, "tokens_in": 0, "tokens_out": 0, "tool_calls": 5, "wall_seconds": 0.864}</td></tr>
+<tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "666764f20b361a16", "config_digest": "f93c6e4a3b253573", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "7f6322bcc2da", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "e8adc101281c", "app_code": "ee5285ed3ddf", "auth": "b97f65a1d069", "data_quality": "1e712f3f11f0", "gcp": "c37f8b5fa98b", "generic": "f4db101d1def", "infra_config": "1d6d731db56d", "pipeline": "ae83d8f260b8", "schema": "7c50f13afa96", "sql": "cd5d77982458"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.3", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Loops</th><td>none</td></tr>
+<tr><th>Bundle problems</th><td>none</td></tr>
+
+<tr><th>Severity business impact</th><td class="mono">[{"component": "billing_extract", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r0", "impact": null, "sla": "99.5% by 09:00 IST", "tier": "tier1"}, {"component": "ontime_kpi", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r4", "impact": null, "sla": "daily 06:00 IST", "tier": "tier2"}, {"component": "ops_weekly", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r5", "impact": null, "sla": "hourly", "tier": "tier1"}]</td></tr>
+</table>
+</details>
+
+</main>
+</body>
+</html>

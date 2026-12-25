@@ -1,0 +1,1754 @@
+{
+  "schema_version": "2.0",
+  "incident": {
+    "id": "h4_infra_oom",
+    "bundle": "h4_infra_oom",
+    "signal": {
+      "kind": "metric",
+      "name": "otd_rate below threshold",
+      "component": "kpi_on_time",
+      "metric": "otd_rate",
+      "segment": "BLR",
+      "value": 0.0,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-05T07:30:00Z",
+      "observed_at_original": "2026-11-05T13:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-25T11:34:44.883187Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "value 0 vs baseline median 0.9639 (same hour of day, n=28), robust z=-200.0",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:otd_rate@kpi_on_time[BLR]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "infra_config",
+    "name": "Infrastructure or configuration changes",
+    "basis": "class of the root cause INF-4853"
+  },
+  "severity": {
+    "level": "SEV1",
+    "reason": "relative deviation 100%; SLA/threshold breached; 3 downstream component(s); business impact: billing_extract (tier1, customer-facing, SLA daily 06:00 IST), customer_notifications (tier1, SLA hourly), kpi_on_time (tier2, SLA daily 06:00 IST), ops_weekly (tier2, SLA daily 06:00 IST); disrupted for 1.0 h before the signal; data freshness: stalest upstream input ingest_swiftscan_mum last refreshed 0.3 h before the signal",
+    "business_impact": [
+      {
+        "component": "billing_extract",
+        "tier": "tier1",
+        "customer_facing": true,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r0"
+      },
+      {
+        "component": "customer_notifications",
+        "tier": "tier1",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r1"
+      },
+      {
+        "component": "kpi_on_time",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r5"
+      },
+      {
+        "component": "ops_weekly",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r6"
+      }
+    ],
+    "duration_hours": 1.0,
+    "data_freshness": {
+      "job": "ingest_swiftscan_mum",
+      "last_success_utc": "2026-11-05T07:10:00Z",
+      "age_hours": 0.33,
+      "text": "stalest upstream input ingest_swiftscan_mum last refreshed 0.3 h before the signal",
+      "evidence_id": "runs/job_runs.csv#L1011"
+    },
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L23",
+      "catalog/services.yaml#r0",
+      "catalog/services.yaml#r1",
+      "catalog/services.yaml#r5",
+      "catalog/services.yaml#r6",
+      "runs/job_runs.csv#L1011"
+    ]
+  },
+  "first_affected_component": {
+    "name": "ingest_swiftscan",
+    "basis": "component of the root cause (SUPPORTED)"
+  },
+  "symptom": {
+    "text": "otd_rate for BLR = 0 (threshold 0.9) at 2026-11-05T13:00:00+05:30",
+    "series": "otd_rate@kpi_on_time[BLR]",
+    "onset_utc": "2026-11-05T06:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.96395,
+      "scale": 0.004821,
+      "robust_z": -199.96,
+      "weekday": {
+        "n": 4,
+        "median": 0.9694,
+        "robust_z": -199.96
+      }
+    },
+    "relative_deviation": -1.0
+  },
+  "root_cause": {
+    "suspect_id": "INF-4853",
+    "kind": "infra",
+    "component": "ingest_swiftscan",
+    "summary": "worker memory for ingest_swiftscan_blr reduced 4Gi -> 512Mi",
+    "what": "worker memory for ingest_swiftscan_blr reduced 4Gi -> 512Mi",
+    "where": "ingest_swiftscan",
+    "why": "timing: 18 min before the symptom began (2026-11-05T06:30:00Z); lineage: ingest_swiftscan is 4 step(s) upstream of kpi_on_time; output: delivered_rows@raw_scans[BLR] turned abnormal at 2026-11-05T06:30:00Z (peak z 36.28); control: in-scope BLR broke; out-of-scope AMD, HYD, MUM stayed healthy. Confidence rule: no complete replay; control comparison backs it: in-scope BLR broke; out-of-scope AMD, HYD, MUM stayed healthy",
+    "evidence_ids": [
+      "changes.json#r1"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-11-05T06:12:00Z: worker memory for ingest_swiftscan_blr reduced 4Gi -> 512Mi",
+      "evidence_ids": [
+        "changes.json#r1"
+      ]
+    },
+    {
+      "text": "Output of ingest_swiftscan changed: delivered_rows@raw_scans[BLR] turned abnormal at 2026-11-05T06:30:00Z (peak z 36.28)",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444"
+      ]
+    },
+    {
+      "text": "Lineage carries the change downstream: ingest_swiftscan is 4 step(s) upstream of kpi_on_time",
+      "evidence_ids": [
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "text": "Symptom: otd_rate for BLR = 0 (threshold 0.9) at 2026-11-05T13:00:00+05:30",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "SUPPORTED",
+    "rule": "no complete replay; control comparison backs it: in-scope BLR broke; out-of-scope AMD, HYD, MUM stayed healthy",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "data:raw_scans",
+      "summary": "output data of raw_scans shifted: delivered_rows@raw_scans[BLR] abnormal since 2026-11-05T06:30:00Z (peak z 36.28); rows_landed@raw_scans[BLR] abnormal since 2026-11-05T06:30:00Z (peak z 31.5)",
+      "reason": "this output shift is an effect of the root cause INF-4853, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:raw_scans",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15"
+      ]
+    },
+    {
+      "suspect_id": "DEP-2362",
+      "summary": "deploy customer_notifications v2.9.0",
+      "reason": "lineage: customer_notifications is not upstream of kpi_on_time",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "INF-4853",
+      "kind": "infra",
+      "source": "change",
+      "component": "ingest_swiftscan",
+      "ts_utc": "2026-11-05T06:12:00Z",
+      "ts_original": "2026-11-05T06:12:00Z",
+      "summary": "worker memory for ingest_swiftscan_blr reduced 4Gi -> 512Mi",
+      "playbook": "infra_config",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "18 min before the symptom began (2026-11-05T06:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_swiftscan is 4 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@raw_scans[BLR] turned abnormal at 2026-11-05T06:30:00Z (peak z 36.28)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope BLR broke; out-of-scope AMD, HYD, MUM stayed healthy",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13422",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13452",
+            "metrics/metrics.csv#L13457"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "only one failed run of ingest_swiftscan_blr after this change, too few to count",
+          "evidence_ids": [
+            "runs/job_runs.csv#L1010"
+          ]
+        }
+      },
+      "score": 8.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "no complete replay; control comparison backs it: in-scope BLR broke; out-of-scope AMD, HYD, MUM stayed healthy",
+      "evidence_ids": [
+        "changes.json#r1",
+        "changes.json#L15",
+        "logs/ingest.log#L121",
+        "logs/ingest.log#L126",
+        "logs/ingest.log#L127",
+        "runs/job_runs.csv#L1010",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13424"
+      ]
+    },
+    {
+      "id": "data:raw_scans",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "raw_scans",
+      "ts_utc": "2026-11-05T06:30:00Z",
+      "ts_original": "2026-11-05T06:30:00Z",
+      "summary": "output data of raw_scans shifted: delivered_rows@raw_scans[BLR] abnormal since 2026-11-05T06:30:00Z (peak z 36.28); rows_landed@raw_scans[BLR] abnormal since 2026-11-05T06:30:00Z (peak z 31.5)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-11-05T06:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:raw_scans"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "raw_scans is 3 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:raw_scans"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "this output shift is an effect of the root cause INF-4853, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:raw_scans",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15",
+        "metrics/metrics.csv#L20",
+        "metrics/metrics.csv#L25",
+        "metrics/metrics.csv#L30",
+        "metrics/metrics.csv#L35"
+      ]
+    },
+    {
+      "id": "DEP-2362",
+      "kind": "deploy",
+      "source": "change",
+      "component": "customer_notifications",
+      "ts_utc": "2026-11-05T06:06:00Z",
+      "ts_original": "2026-11-05T06:06:00Z",
+      "summary": "deploy customer_notifications v2.9.0",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "24 min before the symptom began (2026-11-05T06:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "customer_notifications is not upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for customer_notifications",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: customer_notifications is not upstream of kpi_on_time",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "INF-4853",
+      "statement": "worker memory for ingest_swiftscan_blr reduced 4Gi -> 512Mi (infra on ingest_swiftscan) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "data:raw_scans",
+      "statement": "output data of raw_scans shifted: delivered_rows@raw_scans[BLR] abnormal since 2026-11-05T06:30:00Z (peak z 36.28); rows_landed@raw_scans[BLR] abnormal since 2026-11-05T06:30:00Z (peak z 31.5) (data on raw_scans) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "DEP-2362",
+      "statement": "deploy customer_notifications v2.9.0 (deploy on customer_notifications) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "not_available",
+    "detail": "no replay material in the bundle",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "replay material",
+      "impact": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED."
+    },
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-04T01:00:00Z",
+      "ts_original": "2026-11-04T01:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-04T07:00:00Z",
+      "ts_original": "2026-11-04T07:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-04T13:00:00Z",
+      "ts_original": "2026-11-04T13:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-04T19:00:00Z",
+      "ts_original": "2026-11-04T19:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-05T01:00:00Z",
+      "ts_original": "2026-11-05T01:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-05T06:06:00Z",
+      "ts_original": "2026-11-05T06:06:00Z",
+      "source": "changes",
+      "kind": "change:deploy",
+      "component": "customer_notifications",
+      "text": "DEP-2362: deploy customer_notifications v2.9.0",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-05T06:12:00Z",
+      "ts_original": "2026-11-05T06:12:00Z",
+      "source": "changes",
+      "kind": "change:infra",
+      "component": "ingest_swiftscan",
+      "text": "INF-4853: worker memory for ingest_swiftscan_blr reduced 4Gi -> 512Mi",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-05T06:28:00Z",
+      "ts_original": "2026-11-05T06:28:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-05T06:30:00Z",
+      "ts_original": "2026-11-05T06:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "raw_scans",
+      "text": "output data of raw_scans shifted: delivered_rows@raw_scans[BLR] abnormal since 2026-11-05T06:30:00Z (peak z 36.28); rows_landed@raw_scans[BLR] abnormal since 2026-11-05T06:30:00Z (peak z 31.5)",
+      "evidence_id": "derived:shift:raw_scans"
+    },
+    {
+      "ts_utc": "2026-11-05T06:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "kpi_on_time",
+      "text": "otd_rate@kpi_on_time[BLR] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-05T07:00:00Z",
+      "ts_original": "2026-11-05T07:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "swiftscan_api",
+      "text": "[swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-11-05T07:05:00Z",
+      "ts_original": "2026-11-05T12:35:00+05:30",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "ingest_swiftscan_blr",
+      "text": "[ingest_swiftscan_blr] worker exited with code 137 (OOMKilled)",
+      "evidence_id": "logs/ingest.log#L121"
+    },
+    {
+      "ts_utc": "2026-11-05T07:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_swiftscan_blr",
+      "text": "ingest_swiftscan_blr failed: Container killed: OOMKilled (exit 137)",
+      "evidence_id": "runs/job_runs.csv#L1010"
+    },
+    {
+      "ts_utc": "2026-11-05T07:30:00Z",
+      "ts_original": "2026-11-05T13:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "kpi_on_time",
+      "text": "otd_rate below threshold",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-05T07:41:00Z",
+      "ts_original": "2026-11-05T07:41:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "billing_extract",
+      "text": "FreshnessLag: billing_extract data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-05T08:05:00Z",
+      "ts_original": "2026-11-05T13:35:00+05:30",
+      "source": "logs",
+      "kind": "log:error",
+      "component": "ingest_swiftscan_blr",
+      "text": "[ingest_swiftscan_blr] worker exited with code 137 (OOMKilled)",
+      "evidence_id": "logs/ingest.log#L126"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "billing_extract",
+      "customer_notifications",
+      "ops_weekly"
+    ],
+    "count": 3,
+    "basis": "downstream of kpi_on_time in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "deliveries",
+        "hops": 1
+      },
+      {
+        "component": "promises",
+        "hops": 1
+      },
+      {
+        "component": "promise_service",
+        "hops": 2
+      },
+      {
+        "component": "scan_parser",
+        "hops": 2
+      },
+      {
+        "component": "raw_scans",
+        "hops": 3
+      },
+      {
+        "component": "ingest_swiftscan",
+        "hops": 4
+      },
+      {
+        "component": "swiftscan_api",
+        "hops": 5
+      }
+    ],
+    "downstream": [
+      {
+        "component": "billing_extract",
+        "hops": 1
+      },
+      {
+        "component": "customer_notifications",
+        "hops": 1
+      },
+      {
+        "component": "ops_weekly",
+        "hops": 1
+      }
+    ],
+    "basis": "lineage around kpi_on_time"
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "duplicates": [],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "INF-4853 caused the symptom",
+      "basis": "SUPPORTED: consistent with the evidence but not proven by replay"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"condition\": \"below\", \"id\": \"ALR-88aa7b\", \"metric\": \"otd_rate\", \"name\": \"otd_rate below threshold\", \"observed_at\": \"2026-11-05T13:00:00+05:30\", \"segment\": \"BLR\", \"threshold\": 0.9, \"value\": 0.0}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:otd_rate@kpi_on_time[BLR]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for otd_rate@kpi_on_time[BLR] at 2026-11-05T07:30:00Z: same hour of day median=0.9639 scale=0.00482 n=28; observed=0; same weekday median=0.9694 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-05T07:30:00Z,otd_rate,kpi_on_time,BLR,0.0000",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-05T06:30:00Z,delivered_rows,raw_scans,HYD,217.7398",
+        "2026-11-05T06:30:00Z,null_ts_rate,raw_scans,HYD,0.0018",
+        "2026-11-05T06:30:00Z,delivery_slack_min,deliveries,HYD,155.0183",
+        "2026-11-05T07:30:00Z,otd_rate,kpi_on_time,BLR,0.0000",
+        "2026-11-05T07:30:00Z,rows_landed,raw_scans,BLR,0.0000",
+        "2026-11-05T07:30:00Z,delivered_rows,raw_scans,BLR,0.0000",
+        "2026-11-05T07:30:00Z,null_ts_rate,raw_scans,BLR,0.0030"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"ingest_swiftscan\", \"id\": \"INF-4853\", \"kind\": \"infra\", \"new_value\": \"512Mi\", \"old_value\": \"4Gi\", \"scope\": [\"BLR\"], \"summary\": \"worker memory for ingest_swiftscan_blr reduced 4Gi -> 512Mi\", \"ts\": \"2026-11-05T06:12:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13424",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-05T06:30:00Z,delivered_rows,raw_scans,BLR,0.0000",
+      "line_start": 13424,
+      "line_end": 13424,
+      "context_start": 13421,
+      "context": [
+        "2026-11-05T05:30:00Z,delivery_slack_min,deliveries,HYD,164.9490",
+        "2026-11-05T06:30:00Z,otd_rate,kpi_on_time,BLR,0.0009",
+        "2026-11-05T06:30:00Z,rows_landed,raw_scans,BLR,0.0000",
+        "2026-11-05T06:30:00Z,delivered_rows,raw_scans,BLR,0.0000",
+        "2026-11-05T06:30:00Z,null_ts_rate,raw_scans,BLR,0.0010",
+        "2026-11-05T06:30:00Z,delivery_slack_min,deliveries,BLR,3.0898",
+        "2026-11-05T06:30:00Z,otd_rate,kpi_on_time,MUM,0.9582"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-05T07:30:00Z,delivered_rows,raw_scans,BLR,0.0000",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-11-05T06:30:00Z,delivery_slack_min,deliveries,HYD,155.0183",
+        "2026-11-05T07:30:00Z,otd_rate,kpi_on_time,BLR,0.0000",
+        "2026-11-05T07:30:00Z,rows_landed,raw_scans,BLR,0.0000",
+        "2026-11-05T07:30:00Z,delivered_rows,raw_scans,BLR,0.0000",
+        "2026-11-05T07:30:00Z,null_ts_rate,raw_scans,BLR,0.0030",
+        "2026-11-05T07:30:00Z,delivery_slack_min,deliveries,BLR,-5.3111",
+        "2026-11-05T07:30:00Z,otd_rate,kpi_on_time,MUM,0.9584"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L23",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: swiftscan_api\n  to: ingest_swiftscan\n- from: ingest_swiftscan\n  to: raw_scans\n- from: raw_scans\n  to: scan_parser\n- from: scan_parser\n  to: deliveries\n- from: deliveries\n  to: kpi_on_time\n- from: promise_service\n  to: promises\n- from: promises\n  to: kpi_on_time\n- from: warehouse_inventory\n  to: inventory_report\n- from: kpi_on_time\n  to: billing_extract\n- from: kpi_on_time\n  to: ops_weekly\n- from: kpi_on_time\n  to: customer_notifications",
+      "line_start": 1,
+      "line_end": 23,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: swiftscan_api",
+        "  to: ingest_swiftscan",
+        "- from: ingest_swiftscan",
+        "  to: raw_scans",
+        "- from: raw_scans",
+        "  to: scan_parser",
+        "- from: scan_parser",
+        "  to: deliveries",
+        "- from: deliveries",
+        "  to: kpi_on_time",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: kpi_on_time",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: kpi_on_time",
+        "  to: billing_extract",
+        "- from: kpi_on_time",
+        "  to: ops_weekly",
+        "- from: kpi_on_time",
+        "  to: customer_notifications"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#L15",
+      "source": "changes.json",
+      "kind": "lines",
+      "text": "    \"summary\": \"worker memory for ingest_swiftscan_blr reduced 4Gi -> 512Mi\",",
+      "line_start": 15,
+      "line_end": 15,
+      "context_start": 12,
+      "context": [
+        "    \"ts\": \"2026-11-05T06:12:00Z\",",
+        "    \"kind\": \"infra\",",
+        "    \"component\": \"ingest_swiftscan\",",
+        "    \"summary\": \"worker memory for ingest_swiftscan_blr reduced 4Gi -> 512Mi\",",
+        "    \"author\": \"<EMAIL_2>\",",
+        "    \"scope\": [",
+        "      \"BLR\""
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L121",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-05T12:35:00+05:30 ERROR [ingest_swiftscan_blr] worker exited with code 137 (OOMKilled)",
+      "line_start": 121,
+      "line_end": 121,
+      "context_start": 118,
+      "context": [
+        "2026-11-05T11:36:00+05:30 INFO [ingest_swiftscan_mum] loaded batch rows=431 window=60m",
+        "2026-11-05T11:36:00+05:30 INFO [ingest_swiftscan_amd] loaded batch rows=423 window=60m",
+        "2026-11-05T11:36:00+05:30 INFO [ingest_swiftscan_hyd] loaded batch rows=442 window=60m",
+        "2026-11-05T12:35:00+05:30 ERROR [ingest_swiftscan_blr] worker exited with code 137 (OOMKilled)",
+        "2026-11-05T12:36:00+05:30 INFO [ingest_swiftscan_blr] loaded batch rows=455 window=60m",
+        "2026-11-05T12:36:00+05:30 INFO [ingest_swiftscan_mum] loaded batch rows=439 window=60m",
+        "2026-11-05T12:36:00+05:30 INFO [ingest_swiftscan_amd] loaded batch rows=426 window=60m"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L126",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-05T13:35:00+05:30 ERROR [ingest_swiftscan_blr] worker exited with code 137 (OOMKilled)",
+      "line_start": 126,
+      "line_end": 126,
+      "context_start": 123,
+      "context": [
+        "2026-11-05T12:36:00+05:30 INFO [ingest_swiftscan_mum] loaded batch rows=439 window=60m",
+        "2026-11-05T12:36:00+05:30 INFO [ingest_swiftscan_amd] loaded batch rows=426 window=60m",
+        "2026-11-05T12:36:00+05:30 INFO [ingest_swiftscan_hyd] loaded batch rows=452 window=60m",
+        "2026-11-05T13:35:00+05:30 ERROR [ingest_swiftscan_blr] worker exited with code 137 (OOMKilled)",
+        "2026-11-05T14:35:00+05:30 ERROR [ingest_swiftscan_blr] worker exited with code 137 (OOMKilled)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L127",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-05T14:35:00+05:30 ERROR [ingest_swiftscan_blr] worker exited with code 137 (OOMKilled)",
+      "line_start": 127,
+      "line_end": 127,
+      "context_start": 124,
+      "context": [
+        "2026-11-05T12:36:00+05:30 INFO [ingest_swiftscan_amd] loaded batch rows=426 window=60m",
+        "2026-11-05T12:36:00+05:30 INFO [ingest_swiftscan_hyd] loaded batch rows=452 window=60m",
+        "2026-11-05T13:35:00+05:30 ERROR [ingest_swiftscan_blr] worker exited with code 137 (OOMKilled)",
+        "2026-11-05T14:35:00+05:30 ERROR [ingest_swiftscan_blr] worker exited with code 137 (OOMKilled)"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_swiftscan_blr,2026-11-05T07:05:00Z,2026-11-05T07:11:00Z,failed,0,\"Container killed: OOMKilled (exit 137)\",BLR",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_swiftscan_hyd,2026-11-05T06:05:00Z,2026-11-05T06:11:00Z,success,445,,HYD",
+        "scan_parser,2026-11-05T06:17:00Z,2026-11-05T06:21:00Z,success,,,",
+        "kpi_on_time,2026-11-05T06:25:00Z,2026-11-05T06:28:00Z,success,,,",
+        "ingest_swiftscan_blr,2026-11-05T07:05:00Z,2026-11-05T07:11:00Z,failed,0,\"Container killed: OOMKilled (exit 137)\",BLR",
+        "ingest_swiftscan_mum,2026-11-05T07:05:00Z,2026-11-05T07:10:00Z,success,430,,MUM",
+        "ingest_swiftscan_amd,2026-11-05T07:05:00Z,2026-11-05T07:08:00Z,success,422,,AMD",
+        "ingest_swiftscan_hyd,2026-11-05T07:05:00Z,2026-11-05T07:09:00Z,success,436,,HYD"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13422",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-05T06:30:00Z,otd_rate,kpi_on_time,BLR,0.0009",
+      "line_start": 13422,
+      "line_end": 13422,
+      "context_start": 13419,
+      "context": [
+        "2026-11-05T05:30:00Z,delivered_rows,raw_scans,HYD,217.9766",
+        "2026-11-05T05:30:00Z,null_ts_rate,raw_scans,HYD,0.0037",
+        "2026-11-05T05:30:00Z,delivery_slack_min,deliveries,HYD,164.9490",
+        "2026-11-05T06:30:00Z,otd_rate,kpi_on_time,BLR,0.0009",
+        "2026-11-05T06:30:00Z,rows_landed,raw_scans,BLR,0.0000",
+        "2026-11-05T06:30:00Z,delivered_rows,raw_scans,BLR,0.0000",
+        "2026-11-05T06:30:00Z,null_ts_rate,raw_scans,BLR,0.0010"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13452",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-05T07:30:00Z,otd_rate,kpi_on_time,AMD,0.9666",
+      "line_start": 13452,
+      "line_end": 13452,
+      "context_start": 13449,
+      "context": [
+        "2026-11-05T07:30:00Z,delivered_rows,raw_scans,MUM,209.8818",
+        "2026-11-05T07:30:00Z,null_ts_rate,raw_scans,MUM,0.0018",
+        "2026-11-05T07:30:00Z,delivery_slack_min,deliveries,MUM,146.9830",
+        "2026-11-05T07:30:00Z,otd_rate,kpi_on_time,AMD,0.9666",
+        "2026-11-05T07:30:00Z,rows_landed,raw_scans,AMD,428.8842",
+        "2026-11-05T07:30:00Z,delivered_rows,raw_scans,AMD,209.6408",
+        "2026-11-05T07:30:00Z,null_ts_rate,raw_scans,AMD,0.0012"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13457",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-05T07:30:00Z,otd_rate,kpi_on_time,HYD,0.9660",
+      "line_start": 13457,
+      "line_end": 13457,
+      "context_start": 13454,
+      "context": [
+        "2026-11-05T07:30:00Z,delivered_rows,raw_scans,AMD,209.6408",
+        "2026-11-05T07:30:00Z,null_ts_rate,raw_scans,AMD,0.0012",
+        "2026-11-05T07:30:00Z,delivery_slack_min,deliveries,AMD,149.8299",
+        "2026-11-05T07:30:00Z,otd_rate,kpi_on_time,HYD,0.9660",
+        "2026-11-05T07:30:00Z,rows_landed,raw_scans,HYD,444.6939",
+        "2026-11-05T07:30:00Z,delivered_rows,raw_scans,HYD,215.4259",
+        "2026-11-05T07:30:00Z,null_ts_rate,raw_scans,HYD,0.0004"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:raw_scans",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of raw_scans changed: delivered_rows@raw_scans[BLR] abnormal since 2026-11-05T06:30:00Z (peak z 36.28); rows_landed@raw_scans[BLR] abnormal since 2026-11-05T06:30:00Z (peak z 31.5)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13423",
+        "metrics/metrics.csv#L13443"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L5",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-08T07:30:00Z,null_ts_rate,raw_scans,BLR,0.0014",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-10-08T07:30:00Z,otd_rate,kpi_on_time,BLR,0.9687",
+        "2026-10-08T07:30:00Z,rows_landed,raw_scans,BLR,408.9344",
+        "2026-10-08T07:30:00Z,delivered_rows,raw_scans,BLR,207.8545",
+        "2026-10-08T07:30:00Z,null_ts_rate,raw_scans,BLR,0.0014",
+        "2026-10-08T07:30:00Z,delivery_slack_min,deliveries,BLR,166.2448",
+        "2026-10-08T07:30:00Z,otd_rate,kpi_on_time,MUM,0.9544",
+        "2026-10-08T07:30:00Z,rows_landed,raw_scans,MUM,433.7894"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L10",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-08T07:30:00Z,null_ts_rate,raw_scans,MUM,0.0011",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-10-08T07:30:00Z,otd_rate,kpi_on_time,MUM,0.9544",
+        "2026-10-08T07:30:00Z,rows_landed,raw_scans,MUM,433.7894",
+        "2026-10-08T07:30:00Z,delivered_rows,raw_scans,MUM,213.7125",
+        "2026-10-08T07:30:00Z,null_ts_rate,raw_scans,MUM,0.0011",
+        "2026-10-08T07:30:00Z,delivery_slack_min,deliveries,MUM,147.3136",
+        "2026-10-08T07:30:00Z,otd_rate,kpi_on_time,AMD,0.9697",
+        "2026-10-08T07:30:00Z,rows_landed,raw_scans,AMD,432.4315"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L15",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-08T07:30:00Z,null_ts_rate,raw_scans,AMD,0.0024",
+      "line_start": 15,
+      "line_end": 15,
+      "context_start": 12,
+      "context": [
+        "2026-10-08T07:30:00Z,otd_rate,kpi_on_time,AMD,0.9697",
+        "2026-10-08T07:30:00Z,rows_landed,raw_scans,AMD,432.4315",
+        "2026-10-08T07:30:00Z,delivered_rows,raw_scans,AMD,209.5977",
+        "2026-10-08T07:30:00Z,null_ts_rate,raw_scans,AMD,0.0024",
+        "2026-10-08T07:30:00Z,delivery_slack_min,deliveries,AMD,154.9929",
+        "2026-10-08T07:30:00Z,otd_rate,kpi_on_time,HYD,0.9709",
+        "2026-10-08T07:30:00Z,rows_landed,raw_scans,HYD,448.0936"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L20",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-08T07:30:00Z,null_ts_rate,raw_scans,HYD,0.0009",
+      "line_start": 20,
+      "line_end": 20,
+      "context_start": 17,
+      "context": [
+        "2026-10-08T07:30:00Z,otd_rate,kpi_on_time,HYD,0.9709",
+        "2026-10-08T07:30:00Z,rows_landed,raw_scans,HYD,448.0936",
+        "2026-10-08T07:30:00Z,delivered_rows,raw_scans,HYD,215.9428",
+        "2026-10-08T07:30:00Z,null_ts_rate,raw_scans,HYD,0.0009",
+        "2026-10-08T07:30:00Z,delivery_slack_min,deliveries,HYD,163.2929",
+        "2026-10-08T08:30:00Z,otd_rate,kpi_on_time,BLR,0.9647",
+        "2026-10-08T08:30:00Z,rows_landed,raw_scans,BLR,390.0978"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L25",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-08T08:30:00Z,null_ts_rate,raw_scans,BLR,0.0015",
+      "line_start": 25,
+      "line_end": 25,
+      "context_start": 22,
+      "context": [
+        "2026-10-08T08:30:00Z,otd_rate,kpi_on_time,BLR,0.9647",
+        "2026-10-08T08:30:00Z,rows_landed,raw_scans,BLR,390.0978",
+        "2026-10-08T08:30:00Z,delivered_rows,raw_scans,BLR,209.1867",
+        "2026-10-08T08:30:00Z,null_ts_rate,raw_scans,BLR,0.0015",
+        "2026-10-08T08:30:00Z,delivery_slack_min,deliveries,BLR,167.2277",
+        "2026-10-08T08:30:00Z,otd_rate,kpi_on_time,MUM,0.9526",
+        "2026-10-08T08:30:00Z,rows_landed,raw_scans,MUM,418.7893"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L30",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-08T08:30:00Z,null_ts_rate,raw_scans,MUM,0.0006",
+      "line_start": 30,
+      "line_end": 30,
+      "context_start": 27,
+      "context": [
+        "2026-10-08T08:30:00Z,otd_rate,kpi_on_time,MUM,0.9526",
+        "2026-10-08T08:30:00Z,rows_landed,raw_scans,MUM,418.7893",
+        "2026-10-08T08:30:00Z,delivered_rows,raw_scans,MUM,200.5265",
+        "2026-10-08T08:30:00Z,null_ts_rate,raw_scans,MUM,0.0006",
+        "2026-10-08T08:30:00Z,delivery_slack_min,deliveries,MUM,146.4454",
+        "2026-10-08T08:30:00Z,otd_rate,kpi_on_time,AMD,0.9835",
+        "2026-10-08T08:30:00Z,rows_landed,raw_scans,AMD,406.3169"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L35",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-08T08:30:00Z,null_ts_rate,raw_scans,AMD,0.0012",
+      "line_start": 35,
+      "line_end": 35,
+      "context_start": 32,
+      "context": [
+        "2026-10-08T08:30:00Z,otd_rate,kpi_on_time,AMD,0.9835",
+        "2026-10-08T08:30:00Z,rows_landed,raw_scans,AMD,406.3169",
+        "2026-10-08T08:30:00Z,delivered_rows,raw_scans,AMD,200.8401",
+        "2026-10-08T08:30:00Z,null_ts_rate,raw_scans,AMD,0.0012",
+        "2026-10-08T08:30:00Z,delivery_slack_min,deliveries,AMD,151.8712",
+        "2026-10-08T08:30:00Z,otd_rate,kpi_on_time,HYD,0.9751",
+        "2026-10-08T08:30:00Z,rows_landed,raw_scans,HYD,437.8710"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"customer_notifications\", \"id\": \"DEP-2362\", \"kind\": \"deploy\", \"summary\": \"deploy customer_notifications v2.9.0\", \"ts\": \"2026-11-05T06:06:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-04T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-04T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-04T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-04T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-05T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-04T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-04T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-05T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-05T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-04T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-04T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-05T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-05T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-05T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-04T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-05T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-05T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-05T06:28:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-05T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-04T13:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-04T19:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-05T01:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-05T07:00:00Z WARN [swiftscan_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"billing_extract\", \"fired_at\": \"2026-11-05T07:41:00Z\", \"message\": \"billing_extract data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": true, \"owner\": \"team-billing\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": false, \"owner\": \"team-customer\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"customer_facing\": false, \"owner\": \"team-kpi\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r6",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ops_weekly\", \"customer_facing\": false, \"owner\": \"team-ops\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1011",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_swiftscan_mum,2026-11-05T07:05:00Z,2026-11-05T07:10:00Z,success,430,,MUM",
+      "line_start": 1011,
+      "line_end": 1011,
+      "context_start": 1008,
+      "context": [
+        "scan_parser,2026-11-05T06:17:00Z,2026-11-05T06:21:00Z,success,,,",
+        "kpi_on_time,2026-11-05T06:25:00Z,2026-11-05T06:28:00Z,success,,,",
+        "ingest_swiftscan_blr,2026-11-05T07:05:00Z,2026-11-05T07:11:00Z,failed,0,\"Container killed: OOMKilled (exit 137)\",BLR",
+        "ingest_swiftscan_mum,2026-11-05T07:05:00Z,2026-11-05T07:10:00Z,success,430,,MUM",
+        "ingest_swiftscan_amd,2026-11-05T07:05:00Z,2026-11-05T07:08:00Z,success,422,,AMD",
+        "ingest_swiftscan_hyd,2026-11-05T07:05:00Z,2026-11-05T07:09:00Z,success,436,,HYD",
+        "scan_parser,2026-11-05T07:17:00Z,2026-11-05T07:20:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": true, \"owner\": \"team-billing\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": false, \"owner\": \"team-customer\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"customer_facing\": false, \"owner\": \"team-kpi\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r6",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ops_weekly\", \"customer_facing\": false, \"owner\": \"team-ops\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
+    "tool_calls": 4,
+    "sandbox_runs": 0,
+    "wall_seconds": 0.831,
+    "cpu_seconds": 0.824,
+    "peak_memory_mb": 101.5,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "f93c6e4a3b253573",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.3",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "17751af5ea2f39e9",
+    "git_commit": "7f6322bcc2da"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (6 timestamped lines)"
+      },
+      {
+        "path": "logs/deploy.log",
+        "kind": "logs",
+        "reason": "json; content"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (127 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 2
+    }
+  },
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Set the setting back to 4Gi on ingest_swiftscan. It could not be rehearsed, so check it on a small part first.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "The cause is well supported but not proven. Change the smallest part first and check it before the rest.",
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "INF-4853 is the cause (SUPPORTED): no complete replay; control comparison backs it: in-scope BLR broke; out-of-scope AMD, HYD, MUM stayed healthy",
+        "evidence_ids": [
+          "changes.json#r1",
+          "lineage.yaml#L1-L23"
+        ]
+      },
+      {
+        "text": "Set the setting back to 4Gi on ingest_swiftscan: the previous value is on record and worked until this change",
+        "evidence_ids": [
+          "changes.json#r1",
+          "runs/job_runs.csv#L1010"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "restore_value",
+        "change_type": "infrastructure",
+        "title": "Set the setting back to 4Gi on ingest_swiftscan",
+        "why": "the previous value is on record and worked until this change",
+        "fixes": "INF-4853",
+        "component": "ingest_swiftscan",
+        "repository_path": null,
+        "setting": null,
+        "current_value": "512Mi",
+        "proposed_value": "4Gi",
+        "steps": [
+          "Find where the value is set. The change record (INF-4853) says: “worker memory for ingest_swiftscan_blr reduced 4Gi -> 512Mi”",
+          "Change the setting on ingest_swiftscan from 512Mi to 4Gi"
+        ],
+        "patch": null,
+        "lines_changed": null,
+        "made_by": "our team",
+        "owner": "team-ingest",
+        "evidence_ids": [
+          "changes.json#r1",
+          "runs/job_runs.csv#L1010"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no rehearsal: no replay material in the bundle",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [
+      {
+        "title": "Act on DEP-2362 instead (deploy customer_notifications v2.9.0)",
+        "fixes": "DEP-2362",
+        "outcome": "Not the cause: customer_notifications is not upstream of kpi_on_time.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "lineage.yaml#L1-L23"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "MEDIUM",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "the cause is SUPPORTED, not proven",
+        "the change could not be rehearsed",
+        "critical or customer-facing: billing_extract, customer_notifications"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "The value may have been changed for a reason, such as cost or load, that comes back with the old setting.",
+        "mitigation": "Ask whoever changed it, and watch cost and load after the change.",
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-05T06:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in ingest_swiftscan; 4 component(s) after it have to be recalculated; billing_extract, customer_notifications, ops_weekly read the corrected numbers.",
+      "components": [
+        {
+          "component": "ingest_swiftscan",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-ingest"
+        },
+        {
+          "component": "raw_scans",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-raw"
+        },
+        {
+          "component": "scan_parser",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scan"
+        },
+        {
+          "component": "deliveries",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-deliveries"
+        },
+        {
+          "component": "kpi_on_time",
+          "role": "recalculated",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "daily 06:00 IST",
+          "owner": "team-kpi"
+        },
+        {
+          "component": "billing_extract",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-billing"
+        },
+        {
+          "component": "customer_notifications",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-customer"
+        },
+        {
+          "component": "ops_weekly",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "daily 06:00 IST",
+          "owner": "team-ops"
+        }
+      ],
+      "recalculate_from_utc": "2026-11-05T06:30:00Z",
+      "recalculate_in_order": [
+        "raw_scans",
+        "scan_parser",
+        "deliveries",
+        "kpi_on_time",
+        "billing_extract",
+        "customer_notifications",
+        "ops_weekly"
+      ],
+      "failed_runs_to_repeat": {
+        "ingest_swiftscan_blr": 1
+      },
+      "if_nothing_is_done": "The incident stays open at SEV1, 1.0 h old when the alert fired, and billing_extract, customer_notifications, ops_weekly keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L23",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r1",
+        "catalog/services.yaml#r5",
+        "catalog/services.yaml#r6"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Read the live value on ingest_swiftscan",
+        "pass_if": "It is still 512Mi",
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      },
+      {
+        "when": "before the change",
+        "check": "Try the change on a test environment or on the smallest part first",
+        "pass_if": "The checks below pass there",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "Watch otd_rate@kpi_on_time[BLR]",
+        "pass_if": "At least 0.9471, the edge of the normal range for this hour, three times in a row",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:otd_rate@kpi_on_time[BLR]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Run ingest_swiftscan_blr",
+        "pass_if": "The next three runs succeed and load the usual number of rows",
+        "evidence_ids": [
+          "runs/job_runs.csv#L1010"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of ingest_swiftscan",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13424",
+          "metrics/metrics.csv#L13444"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the parts that were healthy all along",
+        "pass_if": "They stay in their normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13452",
+          "metrics/metrics.csv#L13457"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Read the setting back from the running service",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "not only from the file.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare otd_rate@kpi_on_time[BLR] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Set the setting to 512Mi again, as it is now",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": null,
+      "returns_to": "The state at the time of the alert, which is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
+  }
+}

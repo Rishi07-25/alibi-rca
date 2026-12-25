@@ -1,0 +1,9 @@
+PROPOSED, NOT APPLIED. Get the bad rows in scans_landing sent again, then reload them and revert f4baa96 in sql/kpi.sql. In rehearsal the metric went from 0.5879 to 0.967, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for h2_two_faults.
+
+diff --git a/sql/kpi.sql b/sql/kpi.sql
+--- a/sql/kpi.sql
++++ b/sql/kpi.sql
+@@ -4,1 +4,1 @@
+-                     + to_seconds(grace)
++                     + to_minutes(grace)

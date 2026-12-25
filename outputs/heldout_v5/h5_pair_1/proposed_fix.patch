@@ -1,0 +1,21 @@
+PROPOSED, NOT APPLIED. Set batch_window_minutes back to 60 on ingest_dockhand and revert a82559e in sql/kpi.sql. In rehearsal the metric went from 0.4153 to 0.9563, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for h5_pair_1.
+
+diff --git a/config/pipeline.yaml b/config/pipeline.yaml
+--- a/config/pipeline.yaml
++++ b/config/pipeline.yaml
+@@ -4,7 +4,7 @@
+   - BLR
+   - PNQ
+   - MUM
+-  batch_window_minutes: '4'
++  batch_window_minutes: '60'
+   grace_minutes: '30'
+ regions:
+   HYD: asia-south1
+diff --git a/sql/kpi.sql b/sql/kpi.sql
+--- a/sql/kpi.sql
++++ b/sql/kpi.sql
+@@ -4,1 +4,1 @@
+-                     + to_seconds(grace)
++                     + to_minutes(grace)

@@ -1,0 +1,1452 @@
+{
+  "schema_version": "2.0",
+  "incident": {
+    "id": "h3_auth_key_pii",
+    "bundle": "h3_auth_key_pii",
+    "signal": {
+      "kind": "job_failure",
+      "name": "JobFailed ingest_dockhand_chn",
+      "component": "ingest_dockhand_chn",
+      "metric": null,
+      "segment": null,
+      "value": null,
+      "threshold": null,
+      "observed_at_utc": "2026-11-10T03:30:00Z",
+      "observed_at_original": "2026-11-10T09:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-25T11:34:25.521294Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "1 of the last 6 runs of ingest_dockhand_chn failed (historical failure rate 0%)",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:runs:ingest_dockhand_chn",
+    "runs/job_runs.csv#L1010"
+  ],
+  "domain": {
+    "id": "auth",
+    "name": "Authentication, permissions and connectivity",
+    "basis": "class of the root cause SEC-7253"
+  },
+  "severity": {
+    "level": "SEV2",
+    "reason": "deviation unknown; no threshold given; 7 downstream component(s); business impact: billing_extract (tier1, SLA daily 06:00 IST), customer_notifications (tier2, customer-facing, SLA daily 06:00 IST), deliveries (tier3), ingest_dockhand (tier3), ops_weekly (tier2, SLA hourly), otd_kpi (tier2, SLA hourly), scan_normaliser (tier3), scans_landing (tier3); job failure; disrupted for 0.4 h before the signal",
+    "business_impact": [
+      {
+        "component": "billing_extract",
+        "tier": "tier1",
+        "customer_facing": false,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r0"
+      },
+      {
+        "component": "customer_notifications",
+        "tier": "tier2",
+        "customer_facing": true,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r1"
+      },
+      {
+        "component": "deliveries",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r2"
+      },
+      {
+        "component": "ingest_dockhand",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r4"
+      },
+      {
+        "component": "ops_weekly",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r6"
+      },
+      {
+        "component": "otd_kpi",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "hourly",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r7"
+      },
+      {
+        "component": "scan_normaliser",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r10"
+      },
+      {
+        "component": "scans_landing",
+        "tier": "tier3",
+        "customer_facing": false,
+        "sla": null,
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r11"
+      }
+    ],
+    "duration_hours": 0.42,
+    "data_freshness": null,
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L23",
+      "catalog/services.yaml#r0",
+      "catalog/services.yaml#r1",
+      "catalog/services.yaml#r2",
+      "catalog/services.yaml#r4",
+      "catalog/services.yaml#r6",
+      "catalog/services.yaml#r7",
+      "catalog/services.yaml#r10",
+      "catalog/services.yaml#r11"
+    ]
+  },
+  "first_affected_component": {
+    "name": "dockhand_api",
+    "basis": "component of the root cause (SUPPORTED)"
+  },
+  "symptom": {
+    "text": "job ingest_dockhand_chn failed at 2026-11-10T09:00:00+05:30: 401 Unauthorized: invalid API credential",
+    "series": null,
+    "onset_utc": "2026-11-10T03:05:00Z",
+    "baseline": null,
+    "relative_deviation": null
+  },
+  "root_cause": {
+    "suspect_id": "SEC-7253",
+    "kind": "permission",
+    "component": "dockhand_api",
+    "summary": "rotated partner API credential for ingest_dockhand_chn; old key revoked",
+    "what": "rotated partner API credential for ingest_dockhand_chn; old key revoked",
+    "where": "dockhand_api",
+    "why": "timing: 55 min before the symptom began (2026-11-10T03:05:00Z); lineage: dockhand_api is 1 step(s) upstream of ingest_dockhand; output: delivered_rows@scans_landing[CHN] turned abnormal at 2026-11-10T02:30:00Z (peak z 30.83); control: in-scope jobs failed 100% of runs; similar jobs outside scope failed 0%. Confidence rule: no complete replay; control comparison backs it: in-scope jobs failed 100% of runs; similar jobs outside scope failed 0%",
+    "evidence_ids": [
+      "changes.json#r1"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-11-10T02:10:00Z: rotated partner API credential for ingest_dockhand_chn; old key revoked",
+      "evidence_ids": [
+        "changes.json#r1"
+      ]
+    },
+    {
+      "text": "Output of dockhand_api changed: delivered_rows@scans_landing[CHN] turned abnormal at 2026-11-10T02:30:00Z (peak z 30.83)",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444"
+      ]
+    },
+    {
+      "text": "Lineage carries the change downstream: dockhand_api is 1 step(s) upstream of ingest_dockhand",
+      "evidence_ids": [
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "text": "Symptom: job ingest_dockhand_chn failed at 2026-11-10T09:00:00+05:30: 401 Unauthorized: invalid API credential",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "SUPPORTED",
+    "rule": "no complete replay; control comparison backs it: in-scope jobs failed 100% of runs; similar jobs outside scope failed 0%",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "DEP-5673",
+      "summary": "deploy billing_extract v9.18.0",
+      "reason": "lineage: billing_extract is not upstream of ingest_dockhand",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "SEC-7253",
+      "kind": "permission",
+      "source": "change",
+      "component": "dockhand_api",
+      "ts_utc": "2026-11-10T02:10:00Z",
+      "ts_original": "2026-11-10T02:10:00Z",
+      "summary": "rotated partner API credential for ingest_dockhand_chn; old key revoked",
+      "playbook": "auth",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "55 min before the symptom began (2026-11-10T03:05:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "dockhand_api is 1 step(s) upstream of ingest_dockhand",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scans_landing[CHN] turned abnormal at 2026-11-10T02:30:00Z (peak z 30.83)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "for",
+          "detail": "in-scope jobs failed 100% of runs; similar jobs outside scope failed 0%",
+          "evidence_ids": [
+            "runs/job_runs.csv#L1010",
+            "runs/job_runs.csv#L1011"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 8.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "no complete replay; control comparison backs it: in-scope jobs failed 100% of runs; similar jobs outside scope failed 0%",
+      "evidence_ids": [
+        "changes.json#r1",
+        "logs/api_client.log#L6",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "runs/job_runs.csv#L1010",
+        "runs/job_runs.csv#L1011"
+      ]
+    },
+    {
+      "id": "DEP-5673",
+      "kind": "deploy",
+      "source": "change",
+      "component": "billing_extract",
+      "ts_utc": "2026-11-10T01:28:00Z",
+      "ts_original": "2026-11-10T01:28:00Z",
+      "summary": "deploy billing_extract v9.18.0",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "97 min before the symptom began (2026-11-10T03:05:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "billing_extract is not upstream of ingest_dockhand",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for billing_extract",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: billing_extract is not upstream of ingest_dockhand",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "SEC-7253",
+      "statement": "rotated partner API credential for ingest_dockhand_chn; old key revoked (permission on dockhand_api) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "DEP-5673",
+      "statement": "deploy billing_extract v9.18.0 (deploy on billing_extract) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "not_available",
+    "detail": "no replay material in the bundle",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "replay material",
+      "impact": "No replay material: suspects cannot be proven by undo/inject; the best possible level is SUPPORTED."
+    },
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-08T21:00:00Z",
+      "ts_original": "2026-11-08T21:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-09T03:00:00Z",
+      "ts_original": "2026-11-09T03:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-09T09:00:00Z",
+      "ts_original": "2026-11-09T09:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-09T15:00:00Z",
+      "ts_original": "2026-11-09T15:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-09T21:00:00Z",
+      "ts_original": "2026-11-09T21:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-10T01:28:00Z",
+      "ts_original": "2026-11-10T01:28:00Z",
+      "source": "changes",
+      "kind": "change:deploy",
+      "component": "billing_extract",
+      "text": "DEP-5673: deploy billing_extract v9.18.0",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-10T01:40:00Z",
+      "ts_original": "2026-11-10T07:10:00+05:30",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "ingest_dockhand_chn",
+      "text": "[ingest_dockhand_chn] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_dockhand_chn] loaded batch rows=438 window=60m",
+      "evidence_id": "logs/ingest.log#L117"
+    },
+    {
+      "ts_utc": "2026-11-10T02:10:00Z",
+      "ts_original": "2026-11-10T02:10:00Z",
+      "source": "changes",
+      "kind": "change:permission",
+      "component": "dockhand_api",
+      "text": "SEC-7253: rotated partner API credential for ingest_dockhand_chn; old key revoked",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-10T02:28:00Z",
+      "ts_original": "2026-11-10T02:28:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-10T03:00:00Z",
+      "ts_original": "2026-11-10T03:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "dockhand_api",
+      "text": "[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L7"
+    },
+    {
+      "ts_utc": "2026-11-10T03:05:00Z",
+      "ts_original": null,
+      "source": "runs",
+      "kind": "run_failure",
+      "component": "ingest_dockhand_chn",
+      "text": "ingest_dockhand_chn failed: 401 Unauthorized: invalid API credential",
+      "evidence_id": "runs/job_runs.csv#L1010"
+    },
+    {
+      "ts_utc": "2026-11-10T03:30:00Z",
+      "ts_original": "2026-11-10T09:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "ingest_dockhand_chn",
+      "text": "JobFailed ingest_dockhand_chn",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-10T03:52:00Z",
+      "ts_original": "2026-11-10T03:52:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "ops_weekly",
+      "text": "FreshnessLag: ops_weekly data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "scans_landing",
+      "scan_normaliser",
+      "deliveries",
+      "otd_kpi",
+      "billing_extract",
+      "customer_notifications",
+      "ops_weekly"
+    ],
+    "count": 7,
+    "basis": "downstream of ingest_dockhand in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "dockhand_api",
+        "hops": 1
+      }
+    ],
+    "downstream": [
+      {
+        "component": "scans_landing",
+        "hops": 1
+      },
+      {
+        "component": "scan_normaliser",
+        "hops": 2
+      },
+      {
+        "component": "deliveries",
+        "hops": 3
+      },
+      {
+        "component": "otd_kpi",
+        "hops": 4
+      },
+      {
+        "component": "billing_extract",
+        "hops": 5
+      },
+      {
+        "component": "customer_notifications",
+        "hops": 5
+      },
+      {
+        "component": "ops_weekly",
+        "hops": 5
+      }
+    ],
+    "basis": "lineage around ingest_dockhand"
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "duplicates": [],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "SEC-7253 caused the symptom",
+      "basis": "SUPPORTED: consistent with the evidence but not proven by replay"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"id\": \"ALR-6b4b6f\", \"job\": \"ingest_dockhand_chn\", \"message\": \"401 Unauthorized: invalid API credential\", \"name\": \"JobFailed ingest_dockhand_chn\", \"observed_at\": \"2026-11-10T09:00:00+05:30\", \"status\": \"failed\", \"type\": \"job_failure\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:runs:ingest_dockhand_chn",
+      "source": "derived",
+      "kind": "derived",
+      "text": "ingest_dockhand_chn: 1 of last 6 runs failed; historical failure rate 0% over 145 runs",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "runs/job_runs.csv#L1010"
+      ]
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_dockhand_chn,2026-11-10T03:05:00Z,2026-11-10T03:10:00Z,failed,0,\"401 Unauthorized: invalid API credential\",CHN",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_dockhand_pnq,2026-11-10T02:05:00Z,2026-11-10T02:08:00Z,success,436,,PNQ",
+        "scan_normaliser,2026-11-10T02:17:00Z,2026-11-10T02:20:00Z,success,,,",
+        "otd_kpi,2026-11-10T02:25:00Z,2026-11-10T02:26:00Z,success,,,",
+        "ingest_dockhand_chn,2026-11-10T03:05:00Z,2026-11-10T03:10:00Z,failed,0,\"401 Unauthorized: invalid API credential\",CHN",
+        "ingest_dockhand_mum,2026-11-10T03:05:00Z,2026-11-10T03:09:00Z,success,414,,MUM",
+        "ingest_dockhand_kol,2026-11-10T03:05:00Z,2026-11-10T03:09:00Z,success,382,,KOL",
+        "ingest_dockhand_pnq,2026-11-10T03:05:00Z,2026-11-10T03:08:00Z,success,386,,PNQ"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"dockhand_api\", \"id\": \"SEC-7253\", \"kind\": \"permission\", \"scope\": [\"CHN\"], \"summary\": \"rotated partner API credential for ingest_dockhand_chn; old key revoked\", \"ts\": \"2026-11-10T02:10:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13424",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-10T02:30:00Z,delivered_rows,scans_landing,CHN,0.0000",
+      "line_start": 13424,
+      "line_end": 13424,
+      "context_start": 13421,
+      "context": [
+        "2026-11-10T01:30:00Z,delivery_slack_min,deliveries,PNQ,165.2653",
+        "2026-11-10T02:30:00Z,otd_rate,otd_kpi,CHN,0.0008",
+        "2026-11-10T02:30:00Z,rows_landed,scans_landing,CHN,0.0000",
+        "2026-11-10T02:30:00Z,delivered_rows,scans_landing,CHN,0.0000",
+        "2026-11-10T02:30:00Z,null_ts_rate,scans_landing,CHN,0.0019",
+        "2026-11-10T02:30:00Z,delivery_slack_min,deliveries,CHN,-2.7877",
+        "2026-11-10T02:30:00Z,otd_rate,otd_kpi,MUM,0.9668"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-10T03:30:00Z,delivered_rows,scans_landing,CHN,0.0000",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-11-10T02:30:00Z,delivery_slack_min,deliveries,PNQ,163.3997",
+        "2026-11-10T03:30:00Z,otd_rate,otd_kpi,CHN,0.0000",
+        "2026-11-10T03:30:00Z,rows_landed,scans_landing,CHN,0.0000",
+        "2026-11-10T03:30:00Z,delivered_rows,scans_landing,CHN,0.0000",
+        "2026-11-10T03:30:00Z,null_ts_rate,scans_landing,CHN,0.0008",
+        "2026-11-10T03:30:00Z,delivery_slack_min,deliveries,CHN,3.1886",
+        "2026-11-10T03:30:00Z,otd_rate,otd_kpi,MUM,0.9781"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L23",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: dockhand_api\n  to: ingest_dockhand\n- from: ingest_dockhand\n  to: scans_landing\n- from: scans_landing\n  to: scan_normaliser\n- from: scan_normaliser\n  to: deliveries\n- from: deliveries\n  to: otd_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: otd_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: otd_kpi\n  to: ops_weekly\n- from: otd_kpi\n  to: customer_notifications\n- from: otd_kpi\n  to: billing_extract",
+      "line_start": 1,
+      "line_end": 23,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: dockhand_api",
+        "  to: ingest_dockhand",
+        "- from: ingest_dockhand",
+        "  to: scans_landing",
+        "- from: scans_landing",
+        "  to: scan_normaliser",
+        "- from: scan_normaliser",
+        "  to: deliveries",
+        "- from: deliveries",
+        "  to: otd_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: otd_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: otd_kpi",
+        "  to: ops_weekly",
+        "- from: otd_kpi",
+        "  to: customer_notifications",
+        "- from: otd_kpi",
+        "  to: billing_extract"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-09T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-10T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1011",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_dockhand_mum,2026-11-10T03:05:00Z,2026-11-10T03:09:00Z,success,414,,MUM",
+      "line_start": 1011,
+      "line_end": 1011,
+      "context_start": 1008,
+      "context": [
+        "scan_normaliser,2026-11-10T02:17:00Z,2026-11-10T02:20:00Z,success,,,",
+        "otd_kpi,2026-11-10T02:25:00Z,2026-11-10T02:26:00Z,success,,,",
+        "ingest_dockhand_chn,2026-11-10T03:05:00Z,2026-11-10T03:10:00Z,failed,0,\"401 Unauthorized: invalid API credential\",CHN",
+        "ingest_dockhand_mum,2026-11-10T03:05:00Z,2026-11-10T03:09:00Z,success,414,,MUM",
+        "ingest_dockhand_kol,2026-11-10T03:05:00Z,2026-11-10T03:09:00Z,success,382,,KOL",
+        "ingest_dockhand_pnq,2026-11-10T03:05:00Z,2026-11-10T03:08:00Z,success,386,,PNQ",
+        "scan_normaliser,2026-11-10T03:17:00Z,2026-11-10T03:21:00Z,success,,,"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"billing_extract\", \"id\": \"DEP-5673\", \"kind\": \"deploy\", \"summary\": \"deploy billing_extract v9.18.0\", \"ts\": \"2026-11-10T01:28:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-08T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-08T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-09T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-08T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-09T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-08T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-09T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-08T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-10T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-09T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-09T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T09:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-10T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/ingest.log#L117",
+      "source": "logs/ingest.log",
+      "kind": "lines",
+      "text": "2026-11-10T07:10:00+05:30 WARN [ingest_dockhand_chn] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_dockhand_chn] loaded batch rows=438 window=60m",
+      "line_start": 117,
+      "line_end": 117,
+      "context_start": 114,
+      "context": [
+        "2026-11-10T06:36:00+05:30 INFO [ingest_dockhand_mum] loaded batch rows=451 window=60m",
+        "2026-11-10T06:36:00+05:30 INFO [ingest_dockhand_kol] loaded batch rows=437 window=60m",
+        "2026-11-10T06:36:00+05:30 INFO [ingest_dockhand_pnq] loaded batch rows=447 window=60m",
+        "2026-11-10T07:10:00+05:30 WARN [ingest_dockhand_chn] delivery exception for customer_name=<PERSON_1>6:00+05:30 INFO [ingest_dockhand_chn] loaded batch rows=438 window=60m",
+        "2026-11-10T07:36:00+05:30 INFO [ingest_dockhand_mum] loaded batch rows=430 window=60m",
+        "2026-11-10T07:36:00+05:30 INFO [ingest_dockhand_kol] loaded batch rows=409 window=60m",
+        "2026-11-10T07:36:00+05:30 INFO [ingest_dockhand_pnq] loaded batch rows=438 window=60m"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-10T02:28:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L7",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-10T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "2026-11-09T15:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-09T21:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-10T01:45:00Z DEBUG [dockhand_api] auth header Authorization: Bearer <TOKEN_1> api_key=<SECRET_1>",
+        "2026-11-10T03:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"ops_weekly\", \"fired_at\": \"2026-11-10T03:52:00Z\", \"message\": \"ops_weekly data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": false, \"owner\": \"team-billing\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"deliveries\", \"customer_facing\": false, \"owner\": \"team-deliveries\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r4",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ingest_dockhand\", \"customer_facing\": false, \"owner\": \"team-ingest\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r6",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ops_weekly\", \"customer_facing\": false, \"owner\": \"team-ops\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r7",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"otd_kpi\", \"customer_facing\": false, \"owner\": \"team-otd\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r10",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"scan_normaliser\", \"customer_facing\": false, \"owner\": \"team-scan\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r11",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"scans_landing\", \"customer_facing\": false, \"owner\": \"team-scans\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": false, \"owner\": \"team-billing\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"deliveries\", \"customer_facing\": false, \"owner\": \"team-deliveries\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r4",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ingest_dockhand\", \"customer_facing\": false, \"owner\": \"team-ingest\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
+    "tool_calls": 3,
+    "sandbox_runs": 0,
+    "wall_seconds": 0.786,
+    "cpu_seconds": 0.785,
+    "peak_memory_mb": 100.3,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "f93c6e4a3b253573",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.3",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "c9207888c6830618",
+    "git_commit": "7f6322bcc2da"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "config/credentials.env",
+        "kind": "config",
+        "reason": "name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (7 timestamped lines)"
+      },
+      {
+        "path": "logs/deploy.log",
+        "kind": "logs",
+        "reason": "json; content"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 3,
+      "PERSON": 1,
+      "PHONE": 1,
+      "SECRET": 1,
+      "TOKEN": 1
+    }
+  },
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Move dockhand_api to the new credential. It could not be rehearsed, so check it on a small part first.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "The cause is well supported but not proven. Change the smallest part first and check it before the rest.",
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "SEC-7253 is the cause (SUPPORTED): no complete replay; control comparison backs it: in-scope jobs failed 100% of runs; similar jobs outside scope failed 0%",
+        "evidence_ids": [
+          "changes.json#r1",
+          "lineage.yaml#L1-L23"
+        ]
+      },
+      {
+        "text": "Move dockhand_api to the new credential: the old credential was retired on purpose, so the job has to move to the new one; bringing the old one back would undo a security step",
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "update_credential",
+        "change_type": "permission",
+        "title": "Move dockhand_api to the new credential",
+        "why": "the old credential was retired on purpose, so the job has to move to the new one; bringing the old one back would undo a security step",
+        "fixes": "SEC-7253",
+        "component": "dockhand_api",
+        "repository_path": null,
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Get the credential that was issued with SEC-7253 from its owner",
+          "Store it in the secret store that dockhand_api reads from. Never paste it into code, a ticket or this report",
+          "Leave the old credential switched off",
+          "Run the failed job again"
+        ],
+        "patch": null,
+        "lines_changed": null,
+        "made_by": "our team",
+        "owner": "team-dockhand",
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no rehearsal: no replay material in the bundle",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [
+      {
+        "title": "Restore the access that SEC-7253 removed on dockhand_api",
+        "fixes": "SEC-7253",
+        "outcome": "Kept as the second choice. It fits when the job needs exactly the access that was removed, and nothing wider.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      },
+      {
+        "title": "Act on DEP-5673 instead (deploy billing_extract v9.18.0)",
+        "fixes": "DEP-5673",
+        "outcome": "Not the cause: billing_extract is not upstream of ingest_dockhand.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "lineage.yaml#L1-L23"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "HIGH",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "the cause is SUPPORTED, not proven",
+        "the change could not be rehearsed",
+        "critical or customer-facing: billing_extract, customer_notifications",
+        "it changes who can reach the data"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Other jobs may still use the retired credential and fail next.",
+        "mitigation": "Search for every use of the old credential and move them together.",
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-10T03:05:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in dockhand_api; 1 component(s) after it have to be recalculated; scans_landing, scan_normaliser, deliveries, otd_kpi, billing_extract, customer_notifications, ops_weekly read the corrected numbers.",
+      "components": [
+        {
+          "component": "dockhand_api",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-dockhand"
+        },
+        {
+          "component": "ingest_dockhand",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-ingest"
+        },
+        {
+          "component": "scans_landing",
+          "role": "reads the result",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scans"
+        },
+        {
+          "component": "scan_normaliser",
+          "role": "reads the result",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scan"
+        },
+        {
+          "component": "deliveries",
+          "role": "reads the result",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-deliveries"
+        },
+        {
+          "component": "otd_kpi",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-otd"
+        },
+        {
+          "component": "billing_extract",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": false,
+          "sla": "daily 06:00 IST",
+          "owner": "team-billing"
+        },
+        {
+          "component": "customer_notifications",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-customer"
+        },
+        {
+          "component": "ops_weekly",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-ops"
+        }
+      ],
+      "recalculate_from_utc": "2026-11-10T03:05:00Z",
+      "recalculate_in_order": [
+        "ingest_dockhand",
+        "scans_landing",
+        "scan_normaliser",
+        "deliveries",
+        "otd_kpi",
+        "billing_extract",
+        "customer_notifications",
+        "ops_weekly"
+      ],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "The incident stays open at SEV2, 0.4 h old when the alert fired, and scans_landing, scan_normaliser, deliveries, otd_kpi, billing_extract, customer_notifications, ops_weekly keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L23",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r1",
+        "catalog/services.yaml#r2",
+        "catalog/services.yaml#r4"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Try the change on a test environment or on the smallest part first",
+        "pass_if": "The checks below pass there",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "Run ingest_dockhand_chn",
+        "pass_if": "The next three runs succeed",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of dockhand_api",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13424",
+          "metrics/metrics.csv#L13444"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the parts that were healthy all along",
+        "pass_if": "They stay in their normal range",
+        "evidence_ids": [
+          "runs/job_runs.csv#L1010",
+          "runs/job_runs.csv#L1011"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "List every job that uses this credential and confirm that each one has the new version.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare the alert with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Point the job at the previous secret version. It stays broken until a valid credential is set",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": null,
+      "returns_to": "The state at the time of the alert, which is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
+  }
+}

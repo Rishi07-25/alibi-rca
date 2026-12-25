@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "dev_dq_no_replay",
     "bundle": "dev_dq_no_replay",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-19T09:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:36:20.304257Z"
+    "generated_at_utc": "2026-12-25T11:33:26.974565Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -914,6 +914,58 @@
         "kpi_on_time,2026-11-19T03:25:00Z,2026-11-19T03:28:00Z,success,,,"
       ],
       "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": true, \"owner\": \"team-billing\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"customer_facing\": false, \"owner\": \"team-kpi\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r10",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"sla_report\", \"customer_facing\": false, \"owner\": \"team-sla\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1012",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_dockhand_kol,2026-11-19T03:05:00Z,2026-11-19T03:11:00Z,success,494,,KOL",
+      "line_start": 1012,
+      "line_end": 1012,
+      "context_start": 1009,
+      "context": [
+        "kpi_on_time,2026-11-19T02:25:00Z,2026-11-19T02:27:00Z,success,,,",
+        "ingest_dockhand_hyd,2026-11-19T03:05:00Z,2026-11-19T03:08:00Z,success,508,,HYD",
+        "ingest_dockhand_mum,2026-11-19T03:05:00Z,2026-11-19T03:10:00Z,success,508,,MUM",
+        "ingest_dockhand_kol,2026-11-19T03:05:00Z,2026-11-19T03:11:00Z,success,494,,KOL",
+        "ingest_dockhand_amd,2026-11-19T03:05:00Z,2026-11-19T03:10:00Z,success,512,,AMD",
+        "scan_parser,2026-11-19T03:17:00Z,2026-11-19T03:19:00Z,success,,,",
+        "kpi_on_time,2026-11-19T03:25:00Z,2026-11-19T03:28:00Z,success,,,"
+      ],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -938,15 +990,15 @@
     "quota_exhausted": false,
     "tool_calls": 2,
     "sandbox_runs": 0,
-    "wall_seconds": 0.521,
-    "cpu_seconds": 0.518,
-    "peak_memory_mb": 175.0,
+    "wall_seconds": 0.777,
+    "cpu_seconds": 0.765,
+    "peak_memory_mb": 104.0,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -956,16 +1008,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -973,7 +1025,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -982,7 +1034,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "3e1dd86799cbda8c",
-    "git_commit": "d8f96d94bba4"
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -1065,8 +1117,250 @@
       "EMAIL": 1
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "confirm_first",
+    "headline": "Confirm that data:scans_landing is the cause. If it is: get the bad rows in scans_landing sent again, then reload them. It could not be rehearsed, so check it on a small part first.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "First confirm that data:scans_landing is the cause. So far only its timing and place fit.",
+      "Someone outside the team has to act, so agree on the timing with them.",
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "data:scans_landing is the cause (SUSPECTED): only timing and lineage match; not replayed and no control comparison",
+        "evidence_ids": [
+          "derived:shift:scans_landing",
+          "lineage.yaml#L1-L21"
+        ]
+      },
+      {
+        "text": "Get the bad rows in scans_landing sent again, then reload them: no code or setting changed, so the rows themselves have to be corrected at the source and loaded again",
+        "evidence_ids": [
+          "derived:shift:scans_landing"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "correct_data",
+        "change_type": "data",
+        "title": "Get the bad rows in scans_landing sent again, then reload them",
+        "why": "no code or setting changed, so the rows themselves have to be corrected at the source and loaded again",
+        "fixes": "data:scans_landing",
+        "component": "scans_landing",
+        "repository_path": null,
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Hold back new rows into scans_landing that show the same fault, and count them",
+          "Ask the source to send the rows since 2026-11-19T01:30:00Z again, with the evidence below",
+          "Load the corrected rows over the bad ones, keeping a copy of the bad ones"
+        ],
+        "patch": null,
+        "lines_changed": null,
+        "made_by": "someone outside the team",
+        "owner": "team-scans",
+        "evidence_ids": [
+          "derived:shift:scans_landing"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no rehearsal: no replay material in the bundle",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [
+      {
+        "title": "Act on DEP-8303 instead (deploy sla_report v8.7.0)",
+        "fixes": "DEP-8303",
+        "outcome": "Not the cause: sla_report is not upstream of kpi_on_time.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "lineage.yaml#L1-L21"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "HIGH",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "the cause is SUSPECTED, not proven",
+        "the change could not be rehearsed",
+        "critical or customer-facing: billing_extract, sla_report",
+        "it depends on someone outside the team"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Filling in or guessing the bad values would hide the fault.",
+        "mitigation": "Load only rows that the source has sent again.",
+        "evidence_ids": [
+          "derived:shift:scans_landing"
+        ]
+      },
+      {
+        "risk": "The source may still be sending bad rows.",
+        "mitigation": "Hold back rows that fail the check until the source confirms the repair.",
+        "evidence_ids": [
+          "derived:shift:scans_landing"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-19T01:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in scans_landing; 3 component(s) after it have to be recalculated; billing_extract, sla_report read the corrected numbers.",
+      "components": [
+        {
+          "component": "scans_landing",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scans"
+        },
+        {
+          "component": "scan_parser",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scan"
+        },
+        {
+          "component": "deliveries",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-deliveries"
+        },
+        {
+          "component": "kpi_on_time",
+          "role": "recalculated",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-kpi"
+        },
+        {
+          "component": "billing_extract",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-billing"
+        },
+        {
+          "component": "sla_report",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": false,
+          "sla": "daily 06:00 IST",
+          "owner": "team-sla"
+        }
+      ],
+      "recalculate_from_utc": "2026-11-19T01:30:00Z",
+      "recalculate_in_order": [
+        "scan_parser",
+        "deliveries",
+        "kpi_on_time",
+        "billing_extract",
+        "sla_report"
+      ],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "The incident stays open at SEV1, 2.0 h old when the alert fired, and billing_extract, sla_report keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L21",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r5",
+        "catalog/services.yaml#r10",
+        "runs/job_runs.csv#L1012"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Try the change on a test environment or on the smallest part first",
+        "pass_if": "The checks below pass there",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "Watch on_time_share@kpi_on_time[HYD]",
+        "pass_if": "At least 0.949, the edge of the normal range for this hour, three times in a row",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:on_time_share@kpi_on_time[HYD]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Count empty and unexpected values in the new rows before they are loaded.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare on_time_share@kpi_on_time[HYD] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Put back the copy of the rows taken before the reload",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": null,
+      "returns_to": "The state at the time of the alert, which is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": [
+      {
+        "text": "Undo data:scans_landing on a test environment, or on the smallest live part, and see if the metric recovers.",
+        "evidence_ids": [
+          "derived:shift:scans_landing"
+        ]
+      },
+      {
+        "text": "Find data for the control check on data:scans_landing: no declared scope, so no control group.",
+        "evidence_ids": [
+          "derived:shift:scans_landing"
+        ]
+      }
+    ]
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -1079,16 +1373,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

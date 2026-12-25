@@ -34,13 +34,18 @@ ol.chain li { margin-bottom:6px; }
 .gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
 details.section { border:none; padding:0; margin:0; }
 details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
+.rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
 svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
 </style>
 </head>
 <body>
 <main>
 <h1>ho_sql_unit: on_time_share for HYD = 0.8943 (threshold 0.9) at 2026-12-07T09:00:00+05:30</h1>
-<div class="meta">Generated 2026-12-23T07:38:24.850264Z · Alibi 0.1.0 · mode reduced_no_llm ·
+<div class="meta">Generated 2026-12-25T11:33:52.947577Z · Alibi 0.1.0 · mode reduced_no_llm ·
   review state: awaiting_human_review</div>
 <div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
 <dl class="summary" aria-label="Summary">
@@ -51,6 +56,8 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
   <dt>Why</dt><dd>timing: 31 min before the symptom began (2026-12-07T02:30:00Z); lineage: ontime_kpi is 0 step(s) upstream of ontime_kpi; output: on_time_share@ontime_kpi[HYD] turned abnormal at 2026-12-07T02:30:00Z (peak z 14.86). Confidence rule: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)</dd>
   <dt>Confidence</dt><dd><span class="badge PROVEN">PROVEN</span> undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)
     <span class="muted">(set by code)</span></dd>
+  <dt>What to change</dt><dd><strong>Make a change.</strong> Revert 59fa5d4 in sql/kpi.sql. In rehearsal the metric went from 0.8943 to 0.9675, and no row that was right became wrong. <a href="#recommendation">Details</a></dd>
+  <dt>Risk of the change</dt><dd><span class="badge LOW">LOW</span> no service catalog, so it is not known who is affected</dd>
   <dt>Domain / severity</dt><dd>SQL or transformation errors · <strong>SEV2</strong> <span class="muted">(relative deviation 7%; SLA/threshold breached; 2 downstream component(s); business impact unknown (no service catalog); disrupted for 1.0 h before the signal; data freshness: stalest upstream input ingest_scanlink_hyd last refreshed 0.3 h before the signal)</span>
 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a> <a class="mono" href="#ev-runs-job-runs-csv-L1010-d63b5e">[runs/job_runs.csv#L1010]</a> </dd>
   <dt>Alerts</dt><dd>1 grouped into this incident, 1 judged unrelated<a class="mono" href="#ev-alerts-json-r1-2ffca8">[alerts.json#r1]</a> </dd>
@@ -61,9 +68,33 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 
 <div class="gate" aria-label="Human review gate">
   <strong>Human review: awaiting review.</strong>
-<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi cannot pass this gate or record a decision; a human reviewer decides. Applied: no.
-  Level 2 not produced (remediation_plan, rollback_plan, approval_package, applied_changes): Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied.</div>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval. Applied: no.
 </div>
+</div>
+
+
+<section class="rec" id="recommendation" aria-label="Recommendation">
+<h2>Recommendation <span class="tag">PROPOSED, NOT APPLIED</span></h2>
+<p><strong>Revert 59fa5d4 in sql/kpi.sql. In rehearsal the metric went from 0.8943 to 0.9675, and no row that was right became wrong.</strong></p>
+<h3>Before anyone does it</h3><ul><li>A person approves this package, and the change goes through the normal review and release.</li></ul><h3>Why this</h3><ul><li>59fa5d4 is the cause (PROVEN): undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each) <a class="mono" href="#ev-changes-json-r2-54324d">[changes.json#r2]</a> <a class="mono" href="#ev-commits-59fa5d4-diff-L1-L6-ffcea8">[commits/59fa5d4.diff#L1-L6]</a> <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a> <a class="mono" href="#ev-metrics-metrics-csv-L13422-a5bf60">[metrics/metrics.csv#L13422]</a></li><li>Revert 59fa5d4 in sql/kpi.sql: the query was right before this change, and undoing it is the smallest edit that restores the old logic <a class="mono" href="#ev-changes-json-r2-54324d">[changes.json#r2]</a> <a class="mono" href="#ev-commits-59fa5d4-diff-L1-L6-ffcea8">[commits/59fa5d4.diff#L1-L6]</a></li><li>It is a small change: 2 lines in sql/kpi.sql <a class="mono" href="#ev-changes-json-r2-54324d">[changes.json#r2]</a> <a class="mono" href="#ev-commits-59fa5d4-diff-L1-L6-ffcea8">[commits/59fa5d4.diff#L1-L6]</a></li><li>Rehearsal: the metric goes from 0.8943 to 0.9675 (healthy 0.9675), 100% of the damage undone; no row that was right became wrong <a class="mono" href="#ev-derived-rehearsal-9578c3">[derived:rehearsal]</a></li></ul><h3>Change: Revert 59fa5d4 in sql/kpi.sql</h3>
+<table>
+<tr><th>Kind</th><td>code, made by our team</td></tr>
+<tr><th>File</th><td class="mono">sql/kpi.sql <span class="muted">(2 lines)</span></td></tr></table>
+<pre class="diff"><span class="same">diff --git a/sql/kpi.sql b/sql/kpi.sql</span><span class="same">--- a/sql/kpi.sql</span><span class="same">+++ b/sql/kpi.sql</span><span class="same">@@ -4,1 +4,1 @@</span><span class="del">-                     + to_seconds(grace)</span><span class="add">+                     + to_minutes(grace)</span></pre><ol><li>Put proposed_fix.patch on a branch of the repository that holds sql/kpi.sql, and check it with git apply --check</li><li>Open a normal pull request and get it reviewed</li><li>Release ontime_kpi the usual way</li></ol>
+<h3>Rehearsal on an offline copy: passed</h3>
+<p>the metric goes from 0.8943 to 0.9675 (healthy 0.9675), 100% of the damage undone; no row that was right became wrong. <a class="mono" href="#ev-derived-rehearsal-9578c3">[derived:rehearsal]</a></p>
+<table><tr><th>Table the pipeline builds</th><th>Rows</th><th>Changed by the fix</th><th>Still wrong</th><th>Right before, wrong now</th></tr>
+<tr><td class="mono">delivery_events</td><td>817</td><td>0</td><td>0</td><td>0</td></tr><tr><td class="mono">landing_scan_events</td><td>1634</td><td>0</td><td>0</td><td>0</td></tr><tr><td class="mono">ontime_kpi</td><td>4</td><td>4</td><td>0</td><td>0</td></tr></table><h3>What else was considered</h3>
+<table><tr><td>Act on CFG-7391 instead (ingestion batch window changed from 60 to 30 minutes)</td><td>Undoing it alone moves the metric only to 0.8943, which is 0% of the damage. <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a></td></tr><tr><td>Act on 501463b instead (inventory report: stable sort by bin)</td><td>Not the cause: warehouse_inventory is not upstream of ontime_kpi. <a class="mono" href="#ev-changes-json-r1-165a84">[changes.json#r1]</a> <a class="mono" href="#ev-commits-501463b-diff-L1-L6-fec7bb">[commits/501463b.diff#L1-L6]</a></td></tr></table><h3>Risks</h3>
+<table><tr><th>Risk</th><th>What to do about it</th></tr><tr><td>Whatever the change was meant to improve is lost until it is redone correctly.</td><td>Tell the author, and redo the change later with a test for this case.</td></tr><tr><td>The rehearsal ran on the pipeline code and data in the evidence, not on the live system.</td><td>Try the change on a test environment or the smallest live part first.</td></tr><tr><td>Numbers published since 2026-12-07T02:30:00Z stay wrong until they are recalculated.</td><td>Recalculate in the order given under impact, and tell the readers which period was wrong.</td></tr></table><h3>Impact</h3>
+<p>The change is made in ontime_kpi; customer_notifications, eta_dashboard read the corrected numbers. <strong>If nothing is done:</strong> The incident stays open at SEV2, 1.0 h old when the alert fired, and customer_notifications, eta_dashboard keep showing wrong numbers.</p>
+<p>Recalculate from 2026-12-07T02:30:00Z, in this order: customer_notifications, eta_dashboard.</p><table><tr><th>Component</th><th>What happens to it</th><th>Tier</th><th>SLA</th><th>Owner</th></tr>
+<tr><td class="mono">ontime_kpi</td><td>changed</td><td></td><td></td><td></td></tr><tr><td class="mono">customer_notifications</td><td>reads the result</td><td></td><td></td><td></td></tr><tr><td class="mono">eta_dashboard</td><td>reads the result</td><td></td><td></td><td></td></tr></table><h3>How to check that it worked</h3>
+<table><tr><th>When</th><th>Check</th><th>Passes if</th></tr><tr><td>before the change</td><td>Run git apply --check on the patch for sql/kpi.sql</td><td>It applies cleanly</td></tr><tr><td>after the change</td><td>Watch on_time_share@ontime_kpi[HYD]</td><td>At least 0.9492, the edge of the normal range for this hour, three times in a row. The rehearsal gave 0.9675</td></tr><tr><td>after the change</td><td>Check the output of ontime_kpi</td><td>The series that changed is back in its normal range</td></tr><tr><td>after the change</td><td>Run the restored query on one old period and compare it with the numbers reported before the change.</td><td>Confirmed by the person making the change</td></tr><tr><td>for the next day</td><td>Compare on_time_share@ontime_kpi[HYD] with the same hours of earlier days</td><td>No new alert, and no other component turns abnormal</td></tr></table><h3>How to undo it</h3>
+<p>Roll back if: The metric does not pass the check above after two scheduled runs; A part that was healthy turns abnormal; A job that used to succeed starts to fail.</p>
+<ol><li>Before the change, keep a copy of every table that will be recalculated</li><li>Apply rollback.patch, which brings 59fa5d4 back, and release again</li><li>Put the copies back if the recalculated tables are wrong</li></ol>
+<details><summary>rollback.patch</summary><pre class="diff"><span class="same">diff --git a/sql/kpi.sql b/sql/kpi.sql</span><span class="same">--- a/sql/kpi.sql</span><span class="same">+++ b/sql/kpi.sql</span><span class="same">@@ -4,1 +4,1 @@</span><span class="del">-                     + to_minutes(grace)</span><span class="add">+                     + to_seconds(grace)</span></pre></details><p class="muted">The state at the time of the alert, with the metric at about 0.8943. That is still the incident, so go back to the investigation after a rollback. Reports already sent with recalculated numbers can&#39;t be recalled; tell their readers.</p>
+</section>
 
 <h2>Causal chain</h2>
 <ol class="chain">
@@ -124,7 +155,7 @@ Threshold 80% for both undo and inject.</p>
 
 
 
-<details class="section" open><summary>Evidence (23 items; click an ID anywhere above to jump here)</summary>
+<details class="section" open><summary>Evidence (27 items; click an ID anywhere above to jump here)</summary>
 <p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
 <details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
 <pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;condition&#34;: &#34;below&#34;, &#34;id&#34;: &#34;ALR-190d98&#34;, &#34;metric&#34;: &#34;on_time_share&#34;, &#34;name&#34;: &#34;on_time_share below threshold&#34;, &#34;observed_at&#34;: &#34;2026-12-07T09:00:00+05:30&#34;, &#34;segment&#34;: &#34;HYD&#34;, &#34;threshold&#34;: 0.9, &#34;value&#34;: 0.8943}</pre></details>
@@ -273,16 +304,43 @@ CFG-7391: undo=0.8943 (0%) inject=0.9675 (0%)
 <span class=""> 1012  ingest_scanlink_del,2026-12-07T03:05:00Z,2026-12-07T03:09:00Z,success,404,,DEL</span>
 <span class=""> 1013  ingest_scanlink_mum,2026-12-07T03:05:00Z,2026-12-07T03:08:00Z,success,368,,MUM</span>
 </pre></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Revert 59fa5d4 in sql/kpi.sql
+the metric goes from 0.8943 to 0.9675 (healthy 0.9675), 100% of the damage undone; no row that was right became wrong
+delivery_events: 817 rows, 0 changed, 0 still differ from healthy, 0 made worse
+landing_scan_events: 1634 rows, 0 changed, 0 still differ from healthy, 0 made worse
+ontime_kpi: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Revert 59fa5d4 in sql/kpi.sql
+the metric goes from 0.8943 to 0.9675 (healthy 0.9675), 100% of the damage undone; no row that was right became wrong
+delivery_events: 817 rows, 0 changed, 0 still differ from healthy, 0 made worse
+landing_scan_events: 1634 rows, 0 changed, 0 still differ from healthy, 0 made worse
+ontime_kpi: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Revert 59fa5d4 in sql/kpi.sql
+the metric goes from 0.8943 to 0.9675 (healthy 0.9675), 100% of the damage undone; no row that was right became wrong
+delivery_events: 817 rows, 0 changed, 0 still differ from healthy, 0 made worse
+landing_scan_events: 1634 rows, 0 changed, 0 still differ from healthy, 0 made worse
+ontime_kpi: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-runs-job-runs-csv-L1010-d63b5e"><summary><span class="mono">runs/job_runs.csv#L1010</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1007  ingest_scanlink_mum,2026-12-07T02:05:00Z,2026-12-07T02:10:00Z,success,427,,MUM</span>
+<span class=""> 1008  scan_parser,2026-12-07T02:17:00Z,2026-12-07T02:20:00Z,success,,,</span>
+<span class=""> 1009  ontime_kpi,2026-12-07T02:25:00Z,2026-12-07T02:26:00Z,success,,,</span>
+<span class="hl"> 1010  ingest_scanlink_hyd,2026-12-07T03:05:00Z,2026-12-07T03:11:00Z,success,492,,HYD</span>
+<span class=""> 1011  ingest_scanlink_kol,2026-12-07T03:05:00Z,2026-12-07T03:09:00Z,success,370,,KOL</span>
+<span class=""> 1012  ingest_scanlink_del,2026-12-07T03:05:00Z,2026-12-07T03:09:00Z,success,404,,DEL</span>
+<span class=""> 1013  ingest_scanlink_mum,2026-12-07T03:05:00Z,2026-12-07T03:08:00Z,success,368,,MUM</span>
+</pre></details>
 </details>
 
 <details class="section"><summary>Run</summary>
 <table>
-<tr><th>Usage</th><td class="mono">{"cpu_seconds": 1.07, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 206.6, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 6, "tokens_in": 0, "tokens_out": 0, "tool_calls": 4, "wall_seconds": 1.112}</td></tr>
+<tr><th>Usage</th><td class="mono">{"cpu_seconds": 1.8, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 104.2, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 9, "tokens_in": 0, "tokens_out": 0, "tool_calls": 4, "wall_seconds": 1.801}</td></tr>
 <tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
-<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "73fe76e1bdc4efdf", "config_digest": "de89e5a7a89cd805", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "d8f96d94bba4", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "f33fe4311532", "app_code": "c2d06e9a3103", "auth": "a6af92150a6f", "data_quality": "0cb82ed3c700", "gcp": "d505e2b26636", "generic": "8143edfb66d7", "infra_config": "35d2101dc666", "pipeline": "007b08265407", "schema": "3a359b503e6b", "sql": "3e5f694b2bbe"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.0", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "73fe76e1bdc4efdf", "config_digest": "f93c6e4a3b253573", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "7f6322bcc2da", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "e8adc101281c", "app_code": "ee5285ed3ddf", "auth": "b97f65a1d069", "data_quality": "1e712f3f11f0", "gcp": "c37f8b5fa98b", "generic": "f4db101d1def", "infra_config": "1d6d731db56d", "pipeline": "ae83d8f260b8", "schema": "7c50f13afa96", "sql": "cd5d77982458"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.3", "replay_threshold": 0.8, "seed": 7}</td></tr>
 <tr><th>Loops</th><td>none</td></tr>
 <tr><th>Bundle problems</th><td>none</td></tr>
-<tr><th>Recommendation</th><td>none (Level 2)</td></tr>
+
 <tr><th>Severity business impact</th><td class="mono">[]</td></tr>
 </table>
 </details>

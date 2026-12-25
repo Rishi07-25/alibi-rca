@@ -1,0 +1,11 @@
+PROPOSED, NOT APPLIED. Confirm that 5c73b17 is the cause. If it is: revert 5c73b17 in scan_parser/timeparse.py. It could not be rehearsed, so check it on a small part first.
+Needs a person's approval. Written by Alibi for dev_tz_no_replay.
+
+diff --git a/scan_parser/timeparse.py b/scan_parser/timeparse.py
+--- a/scan_parser/timeparse.py
++++ b/scan_parser/timeparse.py
+@@ -21,4 +21,1 @@ def to_utc(ts, fmt):
+-    if fmt == "v1":
+-        # legacy partner feeds send local time
+-        return ts - LOCAL_OFFSET
+     return ts

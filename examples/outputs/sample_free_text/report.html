@@ -34,13 +34,18 @@ ol.chain li { margin-bottom:6px; }
 .gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
 details.section { border:none; padding:0; margin:0; }
 details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
+.rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
 svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
 </style>
 </head>
 <body>
 <main>
 <h1>sample_free_text: on_time_share for CHN = 0.2431 at 2026-11-11T02:30:00Z</h1>
-<div class="meta">Generated 2026-12-23T07:35:23.609277Z · Alibi 0.1.0 · mode reduced_no_llm ·
+<div class="meta">Generated 2026-12-25T11:36:06.571258Z · Alibi 0.1.0 · mode reduced_no_llm ·
   review state: awaiting_human_review</div>
 <div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
 <dl class="summary" aria-label="Summary">
@@ -51,19 +56,45 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
   <dt>Why</dt><dd>timing: 30 min before the symptom began (2026-11-10T23:30:00Z); lineage: event_normalizer is 2 step(s) upstream of ontime_kpi; output: delivery_slack_min@fact_deliveries[CHN] turned abnormal at 2026-11-10T23:30:00Z (peak z 117.66); control: in-scope CHN broke; out-of-scope BLR, HYD, KOL stayed healthy. Confidence rule: undo recovered 94% and inject recreated 99% of the symptom (threshold 80% each)</dd>
   <dt>Confidence</dt><dd><span class="badge PROVEN">PROVEN</span> undo recovered 94% and inject recreated 99% of the symptom (threshold 80% each)
     <span class="muted">(set by code)</span></dd>
-  <dt>Domain / severity</dt><dd>Framework or application-code defects · <strong>SEV2</strong> <span class="muted">(relative deviation 75%; no threshold given; 3 downstream component(s); business impact: billing_extract (tier1, SLA hourly), customer_notifications (tier1, SLA 99.5% by 09:00 IST), eta_dashboard (tier1, customer-facing, SLA daily 06:00 IST), ontime_kpi (tier2, SLA hourly); disrupted for 3.0 h before the signal; data freshness: stalest upstream input ingest_swiftscan_blr last refreshed 0.3 h before the signal)</span>
-<a class="mono" href="#ev-derived-signal-resolved-06a92d">[derived:signal:resolved]</a> <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a> <a class="mono" href="#ev-catalog-services-yaml-r0-8bf907">[catalog/services.yaml#r0]</a> <a class="mono" href="#ev-catalog-services-yaml-r1-c716b0">[catalog/services.yaml#r1]</a> <a class="mono" href="#ev-catalog-services-yaml-r2-46e919">[catalog/services.yaml#r2]</a> <a class="mono" href="#ev-catalog-services-yaml-r8-ed4d29">[catalog/services.yaml#r8]</a> <a class="mono" href="#ev-runs-job-runs-csv-L1013-363507">[runs/job_runs.csv#L1013]</a> </dd>
+  <dt>What to change</dt><dd><strong>Make a change.</strong> Revert f240528 in event_normalizer/timeparse.py. In rehearsal the metric went from 0.2431 to 0.9266, and no row that was right became wrong. <a href="#recommendation">Details</a></dd>
+  <dt>Risk of the change</dt><dd><span class="badge LOW">LOW</span> critical or customer-facing: billing_extract, customer_notifications, eta_dashboard</dd>
+  <dt>Domain / severity</dt><dd>Framework or application-code defects · <strong>SEV2</strong> <span class="muted">(relative deviation 75%; no threshold given; 3 downstream component(s); business impact: billing_extract (tier1, SLA hourly), customer_notifications (tier1, SLA 99.5% by 09:00 IST), eta_dashboard (tier1, customer-facing, SLA daily 06:00 IST), ontime_kpi (tier2, SLA hourly); disrupted for 3.0 h before the signal)</span>
+<a class="mono" href="#ev-derived-signal-resolved-06a92d">[derived:signal:resolved]</a> <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a> <a class="mono" href="#ev-catalog-services-yaml-r0-8bf907">[catalog/services.yaml#r0]</a> <a class="mono" href="#ev-catalog-services-yaml-r1-c716b0">[catalog/services.yaml#r1]</a> <a class="mono" href="#ev-catalog-services-yaml-r2-46e919">[catalog/services.yaml#r2]</a> <a class="mono" href="#ev-catalog-services-yaml-r8-ed4d29">[catalog/services.yaml#r8]</a> </dd>
   <dt>Alerts</dt><dd>1 grouped into this incident, 1 judged unrelated<a class="mono" href="#ev-alerts-json-r1-2ffca8">[alerts.json#r1]</a> </dd>
   <dt>Investigation</dt><dd>0 loop-back(s)</dd>
   <dt>Assumed, not confirmed</dt><dd><ul><li>timestamps in logs/parser.log are UTC <span class="muted">(they carry no time zone)</span></li><li>no planned maintenance covered the signal <span class="muted">(no maintenance calendar)</span></li><li>templated hypotheses cover the likely causes <span class="muted">(reduced mode, no language model)</span></li></ul></dd>
-  <dt>Missing</dt><dd><ul><li><strong>maintenance calendar</strong>: No maintenance calendar: planned work cannot be ruled out as the reason for the signal.</li></ul></dd>
+  <dt>Missing</dt><dd><ul><li><strong>run history</strong>: No run history: job failures and job-level control comparisons are unavailable.</li><li><strong>maintenance calendar</strong>: No maintenance calendar: planned work cannot be ruled out as the reason for the signal.</li></ul></dd>
 </dl>
 
 <div class="gate" aria-label="Human review gate">
   <strong>Human review: awaiting review.</strong>
-<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi cannot pass this gate or record a decision; a human reviewer decides. Applied: no.
-  Level 2 not produced (remediation_plan, rollback_plan, approval_package, applied_changes): Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied.</div>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval. Applied: no.
 </div>
+</div>
+
+
+<section class="rec" id="recommendation" aria-label="Recommendation">
+<h2>Recommendation <span class="tag">PROPOSED, NOT APPLIED</span></h2>
+<p><strong>Revert f240528 in event_normalizer/timeparse.py. In rehearsal the metric went from 0.2431 to 0.9266, and no row that was right became wrong.</strong></p>
+<h3>Before anyone does it</h3><ul><li>A person approves this package, and the change goes through the normal review and release.</li></ul><h3>Why this</h3><ul><li>f240528 is the cause (PROVEN): undo recovered 94% and inject recreated 99% of the symptom (threshold 80% each) <a class="mono" href="#ev-changes-json-r2-54324d">[changes.json#r2]</a> <a class="mono" href="#ev-commits-f240528-diff-L1-L8-d40189">[commits/f240528.diff#L1-L8]</a> <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a> <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a></li><li>Revert f240528 in event_normalizer/timeparse.py: the code behaved correctly before this commit, and a revert touches only the lines it changed <a class="mono" href="#ev-changes-json-r2-54324d">[changes.json#r2]</a> <a class="mono" href="#ev-commits-f240528-diff-L1-L8-d40189">[commits/f240528.diff#L1-L8]</a></li><li>It is a small change: 3 lines in event_normalizer/timeparse.py <a class="mono" href="#ev-changes-json-r2-54324d">[changes.json#r2]</a> <a class="mono" href="#ev-commits-f240528-diff-L1-L8-d40189">[commits/f240528.diff#L1-L8]</a></li><li>Rehearsal: the metric goes from 0.2431 to 0.9266 (healthy 0.9679), 94% of the damage undone; no row that was right became wrong <a class="mono" href="#ev-derived-rehearsal-9578c3">[derived:rehearsal]</a></li></ul><h3>Change: Revert f240528 in event_normalizer/timeparse.py</h3>
+<table>
+<tr><th>Kind</th><td>code, made by our team (the component belongs to team-event)</td></tr>
+<tr><th>File</th><td class="mono">event_normalizer/timeparse.py <span class="muted">(3 lines)</span></td></tr></table>
+<pre class="diff"><span class="same">diff --git a/event_normalizer/timeparse.py b/event_normalizer/timeparse.py</span><span class="same">--- a/event_normalizer/timeparse.py</span><span class="same">+++ b/event_normalizer/timeparse.py</span><span class="same">@@ -21,1 +21,4 @@ def to_utc(ts, fmt):</span><span class="add">+    if fmt == &#34;v1&#34;:</span><span class="add">+        # legacy partner feeds send local time</span><span class="add">+        return ts - LOCAL_OFFSET</span><span class="same">     return ts</span></pre><ol><li>Put proposed_fix.patch on a branch of the repository that holds event_normalizer/timeparse.py, and check it with git apply --check</li><li>Open a normal pull request and get it reviewed</li><li>Release event_normalizer the usual way</li></ol>
+<h3>Rehearsal on an offline copy: passed</h3>
+<p>the metric goes from 0.2431 to 0.9266 (healthy 0.9679), 94% of the damage undone; no row that was right became wrong. <a class="mono" href="#ev-derived-rehearsal-9578c3">[derived:rehearsal]</a></p>
+<table><tr><th>Table the pipeline builds</th><th>Rows</th><th>Changed by the fix</th><th>Still wrong</th><th>Right before, wrong now</th></tr>
+<tr><td class="mono">fact_deliveries</td><td>880</td><td>209</td><td>9</td><td>0</td></tr><tr><td class="mono">landing_scan_events</td><td>1769</td><td>0</td><td>9</td><td>0</td></tr><tr><td class="mono">ontime_kpi</td><td>4</td><td>1</td><td>1</td><td>0</td></tr></table><h3>What else was considered</h3>
+<table><tr><td>Act on EVT-782 instead (swiftscan partner API: swiftscan enforcing new per-client rate limits)</td><td>Undoing it alone moves the metric only to 0.2523, which is 1% of the damage. It is the loudest suspect, with 141 error lines. <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a></td></tr><tr><td>Act on CFG-2618 instead (ingestion batch window changed from 60 to 30 minutes)</td><td>Undoing it alone moves the metric only to 0.2431, which is 0% of the damage. <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a></td></tr><tr><td>Act on DEP-1388 instead (deploy customer_notifications v9.12.0)</td><td>Not the cause: customer_notifications is not upstream of ontime_kpi. <a class="mono" href="#ev-changes-json-r1-165a84">[changes.json#r1]</a> <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a></td></tr></table><h3>Risks</h3>
+<table><tr><th>Risk</th><th>What to do about it</th></tr><tr><td>Whatever the commit was meant to improve is lost until it is redone with a test.</td><td>Tell the author, and redo the commit later with a test for this case.</td></tr><tr><td>EVT-782 is not fixed by this. On its own it causes 6% of the damage.</td><td>Follow it up separately. It is not needed to end this incident.</td></tr><tr><td>The rehearsal ran on the pipeline code and data in the evidence, not on the live system.</td><td>Try the change on a test environment or the smallest live part first.</td></tr><tr><td>Numbers published since 2026-11-10T23:30:00Z stay wrong until they are recalculated.</td><td>Recalculate in the order given under impact, and tell the readers which period was wrong.</td></tr></table><h3>Impact</h3>
+<p>The change is made in event_normalizer; 2 component(s) after it have to be recalculated; billing_extract, customer_notifications, eta_dashboard read the corrected numbers. <strong>If nothing is done:</strong> The incident stays open at SEV2, 3.0 h old when the alert fired, and billing_extract, customer_notifications, eta_dashboard keep showing wrong numbers.</p>
+<p>Recalculate from 2026-11-10T23:30:00Z, in this order: fact_deliveries, ontime_kpi, billing_extract, customer_notifications, eta_dashboard.</p><table><tr><th>Component</th><th>What happens to it</th><th>Tier</th><th>SLA</th><th>Owner</th></tr>
+<tr><td class="mono">event_normalizer</td><td>changed</td><td>tier3</td><td></td><td>team-event</td></tr><tr><td class="mono">fact_deliveries</td><td>recalculated</td><td>tier3</td><td></td><td>team-fact</td></tr><tr><td class="mono">ontime_kpi</td><td>recalculated</td><td>tier2</td><td>hourly</td><td>team-ontime</td></tr><tr><td class="mono">billing_extract</td><td>reads the result</td><td>tier1</td><td>hourly</td><td>team-billing</td></tr><tr><td class="mono">customer_notifications</td><td>reads the result</td><td>tier1</td><td>99.5% by 09:00 IST</td><td>team-customer</td></tr><tr><td class="mono">eta_dashboard</td><td>reads the result, customer-facing</td><td>tier1</td><td>daily 06:00 IST</td><td>team-eta</td></tr></table><h3>How to check that it worked</h3>
+<table><tr><th>When</th><th>Check</th><th>Passes if</th></tr><tr><td>before the change</td><td>Run git apply --check on the patch for event_normalizer/timeparse.py</td><td>It applies cleanly</td></tr><tr><td>after the change</td><td>Watch on_time_share@ontime_kpi[CHN]</td><td>At least 0.9266 three times in a row. The rehearsal gave 0.9266. Expect it to stay a little short of the normal 0.9495, because of what is left: EVT-782</td></tr><tr><td>after the change</td><td>Check the output of event_normalizer</td><td>The series that changed is back in its normal range</td></tr><tr><td>after the change</td><td>Check the parts that were healthy all along</td><td>They stay in their normal range</td></tr><tr><td>after the change</td><td>Add a regression test for the input that this commit handled wrongly before trying the change again.</td><td>Confirmed by the person making the change</td></tr><tr><td>for the next day</td><td>Compare on_time_share@ontime_kpi[CHN] with the same hours of earlier days</td><td>No new alert, and no other component turns abnormal</td></tr></table><h3>How to undo it</h3>
+<p>Roll back if: The metric does not pass the check above after two scheduled runs; A part that was healthy turns abnormal; A job that used to succeed starts to fail.</p>
+<ol><li>Before the change, keep a copy of every table that will be recalculated</li><li>Apply rollback.patch, which brings f240528 back, and release again</li><li>Put the copies back if the recalculated tables are wrong</li></ol>
+<details><summary>rollback.patch</summary><pre class="diff"><span class="same">diff --git a/event_normalizer/timeparse.py b/event_normalizer/timeparse.py</span><span class="same">--- a/event_normalizer/timeparse.py</span><span class="same">+++ b/event_normalizer/timeparse.py</span><span class="same">@@ -21,4 +21,1 @@ def to_utc(ts, fmt):</span><span class="del">-    if fmt == &#34;v1&#34;:</span><span class="del">-        # legacy partner feeds send local time</span><span class="del">-        return ts - LOCAL_OFFSET</span><span class="same">     return ts</span></pre></details><p class="muted">The state at the time of the alert, with the metric at about 0.2431. That is still the incident, so go back to the investigation after a rollback. Reports already sent with recalculated numbers can&#39;t be recalled; tell their readers.</p>
+</section>
 
 <h2>Causal chain</h2>
 <ol class="chain">
@@ -140,7 +171,7 @@ Threshold 80% for both undo and inject.</p>
 
 
 
-<details class="section" open><summary>Evidence (42 items; click an ID anywhere above to jump here)</summary>
+<details class="section" open><summary>Evidence (48 items; click an ID anywhere above to jump here)</summary>
 <p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
 <details id="ev-derived-signal-resolved-06a92d"><summary><span class="mono">derived:signal:resolved</span> <span class="muted">derived</span></summary>
 <pre>free text read as on_time_share@ontime_kpi[CHN] at 2026-11-11T02:30:00Z (no time in the text, so the latest data point is assumed)</pre><div class="muted">derived from: signal.txt</div></details>
@@ -422,24 +453,42 @@ f240528: undo=0.9266 (94%) inject=0.2523 (99%)</pre></details>
 <pre>{&#34;component&#34;: &#34;eta_dashboard&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-eta&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
 <details id="ev-catalog-services-yaml-r8-ed4d29"><summary><span class="mono">catalog/services.yaml#r8</span> <span class="muted">record</span></summary>
 <pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-ontime&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
-<details id="ev-runs-job-runs-csv-L1013-363507"><summary><span class="mono">runs/job_runs.csv#L1013</span> <span class="muted">lines</span></summary>
-<pre><span class=""> 1010  ingest_swiftscan_chn,2026-11-11T02:05:00Z,2026-11-11T02:08:00Z,success,427,,CHN</span>
-<span class=""> 1011  ingest_swiftscan_hyd,2026-11-11T02:05:00Z,2026-11-11T02:09:00Z,success,494,,HYD</span>
-<span class=""> 1012  ingest_swiftscan_kol,2026-11-11T02:05:00Z,2026-11-11T02:08:00Z,success,426,,KOL</span>
-<span class="hl"> 1013  ingest_swiftscan_blr,2026-11-11T02:05:00Z,2026-11-11T02:11:00Z,success,422,,BLR</span>
-<span class=""> 1014  event_normalizer,2026-11-11T02:17:00Z,2026-11-11T02:19:00Z,success,,,</span>
-<span class=""> 1015  ontime_kpi,2026-11-11T02:25:00Z,2026-11-11T02:29:00Z,success,,,</span>
-</pre></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Revert f240528 in event_normalizer/timeparse.py
+the metric goes from 0.2431 to 0.9266 (healthy 0.9679), 94% of the damage undone; no row that was right became wrong
+fact_deliveries: 880 rows, 209 changed, 9 still differ from healthy, 0 made worse
+landing_scan_events: 1769 rows, 0 changed, 9 still differ from healthy, 0 made worse
+ontime_kpi: 4 rows, 1 changed, 1 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Revert f240528 in event_normalizer/timeparse.py
+the metric goes from 0.2431 to 0.9266 (healthy 0.9679), 94% of the damage undone; no row that was right became wrong
+fact_deliveries: 880 rows, 209 changed, 9 still differ from healthy, 0 made worse
+landing_scan_events: 1769 rows, 0 changed, 9 still differ from healthy, 0 made worse
+ontime_kpi: 4 rows, 1 changed, 1 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Revert f240528 in event_normalizer/timeparse.py
+the metric goes from 0.2431 to 0.9266 (healthy 0.9679), 94% of the damage undone; no row that was right became wrong
+fact_deliveries: 880 rows, 209 changed, 9 still differ from healthy, 0 made worse
+landing_scan_events: 1769 rows, 0 changed, 9 still differ from healthy, 0 made worse
+ontime_kpi: 4 rows, 1 changed, 1 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;billing_extract&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-billing&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r1-c716b0"><summary><span class="mono">catalog/services.yaml#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;customer_notifications&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-customer&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r2-46e919"><summary><span class="mono">catalog/services.yaml#r2</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;eta_dashboard&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-eta&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r8-ed4d29"><summary><span class="mono">catalog/services.yaml#r8</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-ontime&#34;, &#34;sla&#34;: &#34;hourly&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
 </details>
 
 <details class="section"><summary>Run</summary>
 <table>
-<tr><th>Usage</th><td class="mono">{"cpu_seconds": 1.221, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 124.2, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 8, "tokens_in": 0, "tokens_out": 0, "tool_calls": 4, "wall_seconds": 1.221}</td></tr>
+<tr><th>Usage</th><td class="mono">{"cpu_seconds": 1.94, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 97.5, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 11, "tokens_in": 0, "tokens_out": 0, "tool_calls": 4, "wall_seconds": 2.279}</td></tr>
 <tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
-<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "050650e1b765665e", "config_digest": "de89e5a7a89cd805", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "d8f96d94bba4", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "f33fe4311532", "app_code": "c2d06e9a3103", "auth": "a6af92150a6f", "data_quality": "0cb82ed3c700", "gcp": "d505e2b26636", "generic": "8143edfb66d7", "infra_config": "35d2101dc666", "pipeline": "007b08265407", "schema": "3a359b503e6b", "sql": "3e5f694b2bbe"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.0", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "cdfe995b4afd8e7c", "config_digest": "f93c6e4a3b253573", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "7f6322bcc2da", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "e8adc101281c", "app_code": "ee5285ed3ddf", "auth": "b97f65a1d069", "data_quality": "1e712f3f11f0", "gcp": "c37f8b5fa98b", "generic": "f4db101d1def", "infra_config": "1d6d731db56d", "pipeline": "ae83d8f260b8", "schema": "7c50f13afa96", "sql": "cd5d77982458"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.3", "replay_threshold": 0.8, "seed": 7}</td></tr>
 <tr><th>Loops</th><td>none</td></tr>
 <tr><th>Bundle problems</th><td>none</td></tr>
-<tr><th>Recommendation</th><td>none (Level 2)</td></tr>
+
 <tr><th>Severity business impact</th><td class="mono">[{"component": "billing_extract", "critical": true, "customer_facing": false, "evidence_id": "catalog/services.yaml#r0", "impact": null, "sla": "hourly", "tier": "tier1"}, {"component": "customer_notifications", "critical": true, "customer_facing": false, "evidence_id": "catalog/services.yaml#r1", "impact": null, "sla": "99.5% by 09:00 IST", "tier": "tier1"}, {"component": "eta_dashboard", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r2", "impact": null, "sla": "daily 06:00 IST", "tier": "tier1"}, {"component": "ontime_kpi", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r8", "impact": null, "sla": "hourly", "tier": "tier2"}]</td></tr>
 </table>
 </details>

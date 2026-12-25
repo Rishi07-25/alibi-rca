@@ -1,0 +1,853 @@
+{
+  "schema_version": "2.0",
+  "incident": {
+    "id": "h3_false_seasonal",
+    "bundle": "h3_false_seasonal",
+    "signal": {
+      "kind": "metric",
+      "name": "otd_rate below threshold",
+      "component": "ontime_kpi",
+      "metric": "otd_rate",
+      "segment": "AMD",
+      "value": 0.9322,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-29T08:30:00Z",
+      "observed_at_original": "2026-11-29T14:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-25T11:34:49.336458Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "false_alarm",
+  "verdict_reason": "value 0.9322 is abnormal against the same hour on all days (z=-4.9) but normal for the same weekday and hour (median 0.9318, z=0.1): known weekly seasonality",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:otd_rate@ontime_kpi[AMD]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "generic",
+    "name": "Unclassified failure (generic fallback)",
+    "basis": "no root cause; not classified"
+  },
+  "severity": {
+    "level": "SEV4",
+    "reason": "not an incident (false_alarm)",
+    "business_impact": [],
+    "evidence_ids": []
+  },
+  "first_affected_component": {
+    "name": "ontime_kpi",
+    "basis": "alerting component; nothing upstream was found abnormal"
+  },
+  "symptom": {
+    "text": "otd_rate for AMD = 0.9322 (threshold 0.9) at 2026-11-29T14:00:00+05:30",
+    "series": "otd_rate@ontime_kpi[AMD]",
+    "onset_utc": null,
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.97095,
+      "scale": 0.007932,
+      "robust_z": -4.89,
+      "weekday": {
+        "n": 4,
+        "median": 0.9318,
+        "robust_z": 0.09
+      }
+    },
+    "relative_deviation": -0.0399
+  },
+  "root_cause": null,
+  "causal_chain": [],
+  "confidence": {
+    "level": "NOT_APPLICABLE",
+    "rule": "false alarm: value 0.9322 is abnormal against the same hour on all days (z=-4.9) but normal for the same weekday and hour (median 0.9318, z=0.1): known weekly seasonality",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": []
+  },
+  "contributors": [],
+  "rejected_suspects": [
+    {
+      "suspect_id": "CFG-4714",
+      "summary": "ingestion batch window changed from 60 to 45 minutes",
+      "reason": "output: output stayed within normal range after the change (delivered_rows@scans_landing[AMD], null_ts_rate@scans_landing[AMD], rows_landed@scans_landing[AMD])",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13445"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "CFG-4714",
+      "kind": "config",
+      "source": "change",
+      "component": "ingest_trackwell",
+      "ts_utc": "2026-11-29T05:14:00Z",
+      "ts_original": "2026-11-29T05:14:00Z",
+      "summary": "ingestion batch window changed from 60 to 45 minutes",
+      "playbook": "infra_config",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "196 min before the symptom began (2026-11-29T08:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_trackwell is 4 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "against",
+          "detail": "output stayed within normal range after the change (delivered_rows@scans_landing[AMD], null_ts_rate@scans_landing[AMD], rows_landed@scans_landing[AMD])",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13444",
+            "metrics/metrics.csv#L13445"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 1.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "output: output stayed within normal range after the change (delivered_rows@scans_landing[AMD], null_ts_rate@scans_landing[AMD], rows_landed@scans_landing[AMD])",
+      "evidence_ids": [
+        "changes.json#r0",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13445"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "CFG-4714",
+      "statement": "ingestion batch window changed from 60 to 45 minutes (config on ingest_trackwell) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "open"
+    }
+  ],
+  "replay": {
+    "status": "not_run",
+    "detail": "not an incident; nothing to replay",
+    "threshold": 0.8,
+    "broken_value": null,
+    "healthy_value": null,
+    "observed_value": null,
+    "faithful": false,
+    "per_suspect": [],
+    "pairs": [],
+    "not_replayable": [],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 0
+  },
+  "missing_evidence": [
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-28T02:00:00Z",
+      "ts_original": "2026-11-28T02:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-28T08:00:00Z",
+      "ts_original": "2026-11-28T08:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-28T14:00:00Z",
+      "ts_original": "2026-11-28T14:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-28T20:00:00Z",
+      "ts_original": "2026-11-28T20:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-29T02:00:00Z",
+      "ts_original": "2026-11-29T02:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-29T05:14:00Z",
+      "ts_original": "2026-11-29T05:14:00Z",
+      "source": "changes",
+      "kind": "change:config",
+      "component": "ingest_trackwell",
+      "text": "CFG-4714: ingestion batch window changed from 60 to 45 minutes",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-29T08:00:00Z",
+      "ts_original": "2026-11-29T08:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "trackwell_api",
+      "text": "[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-11-29T08:08:00Z",
+      "ts_original": "2026-11-29T08:08:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-29T08:30:00Z",
+      "ts_original": "2026-11-29T14:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "ontime_kpi",
+      "text": "otd_rate below threshold",
+      "evidence_id": "signal.json#r0"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "billing_extract",
+      "ops_weekly"
+    ],
+    "count": 2,
+    "basis": "downstream of ontime_kpi in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L21"
+    ]
+  },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "delivery_events",
+        "hops": 1
+      },
+      {
+        "component": "promises",
+        "hops": 1
+      },
+      {
+        "component": "parse_scans",
+        "hops": 2
+      },
+      {
+        "component": "promise_service",
+        "hops": 2
+      },
+      {
+        "component": "scans_landing",
+        "hops": 3
+      },
+      {
+        "component": "ingest_trackwell",
+        "hops": 4
+      },
+      {
+        "component": "trackwell_api",
+        "hops": 5
+      }
+    ],
+    "downstream": [
+      {
+        "component": "billing_extract",
+        "hops": 1
+      },
+      {
+        "component": "ops_weekly",
+        "hops": 1
+      }
+    ],
+    "basis": "lineage around ontime_kpi"
+  },
+  "alerts": {
+    "grouped": [],
+    "duplicates": [],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"condition\": \"below\", \"id\": \"ALR-cac2e9\", \"metric\": \"otd_rate\", \"name\": \"otd_rate below threshold\", \"observed_at\": \"2026-11-29T14:00:00+05:30\", \"segment\": \"AMD\", \"threshold\": 0.9, \"value\": 0.9322}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:otd_rate@ontime_kpi[AMD]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for otd_rate@ontime_kpi[AMD] at 2026-11-29T08:30:00Z: same hour of day median=0.9709 scale=0.00793 n=28; observed=0.9322; same weekday median=0.9318 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-29T08:30:00Z,otd_rate,ontime_kpi,AMD,0.9322",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-29T07:30:00Z,delivered_rows,scans_landing,KOL,223.4413",
+        "2026-11-29T07:30:00Z,null_ts_rate,scans_landing,KOL,0.0013",
+        "2026-11-29T07:30:00Z,delivery_slack_min,delivery_events,KOL,142.3949",
+        "2026-11-29T08:30:00Z,otd_rate,ontime_kpi,AMD,0.9322",
+        "2026-11-29T08:30:00Z,rows_landed,scans_landing,AMD,392.7008",
+        "2026-11-29T08:30:00Z,delivered_rows,scans_landing,AMD,203.5702",
+        "2026-11-29T08:30:00Z,null_ts_rate,scans_landing,AMD,0.0005"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"ingest_trackwell\", \"id\": \"CFG-4714\", \"kind\": \"config\", \"new_value\": \"45\", \"old_value\": \"60\", \"summary\": \"ingestion batch window changed from 60 to 45 minutes\", \"ts\": \"2026-11-29T05:14:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L21",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: trackwell_api\n  to: ingest_trackwell\n- from: ingest_trackwell\n  to: scans_landing\n- from: scans_landing\n  to: parse_scans\n- from: parse_scans\n  to: delivery_events\n- from: delivery_events\n  to: ontime_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: ontime_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: ontime_kpi\n  to: billing_extract\n- from: ontime_kpi\n  to: ops_weekly",
+      "line_start": 1,
+      "line_end": 21,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: trackwell_api",
+        "  to: ingest_trackwell",
+        "- from: ingest_trackwell",
+        "  to: scans_landing",
+        "- from: scans_landing",
+        "  to: parse_scans",
+        "- from: parse_scans",
+        "  to: delivery_events",
+        "- from: delivery_events",
+        "  to: ontime_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: ontime_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: ontime_kpi",
+        "  to: billing_extract",
+        "- from: ontime_kpi",
+        "  to: ops_weekly"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-29T08:30:00Z,delivered_rows,scans_landing,AMD,203.5702",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-11-29T07:30:00Z,delivery_slack_min,delivery_events,KOL,142.3949",
+        "2026-11-29T08:30:00Z,otd_rate,ontime_kpi,AMD,0.9322",
+        "2026-11-29T08:30:00Z,rows_landed,scans_landing,AMD,392.7008",
+        "2026-11-29T08:30:00Z,delivered_rows,scans_landing,AMD,203.5702",
+        "2026-11-29T08:30:00Z,null_ts_rate,scans_landing,AMD,0.0005",
+        "2026-11-29T08:30:00Z,delivery_slack_min,delivery_events,AMD,142.9288",
+        "2026-11-29T08:30:00Z,otd_rate,ontime_kpi,PNQ,0.9382"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13445",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-29T08:30:00Z,null_ts_rate,scans_landing,AMD,0.0005",
+      "line_start": 13445,
+      "line_end": 13445,
+      "context_start": 13442,
+      "context": [
+        "2026-11-29T08:30:00Z,otd_rate,ontime_kpi,AMD,0.9322",
+        "2026-11-29T08:30:00Z,rows_landed,scans_landing,AMD,392.7008",
+        "2026-11-29T08:30:00Z,delivered_rows,scans_landing,AMD,203.5702",
+        "2026-11-29T08:30:00Z,null_ts_rate,scans_landing,AMD,0.0005",
+        "2026-11-29T08:30:00Z,delivery_slack_min,delivery_events,AMD,142.9288",
+        "2026-11-29T08:30:00Z,otd_rate,ontime_kpi,PNQ,0.9382",
+        "2026-11-29T08:30:00Z,rows_landed,scans_landing,PNQ,394.0073"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-28T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-28T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-28T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-28T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-28T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-29T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-28T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-29T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-28T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-28T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-29T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-29T08:08:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
+    "tool_calls": 2,
+    "sandbox_runs": 0,
+    "wall_seconds": 0.822,
+    "cpu_seconds": 0.82,
+    "peak_memory_mb": 103.8,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "f93c6e4a3b253573",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.3",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "b491ae962f764335",
+    "git_commit": "7f6322bcc2da"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (6 timestamped lines)"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "replay/data/promises.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/trackwell_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/manifest.yaml",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/metric.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/ingest.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/kpi.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/parse.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 1
+    }
+  },
+  "recommendation": {
+    "decision": "no_change",
+    "headline": "Change nothing. The signal is a false alarm.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [],
+    "justification": [
+      {
+        "text": "value 0.9322 is abnormal against the same hour on all days (z=-4.9) but normal for the same weekday and hour (median 0.9318, z=0.1): known weekly seasonality",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:otd_rate@ontime_kpi[AMD]",
+          "metrics/metrics.csv#L13442"
+        ]
+      }
+    ],
+    "actions": [],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no change is proposed",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [],
+    "risk_level": {
+      "level": "NONE",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "no change is proposed"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "A real fault could hide behind an expected dip.",
+        "mitigation": "Look again if the value is still low when the usual dip or the planned work is over.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "Nothing is broken.",
+      "components": [],
+      "recalculate_from_utc": null,
+      "recalculate_in_order": [],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "Nothing: the values are explained.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "derived:baseline:otd_rate@ontime_kpi[AMD]"
+      ]
+    },
+    "validation": [],
+    "rollback": {
+      "needed": false,
+      "roll_back_if": [],
+      "steps": [],
+      "patch": null,
+      "returns_to": "No change is proposed, so there is nothing to undo.",
+      "limits": ""
+    },
+    "next_steps": [
+      {
+        "text": "Close the alert as a false alarm, and keep this report with it.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      },
+      {
+        "text": "The fixed threshold of 0.9 ignores what is normal for the day and hour, or planned work. Ask the alert's owner to take that into account.",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:otd_rate@ontime_kpi[AMD]"
+        ]
+      }
+    ]
+  },
+  "changes_applied": false,
+  "review_request": null,
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
+  }
+}

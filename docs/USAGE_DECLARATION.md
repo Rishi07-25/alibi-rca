@@ -10,12 +10,14 @@ This states what Alibi used and what was used to build it. Where something is no
 |---|---|
 | Language models | **None** for every score in `docs/RESULTS.md` and every output in `outputs/` (`--no-llm`). |
 | Tokens and model calls | 0 in every reported run (`usage.tokens_in`, `usage.tokens_out`, `usage.llm_calls` in each `package.json`). |
-| Tool calls (2026-12-22 runs) | dev 75 in 19 runs, held-out set 1 58 in 15 runs, held-out set 2 58 in 15 runs; median 4 per run (`usage.tool_calls`). |
-| Sandbox replay runs | dev 62, held-out set 1 46, held-out set 2 48 (`usage.sandbox_runs`). |
-| Wall time and compute | at most 1.26 s per run on a MacBook; no GPU. Each package now also records `usage.cpu_seconds` and `usage.peak_memory_mb` (the running example: 1.2 s CPU, about 115 MB peak). |
+| Tool calls (Level 2 runs, 2026-12-25) | 408 in 105 runs: dev 74 in 19, held-out set 1 57 in 15, set 2 57 in 15, set 3 56 in 15, set 4 61 in 15, set 5 103 in 26 (`usage.tool_calls`). |
+| Sandbox runs, replay and fix rehearsal | 553 in 105 runs: dev 94, held-out sets 70, 70, 105, 99 and 115 (`usage.sandbox_runs`). |
+| Wall time and compute | at most 2.7 s per run on a 4-core Linux container with three other runs going; no GPU. A Level 1 run took at most 1.26 s on a MacBook. Each package now also records `usage.cpu_seconds` and `usage.peak_memory_mb` (the running example: 1.2 s CPU, about 115 MB peak). |
 | External services | None. Reduced mode makes no network access. |
 
 ### Model runs so far: Google Gemini, free tier
+
+All of these were made for Level 1. The recommendation stage never uses a model, by design.
 
 | item | value |
 |---|---|

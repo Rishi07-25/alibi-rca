@@ -6,6 +6,66 @@ used. The only held-out runs with a model are a small free-tier sample (8 of the
 separately in [Held-out set 2 with Gemini](#held-out-set-2-with-gemini-free-tier-small-sample). There is no plain-LLM
 score on a held-out set.
 
+**Two parts.** [Level 2](#level-2-recommendations-and-three-new-held-out-sets) is the current version. Everything
+from [the two Level 1 sets](#both-held-out-sets-side-by-side-alibi--full-version-reduced-mode) on is the record as it
+was submitted for Level 1, and is unchanged.
+
+## Level 2: recommendations, and three new held-out sets
+
+**How it was scored.** The remediation answer key (`evaluation/remediation.py`) says what a sensible engineer would do
+for each injected fault. It was written and committed before the recommendation stage ran on any held-out set. A
+recommendation counts only if every check that applies holds:
+
+- the right kind of action, or the right decision not to act
+- aimed at the real cause
+- the exact file and value, when a file has to change
+- at least 80% of the damage undone, measured against the healthy value that the simulator recorded
+- no row made worse and nothing unneeded changed
+- every part of the package filled in, with evidence, and nothing applied
+
+**First run on each frozen set.** These are the fair numbers: the version that ran had never seen the set.
+
+| set (all simulated, no model) | cause right | loudest error right | recommendation fully right | wrong at high confidence |
+|---|---|---|---|---|
+| 3: 15 incidents, 4 new fault types | 14/15 | 8/15 | 12/15 | 1/15 |
+| 4: 15 incidents, new combinations | 13/15 | 6/15 | 13/15 | 0/15 |
+| 5: 26 incidents, every fault type once, conditions drawn at random | 23/26 | 14/26 | 25/26 | 3/26 |
+| **together** | **50/56** | **28/56** | **50/56** | **4/56** |
+
+**What the misses showed, and what we changed after each set.**
+
+- **Set 3.** Two recommendations asked a partner to undo a change without saying how to check it or go back. One missed
+  a second fault, because a bigger fault hid it from the undo test. Both were fixed: the inject test now counts too.
+- **Set 4.** On a Sunday, the usual quiet volume just before a fault was read as the start of the fault, so an earlier,
+  innocent change was blamed (SUSPECTED, "confirm first"). The day of the week is now checked for every point.
+- **Set 5.** In `h5_auth_iam` a removed role and a loud partner error fit the evidence equally well, there was no replay
+  material, and Alibi named the wrong one. A tie is now never more than SUSPECTED, so it says "confirm first" and names
+  the other suspect. It still names the wrong one first. In the two-fault incidents, the cause names only the bigger
+  fault, but the recommendation fixed both.
+
+**Current version, run again on everything.** It has now been corrected with sets 3 to 5 in view, so these numbers are
+optimistic.
+
+| set | cause right | recommendation fully right | wrong at high confidence |
+|---|---|---|---|
+| development (19) | 19/19 | 19/19 | 0/19 |
+| 1 (15) | 12/15 | 12/15 | 3/15 |
+| 2 (15) | 15/15 | 15/15 | 0/15 |
+| 3 (15) | 14/15 | 15/15 | 1/15 |
+| 4 (15) | 15/15 | 15/15 | 0/15 |
+| 5 (26) | 23/26 | 25/26 | 2/26 |
+
+All 105 incidents gave the same answer in two runs. Set 1 went from 2 to 3 errors at high confidence: in
+`ho_false_seasonal` Alibi now blames the partner errors as SUPPORTED instead of SUSPECTED. Those errors do drop rows in
+that incident, which is the flaw in answer key 1 described below. Every table is in `docs/results/`:
+`heldout_v3_first_run.md` to `heldout_v5_first_run.md`, and the `_final.md` files for the current version.
+
+**What this does not show.** The same people wrote the simulator, the answer key and the agent. The rehearsal uses the
+pipeline copy in the evidence, so a pass says that the fix works there. No recommendation was tried on a real system,
+and the Gemini runs below are from Level 1, before there was a recommendation stage.
+
+## Level 1 record
+
 Reproduce with:
 
 ```
@@ -16,7 +76,8 @@ Reproduce with:
 .venv/bin/python -m evaluation.export       # copies every run's package, report and trace to outputs/
 ```
 
-The package, report and trace of every incident are in `outputs/`, and `outputs/INDEX.md` lists them.
+The package, report and trace of every incident are in `outputs/`, and `outputs/INDEX.md` lists them. They now come from
+the Level 2 version; the Level 1 packages are in the Git history at commit `4d6c6c2`.
 
 **Commit IDs.** On 2026-12-22 the author details on earlier commits were corrected, which changed every commit ID but
 no file contents or dates. The packages in `outputs/` and `examples/` were generated before that and record the code
@@ -238,5 +299,5 @@ answer key 2 and a service catalog, gave the same numbers (`docs/results/dev_202
   cost estimate is in `docs/USAGE_DECLARATION.md`.
 - Stability with a model. Reduced mode is deterministic, so 5/5 repeats agreeing there says little about how stable
   an LLM run would be.
-- Real incidents, or bundles in a format other than this simulator's. The hidden Level 2 format is unknown.
+- Real incidents, or bundles in a format other than this simulator's. The organisers' own incidents are unknown.
 - Severity in business terms. The bundles carry no business-impact data.

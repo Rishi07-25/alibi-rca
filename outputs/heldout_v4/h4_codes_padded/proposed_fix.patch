@@ -1,0 +1,17 @@
+PROPOSED, NOT APPLIED. Accept the new format of scanlink_feed before the pipeline reads it. In rehearsal the metric went from 0 to 0.9518, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for h4_codes_padded.
+
+diff --git a/sql/normalise_scanlink_feed.sql b/sql/normalise_scanlink_feed.sql
+new file mode 100644
+--- /dev/null
++++ b/sql/normalise_scanlink_feed.sql
+@@ -0,0 +1,9 @@
++CREATE OR REPLACE TABLE "scanlink_feed" AS
++SELECT
++       "parcel_id" AS "parcel_id",
++       "hub" AS "hub",
++       TRIM(CAST("event" AS VARCHAR)) AS "event",
++       "fmt" AS "fmt",
++       "scan_ts_local" AS "scan_ts_local",
++       "ingest_lag_min" AS "ingest_lag_min"
++FROM "scanlink_feed";

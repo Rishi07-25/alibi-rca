@@ -1,0 +1,11 @@
+PROPOSED, NOT APPLIED. Revert ffb973f in sql/kpi.sql. In rehearsal the metric went from 0.694 to 0.9727, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for dev_sql_sign.
+
+diff --git a/sql/kpi.sql b/sql/kpi.sql
+--- a/sql/kpi.sql
++++ b/sql/kpi.sql
+@@ -3,2 +3,2 @@
+-                 AND d.delivered_utc <= CAST(pr.promised_by_utc AS TIMESTAMP)
+-                     - to_minutes(grace)
++                 AND d.delivered_utc <= CAST(pr.promised_by_utc AS TIMESTAMP)
++                     + to_minutes(grace)

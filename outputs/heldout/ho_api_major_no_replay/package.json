@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "ho_api_major_no_replay",
     "bundle": "ho_api_major_no_replay",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-11T14:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:37:30.926007Z"
+    "generated_at_utc": "2026-12-25T11:33:07.169506Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -51,7 +51,7 @@
   },
   "first_affected_component": {
     "name": "routeiq_api",
-    "basis": "component of the root cause (SUSPECTED)"
+    "basis": "component of the root cause (SUPPORTED)"
   },
   "symptom": {
     "text": "otd_rate for CHN = 0.5417 (threshold 0.9) at 2026-11-11T14:00:00+05:30",
@@ -78,7 +78,7 @@
     "summary": "routeiq partner API: routeiq enforcing new per-client rate limits",
     "what": "routeiq partner API: routeiq enforcing new per-client rate limits",
     "where": "routeiq_api",
-    "why": "timing: 34 min before the symptom began (2026-11-11T05:30:00Z); lineage: routeiq_api is 5 step(s) upstream of ontime_kpi; output: delivered_rows@scan_landing[CHN] turned abnormal at 2026-11-11T05:30:00Z (peak z 25.59). Confidence rule: only timing and lineage match; not replayed and no control comparison",
+    "why": "timing: 34 min before the symptom began (2026-11-11T05:30:00Z); lineage: routeiq_api is 5 step(s) upstream of ontime_kpi; output: delivered_rows@scan_landing[CHN] turned abnormal at 2026-11-11T05:30:00Z (peak z 25.59); control: in-scope CHN broke; out-of-scope AMD, DEL, PNQ stayed healthy. Confidence rule: no complete replay; control comparison backs it: in-scope CHN broke; out-of-scope AMD, DEL, PNQ stayed healthy",
     "evidence_ids": [
       "events.json#r0"
     ]
@@ -111,8 +111,8 @@
     }
   ],
   "confidence": {
-    "level": "SUSPECTED",
-    "rule": "only timing and lineage match; not replayed and no control comparison",
+    "level": "SUPPORTED",
+    "rule": "no complete replay; control comparison backs it: in-scope CHN broke; out-of-scope AMD, DEL, PNQ stayed healthy",
     "replay_threshold": 0.8,
     "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
     "joint_with": []
@@ -177,8 +177,8 @@
           ]
         },
         "control": {
-          "result": "neutral",
-          "detail": "control comparison inconclusive",
+          "result": "for",
+          "detail": "in-scope CHN broke; out-of-scope AMD, DEL, PNQ stayed healthy",
           "evidence_ids": [
             "metrics/metrics.csv#L13382",
             "metrics/metrics.csv#L13402",
@@ -193,10 +193,10 @@
           "evidence_ids": []
         }
       },
-      "score": 5.0,
+      "score": 8.0,
       "loudness": 123,
       "status": "root_cause",
-      "reason": "only timing and lineage match; not replayed and no control comparison",
+      "reason": "no complete replay; control comparison backs it: in-scope CHN broke; out-of-scope AMD, DEL, PNQ stayed healthy",
       "evidence_ids": [
         "events.json#r0",
         "logs/api_client.log#L6",
@@ -328,7 +328,7 @@
       "statement": "routeiq partner API: routeiq enforcing new per-client rate limits (external on routeiq_api) caused the symptom",
       "confirm_if": "undo in replay recovers the symptom and inject recreates it",
       "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
-      "status": "leading"
+      "status": "confirmed"
     },
     {
       "suspect_id": "data:scan_landing",
@@ -600,7 +600,7 @@
     },
     {
       "assumption": "EVT-307 caused the symptom",
-      "basis": "SUSPECTED: consistent with the evidence but not proven by replay"
+      "basis": "SUPPORTED: consistent with the evidence but not proven by replay"
     },
     {
       "assumption": "templated hypotheses cover the likely causes",
@@ -1309,6 +1309,25 @@
         "ingest_routeiq_pnq,2026-11-11T08:05:00Z,2026-11-11T08:10:00Z,success,394,,PNQ"
       ],
       "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_routeiq_chn,2026-11-11T08:05:00Z,2026-11-11T08:11:00Z,success,336,,CHN",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_routeiq_pnq,2026-11-11T07:05:00Z,2026-11-11T07:10:00Z,success,394,,PNQ",
+        "scan_parser,2026-11-11T07:17:00Z,2026-11-11T07:18:00Z,success,,,",
+        "ontime_kpi,2026-11-11T07:25:00Z,2026-11-11T07:26:00Z,success,,,",
+        "ingest_routeiq_chn,2026-11-11T08:05:00Z,2026-11-11T08:11:00Z,success,336,,CHN",
+        "ingest_routeiq_del,2026-11-11T08:05:00Z,2026-11-11T08:10:00Z,success,410,,DEL",
+        "ingest_routeiq_amd,2026-11-11T08:05:00Z,2026-11-11T08:11:00Z,success,364,,AMD",
+        "ingest_routeiq_pnq,2026-11-11T08:05:00Z,2026-11-11T08:10:00Z,success,394,,PNQ"
+      ],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -1333,15 +1352,15 @@
     "quota_exhausted": false,
     "tool_calls": 5,
     "sandbox_runs": 0,
-    "wall_seconds": 0.556,
-    "cpu_seconds": 0.553,
-    "peak_memory_mb": 103.5,
+    "wall_seconds": 1.175,
+    "cpu_seconds": 1.173,
+    "peak_memory_mb": 88.3,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1351,16 +1370,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -1368,7 +1387,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -1377,7 +1396,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "aea2113514752dac",
-    "git_commit": "d8f96d94bba4"
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -1455,8 +1474,294 @@
       "EMAIL": 1
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Slow down requests to routeiq_api, then fetch the missed data again. It could not be rehearsed, so check it on a small part first.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "The cause is well supported but not proven. Change the smallest part first and check it before the rest.",
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "EVT-307 is the cause (SUPPORTED): no complete replay; control comparison backs it: in-scope CHN broke; out-of-scope AMD, DEL, PNQ stayed healthy",
+        "evidence_ids": [
+          "events.json#r0",
+          "lineage.yaml#L1-L23"
+        ]
+      },
+      {
+        "text": "Slow down requests to routeiq_api, then fetch the missed data again: the provider now accepts fewer requests, so asking more slowly and fetching the missed data again is in our hands; retrying harder would make it worse",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "reduce_load",
+        "change_type": "configuration",
+        "title": "Slow down requests to routeiq_api, then fetch the missed data again",
+        "why": "the provider now accepts fewer requests, so asking more slowly and fetching the missed data again is in our hands; retrying harder would make it worse",
+        "fixes": "EVT-307",
+        "component": "routeiq_api",
+        "repository_path": null,
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Lower the request rate to routeiq_api below the limit that the provider now enforces, and wait longer after each refusal",
+          "Fetch the data missed since 2026-11-11T05:30:00Z again, slowly",
+          "Ask the provider for the agreed limit, or for a higher one"
+        ],
+        "patch": null,
+        "lines_changed": null,
+        "made_by": "our team",
+        "owner": null,
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no rehearsal: no replay material in the bundle",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [
+      {
+        "title": "Wait for routeiq_api's provider to recover, then load the missed data",
+        "fixes": "EVT-307",
+        "outcome": "Kept as the second choice. It fits when the fault is in the provider's service, so nothing on our side can repair it.",
+        "recovery": null,
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      },
+      {
+        "title": "Act on CFG-3979 instead (ingestion batch window changed from 60 to 90 minutes)",
+        "fixes": "CFG-3979",
+        "outcome": "Not the cause: delivered_rows@scan_landing[CHN] stayed normal for 4.0 h after this change before turning abnormal.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "lineage.yaml#L1-L23"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "MEDIUM",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "the cause is SUPPORTED, not proven",
+        "no service catalog, so it is not known who is affected",
+        "the change could not be rehearsed"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Slower fetching can make the data arrive later.",
+        "mitigation": "Fetch the most urgent data first, and compare the finish time with the deadline.",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      },
+      {
+        "risk": "The provider may lower the limit again.",
+        "mitigation": "Ask the provider for the agreed limit in writing.",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-11T05:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in routeiq_api; 5 component(s) after it have to be recalculated; customer_notifications, eta_dashboard, ops_weekly read the corrected numbers.",
+      "components": [
+        {
+          "component": "routeiq_api",
+          "role": "changed",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "ingest_routeiq",
+          "role": "recalculated",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "scan_landing",
+          "role": "recalculated",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "scan_parser",
+          "role": "recalculated",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "delivery_events",
+          "role": "recalculated",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "ontime_kpi",
+          "role": "recalculated",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "customer_notifications",
+          "role": "reads the result",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "eta_dashboard",
+          "role": "reads the result",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "ops_weekly",
+          "role": "reads the result",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        }
+      ],
+      "recalculate_from_utc": "2026-11-11T05:30:00Z",
+      "recalculate_in_order": [
+        "ingest_routeiq",
+        "scan_landing",
+        "scan_parser",
+        "delivery_events",
+        "ontime_kpi",
+        "customer_notifications",
+        "eta_dashboard",
+        "ops_weekly"
+      ],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "The incident stays open at SEV1, 3.0 h old when the alert fired, and customer_notifications, eta_dashboard, ops_weekly keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L23",
+        "runs/job_runs.csv#L1010"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Try the change on a test environment or on the smallest part first",
+        "pass_if": "The checks below pass there",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "Watch otd_rate@ontime_kpi[CHN]",
+        "pass_if": "At least 0.9565, the edge of the normal range for this hour, three times in a row",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:otd_rate@ontime_kpi[CHN]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of routeiq_api",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13384",
+          "metrics/metrics.csv#L13404"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the parts that were healthy all along",
+        "pass_if": "They stay in their normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13452",
+          "metrics/metrics.csv#L13447"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Count the error lines from routeiq_api",
+        "pass_if": "They stop, or fall back to the usual few",
+        "evidence_ids": [
+          "logs/api_client.log#L6"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Confirm that no request is refused for a full hour.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare otd_rate@ontime_kpi[CHN] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Set the request rate back to its present value",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": null,
+      "returns_to": "The state at the time of the alert, which is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -1469,16 +1774,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

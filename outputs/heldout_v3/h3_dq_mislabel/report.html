@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>Alibi report: h3_dq_mislabel</title>
+<style>
+:root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa;
+        --proven:#1a7f37; --supported:#0969da; --suspected:#9a6700; --unknown:#57606a; --bad:#cf222e; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width:1080px; margin:0 auto; padding:24px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:32px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.meta { color:var(--muted); font-size:13px; }
+.mode { border:1px solid var(--suspected); color:var(--suspected); padding:6px 10px; border-radius:4px; margin:12px 0; font-size:13px; }
+.summary { display:grid; grid-template-columns: 160px 1fr; gap:8px 16px; background:var(--panel); border:1px solid var(--line);
+           border-radius:6px; padding:16px; margin-top:16px; }
+.summary dt { color:var(--muted); font-weight:600; } .summary dd { margin:0; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; font-size:13px; }
+.PROVEN { background:var(--proven); } .SUPPORTED { background:var(--supported); } .SUSPECTED { background:var(--suspected); }
+.UNKNOWN, .NOT_APPLICABLE { background:var(--unknown); }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+a { color:var(--supported); }
+details { border:1px solid var(--line); border-radius:4px; margin:4px 0; padding:4px 8px; }
+summary { cursor:pointer; }
+pre { background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white-space:pre-wrap; word-break:break-all; }
+.hl { background:#fff8c5; display:block; }
+.against { color:var(--bad); } .for { color:var(--proven); } .muted { color:var(--muted); }
+ol.chain li { margin-bottom:6px; }
+.gate { border:2px solid var(--supported); border-radius:6px; padding:10px 14px; margin-top:12px; }
+.gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
+details.section { border:none; padding:0; margin:0; }
+details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
+.rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
+svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<h1>h3_dq_mislabel: on_time_share for PNQ = 0.6444 (threshold 0.9) at 2026-11-19T14:00:00+05:30</h1>
+<div class="meta">Generated 2026-12-25T11:34:43.121307Z · Alibi 0.1.0 · mode reduced_no_llm ·
+  review state: awaiting_human_review</div>
+<div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
+<dl class="summary" aria-label="Summary">
+  <dt>Verdict</dt><dd><strong>incident</strong>: value 0.6444 vs baseline median 0.9738 (same hour of day, n=28), robust z=-55.6</dd>
+  <dt>What broke</dt><dd>output data of raw_scans shifted: delivered_rows@raw_scans[PNQ] abnormal since 2026-11-19T06:30:00Z (peak z 12.58)</dd>
+  <dt>Where</dt><dd>raw_scans
+    <span class="muted">(first affected: raw_scans, component of the root cause (PROVEN))</span></dd>
+  <dt>Why</dt><dd>timing: 0 min before the symptom began (2026-11-19T06:30:00Z); lineage: raw_scans is 3 step(s) upstream of ontime_kpi; output: this suspect is the observed output shift itself. Confidence rule: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)</dd>
+  <dt>Confidence</dt><dd><span class="badge PROVEN">PROVEN</span> undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)
+    <span class="muted">(set by code)</span></dd>
+  <dt>What to change</dt><dd><strong>Make a change.</strong> Get the bad rows in raw_scans sent again, then reload them. In rehearsal the metric went from 0.6444 to 0.9733, and no row that was right became wrong. <a href="#recommendation">Details</a></dd>
+  <dt>Risk of the change</dt><dd><span class="badge MEDIUM">MEDIUM</span> critical or customer-facing: customer_notifications, sla_report; it depends on someone outside the team</dd>
+  <dt>Domain / severity</dt><dd>Data quality or unexpected source data · <strong>SEV1</strong> <span class="muted">(relative deviation 34%; SLA/threshold breached; 2 downstream component(s); business impact: customer_notifications (tier1, customer-facing, SLA 99.5% by 09:00 IST), ontime_kpi (tier2, SLA daily 06:00 IST), sla_report (tier2, customer-facing, SLA daily 06:00 IST); disrupted for 2.0 h before the signal; data freshness: stalest upstream input ingest_trackwell_hyd last refreshed 0.3 h before the signal)</span>
+<a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a> <a class="mono" href="#ev-catalog-services-yaml-r0-8bf907">[catalog/services.yaml#r0]</a> <a class="mono" href="#ev-catalog-services-yaml-r4-4ea57a">[catalog/services.yaml#r4]</a> <a class="mono" href="#ev-catalog-services-yaml-r9-f64ae7">[catalog/services.yaml#r9]</a> <a class="mono" href="#ev-runs-job-runs-csv-L1011-26af51">[runs/job_runs.csv#L1011]</a> </dd>
+  <dt>Alerts</dt><dd>1 grouped into this incident, 1 judged unrelated<a class="mono" href="#ev-alerts-json-r1-2ffca8">[alerts.json#r1]</a> </dd>
+  <dt>Investigation</dt><dd>0 loop-back(s)</dd>
+  <dt>Assumed, not confirmed</dt><dd><ul><li>timestamps in logs/parser.log are UTC <span class="muted">(they carry no time zone)</span></li><li>no planned maintenance covered the signal <span class="muted">(no maintenance calendar)</span></li><li>templated hypotheses cover the likely causes <span class="muted">(reduced mode, no language model)</span></li></ul></dd>
+  <dt>Missing</dt><dd><ul><li><strong>maintenance calendar</strong>: No maintenance calendar: planned work cannot be ruled out as the reason for the signal.</li></ul></dd>
+</dl>
+
+<div class="gate" aria-label="Human review gate">
+  <strong>Human review: awaiting review.</strong>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval. Applied: no.
+</div>
+</div>
+
+
+<section class="rec" id="recommendation" aria-label="Recommendation">
+<h2>Recommendation <span class="tag">PROPOSED, NOT APPLIED</span></h2>
+<p><strong>Get the bad rows in raw_scans sent again, then reload them. In rehearsal the metric went from 0.6444 to 0.9733, and no row that was right became wrong.</strong></p>
+<h3>Before anyone does it</h3><ul><li>Someone outside the team has to act, so agree on the timing with them.</li><li>A person approves this package, and the change goes through the normal review and release.</li></ul><h3>Why this</h3><ul><li>data:raw_scans is the cause (PROVEN): undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each) <a class="mono" href="#ev-derived-shift-raw-scans-267ced">[derived:shift:raw_scans]</a> <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a></li><li>Get the bad rows in raw_scans sent again, then reload them: no code or setting changed, so the rows themselves have to be corrected at the source and loaded again <a class="mono" href="#ev-derived-shift-raw-scans-267ced">[derived:shift:raw_scans]</a></li><li>Rehearsal: the metric goes from 0.6444 to 0.9733 (healthy 0.9733), 100% of the damage undone; no row that was right became wrong <a class="mono" href="#ev-derived-rehearsal-9578c3">[derived:rehearsal]</a></li></ul><h3>Change: Get the bad rows in raw_scans sent again, then reload them</h3>
+<table>
+<tr><th>Kind</th><td>data, made by someone outside the team (the component belongs to team-raw)</td></tr>
+</table>
+<ol><li>Hold back new rows into raw_scans that show the same fault, and count them</li><li>Ask the source to send the rows since 2026-11-19T06:30:00Z again, with the evidence below</li><li>Load the corrected rows over the bad ones, keeping a copy of the bad ones</li></ol>
+<h3>Rehearsal on an offline copy: passed</h3>
+<p>the metric goes from 0.6444 to 0.9733 (healthy 0.9733), 100% of the damage undone; no row that was right became wrong. This assumes that the source sends the rows again, correct and complete. <a class="mono" href="#ev-derived-rehearsal-9578c3">[derived:rehearsal]</a></p>
+<table><tr><th>Table the pipeline builds</th><th>Rows</th><th>Changed by the fix</th><th>Still wrong</th><th>Right before, wrong now</th></tr>
+<tr><td class="mono">deliveries</td><td>934</td><td>74</td><td>0</td><td>0</td></tr><tr><td class="mono">ontime_kpi</td><td>4</td><td>1</td><td>0</td><td>0</td></tr><tr><td class="mono">raw_scans</td><td>1868</td><td>74</td><td>0</td><td>0</td></tr></table><h3>What else was considered</h3>
+<table><tr><td>Act on CFG-7715 instead (ingestion batch window changed from 60 to 90 minutes)</td><td>Undoing it alone moves the metric only to 0.6444, which is 0% of the damage. <a class="mono" href="#ev-derived-replay-e7ee29">[derived:replay]</a></td></tr><tr><td>Act on DEP-7969 instead (deploy sla_report v2.16.0)</td><td>Not the cause: sla_report is not upstream of ontime_kpi. <a class="mono" href="#ev-changes-json-r0-ec1ad8">[changes.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a></td></tr></table><h3>Risks</h3>
+<table><tr><th>Risk</th><th>What to do about it</th></tr><tr><td>Filling in or guessing the bad values would hide the fault.</td><td>Load only rows that the source has sent again.</td></tr><tr><td>The source may still be sending bad rows.</td><td>Hold back rows that fail the check until the source confirms the repair.</td></tr><tr><td>The rehearsal ran on the pipeline code and data in the evidence, not on the live system.</td><td>Try the change on a test environment or the smallest live part first.</td></tr><tr><td>Numbers published since 2026-11-19T06:30:00Z stay wrong until they are recalculated.</td><td>Recalculate in the order given under impact, and tell the readers which period was wrong.</td></tr></table><h3>Impact</h3>
+<p>The change is made in raw_scans; 3 component(s) after it have to be recalculated; customer_notifications, sla_report read the corrected numbers. <strong>If nothing is done:</strong> The incident stays open at SEV1, 2.0 h old when the alert fired, and customer_notifications, sla_report keep showing wrong numbers.</p>
+<p>Recalculate from 2026-11-19T06:30:00Z, in this order: scan_parser, deliveries, ontime_kpi, customer_notifications, sla_report.</p><table><tr><th>Component</th><th>What happens to it</th><th>Tier</th><th>SLA</th><th>Owner</th></tr>
+<tr><td class="mono">raw_scans</td><td>changed</td><td>tier3</td><td></td><td>team-raw</td></tr><tr><td class="mono">scan_parser</td><td>recalculated</td><td>tier3</td><td></td><td>team-scan</td></tr><tr><td class="mono">deliveries</td><td>recalculated</td><td>tier3</td><td></td><td>team-deliveries</td></tr><tr><td class="mono">ontime_kpi</td><td>recalculated</td><td>tier2</td><td>daily 06:00 IST</td><td>team-ontime</td></tr><tr><td class="mono">customer_notifications</td><td>reads the result, customer-facing</td><td>tier1</td><td>99.5% by 09:00 IST</td><td>team-customer</td></tr><tr><td class="mono">sla_report</td><td>reads the result, customer-facing</td><td>tier2</td><td>daily 06:00 IST</td><td>team-sla</td></tr></table><h3>How to check that it worked</h3>
+<table><tr><th>When</th><th>Check</th><th>Passes if</th></tr><tr><td>after the change</td><td>Watch on_time_share@ontime_kpi[PNQ]</td><td>At least 0.9531, the edge of the normal range for this hour, three times in a row. The rehearsal gave 0.9733</td></tr><tr><td>after the change</td><td>Count empty and unexpected values in the new rows before they are loaded.</td><td>Confirmed by the person making the change</td></tr><tr><td>for the next day</td><td>Compare on_time_share@ontime_kpi[PNQ] with the same hours of earlier days</td><td>No new alert, and no other component turns abnormal</td></tr></table><h3>How to undo it</h3>
+<p>Roll back if: The metric does not pass the check above after two scheduled runs; A part that was healthy turns abnormal; A job that used to succeed starts to fail.</p>
+<ol><li>Before the change, keep a copy of every table that will be recalculated</li><li>Put back the copy of the rows taken before the reload</li><li>Put the copies back if the recalculated tables are wrong</li></ol>
+<p class="muted">The state at the time of the alert, with the metric at about 0.6444. That is still the incident, so go back to the investigation after a rollback. Reports already sent with recalculated numbers can&#39;t be recalled; tell their readers.</p>
+</section>
+
+<h2>Causal chain</h2>
+<ol class="chain">
+<li>2026-11-19T06:30:00Z: output data of raw_scans shifted: delivered_rows@raw_scans[PNQ] abnormal since 2026-11-19T06:30:00Z (peak z 12.58) <a class="mono" href="#ev-derived-shift-raw-scans-267ced">[derived:shift:raw_scans]</a> </li><li>Output of raw_scans changed: this suspect is the observed output shift itself <a class="mono" href="#ev-derived-shift-raw-scans-267ced">[derived:shift:raw_scans]</a> </li><li>Lineage carries the change downstream: raw_scans is 3 step(s) upstream of ontime_kpi <a class="mono" href="#ev-lineage-yaml-L1-L21-b423ef">[lineage.yaml#L1-L21]</a> </li><li>Symptom: on_time_share for PNQ = 0.6444 (threshold 0.9) at 2026-11-19T14:00:00+05:30 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> </li></ol>
+
+
+<details class="section" open><summary>Replay</summary>
+<p>2 suspect(s) replayed, 6 sandbox runs. Broken replay 0.6444, healthy replay 0.9733,
+observed 0.6444; faithful: yes.
+Threshold 80% for both undo and inject.</p>
+<svg width="100%" viewBox="0 0 760 118" role="img" aria-label="Replay results: share of the symptom explained by undo and inject per suspect">
+  <line x1="580.0" y1="10" x2="580.0" y2="108" stroke="#cf222e" stroke-dasharray="4 3"/>
+  <text x="582.0" y="10">threshold</text>
+  <text x="0" y="34">CFG-7715</text>
+  <rect x="260" y="20" width="0.0" height="16" fill="#0969da"/>
+  <text x="264.0" y="33">undo 0%</text>
+  <rect x="260" y="38" width="0.0" height="16" fill="#8250df"/>
+  <text x="264.0" y="51">inject 0%</text>
+  <text x="0" y="78">data:raw_scans</text>
+  <rect x="260" y="64" width="400.0" height="16" fill="#0969da"/>
+  <text x="664.0" y="77">undo 100%</text>
+  <rect x="260" y="82" width="400.0" height="16" fill="#8250df"/>
+  <text x="664.0" y="95">inject 100%</text>
+</svg>
+</details>
+
+<details class="section"><summary>Suspects</summary>
+<table>
+<tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
+<tr><td><span class="mono">CFG-7715</span><br>ingestion batch window changed from 60 to 90 minutes<br><span class="muted">config · ingest_trackwell · playbook infra_config</span></td>
+<td class="mono">2026-11-19T05:09:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>has an alibi: undo recovers 0%, inject recreates 0% of the symptom</td></tr>
+<tr><td><span class="mono">data:raw_scans</span><br>output data of raw_scans shifted: delivered_rows@raw_scans[PNQ] abnormal since 2026-11-19T06:30:00Z (peak z 12.58)<br><span class="muted">data · raw_scans · playbook data_quality</span></td>
+<td class="mono">2026-11-19T06:30:00Z</td><td>root cause</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)</td></tr>
+<tr><td><span class="mono">DEP-7969</span><br>deploy sla_report v2.16.0<br><span class="muted">deploy · sla_report · playbook app_code</span></td>
+<td class="mono">2026-11-19T04:24:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="against">lineage: against</div><div class="unknown">output: unknown</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>lineage: sla_report is not upstream of ontime_kpi</td></tr>
+</table>
+</details>
+
+<details class="section"><summary>Hypotheses</summary>
+<table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
+<tr><td class="mono">CFG-7715</td><td>ingestion batch window changed from 60 to 90 minutes (config on ingest_trackwell) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr><tr><td class="mono">data:raw_scans</td><td>output data of raw_scans shifted: delivered_rows@raw_scans[PNQ] abnormal since 2026-11-19T06:30:00Z (peak z 12.58) (data on raw_scans) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>confirmed</td></tr><tr><td class="mono">DEP-7969</td><td>deploy sla_report v2.16.0 (deploy on sla_report) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: output, control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr></table></details>
+
+<details class="section"><summary>Timeline (UTC, original timestamps kept)</summary>
+<table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
+<tr><td class="mono">2026-11-18T02:00:00Z</td><td class="mono muted">2026-11-18T02:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-11-18T08:00:00Z</td><td class="mono muted">2026-11-18T08:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-11-18T14:00:00Z</td><td class="mono muted">2026-11-18T14:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-11-18T20:00:00Z</td><td class="mono muted">2026-11-18T20:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-11-19T02:00:00Z</td><td class="mono muted">2026-11-19T02:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-11-19T04:24:00Z</td><td class="mono muted">2026-11-19T04:24:00Z</td><td>change:deploy</td><td>sla_report</td><td>DEP-7969: deploy sla_report v2.16.0 <span class="mono muted">changes.json#r0</span></td></tr><tr><td class="mono">2026-11-19T05:09:00Z</td><td class="mono muted">2026-11-19T05:09:00Z</td><td>change:config</td><td>ingest_trackwell</td><td>CFG-7715: ingestion batch window changed from 60 to 90 minutes <span class="mono muted">changes.json#r1</span></td></tr><tr><td class="mono">2026-11-19T06:30:00Z</td><td class="mono muted">2026-11-19T06:30:00Z</td><td>metric_shift</td><td>raw_scans</td><td>output data of raw_scans shifted: delivered_rows@raw_scans[PNQ] abnormal since 2026-11-19T06:30:00Z (peak z 12.58) <span class="mono muted">derived:shift:raw_scans</span></td></tr><tr><td class="mono">2026-11-19T06:30:00Z</td><td class="mono muted"></td><td>symptom_onset</td><td>ontime_kpi</td><td>on_time_share@ontime_kpi[PNQ] abnormal from here <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-11-19T07:56:00Z</td><td class="mono muted">2026-11-19T07:56:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-11-19T08:00:00Z</td><td class="mono muted">2026-11-19T08:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L6</span></td></tr><tr><td class="mono">2026-11-19T08:30:00Z</td><td class="mono muted">2026-11-19T14:00:00+05:30</td><td>signal</td><td>ontime_kpi</td><td>on_time_share below threshold <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-11-19T08:54:00Z</td><td class="mono muted">2026-11-19T08:54:00Z</td><td>alert</td><td>customer_notifications</td><td>FreshnessLag: customer_notifications data older than SLA <span class="mono muted">alerts.json#r1</span></td></tr></table>
+</details>
+
+<details class="section"><summary>Dependencies and blast radius</summary>
+<p>Upstream: deliveries <span class="muted">(1 hop)</span>, promises <span class="muted">(1 hop)</span>, promise_service <span class="muted">(2 hops)</span>, scan_parser <span class="muted">(2 hops)</span>, raw_scans <span class="muted">(3 hops)</span>, ingest_trackwell <span class="muted">(4 hops)</span>, trackwell_api <span class="muted">(5 hops)</span>. <span class="muted">lineage around ontime_kpi</span></p>
+<p>2 downstream component(s): customer_notifications, sla_report. <span class="muted">downstream of ontime_kpi in the lineage</span></p>
+</details>
+
+
+
+<details class="section" open><summary>Evidence (37 items; click an ID anywhere above to jump here)</summary>
+<p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
+<details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;condition&#34;: &#34;below&#34;, &#34;id&#34;: &#34;ALR-8f3ab7&#34;, &#34;metric&#34;: &#34;on_time_share&#34;, &#34;name&#34;: &#34;on_time_share below threshold&#34;, &#34;observed_at&#34;: &#34;2026-11-19T14:00:00+05:30&#34;, &#34;segment&#34;: &#34;PNQ&#34;, &#34;threshold&#34;: 0.9, &#34;value&#34;: 0.6444}</pre></details>
+<details id="ev-derived-baseline-on-time-share-ontime-kpi-PNQ--9a3539"><summary><span class="mono">derived:baseline:on_time_share@ontime_kpi[PNQ]</span> <span class="muted">derived</span></summary>
+<pre>baseline for on_time_share@ontime_kpi[PNQ] at 2026-11-19T08:30:00Z: same hour of day median=0.9738 scale=0.00593 n=28; observed=0.6444; same weekday median=0.979 n=4</pre><div class="muted">derived from: metrics/metrics.csv#L12002, metrics/metrics.csv#L12482, metrics/metrics.csv#L12962</div></details>
+<details id="ev-metrics-metrics-csv-L13442-0c1f9d"><summary><span class="mono">metrics/metrics.csv#L13442</span> <span class="muted">lines</span></summary>
+<pre><span class="">13439  2026-11-19T07:30:00Z,delivered_rows,raw_scans,AMD,242.5911</span>
+<span class="">13440  2026-11-19T07:30:00Z,null_ts_rate,raw_scans,AMD,0.0018</span>
+<span class="">13441  2026-11-19T07:30:00Z,delivery_slack_min,deliveries,AMD,157.8071</span>
+<span class="hl">13442  2026-11-19T08:30:00Z,on_time_share,ontime_kpi,PNQ,0.6444</span>
+<span class="">13443  2026-11-19T08:30:00Z,rows_landed,raw_scans,PNQ,446.9830</span>
+<span class="">13444  2026-11-19T08:30:00Z,delivered_rows,raw_scans,PNQ,150.6464</span>
+<span class="">13445  2026-11-19T08:30:00Z,null_ts_rate,raw_scans,PNQ,0.0006</span>
+</pre></details>
+<details id="ev-derived-shift-raw-scans-267ced"><summary><span class="mono">derived:shift:raw_scans</span> <span class="muted">derived</span></summary>
+<pre>output of raw_scans changed: delivered_rows@raw_scans[PNQ] abnormal since 2026-11-19T06:30:00Z (peak z 12.58)</pre><div class="muted">derived from: metrics/metrics.csv#L13404, metrics/metrics.csv#L13424, metrics/metrics.csv#L13444</div></details>
+<details id="ev-lineage-yaml-L1-L21-b423ef"><summary><span class="mono">lineage.yaml#L1-L21</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  edges:</span>
+<span class="hl">    2  - from: trackwell_api</span>
+<span class="hl">    3    to: ingest_trackwell</span>
+<span class="hl">    4  - from: ingest_trackwell</span>
+<span class="hl">    5    to: raw_scans</span>
+<span class="hl">    6  - from: raw_scans</span>
+<span class="hl">    7    to: scan_parser</span>
+<span class="hl">    8  - from: scan_parser</span>
+<span class="hl">    9    to: deliveries</span>
+<span class="hl">   10  - from: deliveries</span>
+<span class="hl">   11    to: ontime_kpi</span>
+<span class="hl">   12  - from: promise_service</span>
+<span class="hl">   13    to: promises</span>
+<span class="hl">   14  - from: promises</span>
+<span class="hl">   15    to: ontime_kpi</span>
+<span class="hl">   16  - from: warehouse_inventory</span>
+<span class="hl">   17    to: inventory_report</span>
+<span class="hl">   18  - from: ontime_kpi</span>
+<span class="hl">   19    to: customer_notifications</span>
+<span class="hl">   20  - from: ontime_kpi</span>
+<span class="hl">   21    to: sla_report</span>
+</pre></details>
+<details id="ev-changes-json-r1-165a84"><summary><span class="mono">changes.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_2&gt;&#34;, &#34;component&#34;: &#34;ingest_trackwell&#34;, &#34;id&#34;: &#34;CFG-7715&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;new_value&#34;: &#34;90&#34;, &#34;old_value&#34;: &#34;60&#34;, &#34;summary&#34;: &#34;ingestion batch window changed from 60 to 90 minutes&#34;, &#34;ts&#34;: &#34;2026-11-19T05:09:00Z&#34;}</pre></details>
+<details id="ev-metrics-metrics-csv-L13404-308139"><summary><span class="mono">metrics/metrics.csv#L13404</span> <span class="muted">lines</span></summary>
+<pre><span class="">13401  2026-11-19T05:30:00Z,delivery_slack_min,deliveries,AMD,157.8564</span>
+<span class="">13402  2026-11-19T06:30:00Z,on_time_share,ontime_kpi,PNQ,0.6458</span>
+<span class="">13403  2026-11-19T06:30:00Z,rows_landed,raw_scans,PNQ,444.3791</span>
+<span class="hl">13404  2026-11-19T06:30:00Z,delivered_rows,raw_scans,PNQ,148.5627</span>
+<span class="">13405  2026-11-19T06:30:00Z,null_ts_rate,raw_scans,PNQ,0.0008</span>
+<span class="">13406  2026-11-19T06:30:00Z,delivery_slack_min,deliveries,PNQ,141.4942</span>
+<span class="">13407  2026-11-19T06:30:00Z,on_time_share,ontime_kpi,HYD,0.9641</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13424-91c6fc"><summary><span class="mono">metrics/metrics.csv#L13424</span> <span class="muted">lines</span></summary>
+<pre><span class="">13421  2026-11-19T06:30:00Z,delivery_slack_min,deliveries,AMD,150.9912</span>
+<span class="">13422  2026-11-19T07:30:00Z,on_time_share,ontime_kpi,PNQ,0.6537</span>
+<span class="">13423  2026-11-19T07:30:00Z,rows_landed,raw_scans,PNQ,445.5042</span>
+<span class="hl">13424  2026-11-19T07:30:00Z,delivered_rows,raw_scans,PNQ,152.4594</span>
+<span class="">13425  2026-11-19T07:30:00Z,null_ts_rate,raw_scans,PNQ,0.0029</span>
+<span class="">13426  2026-11-19T07:30:00Z,delivery_slack_min,deliveries,PNQ,132.8388</span>
+<span class="">13427  2026-11-19T07:30:00Z,on_time_share,ontime_kpi,HYD,0.9519</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13444-a25088"><summary><span class="mono">metrics/metrics.csv#L13444</span> <span class="muted">lines</span></summary>
+<pre><span class="">13441  2026-11-19T07:30:00Z,delivery_slack_min,deliveries,AMD,157.8071</span>
+<span class="">13442  2026-11-19T08:30:00Z,on_time_share,ontime_kpi,PNQ,0.6444</span>
+<span class="">13443  2026-11-19T08:30:00Z,rows_landed,raw_scans,PNQ,446.9830</span>
+<span class="hl">13444  2026-11-19T08:30:00Z,delivered_rows,raw_scans,PNQ,150.6464</span>
+<span class="">13445  2026-11-19T08:30:00Z,null_ts_rate,raw_scans,PNQ,0.0006</span>
+<span class="">13446  2026-11-19T08:30:00Z,delivery_slack_min,deliveries,PNQ,137.4905</span>
+<span class="">13447  2026-11-19T08:30:00Z,on_time_share,ontime_kpi,HYD,0.9610</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L5-1fed77"><summary><span class="mono">metrics/metrics.csv#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-10-22T08:30:00Z,on_time_share,ontime_kpi,PNQ,0.9787</span>
+<span class="">    3  2026-10-22T08:30:00Z,rows_landed,raw_scans,PNQ,448.1066</span>
+<span class="">    4  2026-10-22T08:30:00Z,delivered_rows,raw_scans,PNQ,229.1363</span>
+<span class="hl">    5  2026-10-22T08:30:00Z,null_ts_rate,raw_scans,PNQ,0.0030</span>
+<span class="">    6  2026-10-22T08:30:00Z,delivery_slack_min,deliveries,PNQ,153.9909</span>
+<span class="">    7  2026-10-22T08:30:00Z,on_time_share,ontime_kpi,HYD,0.9599</span>
+<span class="">    8  2026-10-22T08:30:00Z,rows_landed,raw_scans,HYD,473.9425</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L10-317ae9"><summary><span class="mono">metrics/metrics.csv#L10</span> <span class="muted">lines</span></summary>
+<pre><span class="">    7  2026-10-22T08:30:00Z,on_time_share,ontime_kpi,HYD,0.9599</span>
+<span class="">    8  2026-10-22T08:30:00Z,rows_landed,raw_scans,HYD,473.9425</span>
+<span class="">    9  2026-10-22T08:30:00Z,delivered_rows,raw_scans,HYD,244.6343</span>
+<span class="hl">   10  2026-10-22T08:30:00Z,null_ts_rate,raw_scans,HYD,0.0025</span>
+<span class="">   11  2026-10-22T08:30:00Z,delivery_slack_min,deliveries,HYD,145.9960</span>
+<span class="">   12  2026-10-22T08:30:00Z,on_time_share,ontime_kpi,MUM,0.9703</span>
+<span class="">   13  2026-10-22T08:30:00Z,rows_landed,raw_scans,MUM,460.3691</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L15-26ea6f"><summary><span class="mono">metrics/metrics.csv#L15</span> <span class="muted">lines</span></summary>
+<pre><span class="">   12  2026-10-22T08:30:00Z,on_time_share,ontime_kpi,MUM,0.9703</span>
+<span class="">   13  2026-10-22T08:30:00Z,rows_landed,raw_scans,MUM,460.3691</span>
+<span class="">   14  2026-10-22T08:30:00Z,delivered_rows,raw_scans,MUM,216.8053</span>
+<span class="hl">   15  2026-10-22T08:30:00Z,null_ts_rate,raw_scans,MUM,0.0013</span>
+<span class="">   16  2026-10-22T08:30:00Z,delivery_slack_min,deliveries,MUM,165.8004</span>
+<span class="">   17  2026-10-22T08:30:00Z,on_time_share,ontime_kpi,AMD,0.9606</span>
+<span class="">   18  2026-10-22T08:30:00Z,rows_landed,raw_scans,AMD,509.0393</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L20-9d0197"><summary><span class="mono">metrics/metrics.csv#L20</span> <span class="muted">lines</span></summary>
+<pre><span class="">   17  2026-10-22T08:30:00Z,on_time_share,ontime_kpi,AMD,0.9606</span>
+<span class="">   18  2026-10-22T08:30:00Z,rows_landed,raw_scans,AMD,509.0393</span>
+<span class="">   19  2026-10-22T08:30:00Z,delivered_rows,raw_scans,AMD,249.3323</span>
+<span class="hl">   20  2026-10-22T08:30:00Z,null_ts_rate,raw_scans,AMD,0.0035</span>
+<span class="">   21  2026-10-22T08:30:00Z,delivery_slack_min,deliveries,AMD,154.0886</span>
+<span class="">   22  2026-10-22T09:30:00Z,on_time_share,ontime_kpi,PNQ,0.9726</span>
+<span class="">   23  2026-10-22T09:30:00Z,rows_landed,raw_scans,PNQ,427.6590</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L25-3777f0"><summary><span class="mono">metrics/metrics.csv#L25</span> <span class="muted">lines</span></summary>
+<pre><span class="">   22  2026-10-22T09:30:00Z,on_time_share,ontime_kpi,PNQ,0.9726</span>
+<span class="">   23  2026-10-22T09:30:00Z,rows_landed,raw_scans,PNQ,427.6590</span>
+<span class="">   24  2026-10-22T09:30:00Z,delivered_rows,raw_scans,PNQ,227.6507</span>
+<span class="hl">   25  2026-10-22T09:30:00Z,null_ts_rate,raw_scans,PNQ,0.0020</span>
+<span class="">   26  2026-10-22T09:30:00Z,delivery_slack_min,deliveries,PNQ,152.5378</span>
+<span class="">   27  2026-10-22T09:30:00Z,on_time_share,ontime_kpi,HYD,0.9636</span>
+<span class="">   28  2026-10-22T09:30:00Z,rows_landed,raw_scans,HYD,503.5399</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L30-d44d14"><summary><span class="mono">metrics/metrics.csv#L30</span> <span class="muted">lines</span></summary>
+<pre><span class="">   27  2026-10-22T09:30:00Z,on_time_share,ontime_kpi,HYD,0.9636</span>
+<span class="">   28  2026-10-22T09:30:00Z,rows_landed,raw_scans,HYD,503.5399</span>
+<span class="">   29  2026-10-22T09:30:00Z,delivered_rows,raw_scans,HYD,246.5231</span>
+<span class="hl">   30  2026-10-22T09:30:00Z,null_ts_rate,raw_scans,HYD,0.0009</span>
+<span class="">   31  2026-10-22T09:30:00Z,delivery_slack_min,deliveries,HYD,150.3113</span>
+<span class="">   32  2026-10-22T09:30:00Z,on_time_share,ontime_kpi,MUM,0.9857</span>
+<span class="">   33  2026-10-22T09:30:00Z,rows_landed,raw_scans,MUM,431.7222</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L35-105a6f"><summary><span class="mono">metrics/metrics.csv#L35</span> <span class="muted">lines</span></summary>
+<pre><span class="">   32  2026-10-22T09:30:00Z,on_time_share,ontime_kpi,MUM,0.9857</span>
+<span class="">   33  2026-10-22T09:30:00Z,rows_landed,raw_scans,MUM,431.7222</span>
+<span class="">   34  2026-10-22T09:30:00Z,delivered_rows,raw_scans,MUM,214.6315</span>
+<span class="hl">   35  2026-10-22T09:30:00Z,null_ts_rate,raw_scans,MUM,0.0020</span>
+<span class="">   36  2026-10-22T09:30:00Z,delivery_slack_min,deliveries,MUM,174.9574</span>
+<span class="">   37  2026-10-22T09:30:00Z,on_time_share,ontime_kpi,AMD,0.9534</span>
+<span class="">   38  2026-10-22T09:30:00Z,rows_landed,raw_scans,AMD,492.0853</span>
+</pre></details>
+<details id="ev-changes-json-r0-ec1ad8"><summary><span class="mono">changes.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_1&gt;&#34;, &#34;component&#34;: &#34;sla_report&#34;, &#34;id&#34;: &#34;DEP-7969&#34;, &#34;kind&#34;: &#34;deploy&#34;, &#34;summary&#34;: &#34;deploy sla_report v2.16.0&#34;, &#34;ts&#34;: &#34;2026-11-19T04:24:00Z&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L1-1905b4"><summary><span class="mono">logs/api_client.log#L1</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  2026-11-18T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-18T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-18T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-18T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L2-5c2160"><summary><span class="mono">logs/api_client.log#L2</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-18T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    2  2026-11-18T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-18T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-18T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-19T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L3-f61f2a"><summary><span class="mono">logs/api_client.log#L3</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-18T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-18T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    3  2026-11-18T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-18T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-19T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-19T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L4-4cdf30"><summary><span class="mono">logs/api_client.log#L4</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-18T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-18T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-18T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    4  2026-11-18T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-19T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-19T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L5-b2997e"><summary><span class="mono">logs/api_client.log#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-11-18T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-18T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-18T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    5  2026-11-19T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-19T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-alerts-json-r0-724859"><summary><span class="mono">alerts.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;DiskUsageHigh&#34;, &#34;component&#34;: &#34;warehouse_inventory&#34;, &#34;fired_at&#34;: &#34;2026-11-19T07:56:00Z&#34;, &#34;message&#34;: &#34;disk usage 81%&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L6-139022"><summary><span class="mono">logs/api_client.log#L6</span> <span class="muted">lines</span></summary>
+<pre><span class="">    3  2026-11-18T14:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-18T20:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-19T02:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    6  2026-11-19T08:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-alerts-json-r1-2ffca8"><summary><span class="mono">alerts.json#r1</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;FreshnessLag&#34;, &#34;component&#34;: &#34;customer_notifications&#34;, &#34;fired_at&#34;: &#34;2026-11-19T08:54:00Z&#34;, &#34;message&#34;: &#34;customer_notifications data older than SLA&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-derived-replay-e7ee29"><summary><span class="mono">derived:replay</span> <span class="muted">derived</span></summary>
+<pre>replay broken=0.6444 healthy=0.9733 observed=0.6444
+CFG-7715: undo=0.6444 (0%) inject=0.9733 (0%)
+data:raw_scans: undo=0.9733 (100%) inject=0.6444 (100%)</pre></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;customer_notifications&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-customer&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r4-4ea57a"><summary><span class="mono">catalog/services.yaml#r4</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-ontime&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r9-f64ae7"><summary><span class="mono">catalog/services.yaml#r9</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;sla_report&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-sla&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-runs-job-runs-csv-L1011-26af51"><summary><span class="mono">runs/job_runs.csv#L1011</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1008  scan_parser,2026-11-19T07:17:00Z,2026-11-19T07:18:00Z,success,,,</span>
+<span class=""> 1009  ontime_kpi,2026-11-19T07:25:00Z,2026-11-19T07:27:00Z,success,,,</span>
+<span class=""> 1010  ingest_trackwell_pnq,2026-11-19T08:05:00Z,2026-11-19T08:09:00Z,success,450,,PNQ</span>
+<span class="hl"> 1011  ingest_trackwell_hyd,2026-11-19T08:05:00Z,2026-11-19T08:11:00Z,success,480,,HYD</span>
+<span class=""> 1012  ingest_trackwell_mum,2026-11-19T08:05:00Z,2026-11-19T08:11:00Z,success,436,,MUM</span>
+<span class=""> 1013  ingest_trackwell_amd,2026-11-19T08:05:00Z,2026-11-19T08:09:00Z,success,502,,AMD</span>
+<span class=""> 1014  scan_parser,2026-11-19T08:17:00Z,2026-11-19T08:21:00Z,success,,,</span>
+</pre></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Get the bad rows in raw_scans sent again, then reload them
+the metric goes from 0.6444 to 0.9733 (healthy 0.9733), 100% of the damage undone; no row that was right became wrong
+deliveries: 934 rows, 74 changed, 0 still differ from healthy, 0 made worse
+ontime_kpi: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse
+raw_scans: 1868 rows, 74 changed, 0 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Get the bad rows in raw_scans sent again, then reload them
+the metric goes from 0.6444 to 0.9733 (healthy 0.9733), 100% of the damage undone; no row that was right became wrong
+deliveries: 934 rows, 74 changed, 0 still differ from healthy, 0 made worse
+ontime_kpi: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse
+raw_scans: 1868 rows, 74 changed, 0 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-derived-rehearsal-9578c3"><summary><span class="mono">derived:rehearsal</span> <span class="muted">derived</span></summary>
+<pre>fix rehearsal: Get the bad rows in raw_scans sent again, then reload them
+the metric goes from 0.6444 to 0.9733 (healthy 0.9733), 100% of the damage undone; no row that was right became wrong
+deliveries: 934 rows, 74 changed, 0 still differ from healthy, 0 made worse
+ontime_kpi: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse
+raw_scans: 1868 rows, 74 changed, 0 still differ from healthy, 0 made worse</pre><div class="muted">derived from: derived:replay</div></details>
+<details id="ev-catalog-services-yaml-r0-8bf907"><summary><span class="mono">catalog/services.yaml#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;customer_notifications&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-customer&#34;, &#34;sla&#34;: &#34;99.5% by 09:00 IST&#34;, &#34;tier&#34;: &#34;tier1&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r4-4ea57a"><summary><span class="mono">catalog/services.yaml#r4</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;customer_facing&#34;: false, &#34;owner&#34;: &#34;team-ontime&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-catalog-services-yaml-r9-f64ae7"><summary><span class="mono">catalog/services.yaml#r9</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;sla_report&#34;, &#34;customer_facing&#34;: true, &#34;owner&#34;: &#34;team-sla&#34;, &#34;sla&#34;: &#34;daily 06:00 IST&#34;, &#34;tier&#34;: &#34;tier2&#34;}</pre></details>
+<details id="ev-runs-job-runs-csv-L1011-26af51"><summary><span class="mono">runs/job_runs.csv#L1011</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1008  scan_parser,2026-11-19T07:17:00Z,2026-11-19T07:18:00Z,success,,,</span>
+<span class=""> 1009  ontime_kpi,2026-11-19T07:25:00Z,2026-11-19T07:27:00Z,success,,,</span>
+<span class=""> 1010  ingest_trackwell_pnq,2026-11-19T08:05:00Z,2026-11-19T08:09:00Z,success,450,,PNQ</span>
+<span class="hl"> 1011  ingest_trackwell_hyd,2026-11-19T08:05:00Z,2026-11-19T08:11:00Z,success,480,,HYD</span>
+<span class=""> 1012  ingest_trackwell_mum,2026-11-19T08:05:00Z,2026-11-19T08:11:00Z,success,436,,MUM</span>
+<span class=""> 1013  ingest_trackwell_amd,2026-11-19T08:05:00Z,2026-11-19T08:09:00Z,success,502,,AMD</span>
+<span class=""> 1014  scan_parser,2026-11-19T08:17:00Z,2026-11-19T08:21:00Z,success,,,</span>
+</pre></details>
+</details>
+
+<details class="section"><summary>Run</summary>
+<table>
+<tr><th>Usage</th><td class="mono">{"cpu_seconds": 1.869, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 103.3, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 9, "tokens_in": 0, "tokens_out": 0, "tool_calls": 4, "wall_seconds": 1.871}</td></tr>
+<tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "0e8993e5e14aa9e8", "config_digest": "f93c6e4a3b253573", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "7f6322bcc2da", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "e8adc101281c", "app_code": "ee5285ed3ddf", "auth": "b97f65a1d069", "data_quality": "1e712f3f11f0", "gcp": "c37f8b5fa98b", "generic": "f4db101d1def", "infra_config": "1d6d731db56d", "pipeline": "ae83d8f260b8", "schema": "7c50f13afa96", "sql": "cd5d77982458"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.3", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Loops</th><td>none</td></tr>
+<tr><th>Bundle problems</th><td>none</td></tr>
+
+<tr><th>Severity business impact</th><td class="mono">[{"component": "customer_notifications", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r0", "impact": null, "sla": "99.5% by 09:00 IST", "tier": "tier1"}, {"component": "ontime_kpi", "critical": false, "customer_facing": false, "evidence_id": "catalog/services.yaml#r4", "impact": null, "sla": "daily 06:00 IST", "tier": "tier2"}, {"component": "sla_report", "critical": true, "customer_facing": true, "evidence_id": "catalog/services.yaml#r9", "impact": null, "sla": "daily 06:00 IST", "tier": "tier2"}]</td></tr>
+</table>
+</details>
+
+</main>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "h2_infra_oom",
     "bundle": "h2_infra_oom",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-17T10:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:39:16.195722Z"
+    "generated_at_utc": "2026-12-25T11:33:32.009337Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -1411,6 +1411,57 @@
         "kpi_on_time,2026-11-17T04:25:00Z,2026-11-17T04:27:00Z,success,,,"
       ],
       "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r4",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"customer_facing\": false, \"owner\": \"team-kpi\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ops_weekly\", \"customer_facing\": true, \"owner\": \"team-ops\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1013",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_parcelpoint_hyd,2026-11-17T04:05:00Z,2026-11-17T04:09:00Z,success,424,,HYD",
+      "line_start": 1013,
+      "line_end": 1013,
+      "context_start": 1010,
+      "context": [
+        "ingest_parcelpoint_mum,2026-11-17T04:05:00Z,2026-11-17T04:11:00Z,failed,0,\"Container killed: OOMKilled (exit 137)\",MUM",
+        "ingest_parcelpoint_kol,2026-11-17T04:05:00Z,2026-11-17T04:08:00Z,success,368,,KOL",
+        "ingest_parcelpoint_chn,2026-11-17T04:05:00Z,2026-11-17T04:08:00Z,success,480,,CHN",
+        "ingest_parcelpoint_hyd,2026-11-17T04:05:00Z,2026-11-17T04:09:00Z,success,424,,HYD",
+        "scan_parser,2026-11-17T04:17:00Z,2026-11-17T04:21:00Z,success,,,",
+        "kpi_on_time,2026-11-17T04:25:00Z,2026-11-17T04:27:00Z,success,,,"
+      ],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -1435,15 +1486,15 @@
     "quota_exhausted": false,
     "tool_calls": 3,
     "sandbox_runs": 0,
-    "wall_seconds": 0.568,
-    "cpu_seconds": 0.55,
-    "peak_memory_mb": 199.1,
+    "wall_seconds": 0.753,
+    "cpu_seconds": 0.749,
+    "peak_memory_mb": 102.3,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1453,16 +1504,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -1470,7 +1521,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -1479,7 +1530,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "c6c17a1f8323a656",
-    "git_commit": "d8f96d94bba4"
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -1562,8 +1613,291 @@
       "EMAIL": 3
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Set the setting back to 4Gi on ingest_parcelpoint. It could not be rehearsed, so check it on a small part first.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "The cause is well supported but not proven. Change the smallest part first and check it before the rest.",
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "INF-4057 is the cause (SUPPORTED): no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope CHN, HYD, KOL stayed healthy",
+        "evidence_ids": [
+          "changes.json#r2",
+          "lineage.yaml#L1-L21"
+        ]
+      },
+      {
+        "text": "Set the setting back to 4Gi on ingest_parcelpoint: the previous value is on record and worked until this change",
+        "evidence_ids": [
+          "changes.json#r2",
+          "runs/job_runs.csv#L1004"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "restore_value",
+        "change_type": "infrastructure",
+        "title": "Set the setting back to 4Gi on ingest_parcelpoint",
+        "why": "the previous value is on record and worked until this change",
+        "fixes": "INF-4057",
+        "component": "ingest_parcelpoint",
+        "repository_path": null,
+        "setting": null,
+        "current_value": "512Mi",
+        "proposed_value": "4Gi",
+        "steps": [
+          "Find where the value is set. The change record (INF-4057) says: “worker memory for ingest_parcelpoint_mum reduced 4Gi -> 512Mi”",
+          "Change the setting on ingest_parcelpoint from 512Mi to 4Gi"
+        ],
+        "patch": null,
+        "lines_changed": null,
+        "made_by": "our team",
+        "owner": "team-ingest",
+        "evidence_ids": [
+          "changes.json#r2",
+          "runs/job_runs.csv#L1004"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no rehearsal: no replay material in the bundle",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [
+      {
+        "title": "Act on CFG-7802 instead (ingestion batch window changed from 60 to 90 minutes)",
+        "fixes": "CFG-7802",
+        "outcome": "Not the cause: the evidence against the recommended target is stronger.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r1",
+          "lineage.yaml#L1-L21"
+        ]
+      },
+      {
+        "title": "Act on DEP-2199 instead (deploy customer_notifications v8.16.0)",
+        "fixes": "DEP-2199",
+        "outcome": "Not the cause: customer_notifications is not upstream of kpi_on_time.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "lineage.yaml#L1-L21"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "MEDIUM",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "the cause is SUPPORTED, not proven",
+        "the change could not be rehearsed",
+        "critical or customer-facing: customer_notifications, ops_weekly"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "The value may have been changed for a reason, such as cost or load, that comes back with the old setting.",
+        "mitigation": "Ask whoever changed it, and watch cost and load after the change.",
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-17T02:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in ingest_parcelpoint; 4 component(s) after it have to be recalculated; customer_notifications, ops_weekly read the corrected numbers.",
+      "components": [
+        {
+          "component": "ingest_parcelpoint",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-ingest"
+        },
+        {
+          "component": "scans_landing",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scans"
+        },
+        {
+          "component": "scan_parser",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scan"
+        },
+        {
+          "component": "fact_deliveries",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-fact"
+        },
+        {
+          "component": "kpi_on_time",
+          "role": "recalculated",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-kpi"
+        },
+        {
+          "component": "customer_notifications",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-customer"
+        },
+        {
+          "component": "ops_weekly",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-ops"
+        }
+      ],
+      "recalculate_from_utc": "2026-11-17T02:30:00Z",
+      "recalculate_in_order": [
+        "scans_landing",
+        "scan_parser",
+        "fact_deliveries",
+        "kpi_on_time",
+        "customer_notifications",
+        "ops_weekly"
+      ],
+      "failed_runs_to_repeat": {
+        "ingest_parcelpoint_mum": 2
+      },
+      "if_nothing_is_done": "The incident stays open at SEV1, 2.0 h old when the alert fired, and customer_notifications, ops_weekly keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L21",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r4",
+        "catalog/services.yaml#r5",
+        "runs/job_runs.csv#L1013"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Read the live value on ingest_parcelpoint",
+        "pass_if": "It is still 512Mi",
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "when": "before the change",
+        "check": "Try the change on a test environment or on the smallest part first",
+        "pass_if": "The checks below pass there",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "Watch otd_rate@kpi_on_time[MUM]",
+        "pass_if": "At least 0.9468, the edge of the normal range for this hour, three times in a row",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:otd_rate@kpi_on_time[MUM]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Run ingest_parcelpoint_mum",
+        "pass_if": "The next three runs succeed and load the usual number of rows",
+        "evidence_ids": [
+          "runs/job_runs.csv#L1004",
+          "runs/job_runs.csv#L1010"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of ingest_parcelpoint",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13404",
+          "metrics/metrics.csv#L13424"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the parts that were healthy all along",
+        "pass_if": "They stay in their normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13452",
+          "metrics/metrics.csv#L13457"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Read the setting back from the running service",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "not only from the file.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare otd_rate@kpi_on_time[MUM] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Set the setting to 512Mi again, as it is now",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": null,
+      "returns_to": "The state at the time of the alert, which is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -1576,16 +1910,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

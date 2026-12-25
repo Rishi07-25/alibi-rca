@@ -1,0 +1,11 @@
+PROPOSED, NOT APPLIED. Revert f240528 in event_normalizer/timeparse.py. In rehearsal the metric went from 0.2431 to 0.9266, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for sample_free_text.
+
+diff --git a/event_normalizer/timeparse.py b/event_normalizer/timeparse.py
+--- a/event_normalizer/timeparse.py
++++ b/event_normalizer/timeparse.py
+@@ -21,1 +21,4 @@ def to_utc(ts, fmt):
++    if fmt == "v1":
++        # legacy partner feeds send local time
++        return ts - LOCAL_OFFSET
+     return ts

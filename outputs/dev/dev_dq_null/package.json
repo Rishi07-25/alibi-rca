@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "dev_dq_null",
     "bundle": "dev_dq_null",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-16T13:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:36:24.024216Z"
+    "generated_at_utc": "2026-12-25T11:33:30.442600Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -1118,6 +1118,89 @@
         "kpi_on_time,2026-11-16T07:25:00Z,2026-11-16T07:26:00Z,success,,,"
       ],
       "derived_from": []
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Get the bad rows in scan_landing sent again, then reload them\nthe metric goes from 0.6058 to 0.9793 (healthy 0.9793), 100% of the damage undone; no row that was right became wrong\ndeliveries: 855 rows, 92 changed, 0 still differ from healthy, 0 made worse\nkpi_on_time: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse\nscan_landing: 1710 rows, 92 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Get the bad rows in scan_landing sent again, then reload them\nthe metric goes from 0.6058 to 0.9793 (healthy 0.9793), 100% of the damage undone; no row that was right became wrong\ndeliveries: 855 rows, 92 changed, 0 still differ from healthy, 0 made worse\nkpi_on_time: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse\nscan_landing: 1710 rows, 92 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Get the bad rows in scan_landing sent again, then reload them\nthe metric goes from 0.6058 to 0.9793 (healthy 0.9793), 100% of the damage undone; no row that was right became wrong\ndeliveries: 855 rows, 92 changed, 0 still differ from healthy, 0 made worse\nkpi_on_time: 4 rows, 1 changed, 0 still differ from healthy, 0 made worse\nscan_landing: 1710 rows, 92 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r4",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"customer_facing\": false, \"owner\": \"team-kpi\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ops_weekly\", \"customer_facing\": false, \"owner\": \"team-ops\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r11",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"sla_report\", \"customer_facing\": false, \"owner\": \"team-sla\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -1141,16 +1224,16 @@
     "reasoning_tokens": 0,
     "quota_exhausted": false,
     "tool_calls": 4,
-    "sandbox_runs": 6,
-    "wall_seconds": 1.043,
-    "cpu_seconds": 1.037,
-    "peak_memory_mb": 177.0,
+    "sandbox_runs": 9,
+    "wall_seconds": 1.836,
+    "cpu_seconds": 1.832,
+    "peak_memory_mb": 104.0,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1160,16 +1243,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -1177,7 +1260,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -1186,7 +1269,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "e16420aa4d26a929",
-    "git_commit": "d8f96d94bba4"
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -1309,8 +1392,282 @@
       "EMAIL": 2
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Get the bad rows in scan_landing sent again, then reload them. In rehearsal the metric went from 0.6058 to 0.9793, and no row that was right became wrong.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "Someone outside the team has to act, so agree on the timing with them.",
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "data:scan_landing is the cause (PROVEN): undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+        "evidence_ids": [
+          "derived:shift:scan_landing",
+          "derived:replay",
+          "lineage.yaml#L1-L23"
+        ]
+      },
+      {
+        "text": "Get the bad rows in scan_landing sent again, then reload them: no code or setting changed, so the rows themselves have to be corrected at the source and loaded again",
+        "evidence_ids": [
+          "derived:shift:scan_landing"
+        ]
+      },
+      {
+        "text": "Rehearsal: the metric goes from 0.6058 to 0.9793 (healthy 0.9793), 100% of the damage undone; no row that was right became wrong",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "correct_data",
+        "change_type": "data",
+        "title": "Get the bad rows in scan_landing sent again, then reload them",
+        "why": "no code or setting changed, so the rows themselves have to be corrected at the source and loaded again",
+        "fixes": "data:scan_landing",
+        "component": "scan_landing",
+        "repository_path": null,
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Hold back new rows into scan_landing that show the same fault, and count them",
+          "Ask the source to send the rows since 2026-11-16T05:30:00Z again, with the evidence below",
+          "Load the corrected rows over the bad ones, keeping a copy of the bad ones"
+        ],
+        "patch": null,
+        "lines_changed": null,
+        "made_by": "someone outside the team",
+        "owner": "team-scan",
+        "evidence_ids": [
+          "derived:shift:scan_landing"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "passed",
+      "reason": "the metric goes from 0.6058 to 0.9793 (healthy 0.9793), 100% of the damage undone; no row that was right became wrong",
+      "assumes": "the source sends the rows again, correct and complete",
+      "metric_before": 0.6058091286307054,
+      "metric_after": 0.979253112033195,
+      "metric_healthy": 0.979253112033195,
+      "recovery": 1.0,
+      "threshold": 0.8,
+      "clears_alert": true,
+      "tables": [
+        {
+          "table": "deliveries",
+          "rows": 855,
+          "rows_changed": 92,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "kpi_on_time",
+          "rows": 4,
+          "rows_changed": 1,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "scan_landing",
+          "rows": 1710,
+          "rows_changed": 92,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        }
+      ],
+      "not_compared": [],
+      "evidence_id": "derived:rehearsal"
+    },
+    "alternatives": [
+      {
+        "title": "Act on CFG-4319 instead (ingestion batch window changed from 60 to 45 minutes)",
+        "fixes": "CFG-4319",
+        "outcome": "Undoing it alone moves the metric only to 0.6058, which is 0% of the damage.",
+        "recovery": 0.0,
+        "evidence_ids": [
+          "derived:replay"
+        ]
+      },
+      {
+        "title": "Act on DEP-2455 instead (deploy ops_weekly v9.2.0)",
+        "fixes": "DEP-2455",
+        "outcome": "Not the cause: ops_weekly is not upstream of kpi_on_time.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r1",
+          "lineage.yaml#L1-L23"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "MEDIUM",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "critical or customer-facing: customer_notifications, sla_report",
+        "it depends on someone outside the team"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Filling in or guessing the bad values would hide the fault.",
+        "mitigation": "Load only rows that the source has sent again.",
+        "evidence_ids": [
+          "derived:shift:scan_landing"
+        ]
+      },
+      {
+        "risk": "The source may still be sending bad rows.",
+        "mitigation": "Hold back rows that fail the check until the source confirms the repair.",
+        "evidence_ids": [
+          "derived:shift:scan_landing"
+        ]
+      },
+      {
+        "risk": "The rehearsal ran on the pipeline code and data in the evidence, not on the live system.",
+        "mitigation": "Try the change on a test environment or the smallest live part first.",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-16T05:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in scan_landing; 3 component(s) after it have to be recalculated; customer_notifications, ops_weekly, sla_report read the corrected numbers.",
+      "components": [
+        {
+          "component": "scan_landing",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scan"
+        },
+        {
+          "component": "scan_parser",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scan"
+        },
+        {
+          "component": "deliveries",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-deliveries"
+        },
+        {
+          "component": "kpi_on_time",
+          "role": "recalculated",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-kpi"
+        },
+        {
+          "component": "customer_notifications",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-customer"
+        },
+        {
+          "component": "ops_weekly",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-ops"
+        },
+        {
+          "component": "sla_report",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-sla"
+        }
+      ],
+      "recalculate_from_utc": "2026-11-16T05:30:00Z",
+      "recalculate_in_order": [
+        "scan_parser",
+        "deliveries",
+        "kpi_on_time",
+        "customer_notifications",
+        "ops_weekly",
+        "sla_report"
+      ],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "The incident stays open at SEV1, 2.0 h old when the alert fired, and customer_notifications, ops_weekly, sla_report keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L23",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r4",
+        "catalog/services.yaml#r5",
+        "catalog/services.yaml#r11"
+      ]
+    },
+    "validation": [
+      {
+        "when": "after the change",
+        "check": "Watch otd_rate@kpi_on_time[AMD]",
+        "pass_if": "At least 0.9528, the edge of the normal range for this hour, three times in a row. The rehearsal gave 0.9793",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:otd_rate@kpi_on_time[AMD]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Count empty and unexpected values in the new rows before they are loaded.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare otd_rate@kpi_on_time[AMD] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Put back the copy of the rows taken before the reload",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": null,
+      "returns_to": "The state at the time of the alert, with the metric at about 0.6058. That is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -1323,16 +1680,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "dev_auth_iam",
     "bundle": "dev_auth_iam",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-12-04T10:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:36:10.344003Z"
+    "generated_at_utc": "2026-12-25T11:33:18.853134Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -1131,6 +1131,50 @@
       "context_start": null,
       "context": [],
       "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": false, \"owner\": \"team-billing\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r1",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": false, \"owner\": \"team-customer\", \"sla\": \"hourly\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"delivery_events\", \"customer_facing\": false, \"owner\": \"team-delivery\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r3",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ingest_routeiq\", \"customer_facing\": false, \"owner\": \"team-ingest\", \"sla\": null, \"tier\": \"tier3\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -1155,15 +1199,15 @@
     "quota_exhausted": false,
     "tool_calls": 3,
     "sandbox_runs": 0,
-    "wall_seconds": 0.593,
-    "cpu_seconds": 0.589,
-    "peak_memory_mb": 166.6,
+    "wall_seconds": 0.911,
+    "cpu_seconds": 0.908,
+    "peak_memory_mb": 104.0,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1173,16 +1217,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -1190,7 +1234,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -1199,7 +1243,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "c48db9c3ce9e8aab",
-    "git_commit": "d8f96d94bba4"
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -1287,8 +1331,270 @@
       "EMAIL": 3
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Give roles/bigquery.dataEditor back to sa-ingest_routeiq_hyd. It could not be rehearsed, so check it on a small part first.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "The cause is well supported but not proven. Change the smallest part first and check it before the rest.",
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "IAM-7787 is the cause (SUPPORTED): no complete replay; control comparison backs it: in-scope jobs failed 67% of runs; similar jobs outside scope failed 0%",
+        "evidence_ids": [
+          "changes.json#r2",
+          "metrics/metrics.csv#L13404"
+        ]
+      },
+      {
+        "text": "Give roles/bigquery.dataEditor back to sa-ingest_routeiq_hyd: the job needs exactly the access that was removed, and nothing wider",
+        "evidence_ids": [
+          "changes.json#r2",
+          "runs/job_runs.csv#L1004"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "restore_access",
+        "change_type": "permission",
+        "title": "Give roles/bigquery.dataEditor back to sa-ingest_routeiq_hyd",
+        "why": "the job needs exactly the access that was removed, and nothing wider",
+        "fixes": "IAM-7787",
+        "component": "ingest_routeiq",
+        "repository_path": null,
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Ask whoever approved IAM-7787 why the access was removed",
+          "Grant roles/bigquery.dataEditor to sa-ingest_routeiq_hyd, on the same resource as before IAM-7787",
+          "Run the failed job again"
+        ],
+        "patch": null,
+        "lines_changed": null,
+        "made_by": "our team",
+        "owner": "team-ingest",
+        "evidence_ids": [
+          "changes.json#r2",
+          "runs/job_runs.csv#L1004"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no rehearsal: no replay material in the bundle",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [
+      {
+        "title": "Act on 3d520d3 instead (inventory report: stable sort by bin)",
+        "fixes": "3d520d3",
+        "outcome": "Not the cause: warehouse_inventory is not upstream of ingest_routeiq.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "commits/3d520d3.diff#L1-L6"
+        ]
+      },
+      {
+        "title": "Act on DEP-4591 instead (deploy customer_notifications v3.15.0)",
+        "fixes": "DEP-4591",
+        "outcome": "Not the cause: customer_notifications is not upstream of ingest_routeiq.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r1",
+          "lineage.yaml#L1-L21"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "HIGH",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "the cause is SUPPORTED, not proven",
+        "the change could not be rehearsed",
+        "critical or customer-facing: billing_extract",
+        "it changes who can reach the data"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "The access may have been removed for a security reason.",
+        "mitigation": "Get the security owner's agreement first, and restore only what was removed.",
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-12-04T03:05:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in ingest_routeiq; landing_scan_events, scan_normaliser, delivery_events, otd_kpi, billing_extract, customer_notifications read the corrected numbers.",
+      "components": [
+        {
+          "component": "ingest_routeiq",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-ingest"
+        },
+        {
+          "component": "landing_scan_events",
+          "role": "reads the result",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-landing"
+        },
+        {
+          "component": "scan_normaliser",
+          "role": "reads the result",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scan"
+        },
+        {
+          "component": "delivery_events",
+          "role": "reads the result",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-delivery"
+        },
+        {
+          "component": "otd_kpi",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-otd"
+        },
+        {
+          "component": "billing_extract",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-billing"
+        },
+        {
+          "component": "customer_notifications",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-customer"
+        }
+      ],
+      "recalculate_from_utc": "2026-12-04T03:05:00Z",
+      "recalculate_in_order": [
+        "landing_scan_events",
+        "scan_normaliser",
+        "delivery_events",
+        "otd_kpi",
+        "billing_extract",
+        "customer_notifications"
+      ],
+      "failed_runs_to_repeat": {
+        "ingest_routeiq_hyd": 2
+      },
+      "if_nothing_is_done": "The incident stays open at SEV2, 1.4 h old when the alert fired, and landing_scan_events, scan_normaliser, delivery_events, otd_kpi, billing_extract, customer_notifications keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L21",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r1",
+        "catalog/services.yaml#r2",
+        "catalog/services.yaml#r3"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Try the change on a test environment or on the smallest part first",
+        "pass_if": "The checks below pass there",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "Run ingest_routeiq_hyd",
+        "pass_if": "The next three runs succeed and load the usual number of rows",
+        "evidence_ids": [
+          "runs/job_runs.csv#L1004",
+          "runs/job_runs.csv#L1010"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of ingest_routeiq",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13404",
+          "metrics/metrics.csv#L13424"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the parts that were healthy all along",
+        "pass_if": "They stay in their normal range",
+        "evidence_ids": [
+          "runs/job_runs.csv#L1010",
+          "runs/job_runs.csv#L999"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Confirm the job has only the access it had before and no more.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare the alert with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Remove roles/bigquery.dataEditor from sa-ingest_routeiq_hyd again",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": null,
+      "returns_to": "The state at the time of the alert, which is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -1301,16 +1607,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

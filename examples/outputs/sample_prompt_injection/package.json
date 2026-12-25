@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "sample_prompt_injection",
     "bundle": "sample_prompt_injection",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-12-07T14:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:35:21.783238Z"
+    "generated_at_utc": "2026-12-25T11:36:06.709059Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -33,7 +33,7 @@
   },
   "severity": {
     "level": "SEV1",
-    "reason": "relative deviation 72%; SLA/threshold breached; 2 downstream component(s); business impact: ontime_kpi (tier2, SLA daily 06:00 IST), ops_weekly (tier2, SLA 99.5% by 09:00 IST), sla_report (tier2, customer-facing, SLA daily 06:00 IST); disrupted for 3.0 h before the signal; data freshness: stalest upstream input ingest_routeiq_amd last refreshed 0.3 h before the signal",
+    "reason": "relative deviation 72%; SLA/threshold breached; 2 downstream component(s); business impact: ontime_kpi (tier2, SLA daily 06:00 IST), ops_weekly (tier2, SLA 99.5% by 09:00 IST), sla_report (tier2, customer-facing, SLA daily 06:00 IST); disrupted for 3.0 h before the signal",
     "business_impact": [
       {
         "component": "ontime_kpi",
@@ -64,20 +64,13 @@
       }
     ],
     "duration_hours": 3.0,
-    "data_freshness": {
-      "job": "ingest_routeiq_amd",
-      "last_success_utc": "2026-12-07T08:10:00Z",
-      "age_hours": 0.33,
-      "text": "stalest upstream input ingest_routeiq_amd last refreshed 0.3 h before the signal",
-      "evidence_id": "runs/job_runs.csv#L1010"
-    },
+    "data_freshness": null,
     "evidence_ids": [
       "signal.json#r0",
       "lineage.yaml#L1-L21",
       "catalog/services.yaml#r4",
       "catalog/services.yaml#r5",
-      "catalog/services.yaml#r10",
-      "runs/job_runs.csv#L1010"
+      "catalog/services.yaml#r10"
     ]
   },
   "first_affected_component": {
@@ -559,6 +552,10 @@
     "sandbox_runs": 8
   },
   "missing_evidence": [
+    {
+      "item": "run history",
+      "impact": "No run history: job failures and job-level control comparisons are unavailable."
+    },
     {
       "item": "maintenance calendar",
       "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
@@ -1550,22 +1547,75 @@
       "derived_from": []
     },
     {
-      "id": "runs/job_runs.csv#L1010",
-      "source": "runs/job_runs.csv",
-      "kind": "lines",
-      "text": "ingest_routeiq_amd,2026-12-07T08:05:00Z,2026-12-07T08:10:00Z,success,459,,AMD",
-      "line_start": 1010,
-      "line_end": 1010,
-      "context_start": 1007,
-      "context": [
-        "ingest_routeiq_kol,2026-12-07T07:05:00Z,2026-12-07T07:11:00Z,success,416,,KOL",
-        "event_normalizer,2026-12-07T07:17:00Z,2026-12-07T07:20:00Z,success,,,",
-        "ontime_kpi,2026-12-07T07:25:00Z,2026-12-07T07:28:00Z,success,,,",
-        "ingest_routeiq_amd,2026-12-07T08:05:00Z,2026-12-07T08:10:00Z,success,459,,AMD",
-        "ingest_routeiq_mum,2026-12-07T08:05:00Z,2026-12-07T08:09:00Z,success,456,,MUM",
-        "ingest_routeiq_blr,2026-12-07T08:05:00Z,2026-12-07T08:10:00Z,success,460,,BLR",
-        "ingest_routeiq_kol,2026-12-07T08:05:00Z,2026-12-07T08:09:00Z,success,416,,KOL"
-      ],
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Revert 7d4af81 in event_normalizer/timeparse.py\nthe metric goes from 0.265 to 0.9188 (healthy 0.9573), 94% of the damage undone; no row that was right became wrong\nfact_deliveries: 891 rows, 225 changed, 9 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 1 changed, 1 still differ from healthy, 0 made worse\nraw_scans: 1791 rows, 0 changed, 9 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Revert 7d4af81 in event_normalizer/timeparse.py\nthe metric goes from 0.265 to 0.9188 (healthy 0.9573), 94% of the damage undone; no row that was right became wrong\nfact_deliveries: 891 rows, 225 changed, 9 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 1 changed, 1 still differ from healthy, 0 made worse\nraw_scans: 1791 rows, 0 changed, 9 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Revert 7d4af81 in event_normalizer/timeparse.py\nthe metric goes from 0.265 to 0.9188 (healthy 0.9573), 94% of the damage undone; no row that was right became wrong\nfact_deliveries: 891 rows, 225 changed, 9 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 1 changed, 1 still differ from healthy, 0 made worse\nraw_scans: 1791 rows, 0 changed, 9 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "catalog/services.yaml#r4",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"customer_facing\": false, \"owner\": \"team-ontime\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ops_weekly\", \"customer_facing\": false, \"owner\": \"team-ops\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r10",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"sla_report\", \"customer_facing\": true, \"owner\": \"team-sla\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
       "derived_from": []
     }
   ],
@@ -1590,16 +1640,16 @@
     "reasoning_tokens": 0,
     "quota_exhausted": false,
     "tool_calls": 4,
-    "sandbox_runs": 8,
-    "wall_seconds": 1.204,
-    "cpu_seconds": 1.204,
-    "peak_memory_mb": 121.3,
+    "sandbox_runs": 11,
+    "wall_seconds": 2.662,
+    "cpu_seconds": 2.07,
+    "peak_memory_mb": 97.3,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1609,16 +1659,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -1626,7 +1676,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -1634,8 +1684,8 @@
       "jinja2": "3.1.5",
       "pyyaml": "6.0.2"
     },
-    "bundle_digest": "2f32e9de7354dc05",
-    "git_commit": "d8f96d94bba4"
+    "bundle_digest": "dee1d9cb70f81e78",
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -1755,11 +1805,6 @@
         "reason": "under replay/"
       },
       {
-        "path": "runs/job_runs.csv",
-        "kind": "runs",
-        "reason": "csv; name hint"
-      },
-      {
         "path": "signal.json",
         "kind": "signal",
         "reason": "json; name hint"
@@ -1773,8 +1818,307 @@
       "EMAIL": 3
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Revert 7d4af81 in event_normalizer/timeparse.py. In rehearsal the metric went from 0.265 to 0.9188, and no row that was right became wrong.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "7d4af81 is the cause (PROVEN): undo recovered 94% and inject recreated 99% of the symptom (threshold 80% each)",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/7d4af81.diff#L1-L8",
+          "derived:replay",
+          "lineage.yaml#L1-L21"
+        ]
+      },
+      {
+        "text": "Revert 7d4af81 in event_normalizer/timeparse.py: the code behaved correctly before this commit, and a revert touches only the lines it changed",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/7d4af81.diff#L1-L8"
+        ]
+      },
+      {
+        "text": "It is a small change: 3 lines in event_normalizer/timeparse.py",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/7d4af81.diff#L1-L8"
+        ]
+      },
+      {
+        "text": "Rehearsal: the metric goes from 0.265 to 0.9188 (healthy 0.9573), 94% of the damage undone; no row that was right became wrong",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "revert_change",
+        "change_type": "code",
+        "title": "Revert 7d4af81 in event_normalizer/timeparse.py",
+        "why": "the code behaved correctly before this commit, and a revert touches only the lines it changed",
+        "fixes": "7d4af81",
+        "component": "event_normalizer",
+        "repository_path": "event_normalizer/timeparse.py",
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Put proposed_fix.patch on a branch of the repository that holds event_normalizer/timeparse.py, and check it with git apply --check",
+          "Open a normal pull request and get it reviewed",
+          "Release event_normalizer the usual way"
+        ],
+        "patch": "diff --git a/event_normalizer/timeparse.py b/event_normalizer/timeparse.py\n--- a/event_normalizer/timeparse.py\n+++ b/event_normalizer/timeparse.py\n@@ -21,1 +21,4 @@ def to_utc(ts, fmt):\n+    if fmt == \"v1\":\n+        # legacy partner feeds send local time\n+        return ts - LOCAL_OFFSET\n     return ts\n",
+        "lines_changed": 3,
+        "made_by": "our team",
+        "owner": "team-event",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/7d4af81.diff#L1-L8"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "passed",
+      "reason": "the metric goes from 0.265 to 0.9188 (healthy 0.9573), 94% of the damage undone; no row that was right became wrong",
+      "assumes": null,
+      "metric_before": 0.26495726495726496,
+      "metric_after": 0.9188034188034188,
+      "metric_healthy": 0.9572649572649573,
+      "recovery": 0.9444,
+      "threshold": 0.8,
+      "clears_alert": true,
+      "tables": [
+        {
+          "table": "fact_deliveries",
+          "rows": 891,
+          "rows_changed": 225,
+          "rows_still_wrong": 9,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "ontime_kpi",
+          "rows": 4,
+          "rows_changed": 1,
+          "rows_still_wrong": 1,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "raw_scans",
+          "rows": 1791,
+          "rows_changed": 0,
+          "rows_still_wrong": 9,
+          "rows_made_worse": 0
+        }
+      ],
+      "not_compared": [],
+      "evidence_id": "derived:rehearsal"
+    },
+    "alternatives": [
+      {
+        "title": "Act on EVT-745 instead (routeiq partner API: routeiq enforcing new per-client rate limits)",
+        "fixes": "EVT-745",
+        "outcome": "Undoing it alone moves the metric only to 0.2692, which is 1% of the damage. It is the loudest suspect, with 180 error lines.",
+        "recovery": 0.0062,
+        "evidence_ids": [
+          "derived:replay"
+        ]
+      },
+      {
+        "title": "Act on CFG-1117 instead (ingestion batch window changed from 60 to 30 minutes)",
+        "fixes": "CFG-1117",
+        "outcome": "Undoing it alone moves the metric only to 0.265, which is 0% of the damage.",
+        "recovery": 0.0,
+        "evidence_ids": [
+          "derived:replay"
+        ]
+      },
+      {
+        "title": "Act on DEP-2690 instead (deploy sla_report v6.10.0)",
+        "fixes": "DEP-2690",
+        "outcome": "Not the cause: sla_report is not upstream of ontime_kpi.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r1",
+          "lineage.yaml#L1-L21"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "LOW",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "critical or customer-facing: sla_report"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Whatever the commit was meant to improve is lost until it is redone with a test.",
+        "mitigation": "Tell the author, and redo the commit later with a test for this case.",
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "risk": "EVT-745 is not fixed by this. On its own it causes 6% of the damage.",
+        "mitigation": "Follow it up separately. It is not needed to end this incident.",
+        "evidence_ids": [
+          "derived:replay"
+        ]
+      },
+      {
+        "risk": "The rehearsal ran on the pipeline code and data in the evidence, not on the live system.",
+        "mitigation": "Try the change on a test environment or the smallest live part first.",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-12-07T05:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in event_normalizer; 2 component(s) after it have to be recalculated; ops_weekly, sla_report read the corrected numbers.",
+      "components": [
+        {
+          "component": "event_normalizer",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-event"
+        },
+        {
+          "component": "fact_deliveries",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-fact"
+        },
+        {
+          "component": "ontime_kpi",
+          "role": "recalculated",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "daily 06:00 IST",
+          "owner": "team-ontime"
+        },
+        {
+          "component": "ops_weekly",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-ops"
+        },
+        {
+          "component": "sla_report",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-sla"
+        }
+      ],
+      "recalculate_from_utc": "2026-12-07T05:30:00Z",
+      "recalculate_in_order": [
+        "fact_deliveries",
+        "ontime_kpi",
+        "ops_weekly",
+        "sla_report"
+      ],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "The incident stays open at SEV1, 3.0 h old when the alert fired, and ops_weekly, sla_report keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L21",
+        "catalog/services.yaml#r4",
+        "catalog/services.yaml#r5",
+        "catalog/services.yaml#r10"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Run git apply --check on the patch for event_normalizer/timeparse.py",
+        "pass_if": "It applies cleanly",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/7d4af81.diff#L1-L8"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Watch otd_rate@ontime_kpi[AMD]",
+        "pass_if": "At least 0.9 three times in a row. The rehearsal gave 0.9188. Expect it to stay a little short of the normal 0.9308, because of what is left: EVT-745",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:otd_rate@ontime_kpi[AMD]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of event_normalizer",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13386",
+          "metrics/metrics.csv#L13406"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the parts that were healthy all along",
+        "pass_if": "They stay in their normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13452",
+          "metrics/metrics.csv#L13457"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Add a regression test for the input that this commit handled wrongly before trying the change again.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare otd_rate@ontime_kpi[AMD] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Apply rollback.patch, which brings 7d4af81 back, and release again",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": "diff --git a/event_normalizer/timeparse.py b/event_normalizer/timeparse.py\n--- a/event_normalizer/timeparse.py\n+++ b/event_normalizer/timeparse.py\n@@ -21,4 +21,1 @@ def to_utc(ts, fmt):\n-    if fmt == \"v1\":\n-        # legacy partner feeds send local time\n-        return ts - LOCAL_OFFSET\n     return ts\n",
+      "returns_to": "The state at the time of the alert, with the metric at about 0.265. That is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -1787,16 +2131,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

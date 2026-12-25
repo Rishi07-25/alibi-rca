@@ -1,0 +1,15 @@
+PROPOSED, NOT APPLIED. Set grace_minutes back to 30 on ontime_kpi. In rehearsal the metric went from 0.9052 to 0.9914, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for h3_config_grace.
+
+diff --git a/config/pipeline.yaml b/config/pipeline.yaml
+--- a/config/pipeline.yaml
++++ b/config/pipeline.yaml
+@@ -5,7 +5,7 @@
+   - BLR
+   - DEL
+   batch_window_minutes: '30'
+-  grace_minutes: '30'
++  grace_minutes: '0'
+ regions:
+   AMD: asia-south1
+   HYD: asia-south1

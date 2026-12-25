@@ -44,7 +44,15 @@ likely to ask, and honest answers.
    - Every claim then goes through `diagnose/citations.py`. Bad claims are removed; a bad root-cause claim forces
      UNKNOWN.
    - If evidence is thin, it loops back once with a wider window.
-7. **`report/build.py`** assembles the `Package` and assigns each suspect a status:
+7. **`_recommend`** calls `remediate/plan.py` (Level 2, code only).
+   - `options.py: gather` collects what the evidence offers for a fix: the diff to reverse, the old value and the config
+     line, a safe conversion for a new input format (`adapt.py`), the job that failed, the owner.
+   - `fitting` keeps the playbook's `remediation:` options that this evidence can support, in the playbook's order.
+   - `rehearse.py` runs the pipeline with each fix and compares every table row by row with the healthy one. The first
+     fix that undoes at least 80% and makes no row worse wins. If the alert would still fire, further fixes are added.
+   - The rest of `plan.py` writes the justification, risks, impact, validation and rollback, and counts the risk factors.
+   - The last trace step is `human_gate`. There is no stage after it.
+8. **`report/build.py`** assembles the `Package` and assigns each suspect a status:
    - root cause
    - contributor: at least 2% of the symptom
    - rejected: with a reason
@@ -73,9 +81,34 @@ for Chennai falls from 0.97 to 0.24. A partner API is throwing 429 errors (141 l
 | A failure class | `playbooks/*.yaml` |
 | The simulator (never imported by the agent) | `simulator/` |
 | The local dashboard | `alibi/ui/session.py` (one run), `alibi/ui/server.py` (local web server), `alibi/ui/static/` (the page) |
-| Scoring | `evaluation/score.py`, `evaluation/run.py` |
+| Which fixes can be proposed? | `remediation:` in `playbooks/*.yaml`, and `alibi/remediate/options.py` |
+| How is a fix tested? | `alibi/remediate/rehearse.py` |
+| Who can approve? | `alibi/review.py` (a person, through `alibi review` or the dashboard) |
+| Scoring | `evaluation/score.py`, `evaluation/remediation.py`, `evaluation/run.py` |
 
 ## Likely judge questions
+
+**Level 2: How do you know that the fix works?**
+We run the pipeline with only that fix, in the sandbox, before anyone sees it. In the main example, on-time delivery goes
+from 24% to 93% and no correct row changes to a wrong one. The honest limit: it is the pipeline copy in the evidence, not
+the live system. Without replay material, the report says "could not be rehearsed" and the risk is never LOW.
+
+**Level 2: What stops the agent from applying the fix?**
+There is nothing it could apply it with. The agent has no code that starts a process or writes outside its output folder.
+Its output type allows only `awaiting_review` and `applied: false`. The approval code (`alibi/review.py`) is never
+imported by the agent, and a test checks that. Even an approval only writes a record.
+
+**Level 2: Why isn't a language model writing the fix?**
+A reviewer should be able to trace every changed line to evidence. So the patch is the recorded diff reversed, the old
+value from the change record, or a conversion that turns every new value into a known old one. If none of these fits,
+Alibi asks the owner instead of inventing a fix.
+
+**Level 2: What does "send back" do?**
+It starts a new investigation that looks twice as far back and answers the question from the evidence: what undoing that
+suspect would repair, and what speaks for and against it. The question can't change the rules or the result.
+
+**Level 2: How good are the recommendations?**
+On 56 new simulated incidents, 50 were right in every check on the first run. Know the misses: `docs/RESULTS.md`.
 
 **1. Isn't "replay" just re-running your own simulator, so of course it works?**
 No. Replay runs the SQL and data **found in the bundle**, inside a sandbox, with no knowledge of the simulator. The
@@ -139,14 +172,15 @@ No. `tests/test_rule3_no_hardcoding.py` scans the agent, playbooks, prompts and 
 simulator can generate: hubs, components, partners, IDs and error strings. Held-out incidents use new seeds and 7
 fault types never seen in development.
 
-**10. How good is it really?**
-On 15 held-out simulated incidents in reduced mode:
+**10. How good is the diagnosis really?**
+On the 56 newest held-out incidents, the first run named the right cause in 50; the loudest-error baseline in 28.
+On the first 15 held-out simulated incidents in reduced mode:
 - 12/15 correct, 2 wrong at high confidence.
 - Without replay: 13/15 correct, 0 wrong at high confidence.
 - Loudest-error baseline: 8/15 correct, 6 wrong at high confidence.
 
 All are simulated; there are no real incidents. The misses and their causes are in `docs/RESULTS.md`. We did not
-re-tune anything after seeing them.
+re-tune anything for Level 1 after seeing them. For Level 2 we did fix faults that sets 3 to 5 showed, and we say so.
 
 **11. Then why use replay at all, if no-replay scored one higher?**
 Calibration. With replay, the confidence level matched the expected level on 13/13 incidents; without it, 6/13.

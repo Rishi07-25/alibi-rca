@@ -34,23 +34,30 @@ ol.chain li { margin-bottom:6px; }
 .gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
 details.section { border:none; padding:0; margin:0; }
 details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
+.rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
 svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
 </style>
 </head>
 <body>
 <main>
 <h1>h2_false_seasonal: otd_rate for CHN = 0.9204 (threshold 0.9) at 2026-11-22T06:00:00+05:30</h1>
-<div class="meta">Generated 2026-12-23T07:39:09.030918Z · Alibi 0.1.0 · mode reduced_no_llm ·
+<div class="meta">Generated 2026-12-25T11:33:26.421145Z · Alibi 0.1.0 · mode reduced_no_llm ·
   review state: awaiting_human_review</div>
 <div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
 <dl class="summary" aria-label="Summary">
   <dt>Verdict</dt><dd><strong>false alarm</strong>: value 0.9204 is abnormal against the same hour on all days (z=-6.2) but normal for the same weekday and hour (median 0.9175, z=0.4): known weekly seasonality</dd>
   <dt>What broke</dt><dd>No root cause named.</dd>
   <dt>Where</dt><dd>-
-    <span class="muted">(first affected: scan_landing, earliest abnormal component upstream of the symptom (no root cause named))</span></dd>
+    <span class="muted">(first affected: ontime_kpi, alerting component; nothing upstream was found abnormal)</span></dd>
   <dt>Why</dt><dd>false alarm: value 0.9204 is abnormal against the same hour on all days (z=-6.2) but normal for the same weekday and hour (median 0.9175, z=0.4): known weekly seasonality</dd>
   <dt>Confidence</dt><dd><span class="badge NOT_APPLICABLE">NOT_APPLICABLE</span> false alarm: value 0.9204 is abnormal against the same hour on all days (z=-6.2) but normal for the same weekday and hour (median 0.9175, z=0.4): known weekly seasonality
     <span class="muted">(set by code)</span></dd>
+  <dt>What to change</dt><dd><strong>Change nothing.</strong> Change nothing. The signal is a false alarm. <a href="#recommendation">Details</a></dd>
+  <dt>Risk of the change</dt><dd><span class="badge NONE">NONE</span> no change is proposed</dd>
   <dt>Domain / severity</dt><dd>Unclassified failure (generic fallback) · <strong>SEV4</strong> <span class="muted">(not an incident (false_alarm))</span>
 </dd>
   <dt>Alerts</dt><dd>0 grouped into this incident, 1 judged unrelated</dd>
@@ -61,9 +68,20 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 
 <div class="gate" aria-label="Human review gate">
   <strong>Human review: awaiting review.</strong>
-<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi cannot pass this gate or record a decision; a human reviewer decides. Applied: no.
-  Level 2 not produced (remediation_plan, rollback_plan, approval_package, applied_changes): Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied.</div>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval. Applied: no.
 </div>
+</div>
+
+
+<section class="rec" id="recommendation" aria-label="Recommendation">
+<h2>Recommendation <span class="tag">PROPOSED, NOT APPLIED</span></h2>
+<p><strong>Change nothing. The signal is a false alarm.</strong></p>
+<h3>Why this</h3><ul><li>value 0.9204 is abnormal against the same hour on all days (z=-6.2) but normal for the same weekday and hour (median 0.9175, z=0.4): known weekly seasonality <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-derived-baseline-otd-rate-ontime-kpi-CHN--4093e5">[derived:baseline:otd_rate@ontime_kpi[CHN]]</a> <a class="mono" href="#ev-metrics-metrics-csv-L13442-0c1f9d">[metrics/metrics.csv#L13442]</a></li></ul><h3>Risks</h3>
+<table><tr><th>Risk</th><th>What to do about it</th></tr><tr><td>A real fault could hide behind an expected dip.</td><td>Look again if the value is still low when the usual dip or the planned work is over.</td></tr></table><h3>Impact</h3>
+<p>Nothing is broken. <strong>If nothing is done:</strong> Nothing: the values are explained.</p>
+<h3>How to undo it</h3>
+<p class="muted">No change is proposed, so there is nothing to undo. </p>
+<h3>Next</h3><ol><li>Close the alert as a false alarm, and keep this report with it. <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a></li><li>The fixed threshold of 0.9 ignores what is normal for the day and hour, or planned work. Ask the alert&#39;s owner to take that into account. <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-derived-baseline-otd-rate-ontime-kpi-CHN--4093e5">[derived:baseline:otd_rate@ontime_kpi[CHN]]</a></li></ol></section>
 
 
 
@@ -74,24 +92,20 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 <details class="section"><summary>Suspects</summary>
 <table>
 <tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
-<tr><td><span class="mono">data:scan_landing</span><br>output data of scan_landing shifted: rows_landed@scan_landing[CHN] abnormal since 2026-11-22T00:30:00Z (peak z 4.41)<br><span class="muted">data · scan_landing · playbook data_quality</span></td>
-<td class="mono">2026-11-22T00:30:00Z</td><td>open</td>
-<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
-<td>not ruled out; evidence insufficient to decide</td></tr>
 <tr><td><span class="mono">CFG-2974</span><br>ingestion batch window changed from 60 to 90 minutes<br><span class="muted">config · ingest_trackwell · playbook infra_config</span></td>
 <td class="mono">2026-11-21T20:24:00Z</td><td>rejected</td>
 <td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="against">output: against</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
-<td>output: rows_landed@scan_landing[CHN] stayed normal for 4.1 h after this change before turning abnormal</td></tr>
+<td>output: output stayed within normal range after the change (delivered_rows@scan_landing[CHN], null_ts_rate@scan_landing[CHN], rows_landed@scan_landing[CHN])</td></tr>
 </table>
 </details>
 
 <details class="section"><summary>Hypotheses</summary>
 <table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
-<tr><td class="mono">data:scan_landing</td><td>output data of scan_landing shifted: rows_landed@scan_landing[CHN] abnormal since 2026-11-22T00:30:00Z (peak z 4.41) (data on scan_landing) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>open</td></tr><tr><td class="mono">CFG-2974</td><td>ingestion batch window changed from 60 to 90 minutes (config on ingest_trackwell) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>open</td></tr></table></details>
+<tr><td class="mono">CFG-2974</td><td>ingestion batch window changed from 60 to 90 minutes (config on ingest_trackwell) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>open</td></tr></table></details>
 
 <details class="section"><summary>Timeline (UTC, original timestamps kept)</summary>
 <table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
-<tr><td class="mono">2026-11-20T18:00:00Z</td><td class="mono muted">2026-11-20T18:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-11-21T00:00:00Z</td><td class="mono muted">2026-11-21T00:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-11-21T06:00:00Z</td><td class="mono muted">2026-11-21T06:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-11-21T12:00:00Z</td><td class="mono muted">2026-11-21T12:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-11-21T18:00:00Z</td><td class="mono muted">2026-11-21T18:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-11-21T20:24:00Z</td><td class="mono muted">2026-11-21T20:24:00Z</td><td>change:config</td><td>ingest_trackwell</td><td>CFG-2974: ingestion batch window changed from 60 to 90 minutes <span class="mono muted">changes.json#r0</span></td></tr><tr><td class="mono">2026-11-21T23:27:00Z</td><td class="mono muted">2026-11-21T23:27:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-11-22T00:00:00Z</td><td class="mono muted">2026-11-22T00:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L6</span></td></tr><tr><td class="mono">2026-11-22T00:30:00Z</td><td class="mono muted">2026-11-22T00:30:00Z</td><td>metric_shift</td><td>scan_landing</td><td>output data of scan_landing shifted: rows_landed@scan_landing[CHN] abnormal since 2026-11-22T00:30:00Z (peak z 4.41) <span class="mono muted">derived:shift:scan_landing</span></td></tr><tr><td class="mono">2026-11-22T00:30:00Z</td><td class="mono muted">2026-11-22T06:00:00+05:30</td><td>signal</td><td>ontime_kpi</td><td>otd_rate below threshold <span class="mono muted">signal.json#r0</span></td></tr></table>
+<tr><td class="mono">2026-11-20T18:00:00Z</td><td class="mono muted">2026-11-20T18:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-11-21T00:00:00Z</td><td class="mono muted">2026-11-21T00:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-11-21T06:00:00Z</td><td class="mono muted">2026-11-21T06:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-11-21T12:00:00Z</td><td class="mono muted">2026-11-21T12:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-11-21T18:00:00Z</td><td class="mono muted">2026-11-21T18:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-11-21T20:24:00Z</td><td class="mono muted">2026-11-21T20:24:00Z</td><td>change:config</td><td>ingest_trackwell</td><td>CFG-2974: ingestion batch window changed from 60 to 90 minutes <span class="mono muted">changes.json#r0</span></td></tr><tr><td class="mono">2026-11-21T23:27:00Z</td><td class="mono muted">2026-11-21T23:27:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-11-22T00:00:00Z</td><td class="mono muted">2026-11-22T00:00:00Z</td><td>log:warn</td><td>trackwell_api</td><td>[trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L6</span></td></tr><tr><td class="mono">2026-11-22T00:30:00Z</td><td class="mono muted">2026-11-22T06:00:00+05:30</td><td>signal</td><td>ontime_kpi</td><td>otd_rate below threshold <span class="mono muted">signal.json#r0</span></td></tr></table>
 </details>
 
 <details class="section"><summary>Dependencies and blast radius</summary>
@@ -101,7 +115,7 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 
 
 
-<details class="section" open><summary>Evidence (21 items; click an ID anywhere above to jump here)</summary>
+<details class="section" open><summary>Evidence (14 items; click an ID anywhere above to jump here)</summary>
 <p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
 <details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
 <pre>{&#34;component&#34;: &#34;ontime_kpi&#34;, &#34;condition&#34;: &#34;below&#34;, &#34;id&#34;: &#34;ALR-2cba56&#34;, &#34;metric&#34;: &#34;otd_rate&#34;, &#34;name&#34;: &#34;otd_rate below threshold&#34;, &#34;observed_at&#34;: &#34;2026-11-22T06:00:00+05:30&#34;, &#34;segment&#34;: &#34;CHN&#34;, &#34;threshold&#34;: 0.9, &#34;value&#34;: 0.9204}</pre></details>
@@ -116,71 +130,8 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 <span class="">13444  2026-11-22T00:30:00Z,delivered_rows,scan_landing,CHN,187.7727</span>
 <span class="">13445  2026-11-22T00:30:00Z,null_ts_rate,scan_landing,CHN,0.0036</span>
 </pre></details>
-<details id="ev-derived-shift-scan-landing-a98439"><summary><span class="mono">derived:shift:scan_landing</span> <span class="muted">derived</span></summary>
-<pre>output of scan_landing changed: rows_landed@scan_landing[CHN] abnormal since 2026-11-22T00:30:00Z (peak z 4.41)</pre><div class="muted">derived from: metrics/metrics.csv#L13443</div></details>
-<details id="ev-metrics-metrics-csv-L5-1fed77"><summary><span class="mono">metrics/metrics.csv#L5</span> <span class="muted">lines</span></summary>
-<pre><span class="">    2  2026-10-25T00:30:00Z,otd_rate,ontime_kpi,CHN,0.9112</span>
-<span class="">    3  2026-10-25T00:30:00Z,rows_landed,scan_landing,CHN,366.5045</span>
-<span class="">    4  2026-10-25T00:30:00Z,delivered_rows,scan_landing,CHN,178.5397</span>
-<span class="hl">    5  2026-10-25T00:30:00Z,null_ts_rate,scan_landing,CHN,0.0010</span>
-<span class="">    6  2026-10-25T00:30:00Z,delivery_slack_min,fact_deliveries,CHN,128.9107</span>
-<span class="">    7  2026-10-25T00:30:00Z,otd_rate,ontime_kpi,AMD,0.9317</span>
-<span class="">    8  2026-10-25T00:30:00Z,rows_landed,scan_landing,AMD,477.6811</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L10-317ae9"><summary><span class="mono">metrics/metrics.csv#L10</span> <span class="muted">lines</span></summary>
-<pre><span class="">    7  2026-10-25T00:30:00Z,otd_rate,ontime_kpi,AMD,0.9317</span>
-<span class="">    8  2026-10-25T00:30:00Z,rows_landed,scan_landing,AMD,477.6811</span>
-<span class="">    9  2026-10-25T00:30:00Z,delivered_rows,scan_landing,AMD,220.8447</span>
-<span class="hl">   10  2026-10-25T00:30:00Z,null_ts_rate,scan_landing,AMD,0.0001</span>
-<span class="">   11  2026-10-25T00:30:00Z,delivery_slack_min,fact_deliveries,AMD,168.0828</span>
-<span class="">   12  2026-10-25T00:30:00Z,otd_rate,ontime_kpi,MUM,0.9098</span>
-<span class="">   13  2026-10-25T00:30:00Z,rows_landed,scan_landing,MUM,434.4586</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L15-26ea6f"><summary><span class="mono">metrics/metrics.csv#L15</span> <span class="muted">lines</span></summary>
-<pre><span class="">   12  2026-10-25T00:30:00Z,otd_rate,ontime_kpi,MUM,0.9098</span>
-<span class="">   13  2026-10-25T00:30:00Z,rows_landed,scan_landing,MUM,434.4586</span>
-<span class="">   14  2026-10-25T00:30:00Z,delivered_rows,scan_landing,MUM,221.8167</span>
-<span class="hl">   15  2026-10-25T00:30:00Z,null_ts_rate,scan_landing,MUM,0.0022</span>
-<span class="">   16  2026-10-25T00:30:00Z,delivery_slack_min,fact_deliveries,MUM,133.1077</span>
-<span class="">   17  2026-10-25T00:30:00Z,otd_rate,ontime_kpi,PNQ,0.9120</span>
-<span class="">   18  2026-10-25T00:30:00Z,rows_landed,scan_landing,PNQ,387.6715</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L20-9d0197"><summary><span class="mono">metrics/metrics.csv#L20</span> <span class="muted">lines</span></summary>
-<pre><span class="">   17  2026-10-25T00:30:00Z,otd_rate,ontime_kpi,PNQ,0.9120</span>
-<span class="">   18  2026-10-25T00:30:00Z,rows_landed,scan_landing,PNQ,387.6715</span>
-<span class="">   19  2026-10-25T00:30:00Z,delivered_rows,scan_landing,PNQ,193.5214</span>
-<span class="hl">   20  2026-10-25T00:30:00Z,null_ts_rate,scan_landing,PNQ,0.0013</span>
-<span class="">   21  2026-10-25T00:30:00Z,delivery_slack_min,fact_deliveries,PNQ,159.6726</span>
-<span class="">   22  2026-10-25T01:30:00Z,otd_rate,ontime_kpi,CHN,0.9214</span>
-<span class="">   23  2026-10-25T01:30:00Z,rows_landed,scan_landing,CHN,355.8291</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L25-3777f0"><summary><span class="mono">metrics/metrics.csv#L25</span> <span class="muted">lines</span></summary>
-<pre><span class="">   22  2026-10-25T01:30:00Z,otd_rate,ontime_kpi,CHN,0.9214</span>
-<span class="">   23  2026-10-25T01:30:00Z,rows_landed,scan_landing,CHN,355.8291</span>
-<span class="">   24  2026-10-25T01:30:00Z,delivered_rows,scan_landing,CHN,181.5066</span>
-<span class="hl">   25  2026-10-25T01:30:00Z,null_ts_rate,scan_landing,CHN,0.0005</span>
-<span class="">   26  2026-10-25T01:30:00Z,delivery_slack_min,fact_deliveries,CHN,133.3623</span>
-<span class="">   27  2026-10-25T01:30:00Z,otd_rate,ontime_kpi,AMD,0.9442</span>
-<span class="">   28  2026-10-25T01:30:00Z,rows_landed,scan_landing,AMD,443.1154</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L30-d44d14"><summary><span class="mono">metrics/metrics.csv#L30</span> <span class="muted">lines</span></summary>
-<pre><span class="">   27  2026-10-25T01:30:00Z,otd_rate,ontime_kpi,AMD,0.9442</span>
-<span class="">   28  2026-10-25T01:30:00Z,rows_landed,scan_landing,AMD,443.1154</span>
-<span class="">   29  2026-10-25T01:30:00Z,delivered_rows,scan_landing,AMD,223.7518</span>
-<span class="hl">   30  2026-10-25T01:30:00Z,null_ts_rate,scan_landing,AMD,0.0023</span>
-<span class="">   31  2026-10-25T01:30:00Z,delivery_slack_min,fact_deliveries,AMD,168.6245</span>
-<span class="">   32  2026-10-25T01:30:00Z,otd_rate,ontime_kpi,MUM,0.9140</span>
-<span class="">   33  2026-10-25T01:30:00Z,rows_landed,scan_landing,MUM,438.6630</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L35-105a6f"><summary><span class="mono">metrics/metrics.csv#L35</span> <span class="muted">lines</span></summary>
-<pre><span class="">   32  2026-10-25T01:30:00Z,otd_rate,ontime_kpi,MUM,0.9140</span>
-<span class="">   33  2026-10-25T01:30:00Z,rows_landed,scan_landing,MUM,438.6630</span>
-<span class="">   34  2026-10-25T01:30:00Z,delivered_rows,scan_landing,MUM,216.8329</span>
-<span class="hl">   35  2026-10-25T01:30:00Z,null_ts_rate,scan_landing,MUM,0.0006</span>
-<span class="">   36  2026-10-25T01:30:00Z,delivery_slack_min,fact_deliveries,MUM,140.3876</span>
-<span class="">   37  2026-10-25T01:30:00Z,otd_rate,ontime_kpi,PNQ,0.9113</span>
-<span class="">   38  2026-10-25T01:30:00Z,rows_landed,scan_landing,PNQ,393.5412</span>
-</pre></details>
+<details id="ev-changes-json-r0-ec1ad8"><summary><span class="mono">changes.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_1&gt;&#34;, &#34;component&#34;: &#34;ingest_trackwell&#34;, &#34;id&#34;: &#34;CFG-2974&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;new_value&#34;: &#34;90&#34;, &#34;old_value&#34;: &#34;60&#34;, &#34;summary&#34;: &#34;ingestion batch window changed from 60 to 90 minutes&#34;, &#34;ts&#34;: &#34;2026-11-21T20:24:00Z&#34;}</pre></details>
 <details id="ev-lineage-yaml-L1-L23-54c816"><summary><span class="mono">lineage.yaml#L1-L23</span> <span class="muted">lines</span></summary>
 <pre><span class="hl">    1  edges:</span>
 <span class="hl">    2  - from: trackwell_api</span>
@@ -206,16 +157,23 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 <span class="hl">   22  - from: ontime_kpi</span>
 <span class="hl">   23    to: eta_dashboard</span>
 </pre></details>
-<details id="ev-changes-json-r0-ec1ad8"><summary><span class="mono">changes.json#r0</span> <span class="muted">record</span></summary>
-<pre>{&#34;author&#34;: &#34;&lt;EMAIL_1&gt;&#34;, &#34;component&#34;: &#34;ingest_trackwell&#34;, &#34;id&#34;: &#34;CFG-2974&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;new_value&#34;: &#34;90&#34;, &#34;old_value&#34;: &#34;60&#34;, &#34;summary&#34;: &#34;ingestion batch window changed from 60 to 90 minutes&#34;, &#34;ts&#34;: &#34;2026-11-21T20:24:00Z&#34;}</pre></details>
-<details id="ev-metrics-metrics-csv-L13443-40e85f"><summary><span class="mono">metrics/metrics.csv#L13443</span> <span class="muted">lines</span></summary>
-<pre><span class="">13440  2026-11-21T23:30:00Z,null_ts_rate,scan_landing,PNQ,0.0025</span>
-<span class="">13441  2026-11-21T23:30:00Z,delivery_slack_min,fact_deliveries,PNQ,159.0391</span>
+<details id="ev-metrics-metrics-csv-L13444-a25088"><summary><span class="mono">metrics/metrics.csv#L13444</span> <span class="muted">lines</span></summary>
+<pre><span class="">13441  2026-11-21T23:30:00Z,delivery_slack_min,fact_deliveries,PNQ,159.0391</span>
 <span class="">13442  2026-11-22T00:30:00Z,otd_rate,ontime_kpi,CHN,0.9204</span>
-<span class="hl">13443  2026-11-22T00:30:00Z,rows_landed,scan_landing,CHN,373.3797</span>
-<span class="">13444  2026-11-22T00:30:00Z,delivered_rows,scan_landing,CHN,187.7727</span>
+<span class="">13443  2026-11-22T00:30:00Z,rows_landed,scan_landing,CHN,373.3797</span>
+<span class="hl">13444  2026-11-22T00:30:00Z,delivered_rows,scan_landing,CHN,187.7727</span>
 <span class="">13445  2026-11-22T00:30:00Z,null_ts_rate,scan_landing,CHN,0.0036</span>
 <span class="">13446  2026-11-22T00:30:00Z,delivery_slack_min,fact_deliveries,CHN,134.6902</span>
+<span class="">13447  2026-11-22T00:30:00Z,otd_rate,ontime_kpi,AMD,0.9378</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13445-529dfa"><summary><span class="mono">metrics/metrics.csv#L13445</span> <span class="muted">lines</span></summary>
+<pre><span class="">13442  2026-11-22T00:30:00Z,otd_rate,ontime_kpi,CHN,0.9204</span>
+<span class="">13443  2026-11-22T00:30:00Z,rows_landed,scan_landing,CHN,373.3797</span>
+<span class="">13444  2026-11-22T00:30:00Z,delivered_rows,scan_landing,CHN,187.7727</span>
+<span class="hl">13445  2026-11-22T00:30:00Z,null_ts_rate,scan_landing,CHN,0.0036</span>
+<span class="">13446  2026-11-22T00:30:00Z,delivery_slack_min,fact_deliveries,CHN,134.6902</span>
+<span class="">13447  2026-11-22T00:30:00Z,otd_rate,ontime_kpi,AMD,0.9378</span>
+<span class="">13448  2026-11-22T00:30:00Z,rows_landed,scan_landing,AMD,475.0927</span>
 </pre></details>
 <details id="ev-logs-api-client-log-L1-1905b4"><summary><span class="mono">logs/api_client.log#L1</span> <span class="muted">lines</span></summary>
 <pre><span class="hl">    1  2026-11-20T18:00:00Z WARN [trackwell_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
@@ -265,12 +223,12 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 
 <details class="section"><summary>Run</summary>
 <table>
-<tr><th>Usage</th><td class="mono">{"cpu_seconds": 0.575, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 197.0, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 0, "tokens_in": 0, "tokens_out": 0, "tool_calls": 3, "wall_seconds": 0.583}</td></tr>
+<tr><th>Usage</th><td class="mono">{"cpu_seconds": 0.934, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 102.3, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 0, "tokens_in": 0, "tokens_out": 0, "tool_calls": 2, "wall_seconds": 0.937}</td></tr>
 <tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
-<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "6bf134f2ef8354c3", "config_digest": "de89e5a7a89cd805", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "d8f96d94bba4", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "f33fe4311532", "app_code": "c2d06e9a3103", "auth": "a6af92150a6f", "data_quality": "0cb82ed3c700", "gcp": "d505e2b26636", "generic": "8143edfb66d7", "infra_config": "35d2101dc666", "pipeline": "007b08265407", "schema": "3a359b503e6b", "sql": "3e5f694b2bbe"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.0", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "6bf134f2ef8354c3", "config_digest": "f93c6e4a3b253573", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "7f6322bcc2da", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "e8adc101281c", "app_code": "ee5285ed3ddf", "auth": "b97f65a1d069", "data_quality": "1e712f3f11f0", "gcp": "c37f8b5fa98b", "generic": "f4db101d1def", "infra_config": "1d6d731db56d", "pipeline": "ae83d8f260b8", "schema": "7c50f13afa96", "sql": "cd5d77982458"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.3", "replay_threshold": 0.8, "seed": 7}</td></tr>
 <tr><th>Loops</th><td>none</td></tr>
 <tr><th>Bundle problems</th><td>none</td></tr>
-<tr><th>Recommendation</th><td>none (Level 2)</td></tr>
+
 <tr><th>Severity business impact</th><td class="mono">[]</td></tr>
 </table>
 </details>

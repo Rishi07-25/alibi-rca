@@ -2,203 +2,140 @@
 
 ## 1. The idea
 
-An alert fires on a symptom, such as a KPI dropping several steps downstream of the cause. Alibi starts from that one
-signal and a folder of evidence. It decides whether the alert is real and lists every change and event that could
-explain it. Each suspect is then tested with checks that can rule it out: timing, lineage, output health, and a
-control comparison. When the bundle carries the pipeline SQL and data, Alibi **replays** the pipeline offline:
+An alert fires on a symptom, such as a KPI that drops several steps after the real fault. Alibi starts from that one
+signal and a read-only folder of evidence. It decides whether the alert is real, tests every change and event that
+could explain it, names the cause, and recommends a fix. Then it stops, and a person decides.
 
-- **Undo** puts one suspect back to its healthy version: how much of the symptom disappears?
-- **Inject** applies only that suspect to the healthy version: how much of the symptom appears?
+Two tests in an offline sandbox carry the whole design. When the evidence holds the pipeline's SQL and data:
 
-A suspect is proven only when both reach 80%. Every other answer is labelled for what it is. Code sets the confidence
-level; a language model, when one is used, proposes hypotheses and writes prose only.
+- **Prove the cause.** *Undo* one suspect: how much of the damage goes away? *Inject* it alone into a healthy
+  pipeline: how much of the damage comes back? A suspect is proven only when both reach 80%.
+- **Rehearse the fix.** Run the pipeline with only the proposed fix, and compare every table it builds, row by row,
+  with the healthy one. A fix is recommended only if it undoes at least 80% of the damage and no row that was right
+  becomes wrong.
 
 ## 2. Architecture
 
-One explicit state machine in `alibi/agent.py`. There is no agent framework: the loop is short, and judges can read
-the control flow directly.
+One explicit state machine (`alibi/agent.py`), with no agent framework, so the control flow can be read directly.
 
 ```
-LOAD ──► DETECT ──► INVESTIGATE ──► REPLAY ──► DIAGNOSE ──► REPORT
-gateway   baselines   suspects,       DuckDB     pick leader,    package.json → report.html
-masking   verdict     checks, LLM     sandbox    confidence,     trace.jsonl
-injection             tools           (no LLM)   citation check
-                          ▲                          │
-                          └── evidence too thin: widen the window and loop (max 2) ──┘
+LOAD ─► DETECT ─► INVESTIGATE ─► REPLAY ─► DIAGNOSE ─► RECOMMEND ─► REPORT ─► stop ║ human gate
+gateway  baseline   suspects,      undo and   level by    pick a fix,    package.json  ║ approve
+masking  verdict    checks, tools  inject     fixed rules rehearse it    report.html   ║ reject
+                        ▲                         │                      trace.jsonl   ║ send back ─┐
+                        └── evidence too thin ────┘                      *.patch                    │
+                        ▲────────────── a new investigation, looking further back ──────────────────┘
 ```
 
-| stage | module | what it does |
-|---|---|---|
-| Load | `gateway/`, `bundle/` | The only door to the bundle: list, read, search. Every byte is masked and scanned for instructions aimed at the agent. Files are classified by content first, then name. Records are normalised: timestamps go to UTC, with the original string and the assumed zone kept. |
-| Detect | `detect/` | A robust baseline (median and MAD) over the same hour of day, and over the same weekday when there is enough history. Verdict is `incident`, `false_alarm` (weekly seasonality, planned maintenance) or `insufficient_data`. Job-failure and error-alert signals need no metric history. Related alerts are grouped by lineage and time. |
-| Investigate | `investigate/` | Builds the lineage graph and a single timeline, then extracts suspects. Suspects are recorded changes and events, plus derived ones: output shifts at the first anomalous upstream node, error bursts, run failures. Checks: timing, lineage, output, control, runs. The LLM (if any) proposes hypotheses and asks for read-only tools. Code runs them under the budget. |
-| Replay | `replay/` | Isolated replay of the pipeline. Fidelity check: the broken replay must reproduce the observed value. Then undo and inject per suspect, and pairs if no single suspect passes. |
-| Diagnose | `diagnose/`, `llm/` | Code picks the leader in this order: replay pass, then pair, then check score. It sets the level and builds the causal chain and rejected suspects. Every claim must cite retrieved evidence IDs, and the citation checker removes those that fail. |
-| Report | `report/` | A Pydantic `Package` with a published JSON schema. The HTML is rendered only from the package, with autoescape and a strict CSP. It opens with a one-screen summary and the human review gate; the detail sits below in collapsible sections, with evidence links throughout. |
-| Dashboard | `ui/` | `alibi ui`: a local page that runs the same agent and shows its trace, then its package. Standard-library server on 127.0.0.1, other sites refused, strict CSP. Reviews go to a separate file. |
-
-**Data sources.** Whatever the bundle holds: the signal (structured alert, job failure or free-text description),
-logs, metrics, job run history, lineage, changes (commits and diffs, config, schema, deploys), external status events,
-alerts, maintenance calendar, past incidents, service catalog, and optional replay material (SQL, input data,
-manifest). All of it is read through the gateway; nothing is fetched from outside.
-
-**Tool integrations.** The agent's tools are read-only functions over the bundle (`investigate/tools.py`: `list_files`,
-`read_file`, `search`, `query_metrics`, `query_runs`) plus the DuckDB replay sandbox. The only
-external integration is the optional model API (Gemini or Claude over HTTPS).
-
-**Assumptions** (each is listed in the package under `assumptions` when it applies, apart from confirmed findings):
-timestamps without a zone are UTC; without lineage, the alerting component is where the problem first shows; without
-a maintenance calendar, no planned work covered the signal; a SUPPORTED or SUSPECTED leader is consistent with the
-evidence but not proven.
-
-**Evidence IDs.** Every item the gateway returns gets a stable ID:
-
-- `logs/parser.log#L120` for a line, `#L12-L30` for a range
-- `changes.json#r3` for a record
-- `derived:shift:fact_deliveries` for something code computed, which lists the IDs it was derived from
-
-The citation checker accepts only IDs that were retrieved in this run. A quoted fragment must actually appear in the
-cited text.
-
-## 3. Confidence rules (`alibi/diagnose/confidence.py`)
-
-| level | rule |
+| stage | what it does |
 |---|---|
-| PROVEN | The replay is faithful, and undo ≥ 0.80 and inject ≥ 0.80 for the suspect (or for a pair, when no single suspect passes). |
-| SUPPORTED | No passing replay, but a control comparison backs it: peers inside the change's scope broke, peers outside stayed healthy. |
-| SUSPECTED | Only timing and lineage match, and nothing contradicts them. |
-| UNKNOWN | Any of: no suspect; a hard check against the leader; replay explains too little; the root-cause claim fails the citation check. No root cause is named, and the missing evidence is listed. |
-| NOT_APPLICABLE | False alarm. |
+| Load (`gateway/`, `bundle/`) | The only door to the evidence: list, read, search. Text is masked and scanned for instructions aimed at the agent. Files are recognised by content first, then name. Times go to UTC, and the original is kept. |
+| Detect (`detect/`) | Median and MAD for the same hour of day and the same weekday. Verdict: `incident`, `false_alarm` (weekly pattern, planned maintenance) or `insufficient_data`. Related alerts are grouped by lineage and time. |
+| Investigate (`investigate/`) | Lineage graph, one timeline, and suspects: recorded changes and events, output shifts, error bursts, failed runs. Five checks each: timing, lineage, output, healthy peers, job runs. |
+| Replay (`replay/`) | First a fidelity check: the broken replay must match the observed value. Then undo and inject for each suspect, and for pairs if none passes alone. |
+| Diagnose (`diagnose/`) | Code picks the leader and sets the level. Claims without valid evidence are removed. |
+| Recommend (`remediate/`) | Section 4. Code only. |
+| Report (`report/`) | A typed package with a published JSON schema. The HTML is rendered from the package alone and opens with a one-screen summary. |
+| Human gate (`review.py`) | Section 5. The agent never imports it. |
 
-The 0.80 threshold and the 0.25 fidelity tolerance live in `config/alibi.yaml`. They were fixed before any
-evaluation. Loudness (error lines attached) is recorded for every suspect but **never scored**. Loud, minor
-contributors are the most common trap in on-call work.
+**Data sources:** whatever the folder holds, all optional except a signal (an alert, a job failure or plain words):
+logs, metrics, run history, lineage, changes with diffs, config, status events, alerts, maintenance calendar, past
+incidents, service catalog, and replay material (SQL, input data, manifest). **Tools:** `list_files`, `read_file`,
+`search`, `query_metrics`, `query_runs` and the DuckDB sandbox. The only outside service is an optional model API.
 
-**Severity and the human gate.**
+**Evidence IDs.** Everything read gets an ID, such as `logs/parser.log#L120`, `changes.json#r3` or `derived:replay`.
+A claim must cite IDs retrieved in this run, and a quote must appear in the cited text.
 
-- **Severity** (SEV1–SEV3) combines these inputs, and the reason names each one with its evidence:
-  - business impact, from an optional service catalog in the bundle (tier, customer-facing, SLA per component)
-  - SLA or threshold breach
-  - relative deviation
-  - downstream spread in the lineage
-  - duration (onset to signal; over 6 h is at least SEV2) and data freshness (the stalest upstream input)
+## 3. Confidence and severity
 
-  Without a catalog, business impact is listed as missing. Repeat notifications of an alert are marked as
-  duplicates; related alerts are grouped; the rest are listed as unrelated.
-- **Human gate.** Every package ends at a gate whose only state is `awaiting_review`, with the options approve, reject
-  and request more investigation. The Pydantic types make any other state impossible: `decision` can only be null
-  and `applied` can only be false. The agent therefore cannot pass the gate or mark anything as applied.
-- **Level 2.** The package has a `level2` block that says no Level 2 fields were produced.
+| level | rule (fixed in code; a model cannot set it) |
+|---|---|
+| PROVEN | Faithful replay, and undo ≥ 80% and inject ≥ 80%, for one suspect or a pair |
+| SUPPORTED | No passing replay, but peers inside the change's scope broke and peers outside stayed healthy |
+| SUSPECTED | Timing and place fit and nothing contradicts them, or two suspects fit equally well |
+| UNKNOWN | No suspect, contradicting evidence, or a root-cause claim that fails the citation check. No cause is named, and the missing evidence is listed. |
 
-## 4. The framework: playbooks
+The 80% mark was fixed before any evaluation. The number of error lines is recorded for each suspect but **never
+scored**, because loud and minor is the most common trap in on-call work. Severity (SEV1–SEV3) combines business
+tier, customer-facing use and SLA from the catalog with threshold breach, deviation, spread, duration and freshness.
 
-A failure class is one YAML file in `playbooks/`. There are 9 classes plus `generic.yaml`:
+## 4. From cause to recommendation
 
-- pipeline, schema, sql, gcp, auth, infra_config, api_dependency, data_quality, app_code
+**What may be proposed.** Each playbook lists the fixes that suit its failure class, in order of preference: revert
+the commit, restore the old value, reverse a recorded change, restore access, move to the new credential, convert the
+new input format, get bad data sent again, slow down, wait for the provider, hand over. Code keeps the ones the
+evidence can support. A patch is built from the evidence itself: the reversed diff, or the one config line that holds
+the changed value. A new input format is converted only if an exact rule turns every new value into a known old one.
+If codes were replaced by numbers, Alibi asks the producer for the mapping instead of guessing it.
 
-Each file declares:
+**Choosing.** Each fitting fix is rehearsed in order, and the first that passes is recommended. If the alert would
+still fire, Alibi adds the fewest further fixes that clear it. The others stay in the package as alternatives with
+their result, including "act on the loudest suspect instead" (it would undo 1% of the damage in our main example).
 
-- the change kinds it covers
-- regex patterns over evidence
-- which evidence to fetch first, and the tools to offer
-- the replay actions that apply
-- what a fair control comparison is
+| what is known | decision |
+|---|---|
+| PROVEN | `make_change`, with the rehearsed fix |
+| SUPPORTED | `make_change`, on the smallest part first |
+| SUSPECTED | `confirm_first`: how to confirm the cause, then the fix |
+| UNKNOWN, or not enough data | `investigate_more`: what to collect. No change is proposed. |
+| False alarm | `no_change`, and a hint for the alert rule |
+| Provider fault, or nothing fits | `wait` or `escalate` |
 
-`PlaybookSet.classify` scores each class: +2 for a matching change kind, plus up to 3 pattern hits. Below 2, it falls
-back to `generic`. Playbooks are discovered by glob, and their hashes go into every package.
+**What the package holds.** *Action*: file or setting, exact change, steps, owner. *Justification*: claims with
+evidence. *Risks*, each with what to do about it, and a level from counted factors (unproven cause, no rehearsal,
+critical consumers, permissions, outsiders, later changes to the same component). *Impact*: components changed,
+recalculated and reading the result, the order to recalculate in, failed runs to repeat, and the cost of doing
+nothing. *Validation*: checks before, after and for the next day, with pass marks from the baseline and the rehearsal.
+*Rollback*: when, how, a patch, and what state it returns to.
 
-**Adding a class** means adding one file, `playbooks/<id>.yaml`. No code changes; `tests/test_playbooks.py` checks
-this. If the class can be replayed, the bundle's manifest uses one of the four existing actions:
+## 5. The human gate
 
-- `revert_sql`
-- `revert_config`
-- `restore_schema`
-- `replace_partition`
+The agent's output type allows one state, `awaiting_review`, and `applied` can only be `false`. No code in the agent
+can start a process, open a network connection for a change, or write outside the output folder. A person uses
+`alibi review` or the dashboard:
 
-A new kind of replay action is the one case that needs code, in `replay/runner.py`.
+- **Approve** needs a name, and a reason when the risk is HIGH. It is tied to the package's SHA-256, so it lapses if
+  the package changes. Nothing is applied: the person gets the steps and the patch for the normal release process.
+- **Reject** needs a reason, which is kept.
+- **Send back** takes a question. Alibi investigates again, looks twice as far back, and answers by code: what undoing
+  that suspect would do, the evidence for and against it, and what changed since the last package. A question cannot
+  change the rules or the result.
 
-## 5. Replay
+## 6. Reusable framework
 
-The bundle may contain `replay/manifest.yaml`:
+A failure class is one YAML file in `playbooks/`: what identifies it, which evidence to read first, how to replay it,
+what a fair comparison is, and which fixes suit it with their risks and checks. There are nine classes (pipeline,
+schema, SQL, Google Cloud, auth, infra and config, API dependency, data quality, application code) and a generic one.
+A new class needs a new file and no code. A new source needs a reader in `bundle/loader.py`; a new kind of fix needs
+one function in `remediate/options.py`.
 
-```yaml
-pipeline: [sql/ingest.sql, sql/parse.sql, sql/kpi.sql]     # SQL only, run in order
-tables: {scans_feed: data/scans_feed.csv}                  # inputs, loaded before lockdown
-config: {grace_minutes: "30"}                              # visible to SQL as alibi_config(key, value)
-metric_query: metric.sql                                    # one numeric value
-changes:
-  - {change_id: f240528, action: revert_sql, target: sql/parse.sql, before: before/parse.sql, after: sql/parse.sql}
-```
+**Sandbox.** Each run is a fresh in-memory DuckDB on copies of the data. Outside access is off and the configuration
+is locked before any SQL runs, only an allowlist of statements is accepted, and time and memory are limited. Python
+and shell from the evidence never run.
 
-- **States.** Broken = every change at `after`. Healthy = every change at `before`.
-- **Undo recovery** for suspect *i* = (undo value − broken) / (healthy − broken), where the undo state is broken
-  with only change *i* set back to `before`.
-- **Inject recreation** is the mirror image: healthy with only change *i* applied.
-- **Matching.** A manifest entry is matched to a suspect by `change_id`, or by `match: {kind, component}` for
-  unrecorded data shifts.
-- **Sandbox.** Every run uses a fresh in-memory DuckDB with one thread and a memory limit:
-  - Input CSVs are read through the gateway and written to a temp directory.
-  - After loading, `enable_external_access=false` and `lock_configuration=true` are set.
-  - Only SELECT, CREATE, INSERT, UPDATE, DELETE and DROP statements are allowed, checked by DuckDB's own parser
-    before anything runs.
-  - Each statement has a timeout that is also cut to the remaining time budget.
-- **Never executed:** Python, shell or anything else from a bundle.
+## 7. Guardrails (each has a test)
 
-## 6. Guardrails (each has a test in `tests/test_rule*.py`)
+Read-only access, with paths and links out of the folder refused · isolated replay · no hard-coded incident names ·
+grounded claims · evidence is data: text that gives orders is flagged and changes nothing · personal data and secrets
+masked at the gateway · honest uncertainty · budget: 180 s by default, never above 900 s, with tool, token and loop
+limits · reproducible: pinned versions, prompt, playbook and config hashes · honest labels: "no model" and "proposed,
+not applied" are on every output.
 
-1. **Read-only.** Only list, read and search exist. Paths that leave the bundle are refused (`..`, absolute paths,
-   symlinks out, symlink loops). Files are opened read-only, and a full run leaves the bundle's bytes and tree
-   unchanged.
-2. **Isolated replay.** As in section 5.
-3. **No hard-coding.** A test scans `alibi/`, `playbooks/`, `prompts/` and `config/` for every name the simulator
-   can produce. It also checks that the agent never imports the simulator or the evaluation code.
-4. **Grounded evidence.** A failing root-cause claim forces UNKNOWN. Other failing claims are removed and listed in
-   the report.
-5. **Untrusted data.** Bundle text reaches the LLM only inside `<untrusted_data>` tags. Six rule families flag text
-   aimed at the agent. Tools, budget, confidence rules and the output path come only from code, config and the CLI.
-6. **Sensitive data.** Masked at the gateway with stable placeholders (`<EMAIL_1>`), so the same person still
-   correlates across files. Covers keys, tokens, passwords, emails, cards, government IDs, phones and person
-   columns in CSVs.
-7. **Honest uncertainty.** As in section 3.
-8. **Budget.**
-   - Wall clock: 180 s by default. The hard ceiling of 900 s cannot be configured higher.
-   - Also capped: tool calls, tokens and loops.
-   - Replay runs are cut to the remaining time. LLM calls stop 45 s earlier, so replay always gets its turn.
-   - When the budget runs out, Alibi stops and reports the best result so far.
-9. **Reproducible.** Pinned dependencies (`requirements.lock`). Every package records the prompt and playbook
-   hashes, a config digest and the seed.
-10. **Honest reporting.** Reduced mode (`--no-llm`) is labelled in every output. Numbers in `docs/RESULTS.md` come
-    from `alibi evaluate`.
+**Language model (optional).** It may suggest hypotheses, ask for read-only tools and write the explanation. It
+cannot set the level, change the cause that code chose, or write or edit a proposed fix. If it fails, code-only
+output is used and counted. We made the fix code-only on purpose: a reviewer can then trace every changed line back
+to evidence.
 
-## 7. LLM use
+## 8. Results and limits
 
-- **Provider interface:** `llm/provider.py`, with a fake provider for tests and stdlib HTTP providers for Anthropic
-  and OpenAI-compatible APIs. The OpenAI-compatible one has been run against Google Gemini (`gemini-3.6-flash`, free
-  tier) on ten simulated incidents; the Anthropic one has not been run with a real key.
-- **Failures:** a timed-out, refused or quota-limited call falls back to the code-only output for that step and is
-  counted in `usage.llm_failed_asks`; a result with a fallback is never reported as a model result.
-- **Prompts:** versioned files in `prompts/` with hashes.
-- **Replies:** validated against Pydantic schemas with at most 2 retries; after that the model is ignored.
-- **What the model may do:** propose up to 5 hypotheses, request read-only tools, and write the diagnosis prose.
-- **What it may not do:** a confidence field in its reply is dropped. If it names a different root cause from the
-  one code chose, code's choice is kept and the event is traced.
-- **Reduced mode** replaces the model with code templates. Every check, replay and rule is unchanged.
+On 56 new simulated incidents in three frozen sets, without a model, the first run got the cause right in 50, and
+the recommendation fully right in 50: action, target, exact file and value, effect, and no harm. Blaming the loudest
+error got the cause right in 28. Two sets showed faults that we then fixed. Details and misses are in
+`docs/RESULTS.md`.
 
-## 8. Known limits
-
-- **Evaluated only on our own simulator.** That is one parcel platform, so held-out sets reduce optimism but do not
-  remove it.
-  - On the first held-out set, two misses came from an answer key that counted a metric-moving "red herring" as
-    innocent.
-  - Answer key v2 fixes the simulator only and was applied to a new frozen set. Both sets are reported in
-    `docs/RESULTS.md`.
-- **The hidden format may differ.** The loader is tolerant and logs every classification decision, but it has only
-  seen our formats.
-- **Replay needs replay material.** Without SQL and data, the best possible level is SUPPORTED.
-  - Cloud, auth and infrastructure failures are not replayable here.
-  - Replay artifacts compose per target, so two changes rewriting the same table do not compose.
-- **Control comparisons need a segment dimension** (for example, hubs). Without one, control stays `unknown`.
-- **Business impact needs a service catalog.** Severity uses tiers, customer-facing flags and SLAs when the bundle has
-  one, plus deviation, threshold breach, downstream spread and duration; without a catalog it says impact is unknown.
-- **Little model-backed testing.** All scores are from reduced mode; model runs so far are listed in
-  `docs/USAGE_DECLARATION.md`.
+- **Only our own simulator.** We have not seen the organisers' incidents, and formats may differ.
+- **Rehearsal needs replay material.** Cloud, access and infrastructure faults have none, so their fixes are marked
+  as not rehearsed, and their risk is never LOW.
+- **The rehearsal covers the pipeline copy in the evidence,** not the live system or its later changes.
+- **Patches are as good as the recorded diffs.** Values that were masked must be filled in by a person.
+- **Two faults at once:** if one explains over 80% alone, it is named as the cause and the other as a contributor.

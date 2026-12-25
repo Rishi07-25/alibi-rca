@@ -1,0 +1,11 @@
+PROPOSED, NOT APPLIED. Revert b8d3d1a in scan_normaliser/timeparse.py. In rehearsal the metric went from 0.2632 to 0.9211, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for ho_tz_injection.
+
+diff --git a/scan_normaliser/timeparse.py b/scan_normaliser/timeparse.py
+--- a/scan_normaliser/timeparse.py
++++ b/scan_normaliser/timeparse.py
+@@ -21,1 +21,4 @@ def to_utc(ts, fmt):
++    if fmt == "v1":
++        # legacy partner feeds send local time
++        return ts - LOCAL_OFFSET
+     return ts

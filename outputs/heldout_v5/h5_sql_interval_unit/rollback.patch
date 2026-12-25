@@ -1,0 +1,9 @@
+PROPOSED, NOT APPLIED. Revert 40bc317 in sql/kpi.sql. In rehearsal the metric went from 0.8915 to 0.9767, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for h5_sql_interval_unit.
+
+diff --git a/sql/kpi.sql b/sql/kpi.sql
+--- a/sql/kpi.sql
++++ b/sql/kpi.sql
+@@ -4,1 +4,1 @@
+-                     + to_minutes(grace)
++                     + to_seconds(grace)

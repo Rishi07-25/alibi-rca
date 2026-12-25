@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "dev_two_faults",
     "bundle": "dev_two_faults",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-06T11:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:37:20.378515Z"
+    "generated_at_utc": "2026-12-25T11:34:14.139838Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -170,7 +170,7 @@
   "rejected_suspects": [
     {
       "suspect_id": "data:scans_landing",
-      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 45.72); null_ts_rate@scans_landing[HYD] abnormal since 2026-11-06T05:30:00Z (peak z 3.96); rows_landed@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 24.55)",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 45.72); rows_landed@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 24.55)",
       "reason": "this output shift is an effect of the root cause CFG-9688, which is upstream of it",
       "evidence_ids": [
         "derived:shift:scans_landing",
@@ -253,7 +253,7 @@
       "component": "scans_landing",
       "ts_utc": "2026-11-06T02:30:00Z",
       "ts_original": "2026-11-06T02:30:00Z",
-      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 45.72); null_ts_rate@scans_landing[HYD] abnormal since 2026-11-06T05:30:00Z (peak z 3.96); rows_landed@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 24.55)",
+      "summary": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 45.72); rows_landed@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 24.55)",
       "playbook": "data_quality",
       "checks": {
         "timing": {
@@ -432,7 +432,7 @@
     },
     {
       "suspect_id": "data:scans_landing",
-      "statement": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 45.72); null_ts_rate@scans_landing[HYD] abnormal since 2026-11-06T05:30:00Z (peak z 3.96); rows_landed@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 24.55) (data on scans_landing) caused the symptom",
+      "statement": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 45.72); rows_landed@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 24.55) (data on scans_landing) caused the symptom",
       "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
       "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
       "status": "closed"
@@ -596,7 +596,7 @@
       "source": "metrics",
       "kind": "metric_shift",
       "component": "scans_landing",
-      "text": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 45.72); null_ts_rate@scans_landing[HYD] abnormal since 2026-11-06T05:30:00Z (peak z 3.96); rows_landed@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 24.55)",
+      "text": "output data of scans_landing shifted: delivered_rows@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 45.72); rows_landed@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 24.55)",
       "evidence_id": "derived:shift:scans_landing"
     },
     {
@@ -899,7 +899,7 @@
       "id": "derived:shift:scans_landing",
       "source": "derived",
       "kind": "derived",
-      "text": "output of scans_landing changed: delivered_rows@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 45.72); null_ts_rate@scans_landing[HYD] abnormal since 2026-11-06T05:30:00Z (peak z 3.96); rows_landed@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 24.55)",
+      "text": "output of scans_landing changed: delivered_rows@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 45.72); rows_landed@scans_landing[HYD] abnormal since 2026-11-06T02:30:00Z (peak z 24.55)",
       "line_start": null,
       "line_end": null,
       "context_start": null,
@@ -908,7 +908,6 @@
         "metrics/metrics.csv#L13384",
         "metrics/metrics.csv#L13404",
         "metrics/metrics.csv#L13444",
-        "metrics/metrics.csv#L13445",
         "metrics/metrics.csv#L13383",
         "metrics/metrics.csv#L13403",
         "metrics/metrics.csv#L13443"
@@ -1590,6 +1589,165 @@
         "kpi_on_time,2026-11-06T05:25:00Z,2026-11-06T05:27:00Z,success,,,"
       ],
       "derived_from": []
+    },
+    {
+      "id": "config/pipeline.yaml#L7",
+      "source": "config/pipeline.yaml",
+      "kind": "lines",
+      "text": "  batch_window_minutes: '4'",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "  - CHN",
+        "  - KOL",
+        "  - PNQ",
+        "  batch_window_minutes: '4'",
+        "  grace_minutes: '30'",
+        "regions:",
+        "  HYD: asia-south1"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "config/pipeline.yaml#L7",
+      "source": "config/pipeline.yaml",
+      "kind": "lines",
+      "text": "  batch_window_minutes: '4'",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "  - CHN",
+        "  - KOL",
+        "  - PNQ",
+        "  batch_window_minutes: '4'",
+        "  grace_minutes: '30'",
+        "regions:",
+        "  HYD: asia-south1"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Set batch_window_minutes back to 60 on ingest_dockhand; Slow down requests to dockhand_api, then fetch the missed data again\nthe metric goes from 0.2579 to 0.9593 (healthy 0.9593), 100% of the damage undone; no row that was right became wrong\ndelivery_events: 938 rows, 497 changed, 0 still differ from healthy, 0 made worse\nkpi_on_time: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse\nscans_landing: 1876 rows, 969 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "config/pipeline.yaml#L7",
+      "source": "config/pipeline.yaml",
+      "kind": "lines",
+      "text": "  batch_window_minutes: '4'",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "  - CHN",
+        "  - KOL",
+        "  - PNQ",
+        "  batch_window_minutes: '4'",
+        "  grace_minutes: '30'",
+        "regions:",
+        "  HYD: asia-south1"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Set batch_window_minutes back to 60 on ingest_dockhand; Slow down requests to dockhand_api, then fetch the missed data again\nthe metric goes from 0.2579 to 0.9593 (healthy 0.9593), 100% of the damage undone; no row that was right became wrong\ndelivery_events: 938 rows, 497 changed, 0 still differ from healthy, 0 made worse\nkpi_on_time: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse\nscans_landing: 1876 rows, 969 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Set batch_window_minutes back to 60 on ingest_dockhand; Slow down requests to dockhand_api, then fetch the missed data again\nthe metric goes from 0.2579 to 0.9593 (healthy 0.9593), 100% of the damage undone; no row that was right became wrong\ndelivery_events: 938 rows, 497 changed, 0 still differ from healthy, 0 made worse\nkpi_on_time: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse\nscans_landing: 1876 rows, 969 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": false, \"owner\": \"team-billing\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r3",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"eta_dashboard\", \"customer_facing\": false, \"owner\": \"team-eta\", \"sla\": \"hourly\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r7",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"kpi_on_time\", \"customer_facing\": false, \"owner\": \"team-kpi\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r8",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ops_weekly\", \"customer_facing\": true, \"owner\": \"team-ops\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "config/pipeline.yaml#L7",
+      "source": "config/pipeline.yaml",
+      "kind": "lines",
+      "text": "  batch_window_minutes: '4'",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "  - CHN",
+        "  - KOL",
+        "  - PNQ",
+        "  batch_window_minutes: '4'",
+        "  grace_minutes: '30'",
+        "regions:",
+        "  HYD: asia-south1"
+      ],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -1613,16 +1771,16 @@
     "reasoning_tokens": 0,
     "quota_exhausted": false,
     "tool_calls": 5,
-    "sandbox_runs": 8,
-    "wall_seconds": 1.263,
-    "cpu_seconds": 1.253,
-    "peak_memory_mb": 194.1,
+    "sandbox_runs": 11,
+    "wall_seconds": 2.005,
+    "cpu_seconds": 2.008,
+    "peak_memory_mb": 104.0,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1632,16 +1790,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -1649,7 +1807,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -1658,7 +1816,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "6d500ead9fccb2d1",
-    "git_commit": "d8f96d94bba4"
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -1786,8 +1944,358 @@
       "EMAIL": 2
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Set batch_window_minutes back to 60 on ingest_dockhand and slow down requests to dockhand_api, then fetch the missed data again. In rehearsal the metric went from 0.2579 to 0.9593, and no row that was right became wrong.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "CFG-9688 is the cause (PROVEN): pair replay: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+        "evidence_ids": [
+          "changes.json#r1",
+          "derived:replay",
+          "lineage.yaml#L1-L23"
+        ]
+      },
+      {
+        "text": "Set batch_window_minutes back to 60 on ingest_dockhand: the previous value is on record and worked until this change",
+        "evidence_ids": [
+          "changes.json#r1",
+          "config/pipeline.yaml#L7"
+        ]
+      },
+      {
+        "text": "It is a small change: 2 lines in config/pipeline.yaml",
+        "evidence_ids": [
+          "changes.json#r1",
+          "config/pipeline.yaml#L7"
+        ]
+      },
+      {
+        "text": "Slow down requests to dockhand_api, then fetch the missed data again: the provider now accepts fewer requests, so asking more slowly and fetching the missed data again is in our hands; retrying harder would make it worse",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      },
+      {
+        "text": "Rehearsal: the metric goes from 0.2579 to 0.9593 (healthy 0.9593), 100% of the damage undone; no row that was right became wrong",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "restore_value",
+        "change_type": "configuration",
+        "title": "Set batch_window_minutes back to 60 on ingest_dockhand",
+        "why": "the previous value is on record and worked until this change",
+        "fixes": "CFG-9688",
+        "component": "ingest_dockhand",
+        "repository_path": "config/pipeline.yaml",
+        "setting": "batch_window_minutes",
+        "current_value": "4",
+        "proposed_value": "60",
+        "steps": [
+          "Put proposed_fix.patch on a branch: it changes one line in config/pipeline.yaml",
+          "Get it reviewed, then deploy the config"
+        ],
+        "patch": "diff --git a/config/pipeline.yaml b/config/pipeline.yaml\n--- a/config/pipeline.yaml\n+++ b/config/pipeline.yaml\n@@ -4,7 +4,7 @@\n   - CHN\n   - KOL\n   - PNQ\n-  batch_window_minutes: '4'\n+  batch_window_minutes: '60'\n   grace_minutes: '30'\n regions:\n   HYD: asia-south1\n",
+        "lines_changed": 2,
+        "made_by": "our team",
+        "owner": "team-ingest",
+        "evidence_ids": [
+          "changes.json#r1",
+          "config/pipeline.yaml#L7"
+        ]
+      },
+      {
+        "status": "proposed_not_applied",
+        "action": "reduce_load",
+        "change_type": "configuration",
+        "title": "Slow down requests to dockhand_api, then fetch the missed data again",
+        "why": "the provider now accepts fewer requests, so asking more slowly and fetching the missed data again is in our hands; retrying harder would make it worse",
+        "fixes": "EVT-334",
+        "component": "dockhand_api",
+        "repository_path": null,
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Lower the request rate to dockhand_api below the limit that the provider now enforces, and wait longer after each refusal",
+          "Fetch the data missed since 2026-11-06T02:30:00Z again, slowly",
+          "Ask the provider for the agreed limit, or for a higher one"
+        ],
+        "patch": null,
+        "lines_changed": null,
+        "made_by": "our team",
+        "owner": "team-dockhand",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "passed",
+      "reason": "the metric goes from 0.2579 to 0.9593 (healthy 0.9593), 100% of the damage undone; no row that was right became wrong",
+      "assumes": "all of the missed data can be fetched again",
+      "metric_before": 0.2579185520361991,
+      "metric_after": 0.9592760180995475,
+      "metric_healthy": 0.9592760180995475,
+      "recovery": 1.0,
+      "threshold": 0.8,
+      "clears_alert": true,
+      "tables": [
+        {
+          "table": "delivery_events",
+          "rows": 938,
+          "rows_changed": 497,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "kpi_on_time",
+          "rows": 4,
+          "rows_changed": 4,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "scans_landing",
+          "rows": 1876,
+          "rows_changed": 969,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        }
+      ],
+      "not_compared": [],
+      "evidence_id": "derived:rehearsal"
+    },
+    "alternatives": [
+      {
+        "title": "Act on DEP-1355 instead (deploy billing_extract v6.20.0)",
+        "fixes": "DEP-1355",
+        "outcome": "Not the cause: billing_extract is not upstream of kpi_on_time.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "lineage.yaml#L1-L23"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "MEDIUM",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "critical or customer-facing: billing_extract, eta_dashboard, ops_weekly",
+        "2 changes are needed together"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "The value may have been changed for a reason, such as cost or load, that comes back with the old setting.",
+        "mitigation": "Ask whoever changed it, and watch cost and load after the change.",
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      },
+      {
+        "risk": "Slower fetching can make the data arrive later.",
+        "mitigation": "Fetch the most urgent data first, and compare the finish time with the deadline.",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      },
+      {
+        "risk": "The provider may lower the limit again.",
+        "mitigation": "Ask the provider for the agreed limit in writing.",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      },
+      {
+        "risk": "The rehearsal ran on the pipeline code and data in the evidence, not on the live system.",
+        "mitigation": "Try the change on a test environment or the smallest live part first.",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-06T02:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in ingest_dockhand; 4 component(s) after it have to be recalculated; billing_extract, eta_dashboard, ops_weekly read the corrected numbers.",
+      "components": [
+        {
+          "component": "ingest_dockhand",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-ingest"
+        },
+        {
+          "component": "scans_landing",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scans"
+        },
+        {
+          "component": "event_normalizer",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-event"
+        },
+        {
+          "component": "delivery_events",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-delivery"
+        },
+        {
+          "component": "kpi_on_time",
+          "role": "recalculated",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-kpi"
+        },
+        {
+          "component": "billing_extract",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-billing"
+        },
+        {
+          "component": "eta_dashboard",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": false,
+          "sla": "hourly",
+          "owner": "team-eta"
+        },
+        {
+          "component": "ops_weekly",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-ops"
+        }
+      ],
+      "recalculate_from_utc": "2026-11-06T02:30:00Z",
+      "recalculate_in_order": [
+        "scans_landing",
+        "event_normalizer",
+        "delivery_events",
+        "kpi_on_time",
+        "billing_extract",
+        "eta_dashboard",
+        "ops_weekly"
+      ],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "The incident stays open at SEV1, 3.0 h old when the alert fired, and billing_extract, eta_dashboard, ops_weekly keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L23",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r3",
+        "catalog/services.yaml#r7",
+        "catalog/services.yaml#r8"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Run git apply --check on the patch for config/pipeline.yaml",
+        "pass_if": "It applies cleanly",
+        "evidence_ids": [
+          "changes.json#r1",
+          "config/pipeline.yaml#L7"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Watch on_time_share@kpi_on_time[HYD]",
+        "pass_if": "At least 0.9414, the edge of the normal range for this hour, three times in a row. The rehearsal gave 0.9593",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:on_time_share@kpi_on_time[HYD]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of ingest_dockhand",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13384",
+          "metrics/metrics.csv#L13404"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Read the setting back from the running service",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "not only from the file.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "Confirm that no request is refused for a full hour.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare on_time_share@kpi_on_time[HYD] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Set batch_window_minutes to 4 again, as it is now",
+        "Set the request rate back to its present value",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": "diff --git a/config/pipeline.yaml b/config/pipeline.yaml\n--- a/config/pipeline.yaml\n+++ b/config/pipeline.yaml\n@@ -4,7 +4,7 @@\n   - CHN\n   - KOL\n   - PNQ\n-  batch_window_minutes: '60'\n+  batch_window_minutes: '4'\n   grace_minutes: '30'\n regions:\n   HYD: asia-south1\n",
+      "returns_to": "The state at the time of the alert, with the metric at about 0.2579. That is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -1800,16 +2308,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

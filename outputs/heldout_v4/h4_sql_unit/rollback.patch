@@ -1,0 +1,9 @@
+PROPOSED, NOT APPLIED. Revert 3067ba6 in sql/kpi.sql and slow down requests to dockhand_api, then fetch the missed data again. In rehearsal the metric went from 0.8578 to 0.9422, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for h4_sql_unit.
+
+diff --git a/sql/kpi.sql b/sql/kpi.sql
+--- a/sql/kpi.sql
++++ b/sql/kpi.sql
+@@ -4,1 +4,1 @@
+-                     + to_minutes(grace)
++                     + to_seconds(grace)

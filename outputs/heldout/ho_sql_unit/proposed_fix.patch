@@ -1,0 +1,9 @@
+PROPOSED, NOT APPLIED. Revert 59fa5d4 in sql/kpi.sql. In rehearsal the metric went from 0.8943 to 0.9675, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for ho_sql_unit.
+
+diff --git a/sql/kpi.sql b/sql/kpi.sql
+--- a/sql/kpi.sql
++++ b/sql/kpi.sql
+@@ -4,1 +4,1 @@
+-                     + to_seconds(grace)
++                     + to_minutes(grace)

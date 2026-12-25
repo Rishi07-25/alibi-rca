@@ -1,0 +1,11 @@
+{
+  "decision": "request_more_investigation",
+  "decided_by": "Example reviewer",
+  "note": "Why not EVT-782? It has the most errors.",
+  "decided_at": "2026-12-25T11:36:07.252540Z",
+  "package_sha256": "da5da142477880c583749d013400cb0588a0d4b817919f77dcd4a09c625a82df",
+  "recommendation": "Revert f240528 in event_normalizer/timeparse.py. In rehearsal the metric went from 0.2431 to 0.9266, and no row that was right became wrong.",
+  "risk_level": "LOW",
+  "applied": false,
+  "earlier_decisions": []
+}

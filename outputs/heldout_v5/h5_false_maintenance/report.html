@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>Alibi report: h5_false_maintenance</title>
+<style>
+:root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa;
+        --proven:#1a7f37; --supported:#0969da; --suspected:#9a6700; --unknown:#57606a; --bad:#cf222e; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+main { max-width:1080px; margin:0 auto; padding:24px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:32px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.meta { color:var(--muted); font-size:13px; }
+.mode { border:1px solid var(--suspected); color:var(--suspected); padding:6px 10px; border-radius:4px; margin:12px 0; font-size:13px; }
+.summary { display:grid; grid-template-columns: 160px 1fr; gap:8px 16px; background:var(--panel); border:1px solid var(--line);
+           border-radius:6px; padding:16px; margin-top:16px; }
+.summary dt { color:var(--muted); font-weight:600; } .summary dd { margin:0; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; font-size:13px; }
+.PROVEN { background:var(--proven); } .SUPPORTED { background:var(--supported); } .SUSPECTED { background:var(--suspected); }
+.UNKNOWN, .NOT_APPLICABLE { background:var(--unknown); }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+a { color:var(--supported); }
+details { border:1px solid var(--line); border-radius:4px; margin:4px 0; padding:4px 8px; }
+summary { cursor:pointer; }
+pre { background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white-space:pre-wrap; word-break:break-all; }
+.hl { background:#fff8c5; display:block; }
+.against { color:var(--bad); } .for { color:var(--proven); } .muted { color:var(--muted); }
+ol.chain li { margin-bottom:6px; }
+.gate { border:2px solid var(--supported); border-radius:6px; padding:10px 14px; margin-top:12px; }
+.gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
+details.section { border:none; padding:0; margin:0; }
+details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
+.rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
+svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<h1>h5_false_maintenance: on_time_rate for DEL = 0.5992 (threshold 0.9) at 2026-11-20T14:00:00+05:30</h1>
+<div class="meta">Generated 2026-12-25T11:34:44.998394Z · Alibi 0.1.0 · mode reduced_no_llm ·
+  review state: awaiting_human_review</div>
+<div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
+<dl class="summary" aria-label="Summary">
+  <dt>Verdict</dt><dd><strong>false alarm</strong>: the signal falls inside planned maintenance (2026-11-20T07:00:00Z to 2026-11-20T10:30:00Z) on ingest_dockhand, scan_landing: planned warehouse maintenance; partial loads expected. Underlying deviation: value 0.5992 vs baseline median 0.9608 (same hour of day, n=28), robust z=-65.9</dd>
+  <dt>What broke</dt><dd>No root cause named.</dd>
+  <dt>Where</dt><dd>-
+    <span class="muted">(first affected: scan_landing, earliest abnormal component upstream of the symptom (no root cause named))</span></dd>
+  <dt>Why</dt><dd>false alarm: the signal falls inside planned maintenance (2026-11-20T07:00:00Z to 2026-11-20T10:30:00Z) on ingest_dockhand, scan_landing: planned warehouse maintenance; partial loads expected. Underlying deviation: value 0.5992 vs baseline median 0.9608 (same hour of day, n=28), robust z=-65.9</dd>
+  <dt>Confidence</dt><dd><span class="badge NOT_APPLICABLE">NOT_APPLICABLE</span> false alarm: the signal falls inside planned maintenance (2026-11-20T07:00:00Z to 2026-11-20T10:30:00Z) on ingest_dockhand, scan_landing: planned warehouse maintenance; partial loads expected. Underlying deviation: value 0.5992 vs baseline median 0.9608 (same hour of day, n=28), robust z=-65.9
+    <span class="muted">(set by code)</span></dd>
+  <dt>What to change</dt><dd><strong>Change nothing.</strong> Change nothing. The signal is a false alarm. <a href="#recommendation">Details</a></dd>
+  <dt>Risk of the change</dt><dd><span class="badge NONE">NONE</span> no change is proposed</dd>
+  <dt>Domain / severity</dt><dd>Unclassified failure (generic fallback) · <strong>SEV4</strong> <span class="muted">(not an incident (false_alarm))</span>
+</dd>
+  <dt>Alerts</dt><dd>0 grouped into this incident, 1 judged unrelated</dd>
+  <dt>Investigation</dt><dd>0 loop-back(s)</dd>
+  <dt>Assumed, not confirmed</dt><dd><ul><li>timestamps in logs/parser.log are UTC <span class="muted">(they carry no time zone)</span></li><li>templated hypotheses cover the likely causes <span class="muted">(reduced mode, no language model)</span></li></ul></dd>
+  <dt>Missing</dt><dd>Nothing listed.</dd>
+</dl>
+
+<div class="gate" aria-label="Human review gate">
+  <strong>Human review: awaiting review.</strong>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval. Applied: no.
+</div>
+</div>
+
+
+<section class="rec" id="recommendation" aria-label="Recommendation">
+<h2>Recommendation <span class="tag">PROPOSED, NOT APPLIED</span></h2>
+<p><strong>Change nothing. The signal is a false alarm.</strong></p>
+<h3>Why this</h3><ul><li>the signal falls inside planned maintenance (2026-11-20T07:00:00Z to 2026-11-20T10:30:00Z) on ingest_dockhand, scan_landing: planned warehouse maintenance; partial loads expected. Underlying deviation: value 0.5992 vs baseline median 0.9608 (same hour of day, n=28), robust z=-65.9 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-derived-baseline-on-time-rate-otd-kpi-DEL--4bc67f">[derived:baseline:on_time_rate@otd_kpi[DEL]]</a> <a class="mono" href="#ev-metrics-metrics-csv-L13442-0c1f9d">[metrics/metrics.csv#L13442]</a> <a class="mono" href="#ev-maintenance-json-r0-38c20c">[maintenance.json#r0]</a></li></ul><h3>Risks</h3>
+<table><tr><th>Risk</th><th>What to do about it</th></tr><tr><td>A real fault could hide behind an expected dip.</td><td>Look again if the value is still low when the usual dip or the planned work is over.</td></tr></table><h3>Impact</h3>
+<p>Nothing is broken. <strong>If nothing is done:</strong> Nothing: the values are explained.</p>
+<h3>How to undo it</h3>
+<p class="muted">No change is proposed, so there is nothing to undo. </p>
+<h3>Next</h3><ol><li>Close the alert as a false alarm, and keep this report with it. <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a></li><li>The fixed threshold of 0.9 ignores what is normal for the day and hour, or planned work. Ask the alert&#39;s owner to take that into account. <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-derived-baseline-on-time-rate-otd-kpi-DEL--4bc67f">[derived:baseline:on_time_rate@otd_kpi[DEL]]</a></li></ol></section>
+
+
+
+<details class="section" open><summary>Replay</summary>
+<p>not run: not an incident; nothing to replay</p>
+</details>
+
+<details class="section"><summary>Suspects</summary>
+<table>
+<tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
+<tr><td><span class="mono">data:scan_landing</span><br>output data of scan_landing shifted: null_ts_rate@scan_landing[DEL] abnormal since 2026-11-20T07:30:00Z (peak z 180.57)<br><span class="muted">data · scan_landing · playbook data_quality</span></td>
+<td class="mono">2026-11-20T07:30:00Z</td><td>open</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>not ruled out; evidence insufficient to decide</td></tr>
+<tr><td><span class="mono">CFG-2420</span><br>ingestion batch window changed from 60 to 90 minutes<br><span class="muted">config · ingest_dockhand · playbook infra_config</span></td>
+<td class="mono">2026-11-20T04:04:00Z</td><td>rejected</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="against">output: against</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
+<td>output: null_ts_rate@scan_landing[DEL] stayed normal for 3.4 h after this change before turning abnormal</td></tr>
+</table>
+</details>
+
+<details class="section"><summary>Hypotheses</summary>
+<table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
+<tr><td class="mono">data:scan_landing</td><td>output data of scan_landing shifted: null_ts_rate@scan_landing[DEL] abnormal since 2026-11-20T07:30:00Z (peak z 180.57) (data on scan_landing) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>open</td></tr><tr><td class="mono">CFG-2420</td><td>ingestion batch window changed from 60 to 90 minutes (config on ingest_dockhand) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>open</td></tr></table></details>
+
+<details class="section"><summary>Timeline (UTC, original timestamps kept)</summary>
+<table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
+<tr><td class="mono">2026-11-19T02:00:00Z</td><td class="mono muted">2026-11-19T02:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-11-19T08:00:00Z</td><td class="mono muted">2026-11-19T08:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-11-19T14:00:00Z</td><td class="mono muted">2026-11-19T14:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-11-19T20:00:00Z</td><td class="mono muted">2026-11-19T20:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-11-20T02:00:00Z</td><td class="mono muted">2026-11-20T02:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-11-20T04:04:00Z</td><td class="mono muted">2026-11-20T04:04:00Z</td><td>change:config</td><td>ingest_dockhand</td><td>CFG-2420: ingestion batch window changed from 60 to 90 minutes <span class="mono muted">changes.json#r0</span></td></tr><tr><td class="mono">2026-11-20T07:00:00Z</td><td class="mono muted"></td><td>maintenance</td><td>ingest_dockhand, scan_landing</td><td>planned warehouse maintenance; partial loads expected <span class="mono muted">maintenance.json#r0</span></td></tr><tr><td class="mono">2026-11-20T07:30:00Z</td><td class="mono muted">2026-11-20T07:30:00Z</td><td>metric_shift</td><td>scan_landing</td><td>output data of scan_landing shifted: null_ts_rate@scan_landing[DEL] abnormal since 2026-11-20T07:30:00Z (peak z 180.57) <span class="mono muted">derived:shift:scan_landing</span></td></tr><tr><td class="mono">2026-11-20T07:30:00Z</td><td class="mono muted"></td><td>symptom_onset</td><td>otd_kpi</td><td>on_time_rate@otd_kpi[DEL] abnormal from here <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-11-20T07:50:00Z</td><td class="mono muted">2026-11-20T07:50:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-11-20T08:00:00Z</td><td class="mono muted">2026-11-20T08:00:00Z</td><td>log:warn</td><td>dockhand_api</td><td>[dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L6</span></td></tr><tr><td class="mono">2026-11-20T08:30:00Z</td><td class="mono muted">2026-11-20T14:00:00+05:30</td><td>signal</td><td>otd_kpi</td><td>on_time_rate below threshold <span class="mono muted">signal.json#r0</span></td></tr></table>
+</details>
+
+<details class="section"><summary>Dependencies and blast radius</summary>
+<p>Upstream: delivery_events <span class="muted">(1 hop)</span>, promises <span class="muted">(1 hop)</span>, event_normalizer <span class="muted">(2 hops)</span>, promise_service <span class="muted">(2 hops)</span>, scan_landing <span class="muted">(3 hops)</span>, ingest_dockhand <span class="muted">(4 hops)</span>, dockhand_api <span class="muted">(5 hops)</span>. <span class="muted">lineage around otd_kpi</span></p>
+<p>2 downstream component(s): customer_notifications, eta_dashboard. <span class="muted">downstream of otd_kpi in the lineage</span></p>
+</details>
+
+
+
+<details class="section" open><summary>Evidence (23 items; click an ID anywhere above to jump here)</summary>
+<p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
+<details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;otd_kpi&#34;, &#34;condition&#34;: &#34;below&#34;, &#34;id&#34;: &#34;ALR-ba21cf&#34;, &#34;metric&#34;: &#34;on_time_rate&#34;, &#34;name&#34;: &#34;on_time_rate below threshold&#34;, &#34;observed_at&#34;: &#34;2026-11-20T14:00:00+05:30&#34;, &#34;segment&#34;: &#34;DEL&#34;, &#34;threshold&#34;: 0.9, &#34;value&#34;: 0.5992}</pre></details>
+<details id="ev-derived-baseline-on-time-rate-otd-kpi-DEL--4bc67f"><summary><span class="mono">derived:baseline:on_time_rate@otd_kpi[DEL]</span> <span class="muted">derived</span></summary>
+<pre>baseline for on_time_rate@otd_kpi[DEL] at 2026-11-20T08:30:00Z: same hour of day median=0.9608 scale=0.00549 n=28; observed=0.5992; same weekday median=0.9605 n=4</pre><div class="muted">derived from: metrics/metrics.csv#L12002, metrics/metrics.csv#L12482, metrics/metrics.csv#L12962</div></details>
+<details id="ev-metrics-metrics-csv-L13442-0c1f9d"><summary><span class="mono">metrics/metrics.csv#L13442</span> <span class="muted">lines</span></summary>
+<pre><span class="">13439  2026-11-20T07:30:00Z,delivered_rows,scan_landing,MUM,225.4299</span>
+<span class="">13440  2026-11-20T07:30:00Z,null_ts_rate,scan_landing,MUM,0.0018</span>
+<span class="">13441  2026-11-20T07:30:00Z,delivery_slack_min,delivery_events,MUM,174.8963</span>
+<span class="hl">13442  2026-11-20T08:30:00Z,on_time_rate,otd_kpi,DEL,0.5992</span>
+<span class="">13443  2026-11-20T08:30:00Z,rows_landed,scan_landing,DEL,477.9273</span>
+<span class="">13444  2026-11-20T08:30:00Z,delivered_rows,scan_landing,DEL,239.9838</span>
+<span class="">13445  2026-11-20T08:30:00Z,null_ts_rate,scan_landing,DEL,0.1860</span>
+</pre></details>
+<details id="ev-maintenance-json-r0-38c20c"><summary><span class="mono">maintenance.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;components&#34;: [&#34;ingest_dockhand&#34;, &#34;scan_landing&#34;], &#34;end&#34;: &#34;2026-11-20T10:30:00Z&#34;, &#34;reason&#34;: &#34;planned warehouse maintenance; partial loads expected&#34;, &#34;start&#34;: &#34;2026-11-20T07:00:00Z&#34;}</pre></details>
+<details id="ev-derived-shift-scan-landing-a98439"><summary><span class="mono">derived:shift:scan_landing</span> <span class="muted">derived</span></summary>
+<pre>output of scan_landing changed: null_ts_rate@scan_landing[DEL] abnormal since 2026-11-20T07:30:00Z (peak z 180.57)</pre><div class="muted">derived from: metrics/metrics.csv#L13425, metrics/metrics.csv#L13445</div></details>
+<details id="ev-metrics-metrics-csv-L5-1fed77"><summary><span class="mono">metrics/metrics.csv#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-10-23T08:30:00Z,on_time_rate,otd_kpi,DEL,0.9645</span>
+<span class="">    3  2026-10-23T08:30:00Z,rows_landed,scan_landing,DEL,461.6377</span>
+<span class="">    4  2026-10-23T08:30:00Z,delivered_rows,scan_landing,DEL,244.7992</span>
+<span class="hl">    5  2026-10-23T08:30:00Z,null_ts_rate,scan_landing,DEL,0.0007</span>
+<span class="">    6  2026-10-23T08:30:00Z,delivery_slack_min,delivery_events,DEL,159.2613</span>
+<span class="">    7  2026-10-23T08:30:00Z,on_time_rate,otd_kpi,AMD,0.9583</span>
+<span class="">    8  2026-10-23T08:30:00Z,rows_landed,scan_landing,AMD,512.0142</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L10-317ae9"><summary><span class="mono">metrics/metrics.csv#L10</span> <span class="muted">lines</span></summary>
+<pre><span class="">    7  2026-10-23T08:30:00Z,on_time_rate,otd_kpi,AMD,0.9583</span>
+<span class="">    8  2026-10-23T08:30:00Z,rows_landed,scan_landing,AMD,512.0142</span>
+<span class="">    9  2026-10-23T08:30:00Z,delivered_rows,scan_landing,AMD,251.0324</span>
+<span class="hl">   10  2026-10-23T08:30:00Z,null_ts_rate,scan_landing,AMD,0.0031</span>
+<span class="">   11  2026-10-23T08:30:00Z,delivery_slack_min,delivery_events,AMD,151.0053</span>
+<span class="">   12  2026-10-23T08:30:00Z,on_time_rate,otd_kpi,BLR,0.9730</span>
+<span class="">   13  2026-10-23T08:30:00Z,rows_landed,scan_landing,BLR,417.8097</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L15-26ea6f"><summary><span class="mono">metrics/metrics.csv#L15</span> <span class="muted">lines</span></summary>
+<pre><span class="">   12  2026-10-23T08:30:00Z,on_time_rate,otd_kpi,BLR,0.9730</span>
+<span class="">   13  2026-10-23T08:30:00Z,rows_landed,scan_landing,BLR,417.8097</span>
+<span class="">   14  2026-10-23T08:30:00Z,delivered_rows,scan_landing,BLR,210.9586</span>
+<span class="hl">   15  2026-10-23T08:30:00Z,null_ts_rate,scan_landing,BLR,0.0010</span>
+<span class="">   16  2026-10-23T08:30:00Z,delivery_slack_min,delivery_events,BLR,135.2516</span>
+<span class="">   17  2026-10-23T08:30:00Z,on_time_rate,otd_kpi,MUM,0.9647</span>
+<span class="">   18  2026-10-23T08:30:00Z,rows_landed,scan_landing,MUM,457.4521</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L20-9d0197"><summary><span class="mono">metrics/metrics.csv#L20</span> <span class="muted">lines</span></summary>
+<pre><span class="">   17  2026-10-23T08:30:00Z,on_time_rate,otd_kpi,MUM,0.9647</span>
+<span class="">   18  2026-10-23T08:30:00Z,rows_landed,scan_landing,MUM,457.4521</span>
+<span class="">   19  2026-10-23T08:30:00Z,delivered_rows,scan_landing,MUM,225.9276</span>
+<span class="hl">   20  2026-10-23T08:30:00Z,null_ts_rate,scan_landing,MUM,0.0005</span>
+<span class="">   21  2026-10-23T08:30:00Z,delivery_slack_min,delivery_events,MUM,169.5965</span>
+<span class="">   22  2026-10-23T09:30:00Z,on_time_rate,otd_kpi,DEL,0.9581</span>
+<span class="">   23  2026-10-23T09:30:00Z,rows_landed,scan_landing,DEL,481.6665</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L25-3777f0"><summary><span class="mono">metrics/metrics.csv#L25</span> <span class="muted">lines</span></summary>
+<pre><span class="">   22  2026-10-23T09:30:00Z,on_time_rate,otd_kpi,DEL,0.9581</span>
+<span class="">   23  2026-10-23T09:30:00Z,rows_landed,scan_landing,DEL,481.6665</span>
+<span class="">   24  2026-10-23T09:30:00Z,delivered_rows,scan_landing,DEL,255.3014</span>
+<span class="hl">   25  2026-10-23T09:30:00Z,null_ts_rate,scan_landing,DEL,0.0028</span>
+<span class="">   26  2026-10-23T09:30:00Z,delivery_slack_min,delivery_events,DEL,161.5237</span>
+<span class="">   27  2026-10-23T09:30:00Z,on_time_rate,otd_kpi,AMD,0.9647</span>
+<span class="">   28  2026-10-23T09:30:00Z,rows_landed,scan_landing,AMD,499.5630</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L30-d44d14"><summary><span class="mono">metrics/metrics.csv#L30</span> <span class="muted">lines</span></summary>
+<pre><span class="">   27  2026-10-23T09:30:00Z,on_time_rate,otd_kpi,AMD,0.9647</span>
+<span class="">   28  2026-10-23T09:30:00Z,rows_landed,scan_landing,AMD,499.5630</span>
+<span class="">   29  2026-10-23T09:30:00Z,delivered_rows,scan_landing,AMD,251.6378</span>
+<span class="hl">   30  2026-10-23T09:30:00Z,null_ts_rate,scan_landing,AMD,0.0020</span>
+<span class="">   31  2026-10-23T09:30:00Z,delivery_slack_min,delivery_events,AMD,152.0289</span>
+<span class="">   32  2026-10-23T09:30:00Z,on_time_rate,otd_kpi,BLR,0.9748</span>
+<span class="">   33  2026-10-23T09:30:00Z,rows_landed,scan_landing,BLR,418.8299</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L35-105a6f"><summary><span class="mono">metrics/metrics.csv#L35</span> <span class="muted">lines</span></summary>
+<pre><span class="">   32  2026-10-23T09:30:00Z,on_time_rate,otd_kpi,BLR,0.9748</span>
+<span class="">   33  2026-10-23T09:30:00Z,rows_landed,scan_landing,BLR,418.8299</span>
+<span class="">   34  2026-10-23T09:30:00Z,delivered_rows,scan_landing,BLR,208.3977</span>
+<span class="hl">   35  2026-10-23T09:30:00Z,null_ts_rate,scan_landing,BLR,0.0000</span>
+<span class="">   36  2026-10-23T09:30:00Z,delivery_slack_min,delivery_events,BLR,136.5775</span>
+<span class="">   37  2026-10-23T09:30:00Z,on_time_rate,otd_kpi,MUM,0.9568</span>
+<span class="">   38  2026-10-23T09:30:00Z,rows_landed,scan_landing,MUM,432.2460</span>
+</pre></details>
+<details id="ev-lineage-yaml-L1-L21-b423ef"><summary><span class="mono">lineage.yaml#L1-L21</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  edges:</span>
+<span class="hl">    2  - from: dockhand_api</span>
+<span class="hl">    3    to: ingest_dockhand</span>
+<span class="hl">    4  - from: ingest_dockhand</span>
+<span class="hl">    5    to: scan_landing</span>
+<span class="hl">    6  - from: scan_landing</span>
+<span class="hl">    7    to: event_normalizer</span>
+<span class="hl">    8  - from: event_normalizer</span>
+<span class="hl">    9    to: delivery_events</span>
+<span class="hl">   10  - from: delivery_events</span>
+<span class="hl">   11    to: otd_kpi</span>
+<span class="hl">   12  - from: promise_service</span>
+<span class="hl">   13    to: promises</span>
+<span class="hl">   14  - from: promises</span>
+<span class="hl">   15    to: otd_kpi</span>
+<span class="hl">   16  - from: warehouse_inventory</span>
+<span class="hl">   17    to: inventory_report</span>
+<span class="hl">   18  - from: otd_kpi</span>
+<span class="hl">   19    to: eta_dashboard</span>
+<span class="hl">   20  - from: otd_kpi</span>
+<span class="hl">   21    to: customer_notifications</span>
+</pre></details>
+<details id="ev-changes-json-r0-ec1ad8"><summary><span class="mono">changes.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;author&#34;: &#34;&lt;EMAIL_1&gt;&#34;, &#34;component&#34;: &#34;ingest_dockhand&#34;, &#34;id&#34;: &#34;CFG-2420&#34;, &#34;kind&#34;: &#34;config&#34;, &#34;new_value&#34;: &#34;90&#34;, &#34;old_value&#34;: &#34;60&#34;, &#34;summary&#34;: &#34;ingestion batch window changed from 60 to 90 minutes&#34;, &#34;ts&#34;: &#34;2026-11-20T04:04:00Z&#34;}</pre></details>
+<details id="ev-metrics-metrics-csv-L13425-fa5986"><summary><span class="mono">metrics/metrics.csv#L13425</span> <span class="muted">lines</span></summary>
+<pre><span class="">13422  2026-11-20T07:30:00Z,on_time_rate,otd_kpi,DEL,0.5932</span>
+<span class="">13423  2026-11-20T07:30:00Z,rows_landed,scan_landing,DEL,488.1482</span>
+<span class="">13424  2026-11-20T07:30:00Z,delivered_rows,scan_landing,DEL,251.6623</span>
+<span class="hl">13425  2026-11-20T07:30:00Z,null_ts_rate,scan_landing,DEL,0.1885</span>
+<span class="">13426  2026-11-20T07:30:00Z,delivery_slack_min,delivery_events,DEL,155.4872</span>
+<span class="">13427  2026-11-20T07:30:00Z,on_time_rate,otd_kpi,AMD,0.9573</span>
+<span class="">13428  2026-11-20T07:30:00Z,rows_landed,scan_landing,AMD,500.9358</span>
+</pre></details>
+<details id="ev-metrics-metrics-csv-L13445-529dfa"><summary><span class="mono">metrics/metrics.csv#L13445</span> <span class="muted">lines</span></summary>
+<pre><span class="">13442  2026-11-20T08:30:00Z,on_time_rate,otd_kpi,DEL,0.5992</span>
+<span class="">13443  2026-11-20T08:30:00Z,rows_landed,scan_landing,DEL,477.9273</span>
+<span class="">13444  2026-11-20T08:30:00Z,delivered_rows,scan_landing,DEL,239.9838</span>
+<span class="hl">13445  2026-11-20T08:30:00Z,null_ts_rate,scan_landing,DEL,0.1860</span>
+<span class="">13446  2026-11-20T08:30:00Z,delivery_slack_min,delivery_events,DEL,146.3456</span>
+<span class="">13447  2026-11-20T08:30:00Z,on_time_rate,otd_kpi,AMD,0.9559</span>
+<span class="">13448  2026-11-20T08:30:00Z,rows_landed,scan_landing,AMD,491.3548</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L1-1905b4"><summary><span class="mono">logs/api_client.log#L1</span> <span class="muted">lines</span></summary>
+<pre><span class="hl">    1  2026-11-19T02:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-19T08:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-19T14:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-19T20:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L2-5c2160"><summary><span class="mono">logs/api_client.log#L2</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-19T02:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    2  2026-11-19T08:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-19T14:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-19T20:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-20T02:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L3-f61f2a"><summary><span class="mono">logs/api_client.log#L3</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-19T02:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-19T08:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    3  2026-11-19T14:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-19T20:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-20T02:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-20T08:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L4-4cdf30"><summary><span class="mono">logs/api_client.log#L4</span> <span class="muted">lines</span></summary>
+<pre><span class="">    1  2026-11-19T02:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    2  2026-11-19T08:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-19T14:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    4  2026-11-19T20:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-20T02:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-20T08:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-logs-api-client-log-L5-b2997e"><summary><span class="mono">logs/api_client.log#L5</span> <span class="muted">lines</span></summary>
+<pre><span class="">    2  2026-11-19T08:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    3  2026-11-19T14:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-19T20:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    5  2026-11-20T02:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    6  2026-11-20T08:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+<details id="ev-alerts-json-r0-724859"><summary><span class="mono">alerts.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;alert&#34;: &#34;DiskUsageHigh&#34;, &#34;component&#34;: &#34;warehouse_inventory&#34;, &#34;fired_at&#34;: &#34;2026-11-20T07:50:00Z&#34;, &#34;message&#34;: &#34;disk usage 81%&#34;, &#34;severity&#34;: &#34;warning&#34;}</pre></details>
+<details id="ev-logs-api-client-log-L6-139022"><summary><span class="mono">logs/api_client.log#L6</span> <span class="muted">lines</span></summary>
+<pre><span class="">    3  2026-11-19T14:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    4  2026-11-19T20:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="">    5  2026-11-20T02:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+<span class="hl">    6  2026-11-20T08:00:00Z WARN [dockhand_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
+</pre></details>
+</details>
+
+<details class="section"><summary>Run</summary>
+<table>
+<tr><th>Usage</th><td class="mono">{"cpu_seconds": 0.863, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 101.3, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 0, "tokens_in": 0, "tokens_out": 0, "tool_calls": 3, "wall_seconds": 0.863}</td></tr>
+<tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "78800f38d765c013", "config_digest": "f93c6e4a3b253573", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "7f6322bcc2da", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "e8adc101281c", "app_code": "ee5285ed3ddf", "auth": "b97f65a1d069", "data_quality": "1e712f3f11f0", "gcp": "c37f8b5fa98b", "generic": "f4db101d1def", "infra_config": "1d6d731db56d", "pipeline": "ae83d8f260b8", "schema": "7c50f13afa96", "sql": "cd5d77982458"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.3", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Loops</th><td>none</td></tr>
+<tr><th>Bundle problems</th><td>none</td></tr>
+
+<tr><th>Severity business impact</th><td class="mono">[]</td></tr>
+</table>
+</details>
+
+</main>
+</body>
+</html>

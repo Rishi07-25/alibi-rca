@@ -1,0 +1,29 @@
+PROPOSED, NOT APPLIED. Accept the new format of parcelpoint_feed before the pipeline reads it and set batch_window_minutes back to 60 on ingest_parcelpoint. In rehearsal the metric went from 0 to 0.9632, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for h4_two_epoch_config.
+
+diff --git a/sql/normalise_parcelpoint_feed.sql b/sql/normalise_parcelpoint_feed.sql
+new file mode 100644
+--- /dev/null
++++ b/sql/normalise_parcelpoint_feed.sql
+@@ -0,0 +1,9 @@
++CREATE OR REPLACE TABLE "parcelpoint_feed" AS
++SELECT
++       "parcel_id" AS "parcel_id",
++       "hub" AS "hub",
++       "event" AS "event",
++       "fmt" AS "fmt",
++       COALESCE(TRY_CAST(CAST("scan_ts_local" AS VARCHAR) AS TIMESTAMP), MAKE_TIMESTAMP(TRY_CAST(CAST("scan_ts_local" AS VARCHAR) AS BIGINT) * 1000000)) AS "scan_ts_local",
++       "ingest_lag_min" AS "ingest_lag_min"
++FROM "parcelpoint_feed";
+diff --git a/config/pipeline.yaml b/config/pipeline.yaml
+--- a/config/pipeline.yaml
++++ b/config/pipeline.yaml
+@@ -4,7 +4,7 @@
+   - PNQ
+   - KOL
+   - DEL
+-  batch_window_minutes: '4'
++  batch_window_minutes: '60'
+   grace_minutes: '30'
+ regions:
+   MUM: asia-south1

@@ -1,0 +1,2152 @@
+{
+  "schema_version": "2.0",
+  "incident": {
+    "id": "h4_two_epoch_config",
+    "bundle": "h4_two_epoch_config",
+    "signal": {
+      "kind": "metric",
+      "name": "on_time_rate below threshold",
+      "component": "ontime_kpi",
+      "metric": "on_time_rate",
+      "segment": "MUM",
+      "value": 0.0,
+      "threshold": 0.9,
+      "observed_at_utc": "2026-11-25T05:30:00Z",
+      "observed_at_original": "2026-11-25T11:00:00+05:30",
+      "evidence_id": "signal.json#r0"
+    },
+    "generated_at_utc": "2026-12-25T11:35:12.150562Z"
+  },
+  "mode": "reduced_no_llm",
+  "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "verdict": "incident",
+  "verdict_reason": "value 0 vs baseline median 0.9635 (same hour of day, n=28), robust z=-146.0",
+  "verdict_evidence": [
+    "signal.json#r0",
+    "derived:baseline:on_time_rate@ontime_kpi[MUM]",
+    "metrics/metrics.csv#L13442"
+  ],
+  "domain": {
+    "id": "schema",
+    "name": "Schema or data-contract changes",
+    "basis": "class of the root cause SCH-954"
+  },
+  "severity": {
+    "level": "SEV1",
+    "reason": "relative deviation 100%; SLA/threshold breached; 3 downstream component(s); business impact: customer_notifications (tier1, customer-facing, SLA daily 06:00 IST), eta_dashboard (tier2, customer-facing, SLA daily 06:00 IST), ontime_kpi (tier2, SLA 99.5% by 09:00 IST), ops_weekly (tier1, SLA 99.5% by 09:00 IST); disrupted for 2.0 h before the signal; data freshness: stalest upstream input ingest_parcelpoint_mum last refreshed 0.3 h before the signal",
+    "business_impact": [
+      {
+        "component": "customer_notifications",
+        "tier": "tier1",
+        "customer_facing": true,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r0"
+      },
+      {
+        "component": "eta_dashboard",
+        "tier": "tier2",
+        "customer_facing": true,
+        "sla": "daily 06:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r2"
+      },
+      {
+        "component": "ontime_kpi",
+        "tier": "tier2",
+        "customer_facing": false,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": false,
+        "evidence_id": "catalog/services.yaml#r5"
+      },
+      {
+        "component": "ops_weekly",
+        "tier": "tier1",
+        "customer_facing": false,
+        "sla": "99.5% by 09:00 IST",
+        "impact": null,
+        "critical": true,
+        "evidence_id": "catalog/services.yaml#r6"
+      }
+    ],
+    "duration_hours": 2.0,
+    "data_freshness": {
+      "job": "ingest_parcelpoint_mum",
+      "last_success_utc": "2026-11-25T05:11:00Z",
+      "age_hours": 0.32,
+      "text": "stalest upstream input ingest_parcelpoint_mum last refreshed 0.3 h before the signal",
+      "evidence_id": "runs/job_runs.csv#L1010"
+    },
+    "evidence_ids": [
+      "signal.json#r0",
+      "lineage.yaml#L1-L23",
+      "catalog/services.yaml#r0",
+      "catalog/services.yaml#r2",
+      "catalog/services.yaml#r5",
+      "catalog/services.yaml#r6",
+      "runs/job_runs.csv#L1010"
+    ]
+  },
+  "first_affected_component": {
+    "name": "parcelpoint_api",
+    "basis": "component of the root cause (PROVEN)"
+  },
+  "symptom": {
+    "text": "on_time_rate for MUM = 0 (threshold 0.9) at 2026-11-25T11:00:00+05:30",
+    "series": "on_time_rate@ontime_kpi[MUM]",
+    "onset_utc": "2026-11-25T03:30:00Z",
+    "baseline": {
+      "method": "same hour of day",
+      "n": 28,
+      "median": 0.9635,
+      "scale": 0.006598,
+      "robust_z": -146.04,
+      "weekday": {
+        "n": 4,
+        "median": 0.96305,
+        "robust_z": -152.84
+      }
+    },
+    "relative_deviation": -1.0
+  },
+  "root_cause": {
+    "suspect_id": "SCH-954",
+    "kind": "schema",
+    "component": "parcelpoint_api",
+    "summary": "parcelpoint contract v5: scan times as numbers",
+    "what": "parcelpoint contract v5: scan times as numbers",
+    "where": "parcelpoint_api",
+    "why": "timing: 28 min before the symptom began (2026-11-25T03:30:00Z); lineage: parcelpoint_api is 5 step(s) upstream of ontime_kpi; output: delivered_rows@scan_landing[MUM] turned abnormal at 2026-11-25T03:30:00Z (peak z 23.78). Confidence rule: pair replay: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+    "evidence_ids": [
+      "changes.json#r2"
+    ]
+  },
+  "causal_chain": [
+    {
+      "text": "2026-11-25T03:02:00Z: parcelpoint contract v5: scan times as numbers",
+      "evidence_ids": [
+        "changes.json#r2"
+      ]
+    },
+    {
+      "text": "Output of parcelpoint_api changed: delivered_rows@scan_landing[MUM] turned abnormal at 2026-11-25T03:30:00Z (peak z 23.78)",
+      "evidence_ids": [
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424"
+      ]
+    },
+    {
+      "text": "Lineage carries the change downstream: parcelpoint_api is 5 step(s) upstream of ontime_kpi",
+      "evidence_ids": [
+        "lineage.yaml#L1-L23"
+      ]
+    },
+    {
+      "text": "Symptom: on_time_rate for MUM = 0 (threshold 0.9) at 2026-11-25T11:00:00+05:30",
+      "evidence_ids": [
+        "signal.json#r0"
+      ]
+    }
+  ],
+  "confidence": {
+    "level": "PROVEN",
+    "rule": "pair replay: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+    "replay_threshold": 0.8,
+    "set_by": "code (alibi/diagnose/confidence.py); the LLM cannot set it",
+    "joint_with": [
+      "CFG-7538"
+    ]
+  },
+  "contributors": [
+    {
+      "suspect_id": "CFG-7538",
+      "summary": "ingestion batch window changed from 60 to 4 minutes",
+      "reason": "jointly proven with the root cause by pair replay"
+    }
+  ],
+  "rejected_suspects": [
+    {
+      "suspect_id": "data:scan_landing",
+      "summary": "output data of scan_landing shifted: delivered_rows@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 23.78); null_ts_rate@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 1123.36); rows_landed@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 20.0)",
+      "reason": "this output shift is an effect of the root cause SCH-954, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scan_landing",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15"
+      ]
+    },
+    {
+      "suspect_id": "ed8c035",
+      "summary": "inventory report: stable sort by bin",
+      "reason": "lineage: warehouse_inventory is not upstream of ontime_kpi",
+      "evidence_ids": [
+        "changes.json#r0",
+        "commits/ed8c035.diff#L1-L6",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "CFG-7538",
+      "kind": "config",
+      "source": "change",
+      "component": "ingest_parcelpoint",
+      "ts_utc": "2026-11-25T03:00:00Z",
+      "ts_original": "2026-11-25T03:00:00Z",
+      "summary": "ingestion batch window changed from 60 to 4 minutes",
+      "playbook": "infra_config",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "30 min before the symptom began (2026-11-25T03:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "ingest_parcelpoint is 4 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scan_landing[MUM] turned abnormal at 2026-11-25T03:30:00Z (peak z 23.78)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 5.0,
+      "loudness": 0,
+      "status": "contributor",
+      "reason": "jointly proven with the root cause by pair replay",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444"
+      ]
+    },
+    {
+      "id": "data:scan_landing",
+      "kind": "data",
+      "source": "data_shift",
+      "component": "scan_landing",
+      "ts_utc": "2026-11-25T03:30:00Z",
+      "ts_original": "2026-11-25T03:30:00Z",
+      "summary": "output data of scan_landing shifted: delivered_rows@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 23.78); null_ts_rate@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 1123.36); rows_landed@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 20.0)",
+      "playbook": "data_quality",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "0 min before the symptom began (2026-11-25T03:30:00Z)",
+          "evidence_ids": [
+            "derived:shift:scan_landing"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "scan_landing is 3 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "this suspect is the observed output shift itself",
+          "evidence_ids": [
+            "derived:shift:scan_landing"
+          ]
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 4.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "this output shift is an effect of the root cause SCH-954, which is upstream of it",
+      "evidence_ids": [
+        "derived:shift:scan_landing",
+        "metrics/metrics.csv#L5",
+        "metrics/metrics.csv#L10",
+        "metrics/metrics.csv#L15",
+        "metrics/metrics.csv#L20",
+        "metrics/metrics.csv#L25",
+        "metrics/metrics.csv#L30",
+        "metrics/metrics.csv#L35"
+      ]
+    },
+    {
+      "id": "SCH-954",
+      "kind": "schema",
+      "source": "change",
+      "component": "parcelpoint_api",
+      "ts_utc": "2026-11-25T03:02:00Z",
+      "ts_original": "2026-11-25T03:02:00Z",
+      "summary": "parcelpoint contract v5: scan times as numbers",
+      "playbook": "schema",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "28 min before the symptom began (2026-11-25T03:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r2"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "parcelpoint_api is 5 step(s) upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scan_landing[MUM] turned abnormal at 2026-11-25T03:30:00Z (peak z 23.78)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13404",
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "against",
+          "detail": "out-of-scope peers broke too (DEL, KOL, PNQ)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13402",
+            "metrics/metrics.csv#L13422",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13417",
+            "metrics/metrics.csv#L13437",
+            "metrics/metrics.csv#L13457",
+            "metrics/metrics.csv#L13412",
+            "metrics/metrics.csv#L13432",
+            "metrics/metrics.csv#L13452"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 2.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "pair replay: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+      "evidence_ids": [
+        "changes.json#r2",
+        "lineage.yaml#L1-L23",
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13402",
+        "metrics/metrics.csv#L13422",
+        "metrics/metrics.csv#L13442"
+      ]
+    },
+    {
+      "id": "ed8c035",
+      "kind": "commit",
+      "source": "change",
+      "component": "warehouse_inventory",
+      "ts_utc": "2026-11-25T02:04:00Z",
+      "ts_original": "2026-11-25T02:04:00Z",
+      "summary": "inventory report: stable sort by bin",
+      "playbook": "app_code",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "86 min before the symptom began (2026-11-25T03:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r0"
+          ]
+        },
+        "lineage": {
+          "result": "against",
+          "detail": "warehouse_inventory is not upstream of ontime_kpi",
+          "evidence_ids": [
+            "lineage.yaml#L1-L23"
+          ]
+        },
+        "output": {
+          "result": "unknown",
+          "detail": "no output metrics for warehouse_inventory",
+          "evidence_ids": []
+        },
+        "control": {
+          "result": "unknown",
+          "detail": "no declared scope, so no control group",
+          "evidence_ids": []
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": -2.0,
+      "loudness": 0,
+      "status": "rejected",
+      "reason": "lineage: warehouse_inventory is not upstream of ontime_kpi",
+      "evidence_ids": [
+        "changes.json#r0",
+        "commits/ed8c035.diff#L1-L6",
+        "lineage.yaml#L1-L23"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "suspect_id": "CFG-7538",
+      "statement": "ingestion batch window changed from 60 to 4 minutes (config on ingest_parcelpoint) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "data:scan_landing",
+      "statement": "output data of scan_landing shifted: delivered_rows@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 23.78); null_ts_rate@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 1123.36); rows_landed@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 20.0) (data on scan_landing) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    },
+    {
+      "suspect_id": "SCH-954",
+      "statement": "parcelpoint contract v5: scan times as numbers (schema on parcelpoint_api) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "confirmed"
+    },
+    {
+      "suspect_id": "ed8c035",
+      "statement": "inventory report: stable sort by bin (commit on warehouse_inventory) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: output, control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
+    }
+  ],
+  "replay": {
+    "status": "complete",
+    "detail": "2 suspect(s) replayed, 8 sandbox runs",
+    "threshold": 0.8,
+    "broken_value": 0.0,
+    "healthy_value": 0.9631578947368421,
+    "observed_value": 0.0,
+    "faithful": true,
+    "per_suspect": [
+      {
+        "suspect_id": "SCH-954",
+        "action": "restore_schema",
+        "target": "parcelpoint_feed",
+        "undo_value": 0.5263157894736842,
+        "inject_value": 0.0,
+        "undo_recovery": 0.5464,
+        "inject_recreation": 1.0,
+        "passes": false
+      },
+      {
+        "suspect_id": "CFG-7538",
+        "action": "revert_config",
+        "target": "batch_window_minutes",
+        "undo_value": 0.0,
+        "inject_value": 0.5263157894736842,
+        "undo_recovery": 0.0,
+        "inject_recreation": 0.4536,
+        "passes": false
+      }
+    ],
+    "pairs": [
+      {
+        "suspects": [
+          "SCH-954",
+          "CFG-7538"
+        ],
+        "undo_recovery": 1.0,
+        "inject_recreation": 1.0,
+        "passes": true
+      }
+    ],
+    "not_replayable": [
+      "ed8c035",
+      "data:scan_landing"
+    ],
+    "unmatched_manifest_entries": [],
+    "sandbox_runs": 8
+  },
+  "missing_evidence": [
+    {
+      "item": "maintenance calendar",
+      "impact": "No maintenance calendar: planned work cannot be ruled out as the reason for the signal."
+    }
+  ],
+  "flagged_text": [],
+  "removed_claims": [],
+  "timeline": [
+    {
+      "ts_utc": "2026-11-23T23:00:00Z",
+      "ts_original": "2026-11-23T23:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L1"
+    },
+    {
+      "ts_utc": "2026-11-24T05:00:00Z",
+      "ts_original": "2026-11-24T05:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L2"
+    },
+    {
+      "ts_utc": "2026-11-24T11:00:00Z",
+      "ts_original": "2026-11-24T11:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L3"
+    },
+    {
+      "ts_utc": "2026-11-24T17:00:00Z",
+      "ts_original": "2026-11-24T17:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L4"
+    },
+    {
+      "ts_utc": "2026-11-24T23:00:00Z",
+      "ts_original": "2026-11-24T23:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L5"
+    },
+    {
+      "ts_utc": "2026-11-25T02:04:00Z",
+      "ts_original": "2026-11-25T02:04:00Z",
+      "source": "changes",
+      "kind": "change:commit",
+      "component": "warehouse_inventory",
+      "text": "ed8c035: inventory report: stable sort by bin",
+      "evidence_id": "changes.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-25T03:00:00Z",
+      "ts_original": "2026-11-25T03:00:00Z",
+      "source": "changes",
+      "kind": "change:config",
+      "component": "ingest_parcelpoint",
+      "text": "CFG-7538: ingestion batch window changed from 60 to 4 minutes",
+      "evidence_id": "changes.json#r1"
+    },
+    {
+      "ts_utc": "2026-11-25T03:02:00Z",
+      "ts_original": "2026-11-25T03:02:00Z",
+      "source": "changes",
+      "kind": "change:schema",
+      "component": "parcelpoint_api",
+      "text": "SCH-954: parcelpoint contract v5: scan times as numbers",
+      "evidence_id": "changes.json#r2"
+    },
+    {
+      "ts_utc": "2026-11-25T03:30:00Z",
+      "ts_original": "2026-11-25T03:30:00Z",
+      "source": "metrics",
+      "kind": "metric_shift",
+      "component": "scan_landing",
+      "text": "output data of scan_landing shifted: delivered_rows@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 23.78); null_ts_rate@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 1123.36); rows_landed@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 20.0)",
+      "evidence_id": "derived:shift:scan_landing"
+    },
+    {
+      "ts_utc": "2026-11-25T03:30:00Z",
+      "ts_original": null,
+      "source": "metrics",
+      "kind": "symptom_onset",
+      "component": "ontime_kpi",
+      "text": "on_time_rate@ontime_kpi[MUM] abnormal from here",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-25T04:52:00Z",
+      "ts_original": "2026-11-25T04:52:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "warehouse_inventory",
+      "text": "DiskUsageHigh: disk usage 81%",
+      "evidence_id": "alerts.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-25T05:00:00Z",
+      "ts_original": "2026-11-25T05:00:00Z",
+      "source": "logs",
+      "kind": "log:warn",
+      "component": "parcelpoint_api",
+      "text": "[parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "evidence_id": "logs/api_client.log#L6"
+    },
+    {
+      "ts_utc": "2026-11-25T05:30:00Z",
+      "ts_original": "2026-11-25T11:00:00+05:30",
+      "source": "signal",
+      "kind": "signal",
+      "component": "ontime_kpi",
+      "text": "on_time_rate below threshold",
+      "evidence_id": "signal.json#r0"
+    },
+    {
+      "ts_utc": "2026-11-25T05:54:00Z",
+      "ts_original": "2026-11-25T05:54:00Z",
+      "source": "alerts",
+      "kind": "alert",
+      "component": "customer_notifications",
+      "text": "FreshnessLag: customer_notifications data older than SLA",
+      "evidence_id": "alerts.json#r1"
+    }
+  ],
+  "blast_radius": {
+    "components": [
+      "customer_notifications",
+      "eta_dashboard",
+      "ops_weekly"
+    ],
+    "count": 3,
+    "basis": "downstream of ontime_kpi in the lineage",
+    "evidence_ids": [
+      "lineage.yaml#L1-L23"
+    ]
+  },
+  "dependencies": {
+    "upstream": [
+      {
+        "component": "deliveries",
+        "hops": 1
+      },
+      {
+        "component": "promises",
+        "hops": 1
+      },
+      {
+        "component": "parse_scans",
+        "hops": 2
+      },
+      {
+        "component": "promise_service",
+        "hops": 2
+      },
+      {
+        "component": "scan_landing",
+        "hops": 3
+      },
+      {
+        "component": "ingest_parcelpoint",
+        "hops": 4
+      },
+      {
+        "component": "parcelpoint_api",
+        "hops": 5
+      }
+    ],
+    "downstream": [
+      {
+        "component": "customer_notifications",
+        "hops": 1
+      },
+      {
+        "component": "eta_dashboard",
+        "hops": 1
+      },
+      {
+        "component": "ops_weekly",
+        "hops": 1
+      }
+    ],
+    "basis": "lineage around ontime_kpi"
+  },
+  "alerts": {
+    "grouped": [
+      "alerts.json#r1"
+    ],
+    "duplicates": [],
+    "unrelated": [
+      "alerts.json#r0"
+    ]
+  },
+  "assumptions": [
+    {
+      "assumption": "timestamps in logs/parser.log are UTC",
+      "basis": "they carry no time zone"
+    },
+    {
+      "assumption": "no planned maintenance covered the signal",
+      "basis": "no maintenance calendar"
+    },
+    {
+      "assumption": "templated hypotheses cover the likely causes",
+      "basis": "reduced mode, no language model"
+    }
+  ],
+  "loops": [],
+  "evidence": [
+    {
+      "id": "signal.json#r0",
+      "source": "signal.json",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"condition\": \"below\", \"id\": \"ALR-34d0b4\", \"metric\": \"on_time_rate\", \"name\": \"on_time_rate below threshold\", \"observed_at\": \"2026-11-25T11:00:00+05:30\", \"segment\": \"MUM\", \"threshold\": 0.9, \"value\": 0.0}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:baseline:on_time_rate@ontime_kpi[MUM]",
+      "source": "derived",
+      "kind": "derived",
+      "text": "baseline for on_time_rate@ontime_kpi[MUM] at 2026-11-25T05:30:00Z: same hour of day median=0.9635 scale=0.0066 n=28; observed=0; same weekday median=0.963 n=4",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L12002",
+        "metrics/metrics.csv#L12482",
+        "metrics/metrics.csv#L12962"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L13442",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T05:30:00Z,on_time_rate,ontime_kpi,MUM,0.0000",
+      "line_start": 13442,
+      "line_end": 13442,
+      "context_start": 13439,
+      "context": [
+        "2026-11-25T04:30:00Z,delivered_rows,scan_landing,DEL,101.1243",
+        "2026-11-25T04:30:00Z,null_ts_rate,scan_landing,DEL,0.0025",
+        "2026-11-25T04:30:00Z,delivery_slack_min,deliveries,DEL,169.2086",
+        "2026-11-25T05:30:00Z,on_time_rate,ontime_kpi,MUM,0.0000",
+        "2026-11-25T05:30:00Z,rows_landed,scan_landing,MUM,195.5294",
+        "2026-11-25T05:30:00Z,delivered_rows,scan_landing,MUM,100.1385",
+        "2026-11-25T05:30:00Z,null_ts_rate,scan_landing,MUM,1.0012"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r2",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_3>\", \"component\": \"parcelpoint_api\", \"id\": \"SCH-954\", \"kind\": \"schema\", \"scope\": [\"MUM\"], \"summary\": \"parcelpoint contract v5: scan times as numbers\", \"ts\": \"2026-11-25T03:02:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13404",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T03:30:00Z,delivered_rows,scan_landing,MUM,103.4327",
+      "line_start": 13404,
+      "line_end": 13404,
+      "context_start": 13401,
+      "context": [
+        "2026-11-25T02:30:00Z,delivery_slack_min,deliveries,DEL,178.6526",
+        "2026-11-25T03:30:00Z,on_time_rate,ontime_kpi,MUM,0.0000",
+        "2026-11-25T03:30:00Z,rows_landed,scan_landing,MUM,207.9753",
+        "2026-11-25T03:30:00Z,delivered_rows,scan_landing,MUM,103.4327",
+        "2026-11-25T03:30:00Z,null_ts_rate,scan_landing,MUM,1.0004",
+        "2026-11-25T03:30:00Z,delivery_slack_min,deliveries,MUM,1.7556",
+        "2026-11-25T03:30:00Z,on_time_rate,ontime_kpi,PNQ,0.4719"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13424",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T04:30:00Z,delivered_rows,scan_landing,MUM,99.6952",
+      "line_start": 13424,
+      "line_end": 13424,
+      "context_start": 13421,
+      "context": [
+        "2026-11-25T03:30:00Z,delivery_slack_min,deliveries,DEL,171.6098",
+        "2026-11-25T04:30:00Z,on_time_rate,ontime_kpi,MUM,0.0037",
+        "2026-11-25T04:30:00Z,rows_landed,scan_landing,MUM,204.2964",
+        "2026-11-25T04:30:00Z,delivered_rows,scan_landing,MUM,99.6952",
+        "2026-11-25T04:30:00Z,null_ts_rate,scan_landing,MUM,1.0002",
+        "2026-11-25T04:30:00Z,delivery_slack_min,deliveries,MUM,-6.6141",
+        "2026-11-25T04:30:00Z,on_time_rate,ontime_kpi,PNQ,0.4782"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "lineage.yaml#L1-L23",
+      "source": "lineage.yaml",
+      "kind": "lines",
+      "text": "edges:\n- from: parcelpoint_api\n  to: ingest_parcelpoint\n- from: ingest_parcelpoint\n  to: scan_landing\n- from: scan_landing\n  to: parse_scans\n- from: parse_scans\n  to: deliveries\n- from: deliveries\n  to: ontime_kpi\n- from: promise_service\n  to: promises\n- from: promises\n  to: ontime_kpi\n- from: warehouse_inventory\n  to: inventory_report\n- from: ontime_kpi\n  to: customer_notifications\n- from: ontime_kpi\n  to: eta_dashboard\n- from: ontime_kpi\n  to: ops_weekly",
+      "line_start": 1,
+      "line_end": 23,
+      "context_start": 1,
+      "context": [
+        "edges:",
+        "- from: parcelpoint_api",
+        "  to: ingest_parcelpoint",
+        "- from: ingest_parcelpoint",
+        "  to: scan_landing",
+        "- from: scan_landing",
+        "  to: parse_scans",
+        "- from: parse_scans",
+        "  to: deliveries",
+        "- from: deliveries",
+        "  to: ontime_kpi",
+        "- from: promise_service",
+        "  to: promises",
+        "- from: promises",
+        "  to: ontime_kpi",
+        "- from: warehouse_inventory",
+        "  to: inventory_report",
+        "- from: ontime_kpi",
+        "  to: customer_notifications",
+        "- from: ontime_kpi",
+        "  to: eta_dashboard",
+        "- from: ontime_kpi",
+        "  to: ops_weekly"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r1",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_2>\", \"component\": \"ingest_parcelpoint\", \"id\": \"CFG-7538\", \"kind\": \"config\", \"new_value\": \"4\", \"old_value\": \"60\", \"summary\": \"ingestion batch window changed from 60 to 4 minutes\", \"ts\": \"2026-11-25T03:00:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13444",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T05:30:00Z,delivered_rows,scan_landing,MUM,100.1385",
+      "line_start": 13444,
+      "line_end": 13444,
+      "context_start": 13441,
+      "context": [
+        "2026-11-25T04:30:00Z,delivery_slack_min,deliveries,DEL,169.2086",
+        "2026-11-25T05:30:00Z,on_time_rate,ontime_kpi,MUM,0.0000",
+        "2026-11-25T05:30:00Z,rows_landed,scan_landing,MUM,195.5294",
+        "2026-11-25T05:30:00Z,delivered_rows,scan_landing,MUM,100.1385",
+        "2026-11-25T05:30:00Z,null_ts_rate,scan_landing,MUM,1.0012",
+        "2026-11-25T05:30:00Z,delivery_slack_min,deliveries,MUM,4.6307",
+        "2026-11-25T05:30:00Z,on_time_rate,ontime_kpi,PNQ,0.4707"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:shift:scan_landing",
+      "source": "derived",
+      "kind": "derived",
+      "text": "output of scan_landing changed: delivered_rows@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 23.78); null_ts_rate@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 1123.36); rows_landed@scan_landing[MUM] abnormal since 2026-11-25T03:30:00Z (peak z 20.0)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "metrics/metrics.csv#L13404",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13405",
+        "metrics/metrics.csv#L13425",
+        "metrics/metrics.csv#L13445",
+        "metrics/metrics.csv#L13403",
+        "metrics/metrics.csv#L13423",
+        "metrics/metrics.csv#L13443"
+      ]
+    },
+    {
+      "id": "metrics/metrics.csv#L5",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T05:30:00Z,null_ts_rate,scan_landing,MUM,0.0015",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-10-28T05:30:00Z,on_time_rate,ontime_kpi,MUM,0.9589",
+        "2026-10-28T05:30:00Z,rows_landed,scan_landing,MUM,370.3657",
+        "2026-10-28T05:30:00Z,delivered_rows,scan_landing,MUM,194.1709",
+        "2026-10-28T05:30:00Z,null_ts_rate,scan_landing,MUM,0.0015",
+        "2026-10-28T05:30:00Z,delivery_slack_min,deliveries,MUM,134.3899",
+        "2026-10-28T05:30:00Z,on_time_rate,ontime_kpi,PNQ,0.9542",
+        "2026-10-28T05:30:00Z,rows_landed,scan_landing,PNQ,460.8245"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L10",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T05:30:00Z,null_ts_rate,scan_landing,PNQ,0.0005",
+      "line_start": 10,
+      "line_end": 10,
+      "context_start": 7,
+      "context": [
+        "2026-10-28T05:30:00Z,on_time_rate,ontime_kpi,PNQ,0.9542",
+        "2026-10-28T05:30:00Z,rows_landed,scan_landing,PNQ,460.8245",
+        "2026-10-28T05:30:00Z,delivered_rows,scan_landing,PNQ,256.7491",
+        "2026-10-28T05:30:00Z,null_ts_rate,scan_landing,PNQ,0.0005",
+        "2026-10-28T05:30:00Z,delivery_slack_min,deliveries,PNQ,157.1399",
+        "2026-10-28T05:30:00Z,on_time_rate,ontime_kpi,KOL,0.9761",
+        "2026-10-28T05:30:00Z,rows_landed,scan_landing,KOL,504.7682"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L15",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T05:30:00Z,null_ts_rate,scan_landing,KOL,0.0009",
+      "line_start": 15,
+      "line_end": 15,
+      "context_start": 12,
+      "context": [
+        "2026-10-28T05:30:00Z,on_time_rate,ontime_kpi,KOL,0.9761",
+        "2026-10-28T05:30:00Z,rows_landed,scan_landing,KOL,504.7682",
+        "2026-10-28T05:30:00Z,delivered_rows,scan_landing,KOL,242.3301",
+        "2026-10-28T05:30:00Z,null_ts_rate,scan_landing,KOL,0.0009",
+        "2026-10-28T05:30:00Z,delivery_slack_min,deliveries,KOL,151.1110",
+        "2026-10-28T05:30:00Z,on_time_rate,ontime_kpi,DEL,0.9839",
+        "2026-10-28T05:30:00Z,rows_landed,scan_landing,DEL,416.6764"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L20",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T05:30:00Z,null_ts_rate,scan_landing,DEL,0.0021",
+      "line_start": 20,
+      "line_end": 20,
+      "context_start": 17,
+      "context": [
+        "2026-10-28T05:30:00Z,on_time_rate,ontime_kpi,DEL,0.9839",
+        "2026-10-28T05:30:00Z,rows_landed,scan_landing,DEL,416.6764",
+        "2026-10-28T05:30:00Z,delivered_rows,scan_landing,DEL,211.2827",
+        "2026-10-28T05:30:00Z,null_ts_rate,scan_landing,DEL,0.0021",
+        "2026-10-28T05:30:00Z,delivery_slack_min,deliveries,DEL,182.3795",
+        "2026-10-28T06:30:00Z,on_time_rate,ontime_kpi,MUM,0.9560",
+        "2026-10-28T06:30:00Z,rows_landed,scan_landing,MUM,381.7056"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L25",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T06:30:00Z,null_ts_rate,scan_landing,MUM,0.0023",
+      "line_start": 25,
+      "line_end": 25,
+      "context_start": 22,
+      "context": [
+        "2026-10-28T06:30:00Z,on_time_rate,ontime_kpi,MUM,0.9560",
+        "2026-10-28T06:30:00Z,rows_landed,scan_landing,MUM,381.7056",
+        "2026-10-28T06:30:00Z,delivered_rows,scan_landing,MUM,186.1682",
+        "2026-10-28T06:30:00Z,null_ts_rate,scan_landing,MUM,0.0023",
+        "2026-10-28T06:30:00Z,delivery_slack_min,deliveries,MUM,134.4752",
+        "2026-10-28T06:30:00Z,on_time_rate,ontime_kpi,PNQ,0.9585",
+        "2026-10-28T06:30:00Z,rows_landed,scan_landing,PNQ,451.1544"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L30",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T06:30:00Z,null_ts_rate,scan_landing,PNQ,0.0000",
+      "line_start": 30,
+      "line_end": 30,
+      "context_start": 27,
+      "context": [
+        "2026-10-28T06:30:00Z,on_time_rate,ontime_kpi,PNQ,0.9585",
+        "2026-10-28T06:30:00Z,rows_landed,scan_landing,PNQ,451.1544",
+        "2026-10-28T06:30:00Z,delivered_rows,scan_landing,PNQ,239.5897",
+        "2026-10-28T06:30:00Z,null_ts_rate,scan_landing,PNQ,0.0000",
+        "2026-10-28T06:30:00Z,delivery_slack_min,deliveries,PNQ,162.1987",
+        "2026-10-28T06:30:00Z,on_time_rate,ontime_kpi,KOL,0.9617",
+        "2026-10-28T06:30:00Z,rows_landed,scan_landing,KOL,484.4569"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L35",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-10-28T06:30:00Z,null_ts_rate,scan_landing,KOL,0.0016",
+      "line_start": 35,
+      "line_end": 35,
+      "context_start": 32,
+      "context": [
+        "2026-10-28T06:30:00Z,on_time_rate,ontime_kpi,KOL,0.9617",
+        "2026-10-28T06:30:00Z,rows_landed,scan_landing,KOL,484.4569",
+        "2026-10-28T06:30:00Z,delivered_rows,scan_landing,KOL,240.7364",
+        "2026-10-28T06:30:00Z,null_ts_rate,scan_landing,KOL,0.0016",
+        "2026-10-28T06:30:00Z,delivery_slack_min,deliveries,KOL,147.4840",
+        "2026-10-28T06:30:00Z,on_time_rate,ontime_kpi,DEL,0.9852",
+        "2026-10-28T06:30:00Z,rows_landed,scan_landing,DEL,394.1275"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13402",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T03:30:00Z,on_time_rate,ontime_kpi,MUM,0.0000",
+      "line_start": 13402,
+      "line_end": 13402,
+      "context_start": 13399,
+      "context": [
+        "2026-11-25T02:30:00Z,delivered_rows,scan_landing,DEL,210.7843",
+        "2026-11-25T02:30:00Z,null_ts_rate,scan_landing,DEL,0.0032",
+        "2026-11-25T02:30:00Z,delivery_slack_min,deliveries,DEL,178.6526",
+        "2026-11-25T03:30:00Z,on_time_rate,ontime_kpi,MUM,0.0000",
+        "2026-11-25T03:30:00Z,rows_landed,scan_landing,MUM,207.9753",
+        "2026-11-25T03:30:00Z,delivered_rows,scan_landing,MUM,103.4327",
+        "2026-11-25T03:30:00Z,null_ts_rate,scan_landing,MUM,1.0004"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13422",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T04:30:00Z,on_time_rate,ontime_kpi,MUM,0.0037",
+      "line_start": 13422,
+      "line_end": 13422,
+      "context_start": 13419,
+      "context": [
+        "2026-11-25T03:30:00Z,delivered_rows,scan_landing,DEL,96.6549",
+        "2026-11-25T03:30:00Z,null_ts_rate,scan_landing,DEL,0.0005",
+        "2026-11-25T03:30:00Z,delivery_slack_min,deliveries,DEL,171.6098",
+        "2026-11-25T04:30:00Z,on_time_rate,ontime_kpi,MUM,0.0037",
+        "2026-11-25T04:30:00Z,rows_landed,scan_landing,MUM,204.2964",
+        "2026-11-25T04:30:00Z,delivered_rows,scan_landing,MUM,99.6952",
+        "2026-11-25T04:30:00Z,null_ts_rate,scan_landing,MUM,1.0002"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13417",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T03:30:00Z,on_time_rate,ontime_kpi,DEL,0.4773",
+      "line_start": 13417,
+      "line_end": 13417,
+      "context_start": 13414,
+      "context": [
+        "2026-11-25T03:30:00Z,delivered_rows,scan_landing,KOL,135.2697",
+        "2026-11-25T03:30:00Z,null_ts_rate,scan_landing,KOL,0.0030",
+        "2026-11-25T03:30:00Z,delivery_slack_min,deliveries,KOL,158.1436",
+        "2026-11-25T03:30:00Z,on_time_rate,ontime_kpi,DEL,0.4773",
+        "2026-11-25T03:30:00Z,rows_landed,scan_landing,DEL,202.5301",
+        "2026-11-25T03:30:00Z,delivered_rows,scan_landing,DEL,96.6549",
+        "2026-11-25T03:30:00Z,null_ts_rate,scan_landing,DEL,0.0005"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13437",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T04:30:00Z,on_time_rate,ontime_kpi,DEL,0.4718",
+      "line_start": 13437,
+      "line_end": 13437,
+      "context_start": 13434,
+      "context": [
+        "2026-11-25T04:30:00Z,delivered_rows,scan_landing,KOL,121.4514",
+        "2026-11-25T04:30:00Z,null_ts_rate,scan_landing,KOL,0.0017",
+        "2026-11-25T04:30:00Z,delivery_slack_min,deliveries,KOL,161.0810",
+        "2026-11-25T04:30:00Z,on_time_rate,ontime_kpi,DEL,0.4718",
+        "2026-11-25T04:30:00Z,rows_landed,scan_landing,DEL,209.4406",
+        "2026-11-25T04:30:00Z,delivered_rows,scan_landing,DEL,101.1243",
+        "2026-11-25T04:30:00Z,null_ts_rate,scan_landing,DEL,0.0025"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13457",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T05:30:00Z,on_time_rate,ontime_kpi,DEL,0.4670",
+      "line_start": 13457,
+      "line_end": 13457,
+      "context_start": 13454,
+      "context": [
+        "2026-11-25T05:30:00Z,delivered_rows,scan_landing,KOL,127.3008",
+        "2026-11-25T05:30:00Z,null_ts_rate,scan_landing,KOL,0.0005",
+        "2026-11-25T05:30:00Z,delivery_slack_min,deliveries,KOL,161.6873",
+        "2026-11-25T05:30:00Z,on_time_rate,ontime_kpi,DEL,0.4670",
+        "2026-11-25T05:30:00Z,rows_landed,scan_landing,DEL,215.5990",
+        "2026-11-25T05:30:00Z,delivered_rows,scan_landing,DEL,99.9221",
+        "2026-11-25T05:30:00Z,null_ts_rate,scan_landing,DEL,0.0015"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13412",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T03:30:00Z,on_time_rate,ontime_kpi,KOL,0.4895",
+      "line_start": 13412,
+      "line_end": 13412,
+      "context_start": 13409,
+      "context": [
+        "2026-11-25T03:30:00Z,delivered_rows,scan_landing,PNQ,119.1866",
+        "2026-11-25T03:30:00Z,null_ts_rate,scan_landing,PNQ,0.0011",
+        "2026-11-25T03:30:00Z,delivery_slack_min,deliveries,PNQ,167.0496",
+        "2026-11-25T03:30:00Z,on_time_rate,ontime_kpi,KOL,0.4895",
+        "2026-11-25T03:30:00Z,rows_landed,scan_landing,KOL,255.8347",
+        "2026-11-25T03:30:00Z,delivered_rows,scan_landing,KOL,135.2697",
+        "2026-11-25T03:30:00Z,null_ts_rate,scan_landing,KOL,0.0030"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13432",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T04:30:00Z,on_time_rate,ontime_kpi,KOL,0.4945",
+      "line_start": 13432,
+      "line_end": 13432,
+      "context_start": 13429,
+      "context": [
+        "2026-11-25T04:30:00Z,delivered_rows,scan_landing,PNQ,124.4714",
+        "2026-11-25T04:30:00Z,null_ts_rate,scan_landing,PNQ,0.0010",
+        "2026-11-25T04:30:00Z,delivery_slack_min,deliveries,PNQ,169.6783",
+        "2026-11-25T04:30:00Z,on_time_rate,ontime_kpi,KOL,0.4945",
+        "2026-11-25T04:30:00Z,rows_landed,scan_landing,KOL,238.5558",
+        "2026-11-25T04:30:00Z,delivered_rows,scan_landing,KOL,121.4514",
+        "2026-11-25T04:30:00Z,null_ts_rate,scan_landing,KOL,0.0017"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13452",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-25T05:30:00Z,on_time_rate,ontime_kpi,KOL,0.4955",
+      "line_start": 13452,
+      "line_end": 13452,
+      "context_start": 13449,
+      "context": [
+        "2026-11-25T05:30:00Z,delivered_rows,scan_landing,PNQ,117.3979",
+        "2026-11-25T05:30:00Z,null_ts_rate,scan_landing,PNQ,0.0020",
+        "2026-11-25T05:30:00Z,delivery_slack_min,deliveries,PNQ,165.2930",
+        "2026-11-25T05:30:00Z,on_time_rate,ontime_kpi,KOL,0.4955",
+        "2026-11-25T05:30:00Z,rows_landed,scan_landing,KOL,250.2652",
+        "2026-11-25T05:30:00Z,delivered_rows,scan_landing,KOL,127.3008",
+        "2026-11-25T05:30:00Z,null_ts_rate,scan_landing,KOL,0.0005"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "changes.json#r0",
+      "source": "changes.json",
+      "kind": "record",
+      "text": "{\"author\": \"<EMAIL_1>\", \"component\": \"warehouse_inventory\", \"diff_file\": \"commits/ed8c035.diff\", \"id\": \"ed8c035\", \"kind\": \"commit\", \"summary\": \"inventory report: stable sort by bin\", \"ts\": \"2026-11-25T02:04:00Z\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "commits/ed8c035.diff#L1-L6",
+      "source": "commits/ed8c035.diff",
+      "kind": "lines",
+      "text": "diff --git a/inventory/report.py b/inventory/report.py\n--- a/inventory/report.py\n+++ b/inventory/report.py\n@@ -10,7 +10,7 @@ def build_report(rows):\n-    rows = sorted(rows, key=lambda r: r.sku)\n+    rows = sorted(rows, key=lambda r: (r.sku, r.bin))",
+      "line_start": 1,
+      "line_end": 6,
+      "context_start": 1,
+      "context": [
+        "diff --git a/inventory/report.py b/inventory/report.py",
+        "--- a/inventory/report.py",
+        "+++ b/inventory/report.py",
+        "@@ -10,7 +10,7 @@ def build_report(rows):",
+        "-    rows = sorted(rows, key=lambda r: r.sku)",
+        "+    rows = sorted(rows, key=lambda r: (r.sku, r.bin))"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L1",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-23T23:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 1,
+      "line_end": 1,
+      "context_start": 1,
+      "context": [
+        "2026-11-23T23:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T05:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T11:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T17:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L2",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-24T05:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 2,
+      "line_end": 2,
+      "context_start": 1,
+      "context": [
+        "2026-11-23T23:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T05:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T11:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T17:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T23:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L3",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-24T11:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 3,
+      "line_end": 3,
+      "context_start": 1,
+      "context": [
+        "2026-11-23T23:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T05:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T11:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T17:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T23:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-25T05:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L4",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-24T17:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 4,
+      "line_end": 4,
+      "context_start": 1,
+      "context": [
+        "2026-11-23T23:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T05:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T11:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T17:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T23:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-25T05:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L5",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-24T23:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 5,
+      "line_end": 5,
+      "context_start": 2,
+      "context": [
+        "2026-11-24T05:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T11:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T17:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T23:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-25T05:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r0",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"DiskUsageHigh\", \"component\": \"warehouse_inventory\", \"fired_at\": \"2026-11-25T04:52:00Z\", \"message\": \"disk usage 81%\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "logs/api_client.log#L6",
+      "source": "logs/api_client.log",
+      "kind": "lines",
+      "text": "2026-11-25T05:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+      "line_start": 6,
+      "line_end": 6,
+      "context_start": 3,
+      "context": [
+        "2026-11-24T11:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T17:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-24T23:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded",
+        "2026-11-25T05:00:00Z WARN [parcelpoint_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "alerts.json#r1",
+      "source": "alerts.json",
+      "kind": "record",
+      "text": "{\"alert\": \"FreshnessLag\", \"component\": \"customer_notifications\", \"fired_at\": \"2026-11-25T05:54:00Z\", \"message\": \"customer_notifications data older than SLA\", \"severity\": \"warning\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "derived:replay",
+      "source": "derived",
+      "kind": "derived",
+      "text": "replay broken=0 healthy=0.9632 observed=0.0\nSCH-954: undo=0.5263 (55%) inject=0 (100%)\nCFG-7538: undo=0 (0%) inject=0.5263 (45%)",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"eta_dashboard\", \"customer_facing\": true, \"owner\": \"team-eta\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"customer_facing\": false, \"owner\": \"team-ontime\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r6",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ops_weekly\", \"customer_facing\": false, \"owner\": \"team-ops\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_parcelpoint_mum,2026-11-25T05:05:00Z,2026-11-25T05:11:00Z,success,203,,MUM",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_parcelpoint_del,2026-11-25T04:05:00Z,2026-11-25T04:08:00Z,success,204,,DEL",
+        "parse_scans,2026-11-25T04:17:00Z,2026-11-25T04:18:00Z,success,,,",
+        "ontime_kpi,2026-11-25T04:25:00Z,2026-11-25T04:28:00Z,success,,,",
+        "ingest_parcelpoint_mum,2026-11-25T05:05:00Z,2026-11-25T05:11:00Z,success,203,,MUM",
+        "ingest_parcelpoint_pnq,2026-11-25T05:05:00Z,2026-11-25T05:09:00Z,success,237,,PNQ",
+        "ingest_parcelpoint_kol,2026-11-25T05:05:00Z,2026-11-25T05:11:00Z,success,254,,KOL",
+        "ingest_parcelpoint_del,2026-11-25T05:05:00Z,2026-11-25T05:11:00Z,success,204,,DEL"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "config/pipeline.yaml#L7",
+      "source": "config/pipeline.yaml",
+      "kind": "lines",
+      "text": "  batch_window_minutes: '4'",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "  - PNQ",
+        "  - KOL",
+        "  - DEL",
+        "  batch_window_minutes: '4'",
+        "  grace_minutes: '30'",
+        "regions:",
+        "  MUM: asia-south1"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "config/pipeline.yaml#L7",
+      "source": "config/pipeline.yaml",
+      "kind": "lines",
+      "text": "  batch_window_minutes: '4'",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "  - PNQ",
+        "  - KOL",
+        "  - DEL",
+        "  batch_window_minutes: '4'",
+        "  grace_minutes: '30'",
+        "regions:",
+        "  MUM: asia-south1"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Accept the new format of parcelpoint_feed before the pipeline reads it; Set batch_window_minutes back to 60 on ingest_parcelpoint\nthe metric goes from 0 to 0.9632 (healthy 0.9632), 100% of the damage undone; no row that was right became wrong\ndeliveries: 885 rows, 541 changed, 0 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse\nscan_landing: 1770 rows, 1770 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "config/pipeline.yaml#L7",
+      "source": "config/pipeline.yaml",
+      "kind": "lines",
+      "text": "  batch_window_minutes: '4'",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "  - PNQ",
+        "  - KOL",
+        "  - DEL",
+        "  batch_window_minutes: '4'",
+        "  grace_minutes: '30'",
+        "regions:",
+        "  MUM: asia-south1"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Accept the new format of parcelpoint_feed before the pipeline reads it; Set batch_window_minutes back to 60 on ingest_parcelpoint\nthe metric goes from 0 to 0.9632 (healthy 0.9632), 100% of the damage undone; no row that was right became wrong\ndeliveries: 885 rows, 541 changed, 0 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse\nscan_landing: 1770 rows, 1770 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Accept the new format of parcelpoint_feed before the pipeline reads it; Set batch_window_minutes back to 60 on ingest_parcelpoint\nthe metric goes from 0 to 0.9632 (healthy 0.9632), 100% of the damage undone; no row that was right became wrong\ndeliveries: 885 rows, 541 changed, 0 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse\nscan_landing: 1770 rows, 1770 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"customer_notifications\", \"customer_facing\": true, \"owner\": \"team-customer\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r2",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"eta_dashboard\", \"customer_facing\": true, \"owner\": \"team-eta\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r5",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"customer_facing\": false, \"owner\": \"team-ontime\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r6",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ops_weekly\", \"customer_facing\": false, \"owner\": \"team-ops\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier1\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "config/pipeline.yaml#L7",
+      "source": "config/pipeline.yaml",
+      "kind": "lines",
+      "text": "  batch_window_minutes: '4'",
+      "line_start": 7,
+      "line_end": 7,
+      "context_start": 4,
+      "context": [
+        "  - PNQ",
+        "  - KOL",
+        "  - DEL",
+        "  batch_window_minutes: '4'",
+        "  grace_minutes: '30'",
+        "regions:",
+        "  MUM: asia-south1"
+      ],
+      "derived_from": []
+    }
+  ],
+  "budget": {
+    "wall_clock_limit_s": 180.0,
+    "hard_ceiling_s": 900.0,
+    "max_tool_calls": 80,
+    "max_tokens": 150000,
+    "max_loops": 2,
+    "exhausted": [],
+    "stopped_early": null
+  },
+  "usage": {
+    "mode": "reduced_no_llm",
+    "provider": "none",
+    "model": null,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "llm_calls": 0,
+    "llm_failed_asks": 0,
+    "llm_truncated_replies": 0,
+    "reasoning_tokens": 0,
+    "quota_exhausted": false,
+    "tool_calls": 5,
+    "sandbox_runs": 12,
+    "wall_seconds": 1.871,
+    "cpu_seconds": 1.869,
+    "peak_memory_mb": 103.8,
+    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "gpu": "none used"
+  },
+  "reproducibility": {
+    "alibi_version": "0.1.0",
+    "config_digest": "f93c6e4a3b253573",
+    "replay_threshold": 0.8,
+    "seed": 7,
+    "prompt_hashes": {
+      "baseline.v1": "140219de89ec",
+      "diagnosis.v1": "45efe1f35f6c",
+      "hypotheses.v1": "81774d7efbaf",
+      "tool_plan.v1": "f1501eb693d4"
+    },
+    "playbook_hashes": {
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
+    },
+    "llm": {
+      "provider": "none",
+      "model": null,
+      "temperature": 0.0,
+      "max_retries": 2
+    },
+    "python": "3.12.3",
+    "dependencies": {
+      "pydantic": "2.10.6",
+      "duckdb": "1.1.3",
+      "typer": "0.15.1",
+      "jinja2": "3.1.5",
+      "pyyaml": "6.0.2"
+    },
+    "bundle_digest": "d6a0ed6608ac2f29",
+    "git_commit": "7f6322bcc2da"
+  },
+  "bundle_notes": {
+    "files": [
+      {
+        "path": "alerts.json",
+        "kind": "alerts",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "catalog/services.yaml",
+        "kind": "catalog",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "changes.json",
+        "kind": "changes",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "commits/ed8c035.diff",
+        "kind": "diff",
+        "reason": "unified diff content"
+      },
+      {
+        "path": "config/pipeline.yaml",
+        "kind": "config",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "incidents/past_incidents.json",
+        "kind": "incidents",
+        "reason": "json; name hint"
+      },
+      {
+        "path": "lineage.yaml",
+        "kind": "lineage",
+        "reason": "yaml; name hint"
+      },
+      {
+        "path": "logs/api_client.log",
+        "kind": "logs",
+        "reason": "text log (6 timestamped lines)"
+      },
+      {
+        "path": "logs/ingest.log",
+        "kind": "logs",
+        "reason": "text log (124 timestamped lines)"
+      },
+      {
+        "path": "logs/kpi.log",
+        "kind": "logs",
+        "reason": "jsonl; content"
+      },
+      {
+        "path": "logs/parser.log",
+        "kind": "logs",
+        "reason": "text log (31 timestamped lines)"
+      },
+      {
+        "path": "metrics/metrics.csv",
+        "kind": "metrics",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "replay/before/SCH-954_parcelpoint_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/parcelpoint_feed.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/data/promises.csv",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/manifest.yaml",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/metric.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/ingest.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/kpi.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "replay/sql/parse.sql",
+        "kind": "replay",
+        "reason": "under replay/"
+      },
+      {
+        "path": "runs/job_runs.csv",
+        "kind": "runs",
+        "reason": "csv; name hint"
+      },
+      {
+        "path": "signal.json",
+        "kind": "signal",
+        "reason": "json; name hint"
+      }
+    ],
+    "problems": [],
+    "assumed_utc_sources": [
+      "logs/parser.log"
+    ],
+    "masked": {
+      "EMAIL": 3
+    }
+  },
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Accept the new format of parcelpoint_feed before the pipeline reads it and set batch_window_minutes back to 60 on ingest_parcelpoint. In rehearsal the metric went from 0 to 0.9632, and no row that was right became wrong.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "SCH-954 is the cause (PROVEN): pair replay: undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+        "evidence_ids": [
+          "changes.json#r2",
+          "derived:replay",
+          "lineage.yaml#L1-L23"
+        ]
+      },
+      {
+        "text": "Accept the new format of parcelpoint_feed before the pipeline reads it: the producer owns the contract, so accepting both the old and the new format on our side is faster and survives the next delivery",
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "text": "Set batch_window_minutes back to 60 on ingest_parcelpoint: the previous value is on record and worked until this change",
+        "evidence_ids": [
+          "changes.json#r1",
+          "config/pipeline.yaml#L7"
+        ]
+      },
+      {
+        "text": "It is a small change: 2 lines in config/pipeline.yaml",
+        "evidence_ids": [
+          "changes.json#r1",
+          "config/pipeline.yaml#L7"
+        ]
+      },
+      {
+        "text": "Rehearsal: the metric goes from 0 to 0.9632 (healthy 0.9632), 100% of the damage undone; no row that was right became wrong",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "adapt_input",
+        "change_type": "code",
+        "title": "Accept the new format of parcelpoint_feed before the pipeline reads it",
+        "why": "the producer owns the contract, so accepting both the old and the new format on our side is faster and survives the next delivery",
+        "fixes": "SCH-954",
+        "component": "parcelpoint_api",
+        "repository_path": "sql/normalise_parcelpoint_feed.sql",
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Add sql/normalise_parcelpoint_feed.sql from proposed_fix.patch. It converts: scan_ts_local: dates such as '1795583669' converted",
+          "Run it as the first pipeline step, before anything reads parcelpoint_feed. Values in the old format pass through unchanged",
+          "The SQL is written for DuckDB; check the conversion functions if your warehouse is a different one",
+          "Agree on the format with the owner of parcelpoint_api"
+        ],
+        "patch": "diff --git a/sql/normalise_parcelpoint_feed.sql b/sql/normalise_parcelpoint_feed.sql\nnew file mode 100644\n--- /dev/null\n+++ b/sql/normalise_parcelpoint_feed.sql\n@@ -0,0 +1,9 @@\n+CREATE OR REPLACE TABLE \"parcelpoint_feed\" AS\n+SELECT\n+       \"parcel_id\" AS \"parcel_id\",\n+       \"hub\" AS \"hub\",\n+       \"event\" AS \"event\",\n+       \"fmt\" AS \"fmt\",\n+       COALESCE(TRY_CAST(CAST(\"scan_ts_local\" AS VARCHAR) AS TIMESTAMP), MAKE_TIMESTAMP(TRY_CAST(CAST(\"scan_ts_local\" AS VARCHAR) AS BIGINT) * 1000000)) AS \"scan_ts_local\",\n+       \"ingest_lag_min\" AS \"ingest_lag_min\"\n+FROM \"parcelpoint_feed\";\n",
+        "lines_changed": 9,
+        "made_by": "our team",
+        "owner": "team-parcelpoint",
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "status": "proposed_not_applied",
+        "action": "restore_value",
+        "change_type": "configuration",
+        "title": "Set batch_window_minutes back to 60 on ingest_parcelpoint",
+        "why": "the previous value is on record and worked until this change",
+        "fixes": "CFG-7538",
+        "component": "ingest_parcelpoint",
+        "repository_path": "config/pipeline.yaml",
+        "setting": "batch_window_minutes",
+        "current_value": "4",
+        "proposed_value": "60",
+        "steps": [
+          "Put proposed_fix.patch on a branch: it changes one line in config/pipeline.yaml",
+          "Get it reviewed, then deploy the config"
+        ],
+        "patch": "diff --git a/config/pipeline.yaml b/config/pipeline.yaml\n--- a/config/pipeline.yaml\n+++ b/config/pipeline.yaml\n@@ -4,7 +4,7 @@\n   - PNQ\n   - KOL\n   - DEL\n-  batch_window_minutes: '4'\n+  batch_window_minutes: '60'\n   grace_minutes: '30'\n regions:\n   MUM: asia-south1\n",
+        "lines_changed": 2,
+        "made_by": "our team",
+        "owner": "team-ingest",
+        "evidence_ids": [
+          "changes.json#r1",
+          "config/pipeline.yaml#L7"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "passed",
+      "reason": "the metric goes from 0 to 0.9632 (healthy 0.9632), 100% of the damage undone; no row that was right became wrong",
+      "assumes": null,
+      "metric_before": 0.0,
+      "metric_after": 0.9631578947368421,
+      "metric_healthy": 0.9631578947368421,
+      "recovery": 1.0,
+      "threshold": 0.8,
+      "clears_alert": true,
+      "tables": [
+        {
+          "table": "deliveries",
+          "rows": 885,
+          "rows_changed": 541,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "ontime_kpi",
+          "rows": 4,
+          "rows_changed": 4,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "scan_landing",
+          "rows": 1770,
+          "rows_changed": 1770,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        }
+      ],
+      "not_compared": [],
+      "evidence_id": "derived:rehearsal"
+    },
+    "alternatives": [
+      {
+        "title": "Ask the owner of parcelpoint_api to reverse SCH-954 or send a mapping",
+        "fixes": "SCH-954",
+        "outcome": "It also passes in rehearsal. Kept as the second choice, because the recommended change comes first in the playbook for this kind of failure. It fits when the new format can't be converted safely from the evidence, so the producer has to restore it or send a mapping.",
+        "recovery": 1.0,
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "title": "Act on ed8c035 instead (inventory report: stable sort by bin)",
+        "fixes": "ed8c035",
+        "outcome": "Not the cause: warehouse_inventory is not upstream of ontime_kpi.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "commits/ed8c035.diff#L1-L6"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "MEDIUM",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "critical or customer-facing: customer_notifications, eta_dashboard, ops_weekly",
+        "it adds a new step instead of going back to a known version",
+        "2 changes are needed together"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "The producer may change the format again.",
+        "mitigation": "Agree on the format with the producer in writing, and alert on values that can't be read.",
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "risk": "The value may have been changed for a reason, such as cost or load, that comes back with the old setting.",
+        "mitigation": "Ask whoever changed it, and watch cost and load after the change.",
+        "evidence_ids": [
+          "changes.json#r1"
+        ]
+      },
+      {
+        "risk": "The rehearsal ran on the pipeline code and data in the evidence, not on the live system.",
+        "mitigation": "Try the change on a test environment or the smallest live part first.",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-25T03:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in parcelpoint_api; 4 component(s) after it have to be recalculated; customer_notifications, eta_dashboard, ops_weekly read the corrected numbers.",
+      "components": [
+        {
+          "component": "parcelpoint_api",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-parcelpoint"
+        },
+        {
+          "component": "ingest_parcelpoint",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-ingest"
+        },
+        {
+          "component": "scan_landing",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scan"
+        },
+        {
+          "component": "parse_scans",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-parse"
+        },
+        {
+          "component": "deliveries",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-deliveries"
+        },
+        {
+          "component": "ontime_kpi",
+          "role": "recalculated",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-ontime"
+        },
+        {
+          "component": "customer_notifications",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-customer"
+        },
+        {
+          "component": "eta_dashboard",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": true,
+          "sla": "daily 06:00 IST",
+          "owner": "team-eta"
+        },
+        {
+          "component": "ops_weekly",
+          "role": "reads the result",
+          "tier": "tier1",
+          "customer_facing": false,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-ops"
+        }
+      ],
+      "recalculate_from_utc": "2026-11-25T03:30:00Z",
+      "recalculate_in_order": [
+        "scan_landing",
+        "parse_scans",
+        "deliveries",
+        "ontime_kpi",
+        "customer_notifications",
+        "eta_dashboard",
+        "ops_weekly"
+      ],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "The incident stays open at SEV1, 2.0 h old when the alert fired, and customer_notifications, eta_dashboard, ops_weekly keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L23",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r2",
+        "catalog/services.yaml#r5",
+        "catalog/services.yaml#r6"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Run git apply --check on the patch for sql/normalise_parcelpoint_feed.sql",
+        "pass_if": "It applies cleanly",
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "when": "before the change",
+        "check": "Run git apply --check on the patch for config/pipeline.yaml",
+        "pass_if": "It applies cleanly",
+        "evidence_ids": [
+          "changes.json#r1",
+          "config/pipeline.yaml#L7"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Watch on_time_rate@ontime_kpi[MUM]",
+        "pass_if": "At least 0.9404, the edge of the normal range for this hour, three times in a row. The rehearsal gave 0.9632",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:on_time_rate@ontime_kpi[MUM]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of parcelpoint_api",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13404",
+          "metrics/metrics.csv#L13424"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Count the values the new step could not read. It should be zero.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "Read the setting back from the running service",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "not only from the file.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare on_time_rate@ontime_kpi[MUM] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Remove sql/normalise_parcelpoint_feed.sql from the pipeline",
+        "Set batch_window_minutes to 4 again, as it is now",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": "diff --git a/sql/normalise_parcelpoint_feed.sql b/sql/normalise_parcelpoint_feed.sql\ndeleted file mode 100644\n--- a/sql/normalise_parcelpoint_feed.sql\n+++ /dev/null\n@@ -1,9 +0,0 @@\n-CREATE OR REPLACE TABLE \"parcelpoint_feed\" AS\n-SELECT\n-       \"parcel_id\" AS \"parcel_id\",\n-       \"hub\" AS \"hub\",\n-       \"event\" AS \"event\",\n-       \"fmt\" AS \"fmt\",\n-       COALESCE(TRY_CAST(CAST(\"scan_ts_local\" AS VARCHAR) AS TIMESTAMP), MAKE_TIMESTAMP(TRY_CAST(CAST(\"scan_ts_local\" AS VARCHAR) AS BIGINT) * 1000000)) AS \"scan_ts_local\",\n-       \"ingest_lag_min\" AS \"ingest_lag_min\"\n-FROM \"parcelpoint_feed\";\ndiff --git a/config/pipeline.yaml b/config/pipeline.yaml\n--- a/config/pipeline.yaml\n+++ b/config/pipeline.yaml\n@@ -4,7 +4,7 @@\n   - PNQ\n   - KOL\n   - DEL\n-  batch_window_minutes: '60'\n+  batch_window_minutes: '4'\n   grace_minutes: '30'\n regions:\n   MUM: asia-south1\n",
+      "returns_to": "The state at the time of the alert, with the metric at about 0. That is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
+  "review_state": "awaiting_human_review",
+  "human_gate": {
+    "state": "awaiting_review",
+    "options": [
+      "approve",
+      "reject",
+      "request_more_investigation"
+    ],
+    "decision": null,
+    "decided_by": null,
+    "decided_at": null,
+    "applied": false,
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
+  }
+}

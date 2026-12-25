@@ -34,67 +34,93 @@ ol.chain li { margin-bottom:6px; }
 .gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
 details.section { border:none; padding:0; margin:0; }
 details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
+.rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
 svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
 </style>
 </head>
 <body>
 <main>
 <h1>ho_false_seasonal: on_time_share for MUM = 0.8978 (threshold 0.9) at 2026-11-15T09:00:00+05:30</h1>
-<div class="meta">Generated 2026-12-23T07:37:55.344265Z · Alibi 0.1.0 · mode reduced_no_llm ·
+<div class="meta">Generated 2026-12-25T11:33:29.317671Z · Alibi 0.1.0 · mode reduced_no_llm ·
   review state: awaiting_human_review</div>
 <div class="mode">REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.</div>
 <dl class="summary" aria-label="Summary">
   <dt>Verdict</dt><dd><strong>incident</strong>: value 0.8978 vs baseline median 0.9628 (same hour of day, n=28), robust z=-10.2</dd>
-  <dt>What broke</dt><dd>output data of raw_scans shifted: rows_landed@raw_scans[MUM] abnormal since 2026-11-15T00:30:00Z (peak z 5.97)</dd>
-  <dt>Where</dt><dd>raw_scans
-    <span class="muted">(first affected: raw_scans, component of the root cause (SUSPECTED))</span></dd>
-  <dt>Why</dt><dd>timing: 0 min before the symptom began (2026-11-15T00:30:00Z); lineage: raw_scans is 3 step(s) upstream of kpi_on_time; output: this suspect is the observed output shift itself. Confidence rule: only timing and lineage match; not replayed and no control comparison</dd>
-  <dt>Confidence</dt><dd><span class="badge SUSPECTED">SUSPECTED</span> only timing and lineage match; not replayed and no control comparison
+  <dt>What broke</dt><dd>scanlink partner API: scanlink enforcing new per-client rate limits</dd>
+  <dt>Where</dt><dd>scanlink_api
+    <span class="muted">(first affected: scanlink_api, component of the root cause (SUPPORTED))</span></dd>
+  <dt>Why</dt><dd>timing: 91 min before the symptom began (2026-11-15T01:30:00Z); lineage: scanlink_api is 5 step(s) upstream of kpi_on_time; control: in-scope MUM broke; out-of-scope AMD, KOL, PNQ stayed healthy. Confidence rule: no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope AMD, KOL, PNQ stayed healthy</dd>
+  <dt>Confidence</dt><dd><span class="badge SUPPORTED">SUPPORTED</span> no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope AMD, KOL, PNQ stayed healthy
     <span class="muted">(set by code)</span></dd>
-  <dt>Domain / severity</dt><dd>Data quality or unexpected source data · <strong>SEV1</strong> <span class="muted">(relative deviation 7%; SLA/threshold breached; 3 downstream component(s); business impact unknown (no service catalog); disrupted for 3.0 h before the signal; data freshness: stalest upstream input ingest_scanlink_mum last refreshed 0.3 h before the signal)</span>
+  <dt>What to change</dt><dd><strong>Make a change.</strong> Slow down requests to scanlink_api, then fetch the missed data again. It could not be rehearsed, so check it on a small part first. <a href="#recommendation">Details</a></dd>
+  <dt>Risk of the change</dt><dd><span class="badge MEDIUM">MEDIUM</span> the cause is SUPPORTED, not proven; no service catalog, so it is not known who is affected; the change could not be rehearsed</dd>
+  <dt>Domain / severity</dt><dd>API failures, rate limits and dependency issues · <strong>SEV1</strong> <span class="muted">(relative deviation 7%; SLA/threshold breached; 3 downstream component(s); business impact unknown (no service catalog); disrupted for 2.0 h before the signal; data freshness: stalest upstream input ingest_scanlink_mum last refreshed 0.3 h before the signal)</span>
 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a> <a class="mono" href="#ev-runs-job-runs-csv-L1010-d63b5e">[runs/job_runs.csv#L1010]</a> </dd>
   <dt>Alerts</dt><dd>0 grouped into this incident, 1 judged unrelated</dd>
   <dt>Investigation</dt><dd>0 loop-back(s)</dd>
-  <dt>Assumed, not confirmed</dt><dd><ul><li>timestamps in logs/parser.log are UTC <span class="muted">(they carry no time zone)</span></li><li>no planned maintenance covered the signal <span class="muted">(no maintenance calendar)</span></li><li>data:raw_scans caused the symptom <span class="muted">(SUSPECTED: consistent with the evidence but not proven by replay)</span></li><li>templated hypotheses cover the likely causes <span class="muted">(reduced mode, no language model)</span></li></ul></dd>
-  <dt>Missing</dt><dd><ul><li><strong>changes</strong>: No change history: commits, config, schema and deploys before onset cannot be examined, so any root cause would be a guess.</li><li><strong>maintenance calendar</strong>: No maintenance calendar: planned work cannot be ruled out as the reason for the signal.</li><li><strong>service catalog</strong>: No service catalog: business impact (tiers, customer-facing outputs, SLAs) is unknown; severity uses deviation, SLA breach and downstream spread only.</li><li><strong>replay material for data:raw_scans</strong>: this suspect could not be undone or injected</li></ul></dd>
+  <dt>Assumed, not confirmed</dt><dd><ul><li>timestamps in logs/parser.log are UTC <span class="muted">(they carry no time zone)</span></li><li>no planned maintenance covered the signal <span class="muted">(no maintenance calendar)</span></li><li>EVT-915 caused the symptom <span class="muted">(SUPPORTED: consistent with the evidence but not proven by replay)</span></li><li>templated hypotheses cover the likely causes <span class="muted">(reduced mode, no language model)</span></li></ul></dd>
+  <dt>Missing</dt><dd><ul><li><strong>changes</strong>: No change history: commits, config, schema and deploys before onset cannot be examined, so any root cause would be a guess.</li><li><strong>maintenance calendar</strong>: No maintenance calendar: planned work cannot be ruled out as the reason for the signal.</li><li><strong>service catalog</strong>: No service catalog: business impact (tiers, customer-facing outputs, SLAs) is unknown; severity uses deviation, SLA breach and downstream spread only.</li><li><strong>faithful replay</strong>: Replay could not be used: broken replay gives 0.9378 but production observed 0.8978 (154% of the symptom apart, tolerance 25%)</li></ul></dd>
 </dl>
 
 <div class="gate" aria-label="Human review gate">
   <strong>Human review: awaiting review.</strong>
-<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi cannot pass this gate or record a decision; a human reviewer decides. Applied: no.
-  Level 2 not produced (remediation_plan, rollback_plan, approval_package, applied_changes): Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied.</div>
+<span class="opt">approve</span><span class="opt">reject</span><span class="opt">request more investigation</span>  <div class="muted">Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval. Applied: no.
 </div>
+</div>
+
+
+<section class="rec" id="recommendation" aria-label="Recommendation">
+<h2>Recommendation <span class="tag">PROPOSED, NOT APPLIED</span></h2>
+<p><strong>Slow down requests to scanlink_api, then fetch the missed data again. It could not be rehearsed, so check it on a small part first.</strong></p>
+<h3>Before anyone does it</h3><ul><li>The cause is well supported but not proven. Change the smallest part first and check it before the rest.</li><li>A person approves this package, and the change goes through the normal review and release.</li></ul><h3>Why this</h3><ul><li>EVT-915 is the cause (SUPPORTED): no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope AMD, KOL, PNQ stayed healthy <a class="mono" href="#ev-events-json-r0-5d2ff8">[events.json#r0]</a> <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a></li><li>Slow down requests to scanlink_api, then fetch the missed data again: the provider now accepts fewer requests, so asking more slowly and fetching the missed data again is in our hands; retrying harder would make it worse <a class="mono" href="#ev-events-json-r0-5d2ff8">[events.json#r0]</a></li></ul><h3>Change: Slow down requests to scanlink_api, then fetch the missed data again</h3>
+<table>
+<tr><th>Kind</th><td>configuration, made by our team</td></tr>
+</table>
+<ol><li>Lower the request rate to scanlink_api below the limit that the provider now enforces, and wait longer after each refusal</li><li>Fetch the data missed since 2026-11-15T01:30:00Z again, slowly</li><li>Ask the provider for the agreed limit, or for a higher one</li></ol>
+<h3>Rehearsal on an offline copy: not possible</h3>
+<p>no rehearsal: broken replay gives 0.9378 but production observed 0.8978 (154% of the symptom apart, tolerance 25%).</p>
+<h3>What else was considered</h3>
+<table><tr><td>Wait for scanlink_api&#39;s provider to recover, then load the missed data</td><td>Kept as the second choice. It fits when the fault is in the provider&#39;s service, so nothing on our side can repair it. <a class="mono" href="#ev-events-json-r0-5d2ff8">[events.json#r0]</a></td></tr></table><h3>Risks</h3>
+<table><tr><th>Risk</th><th>What to do about it</th></tr><tr><td>Slower fetching can make the data arrive later.</td><td>Fetch the most urgent data first, and compare the finish time with the deadline.</td></tr><tr><td>The provider may lower the limit again.</td><td>Ask the provider for the agreed limit in writing.</td></tr><tr><td>Numbers published since 2026-11-15T01:30:00Z stay wrong until they are recalculated.</td><td>Recalculate in the order given under impact, and tell the readers which period was wrong.</td></tr></table><h3>Impact</h3>
+<p>The change is made in scanlink_api; 5 component(s) after it have to be recalculated; customer_notifications, eta_dashboard, sla_report read the corrected numbers. <strong>If nothing is done:</strong> The incident stays open at SEV1, 2.0 h old when the alert fired, and customer_notifications, eta_dashboard, sla_report keep showing wrong numbers.</p>
+<p>Recalculate from 2026-11-15T01:30:00Z, in this order: ingest_scanlink, raw_scans, event_normalizer, fact_deliveries, kpi_on_time, customer_notifications, eta_dashboard, sla_report.</p><table><tr><th>Component</th><th>What happens to it</th><th>Tier</th><th>SLA</th><th>Owner</th></tr>
+<tr><td class="mono">scanlink_api</td><td>changed</td><td></td><td></td><td></td></tr><tr><td class="mono">ingest_scanlink</td><td>recalculated</td><td></td><td></td><td></td></tr><tr><td class="mono">raw_scans</td><td>recalculated</td><td></td><td></td><td></td></tr><tr><td class="mono">event_normalizer</td><td>recalculated</td><td></td><td></td><td></td></tr><tr><td class="mono">fact_deliveries</td><td>recalculated</td><td></td><td></td><td></td></tr><tr><td class="mono">kpi_on_time</td><td>recalculated</td><td></td><td></td><td></td></tr><tr><td class="mono">customer_notifications</td><td>reads the result</td><td></td><td></td><td></td></tr><tr><td class="mono">eta_dashboard</td><td>reads the result</td><td></td><td></td><td></td></tr><tr><td class="mono">sla_report</td><td>reads the result</td><td></td><td></td><td></td></tr></table><h3>How to check that it worked</h3>
+<table><tr><th>When</th><th>Check</th><th>Passes if</th></tr><tr><td>before the change</td><td>Try the change on a test environment or on the smallest part first</td><td>The checks below pass there</td></tr><tr><td>after the change</td><td>Watch on_time_share@kpi_on_time[MUM]</td><td>At least 0.9405, the edge of the normal range for this hour, three times in a row</td></tr><tr><td>after the change</td><td>Check the parts that were healthy all along</td><td>They stay in their normal range</td></tr><tr><td>after the change</td><td>Count the error lines from scanlink_api</td><td>They stop, or fall back to the usual few</td></tr><tr><td>after the change</td><td>Confirm that no request is refused for a full hour.</td><td>Confirmed by the person making the change</td></tr><tr><td>for the next day</td><td>Compare on_time_share@kpi_on_time[MUM] with the same hours of earlier days</td><td>No new alert, and no other component turns abnormal</td></tr></table><h3>How to undo it</h3>
+<p>Roll back if: The metric does not pass the check above after two scheduled runs; A part that was healthy turns abnormal; A job that used to succeed starts to fail.</p>
+<ol><li>Before the change, keep a copy of every table that will be recalculated</li><li>Set the request rate back to its present value</li><li>Put the copies back if the recalculated tables are wrong</li></ol>
+<p class="muted">The state at the time of the alert, which is still the incident, so go back to the investigation after a rollback. Reports already sent with recalculated numbers can&#39;t be recalled; tell their readers.</p>
+</section>
 
 <h2>Causal chain</h2>
 <ol class="chain">
-<li>2026-11-15T00:30:00Z: output data of raw_scans shifted: rows_landed@raw_scans[MUM] abnormal since 2026-11-15T00:30:00Z (peak z 5.97) <a class="mono" href="#ev-derived-shift-raw-scans-267ced">[derived:shift:raw_scans]</a> </li><li>Output of raw_scans changed: this suspect is the observed output shift itself <a class="mono" href="#ev-derived-shift-raw-scans-267ced">[derived:shift:raw_scans]</a> </li><li>Lineage carries the change downstream: raw_scans is 3 step(s) upstream of kpi_on_time <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a> </li><li>Symptom: on_time_share for MUM = 0.8978 (threshold 0.9) at 2026-11-15T09:00:00+05:30 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> </li></ol>
+<li>2026-11-14T23:59:00Z: scanlink partner API: scanlink enforcing new per-client rate limits <a class="mono" href="#ev-events-json-r0-5d2ff8">[events.json#r0]</a> </li><li>Lineage carries the change downstream: scanlink_api is 5 step(s) upstream of kpi_on_time <a class="mono" href="#ev-lineage-yaml-L1-L23-54c816">[lineage.yaml#L1-L23]</a> </li><li>Symptom: on_time_share for MUM = 0.8978 (threshold 0.9) at 2026-11-15T09:00:00+05:30 <a class="mono" href="#ev-signal-json-r0-640b4f">[signal.json#r0]</a> </li></ol>
 
 
 <details class="section" open><summary>Replay</summary>
-<p>skipped: replay cannot separate the remaining suspects: none of them has replay material</p>
+<p>unfaithful: broken replay gives 0.9378 but production observed 0.8978 (154% of the symptom apart, tolerance 25%)</p>
 </details>
 
 <details class="section"><summary>Suspects</summary>
 <table>
 <tr><th>Suspect</th><th>When (UTC)</th><th>Status</th><th>Checks</th><th>Reason</th></tr>
-<tr><td><span class="mono">data:raw_scans</span><br>output data of raw_scans shifted: rows_landed@raw_scans[MUM] abnormal since 2026-11-15T00:30:00Z (peak z 5.97)<br><span class="muted">data · raw_scans · playbook data_quality</span></td>
-<td class="mono">2026-11-15T00:30:00Z</td><td>root cause</td>
-<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="unknown">control: unknown</div><div class="neutral">runs: neutral</div></td>
-<td>only timing and lineage match; not replayed and no control comparison</td></tr>
 <tr><td><span class="mono">EVT-915</span><br>scanlink partner API: scanlink enforcing new per-client rate limits<br><span class="muted">external · scanlink_api · playbook api_dependency · 179 error lines (not scored)</span></td>
-<td class="mono">2026-11-14T23:59:00Z</td><td>rejected</td>
-<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="for">output: for</div><div class="against">control: against</div><div class="neutral">runs: neutral</div></td>
-<td>control: out-of-scope peers broke too (AMD, KOL, PNQ) (179 error lines: real, but not the cause)</td></tr>
+<td class="mono">2026-11-14T23:59:00Z</td><td>root cause</td>
+<td><div class="for">timing: for</div><div class="for">lineage: for</div><div class="against">output: against</div><div class="for">control: for</div><div class="neutral">runs: neutral</div></td>
+<td>no complete replay; control comparison backs it: in-scope MUM broke; out-of-scope AMD, KOL, PNQ stayed healthy</td></tr>
 </table>
 </details>
 
 <details class="section"><summary>Hypotheses</summary>
 <table><tr><th>Suspect</th><th>Hypothesis</th><th>Confirm if</th><th>Rule out if</th><th>Status</th></tr>
-<tr><td class="mono">data:raw_scans</td><td>output data of raw_scans shifted: rows_landed@raw_scans[MUM] abnormal since 2026-11-15T00:30:00Z (peak z 5.97) (data on raw_scans) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it; or evidence for: control</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>leading</td></tr><tr><td class="mono">EVT-915</td><td>scanlink partner API: scanlink enforcing new per-client rate limits (external on scanlink_api) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>closed</td></tr></table></details>
+<tr><td class="mono">EVT-915</td><td>scanlink partner API: scanlink enforcing new per-client rate limits (external on scanlink_api) caused the symptom</td><td>undo in replay recovers the symptom and inject recreates it</td><td>it happened after the symptom began; its component is not upstream of the symptom; its component&#39;s output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place</td><td>confirmed</td></tr></table></details>
 
 <details class="section"><summary>Timeline (UTC, original timestamps kept)</summary>
 <table><tr><th>UTC</th><th>Original</th><th>Kind</th><th>Component</th><th>Event</th></tr>
-<tr><td class="mono">2026-11-13T21:00:00Z</td><td class="mono muted">2026-11-13T21:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-11-14T03:00:00Z</td><td class="mono muted">2026-11-14T03:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-11-14T09:00:00Z</td><td class="mono muted">2026-11-14T09:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-11-14T15:00:00Z</td><td class="mono muted">2026-11-14T15:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-11-14T21:00:00Z</td><td class="mono muted">2026-11-14T21:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-11-14T23:59:00Z</td><td class="mono muted">2026-11-14T23:59:00Z</td><td>external_event</td><td>scanlink_api</td><td>scanlink partner API: scanlink enforcing new per-client rate limits (degraded) <span class="mono muted">events.json#r0</span></td></tr><tr><td class="mono">2026-11-14T23:59:00Z</td><td class="mono muted">2026-11-14T23:59:00Z</td><td>log:error</td><td>scanlink_api</td><td>3x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3) <span class="mono muted">logs/api_client.log#L6</span></td></tr><tr><td class="mono">2026-11-15T00:00:24Z</td><td class="mono muted">2026-11-15T00:00:24Z</td><td>log:error</td><td>scanlink_api</td><td>107x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3) <span class="mono muted">logs/api_client.log#L9</span></td></tr><tr><td class="mono">2026-11-15T00:30:00Z</td><td class="mono muted">2026-11-15T00:30:00Z</td><td>metric_shift</td><td>raw_scans</td><td>output data of raw_scans shifted: rows_landed@raw_scans[MUM] abnormal since 2026-11-15T00:30:00Z (peak z 5.97) <span class="mono muted">derived:shift:raw_scans</span></td></tr><tr><td class="mono">2026-11-15T00:30:00Z</td><td class="mono muted"></td><td>symptom_onset</td><td>kpi_on_time</td><td>on_time_share@kpi_on_time[MUM] abnormal from here <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-11-15T01:00:06Z</td><td class="mono muted">2026-11-15T01:00:06Z</td><td>log:error</td><td>scanlink_api</td><td>63x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3) <span class="mono muted">logs/api_client.log#L116</span></td></tr><tr><td class="mono">2026-11-15T02:00:36Z</td><td class="mono muted">2026-11-15T02:00:36Z</td><td>log:error</td><td>scanlink_api</td><td>6x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3) <span class="mono muted">logs/api_client.log#L179</span></td></tr><tr><td class="mono">2026-11-15T02:04:00Z</td><td class="mono muted">2026-11-15T02:04:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-11-15T03:00:00Z</td><td class="mono muted">2026-11-15T03:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L185</span></td></tr><tr><td class="mono">2026-11-15T03:30:00Z</td><td class="mono muted">2026-11-15T09:00:00+05:30</td><td>signal</td><td>kpi_on_time</td><td>on_time_share below threshold <span class="mono muted">signal.json#r0</span></td></tr></table>
+<tr><td class="mono">2026-11-13T21:00:00Z</td><td class="mono muted">2026-11-13T21:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L1</span></td></tr><tr><td class="mono">2026-11-14T03:00:00Z</td><td class="mono muted">2026-11-14T03:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L2</span></td></tr><tr><td class="mono">2026-11-14T09:00:00Z</td><td class="mono muted">2026-11-14T09:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L3</span></td></tr><tr><td class="mono">2026-11-14T15:00:00Z</td><td class="mono muted">2026-11-14T15:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L4</span></td></tr><tr><td class="mono">2026-11-14T21:00:00Z</td><td class="mono muted">2026-11-14T21:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L5</span></td></tr><tr><td class="mono">2026-11-14T23:59:00Z</td><td class="mono muted">2026-11-14T23:59:00Z</td><td>external_event</td><td>scanlink_api</td><td>scanlink partner API: scanlink enforcing new per-client rate limits (degraded) <span class="mono muted">events.json#r0</span></td></tr><tr><td class="mono">2026-11-14T23:59:00Z</td><td class="mono muted">2026-11-14T23:59:00Z</td><td>log:error</td><td>scanlink_api</td><td>3x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3) <span class="mono muted">logs/api_client.log#L6</span></td></tr><tr><td class="mono">2026-11-15T00:00:24Z</td><td class="mono muted">2026-11-15T00:00:24Z</td><td>log:error</td><td>scanlink_api</td><td>107x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3) <span class="mono muted">logs/api_client.log#L9</span></td></tr><tr><td class="mono">2026-11-15T01:00:06Z</td><td class="mono muted">2026-11-15T01:00:06Z</td><td>log:error</td><td>scanlink_api</td><td>63x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3) <span class="mono muted">logs/api_client.log#L116</span></td></tr><tr><td class="mono">2026-11-15T01:30:00Z</td><td class="mono muted"></td><td>symptom_onset</td><td>kpi_on_time</td><td>on_time_share@kpi_on_time[MUM] abnormal from here <span class="mono muted">signal.json#r0</span></td></tr><tr><td class="mono">2026-11-15T02:00:36Z</td><td class="mono muted">2026-11-15T02:00:36Z</td><td>log:error</td><td>scanlink_api</td><td>6x ERROR: [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 3/3) <span class="mono muted">logs/api_client.log#L179</span></td></tr><tr><td class="mono">2026-11-15T02:04:00Z</td><td class="mono muted">2026-11-15T02:04:00Z</td><td>alert</td><td>warehouse_inventory</td><td>DiskUsageHigh: disk usage 81% <span class="mono muted">alerts.json#r0</span></td></tr><tr><td class="mono">2026-11-15T03:00:00Z</td><td class="mono muted">2026-11-15T03:00:00Z</td><td>log:warn</td><td>scanlink_api</td><td>[scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded <span class="mono muted">logs/api_client.log#L185</span></td></tr><tr><td class="mono">2026-11-15T03:30:00Z</td><td class="mono muted">2026-11-15T09:00:00+05:30</td><td>signal</td><td>kpi_on_time</td><td>on_time_share below threshold <span class="mono muted">signal.json#r0</span></td></tr></table>
 </details>
 
 <details class="section"><summary>Dependencies and blast radius</summary>
@@ -104,7 +130,7 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 
 
 
-<details class="section" open><summary>Evidence (41 items; click an ID anywhere above to jump here)</summary>
+<details class="section" open><summary>Evidence (30 items; click an ID anywhere above to jump here)</summary>
 <p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
 <details id="ev-signal-json-r0-640b4f"><summary><span class="mono">signal.json#r0</span> <span class="muted">record</span></summary>
 <pre>{&#34;component&#34;: &#34;kpi_on_time&#34;, &#34;condition&#34;: &#34;below&#34;, &#34;id&#34;: &#34;ALR-cb8841&#34;, &#34;metric&#34;: &#34;on_time_share&#34;, &#34;name&#34;: &#34;on_time_share below threshold&#34;, &#34;observed_at&#34;: &#34;2026-11-15T09:00:00+05:30&#34;, &#34;segment&#34;: &#34;MUM&#34;, &#34;threshold&#34;: 0.9, &#34;value&#34;: 0.8978}</pre></details>
@@ -119,8 +145,8 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 <span class="">13444  2026-11-15T03:30:00Z,delivered_rows,raw_scans,MUM,168.9143</span>
 <span class="">13445  2026-11-15T03:30:00Z,null_ts_rate,raw_scans,MUM,0.0017</span>
 </pre></details>
-<details id="ev-derived-shift-raw-scans-267ced"><summary><span class="mono">derived:shift:raw_scans</span> <span class="muted">derived</span></summary>
-<pre>output of raw_scans changed: rows_landed@raw_scans[MUM] abnormal since 2026-11-15T00:30:00Z (peak z 5.97)</pre><div class="muted">derived from: metrics/metrics.csv#L13383, metrics/metrics.csv#L13403, metrics/metrics.csv#L13443</div></details>
+<details id="ev-events-json-r0-5d2ff8"><summary><span class="mono">events.json#r0</span> <span class="muted">record</span></summary>
+<pre>{&#34;component&#34;: &#34;scanlink_api&#34;, &#34;end&#34;: null, &#34;id&#34;: &#34;EVT-915&#34;, &#34;scope&#34;: [&#34;MUM&#34;], &#34;service&#34;: &#34;scanlink partner API&#34;, &#34;start&#34;: &#34;2026-11-14T23:59:00Z&#34;, &#34;status&#34;: &#34;degraded&#34;, &#34;summary&#34;: &#34;scanlink enforcing new per-client rate limits&#34;}</pre></details>
 <details id="ev-lineage-yaml-L1-L23-54c816"><summary><span class="mono">lineage.yaml#L1-L23</span> <span class="muted">lines</span></summary>
 <pre><span class="hl">    1  edges:</span>
 <span class="hl">    2  - from: scanlink_api</span>
@@ -146,71 +172,6 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 <span class="hl">   22  - from: kpi_on_time</span>
 <span class="hl">   23    to: customer_notifications</span>
 </pre></details>
-<details id="ev-metrics-metrics-csv-L5-1fed77"><summary><span class="mono">metrics/metrics.csv#L5</span> <span class="muted">lines</span></summary>
-<pre><span class="">    2  2026-10-18T03:30:00Z,on_time_share,kpi_on_time,MUM,0.9241</span>
-<span class="">    3  2026-10-18T03:30:00Z,rows_landed,raw_scans,MUM,354.1592</span>
-<span class="">    4  2026-10-18T03:30:00Z,delivered_rows,raw_scans,MUM,168.4293</span>
-<span class="hl">    5  2026-10-18T03:30:00Z,null_ts_rate,raw_scans,MUM,0.0029</span>
-<span class="">    6  2026-10-18T03:30:00Z,delivery_slack_min,fact_deliveries,MUM,143.0096</span>
-<span class="">    7  2026-10-18T03:30:00Z,on_time_share,kpi_on_time,AMD,0.9071</span>
-<span class="">    8  2026-10-18T03:30:00Z,rows_landed,raw_scans,AMD,443.5981</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L10-317ae9"><summary><span class="mono">metrics/metrics.csv#L10</span> <span class="muted">lines</span></summary>
-<pre><span class="">    7  2026-10-18T03:30:00Z,on_time_share,kpi_on_time,AMD,0.9071</span>
-<span class="">    8  2026-10-18T03:30:00Z,rows_landed,raw_scans,AMD,443.5981</span>
-<span class="">    9  2026-10-18T03:30:00Z,delivered_rows,raw_scans,AMD,214.9735</span>
-<span class="hl">   10  2026-10-18T03:30:00Z,null_ts_rate,raw_scans,AMD,0.0028</span>
-<span class="">   11  2026-10-18T03:30:00Z,delivery_slack_min,fact_deliveries,AMD,138.0675</span>
-<span class="">   12  2026-10-18T03:30:00Z,on_time_share,kpi_on_time,KOL,0.9235</span>
-<span class="">   13  2026-10-18T03:30:00Z,rows_landed,raw_scans,KOL,431.6921</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L15-26ea6f"><summary><span class="mono">metrics/metrics.csv#L15</span> <span class="muted">lines</span></summary>
-<pre><span class="">   12  2026-10-18T03:30:00Z,on_time_share,kpi_on_time,KOL,0.9235</span>
-<span class="">   13  2026-10-18T03:30:00Z,rows_landed,raw_scans,KOL,431.6921</span>
-<span class="">   14  2026-10-18T03:30:00Z,delivered_rows,raw_scans,KOL,211.0181</span>
-<span class="hl">   15  2026-10-18T03:30:00Z,null_ts_rate,raw_scans,KOL,0.0031</span>
-<span class="">   16  2026-10-18T03:30:00Z,delivery_slack_min,fact_deliveries,KOL,161.9850</span>
-<span class="">   17  2026-10-18T03:30:00Z,on_time_share,kpi_on_time,PNQ,0.9158</span>
-<span class="">   18  2026-10-18T03:30:00Z,rows_landed,raw_scans,PNQ,411.1070</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L20-9d0197"><summary><span class="mono">metrics/metrics.csv#L20</span> <span class="muted">lines</span></summary>
-<pre><span class="">   17  2026-10-18T03:30:00Z,on_time_share,kpi_on_time,PNQ,0.9158</span>
-<span class="">   18  2026-10-18T03:30:00Z,rows_landed,raw_scans,PNQ,411.1070</span>
-<span class="">   19  2026-10-18T03:30:00Z,delivered_rows,raw_scans,PNQ,189.1755</span>
-<span class="hl">   20  2026-10-18T03:30:00Z,null_ts_rate,raw_scans,PNQ,0.0007</span>
-<span class="">   21  2026-10-18T03:30:00Z,delivery_slack_min,fact_deliveries,PNQ,145.7743</span>
-<span class="">   22  2026-10-18T04:30:00Z,on_time_share,kpi_on_time,MUM,0.9272</span>
-<span class="">   23  2026-10-18T04:30:00Z,rows_landed,raw_scans,MUM,348.3517</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L25-3777f0"><summary><span class="mono">metrics/metrics.csv#L25</span> <span class="muted">lines</span></summary>
-<pre><span class="">   22  2026-10-18T04:30:00Z,on_time_share,kpi_on_time,MUM,0.9272</span>
-<span class="">   23  2026-10-18T04:30:00Z,rows_landed,raw_scans,MUM,348.3517</span>
-<span class="">   24  2026-10-18T04:30:00Z,delivered_rows,raw_scans,MUM,181.3278</span>
-<span class="hl">   25  2026-10-18T04:30:00Z,null_ts_rate,raw_scans,MUM,0.0018</span>
-<span class="">   26  2026-10-18T04:30:00Z,delivery_slack_min,fact_deliveries,MUM,139.5002</span>
-<span class="">   27  2026-10-18T04:30:00Z,on_time_share,kpi_on_time,AMD,0.9159</span>
-<span class="">   28  2026-10-18T04:30:00Z,rows_landed,raw_scans,AMD,441.1139</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L30-d44d14"><summary><span class="mono">metrics/metrics.csv#L30</span> <span class="muted">lines</span></summary>
-<pre><span class="">   27  2026-10-18T04:30:00Z,on_time_share,kpi_on_time,AMD,0.9159</span>
-<span class="">   28  2026-10-18T04:30:00Z,rows_landed,raw_scans,AMD,441.1139</span>
-<span class="">   29  2026-10-18T04:30:00Z,delivered_rows,raw_scans,AMD,215.5670</span>
-<span class="hl">   30  2026-10-18T04:30:00Z,null_ts_rate,raw_scans,AMD,0.0011</span>
-<span class="">   31  2026-10-18T04:30:00Z,delivery_slack_min,fact_deliveries,AMD,132.2390</span>
-<span class="">   32  2026-10-18T04:30:00Z,on_time_share,kpi_on_time,KOL,0.9461</span>
-<span class="">   33  2026-10-18T04:30:00Z,rows_landed,raw_scans,KOL,416.9247</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L35-105a6f"><summary><span class="mono">metrics/metrics.csv#L35</span> <span class="muted">lines</span></summary>
-<pre><span class="">   32  2026-10-18T04:30:00Z,on_time_share,kpi_on_time,KOL,0.9461</span>
-<span class="">   33  2026-10-18T04:30:00Z,rows_landed,raw_scans,KOL,416.9247</span>
-<span class="">   34  2026-10-18T04:30:00Z,delivered_rows,raw_scans,KOL,204.6496</span>
-<span class="hl">   35  2026-10-18T04:30:00Z,null_ts_rate,raw_scans,KOL,0.0004</span>
-<span class="">   36  2026-10-18T04:30:00Z,delivery_slack_min,fact_deliveries,KOL,162.5200</span>
-<span class="">   37  2026-10-18T04:30:00Z,on_time_share,kpi_on_time,PNQ,0.9116</span>
-<span class="">   38  2026-10-18T04:30:00Z,rows_landed,raw_scans,PNQ,361.8900</span>
-</pre></details>
-<details id="ev-events-json-r0-5d2ff8"><summary><span class="mono">events.json#r0</span> <span class="muted">record</span></summary>
-<pre>{&#34;component&#34;: &#34;scanlink_api&#34;, &#34;end&#34;: null, &#34;id&#34;: &#34;EVT-915&#34;, &#34;scope&#34;: [&#34;MUM&#34;], &#34;service&#34;: &#34;scanlink partner API&#34;, &#34;start&#34;: &#34;2026-11-14T23:59:00Z&#34;, &#34;status&#34;: &#34;degraded&#34;, &#34;summary&#34;: &#34;scanlink enforcing new per-client rate limits&#34;}</pre></details>
 <details id="ev-logs-api-client-log-L6-139022"><summary><span class="mono">logs/api_client.log#L6</span> <span class="muted">lines</span></summary>
 <pre><span class="">    3  2026-11-14T09:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
 <span class="">    4  2026-11-14T15:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
@@ -272,41 +233,23 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 <span class="">   12  2026-11-15T00:01:34Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
 <span class="">   13  2026-11-15T00:02:36Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 1/3)</span>
 </pre></details>
-<details id="ev-metrics-metrics-csv-L13383-b852b1"><summary><span class="mono">metrics/metrics.csv#L13383</span> <span class="muted">lines</span></summary>
-<pre><span class="">13380  2026-11-14T23:30:00Z,null_ts_rate,raw_scans,PNQ,0.0023</span>
-<span class="">13381  2026-11-14T23:30:00Z,delivery_slack_min,fact_deliveries,PNQ,151.6275</span>
-<span class="">13382  2026-11-15T00:30:00Z,on_time_share,kpi_on_time,MUM,0.8910</span>
-<span class="hl">13383  2026-11-15T00:30:00Z,rows_landed,raw_scans,MUM,330.0029</span>
-<span class="">13384  2026-11-15T00:30:00Z,delivered_rows,raw_scans,MUM,166.2830</span>
-<span class="">13385  2026-11-15T00:30:00Z,null_ts_rate,raw_scans,MUM,0.0039</span>
-<span class="">13386  2026-11-15T00:30:00Z,delivery_slack_min,fact_deliveries,MUM,143.2065</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L13403-a68878"><summary><span class="mono">metrics/metrics.csv#L13403</span> <span class="muted">lines</span></summary>
-<pre><span class="">13400  2026-11-15T00:30:00Z,null_ts_rate,raw_scans,PNQ,0.0026</span>
-<span class="">13401  2026-11-15T00:30:00Z,delivery_slack_min,fact_deliveries,PNQ,147.9326</span>
-<span class="">13402  2026-11-15T01:30:00Z,on_time_share,kpi_on_time,MUM,0.8928</span>
-<span class="hl">13403  2026-11-15T01:30:00Z,rows_landed,raw_scans,MUM,359.0135</span>
-<span class="">13404  2026-11-15T01:30:00Z,delivered_rows,raw_scans,MUM,171.3675</span>
-<span class="">13405  2026-11-15T01:30:00Z,null_ts_rate,raw_scans,MUM,0.0015</span>
-<span class="">13406  2026-11-15T01:30:00Z,delivery_slack_min,fact_deliveries,MUM,143.7100</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L13443-40e85f"><summary><span class="mono">metrics/metrics.csv#L13443</span> <span class="muted">lines</span></summary>
-<pre><span class="">13440  2026-11-15T02:30:00Z,null_ts_rate,raw_scans,PNQ,0.0005</span>
-<span class="">13441  2026-11-15T02:30:00Z,delivery_slack_min,fact_deliveries,PNQ,149.9115</span>
+<details id="ev-metrics-metrics-csv-L13444-a25088"><summary><span class="mono">metrics/metrics.csv#L13444</span> <span class="muted">lines</span></summary>
+<pre><span class="">13441  2026-11-15T02:30:00Z,delivery_slack_min,fact_deliveries,PNQ,149.9115</span>
 <span class="">13442  2026-11-15T03:30:00Z,on_time_share,kpi_on_time,MUM,0.8978</span>
-<span class="hl">13443  2026-11-15T03:30:00Z,rows_landed,raw_scans,MUM,335.7550</span>
-<span class="">13444  2026-11-15T03:30:00Z,delivered_rows,raw_scans,MUM,168.9143</span>
+<span class="">13443  2026-11-15T03:30:00Z,rows_landed,raw_scans,MUM,335.7550</span>
+<span class="hl">13444  2026-11-15T03:30:00Z,delivered_rows,raw_scans,MUM,168.9143</span>
 <span class="">13445  2026-11-15T03:30:00Z,null_ts_rate,raw_scans,MUM,0.0017</span>
 <span class="">13446  2026-11-15T03:30:00Z,delivery_slack_min,fact_deliveries,MUM,142.1159</span>
+<span class="">13447  2026-11-15T03:30:00Z,on_time_share,kpi_on_time,AMD,0.8991</span>
 </pre></details>
-<details id="ev-metrics-metrics-csv-L13382-06d4ea"><summary><span class="mono">metrics/metrics.csv#L13382</span> <span class="muted">lines</span></summary>
-<pre><span class="">13379  2026-11-14T23:30:00Z,delivered_rows,raw_scans,PNQ,205.6287</span>
-<span class="">13380  2026-11-14T23:30:00Z,null_ts_rate,raw_scans,PNQ,0.0023</span>
-<span class="">13381  2026-11-14T23:30:00Z,delivery_slack_min,fact_deliveries,PNQ,151.6275</span>
-<span class="hl">13382  2026-11-15T00:30:00Z,on_time_share,kpi_on_time,MUM,0.8910</span>
-<span class="">13383  2026-11-15T00:30:00Z,rows_landed,raw_scans,MUM,330.0029</span>
-<span class="">13384  2026-11-15T00:30:00Z,delivered_rows,raw_scans,MUM,166.2830</span>
-<span class="">13385  2026-11-15T00:30:00Z,null_ts_rate,raw_scans,MUM,0.0039</span>
+<details id="ev-metrics-metrics-csv-L13445-529dfa"><summary><span class="mono">metrics/metrics.csv#L13445</span> <span class="muted">lines</span></summary>
+<pre><span class="">13442  2026-11-15T03:30:00Z,on_time_share,kpi_on_time,MUM,0.8978</span>
+<span class="">13443  2026-11-15T03:30:00Z,rows_landed,raw_scans,MUM,335.7550</span>
+<span class="">13444  2026-11-15T03:30:00Z,delivered_rows,raw_scans,MUM,168.9143</span>
+<span class="hl">13445  2026-11-15T03:30:00Z,null_ts_rate,raw_scans,MUM,0.0017</span>
+<span class="">13446  2026-11-15T03:30:00Z,delivery_slack_min,fact_deliveries,MUM,142.1159</span>
+<span class="">13447  2026-11-15T03:30:00Z,on_time_share,kpi_on_time,AMD,0.8991</span>
+<span class="">13448  2026-11-15T03:30:00Z,rows_landed,raw_scans,AMD,442.0479</span>
 </pre></details>
 <details id="ev-metrics-metrics-csv-L13402-a74a85"><summary><span class="mono">metrics/metrics.csv#L13402</span> <span class="muted">lines</span></summary>
 <pre><span class="">13399  2026-11-15T00:30:00Z,delivered_rows,raw_scans,PNQ,193.1726</span>
@@ -317,23 +260,14 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 <span class="">13404  2026-11-15T01:30:00Z,delivered_rows,raw_scans,MUM,171.3675</span>
 <span class="">13405  2026-11-15T01:30:00Z,null_ts_rate,raw_scans,MUM,0.0015</span>
 </pre></details>
-<details id="ev-metrics-metrics-csv-L13387-fb2ecf"><summary><span class="mono">metrics/metrics.csv#L13387</span> <span class="muted">lines</span></summary>
-<pre><span class="">13384  2026-11-15T00:30:00Z,delivered_rows,raw_scans,MUM,166.2830</span>
-<span class="">13385  2026-11-15T00:30:00Z,null_ts_rate,raw_scans,MUM,0.0039</span>
-<span class="">13386  2026-11-15T00:30:00Z,delivery_slack_min,fact_deliveries,MUM,143.2065</span>
-<span class="hl">13387  2026-11-15T00:30:00Z,on_time_share,kpi_on_time,AMD,0.9180</span>
-<span class="">13388  2026-11-15T00:30:00Z,rows_landed,raw_scans,AMD,421.5244</span>
-<span class="">13389  2026-11-15T00:30:00Z,delivered_rows,raw_scans,AMD,217.0772</span>
-<span class="">13390  2026-11-15T00:30:00Z,null_ts_rate,raw_scans,AMD,0.0017</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L13407-8af346"><summary><span class="mono">metrics/metrics.csv#L13407</span> <span class="muted">lines</span></summary>
-<pre><span class="">13404  2026-11-15T01:30:00Z,delivered_rows,raw_scans,MUM,171.3675</span>
-<span class="">13405  2026-11-15T01:30:00Z,null_ts_rate,raw_scans,MUM,0.0015</span>
-<span class="">13406  2026-11-15T01:30:00Z,delivery_slack_min,fact_deliveries,MUM,143.7100</span>
-<span class="hl">13407  2026-11-15T01:30:00Z,on_time_share,kpi_on_time,AMD,0.9144</span>
-<span class="">13408  2026-11-15T01:30:00Z,rows_landed,raw_scans,AMD,430.1587</span>
-<span class="">13409  2026-11-15T01:30:00Z,delivered_rows,raw_scans,AMD,207.8774</span>
-<span class="">13410  2026-11-15T01:30:00Z,null_ts_rate,raw_scans,AMD,0.0005</span>
+<details id="ev-metrics-metrics-csv-L13422-a5bf60"><summary><span class="mono">metrics/metrics.csv#L13422</span> <span class="muted">lines</span></summary>
+<pre><span class="">13419  2026-11-15T01:30:00Z,delivered_rows,raw_scans,PNQ,190.0643</span>
+<span class="">13420  2026-11-15T01:30:00Z,null_ts_rate,raw_scans,PNQ,0.0000</span>
+<span class="">13421  2026-11-15T01:30:00Z,delivery_slack_min,fact_deliveries,PNQ,144.4072</span>
+<span class="hl">13422  2026-11-15T02:30:00Z,on_time_share,kpi_on_time,MUM,0.9000</span>
+<span class="">13423  2026-11-15T02:30:00Z,rows_landed,raw_scans,MUM,335.2714</span>
+<span class="">13424  2026-11-15T02:30:00Z,delivered_rows,raw_scans,MUM,168.2142</span>
+<span class="">13425  2026-11-15T02:30:00Z,null_ts_rate,raw_scans,MUM,0.0021</span>
 </pre></details>
 <details id="ev-metrics-metrics-csv-L13447-1e2e9e"><summary><span class="mono">metrics/metrics.csv#L13447</span> <span class="muted">lines</span></summary>
 <pre><span class="">13444  2026-11-15T03:30:00Z,delivered_rows,raw_scans,MUM,168.9143</span>
@@ -343,24 +277,6 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 <span class="">13448  2026-11-15T03:30:00Z,rows_landed,raw_scans,AMD,442.0479</span>
 <span class="">13449  2026-11-15T03:30:00Z,delivered_rows,raw_scans,AMD,216.2286</span>
 <span class="">13450  2026-11-15T03:30:00Z,null_ts_rate,raw_scans,AMD,0.0024</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L13392-016b01"><summary><span class="mono">metrics/metrics.csv#L13392</span> <span class="muted">lines</span></summary>
-<pre><span class="">13389  2026-11-15T00:30:00Z,delivered_rows,raw_scans,AMD,217.0772</span>
-<span class="">13390  2026-11-15T00:30:00Z,null_ts_rate,raw_scans,AMD,0.0017</span>
-<span class="">13391  2026-11-15T00:30:00Z,delivery_slack_min,fact_deliveries,AMD,139.3308</span>
-<span class="hl">13392  2026-11-15T00:30:00Z,on_time_share,kpi_on_time,KOL,0.9247</span>
-<span class="">13393  2026-11-15T00:30:00Z,rows_landed,raw_scans,KOL,410.2052</span>
-<span class="">13394  2026-11-15T00:30:00Z,delivered_rows,raw_scans,KOL,204.9230</span>
-<span class="">13395  2026-11-15T00:30:00Z,null_ts_rate,raw_scans,KOL,0.0018</span>
-</pre></details>
-<details id="ev-metrics-metrics-csv-L13412-44c7c5"><summary><span class="mono">metrics/metrics.csv#L13412</span> <span class="muted">lines</span></summary>
-<pre><span class="">13409  2026-11-15T01:30:00Z,delivered_rows,raw_scans,AMD,207.8774</span>
-<span class="">13410  2026-11-15T01:30:00Z,null_ts_rate,raw_scans,AMD,0.0005</span>
-<span class="">13411  2026-11-15T01:30:00Z,delivery_slack_min,fact_deliveries,AMD,138.9747</span>
-<span class="hl">13412  2026-11-15T01:30:00Z,on_time_share,kpi_on_time,KOL,0.9303</span>
-<span class="">13413  2026-11-15T01:30:00Z,rows_landed,raw_scans,KOL,400.2450</span>
-<span class="">13414  2026-11-15T01:30:00Z,delivered_rows,raw_scans,KOL,202.8711</span>
-<span class="">13415  2026-11-15T01:30:00Z,null_ts_rate,raw_scans,KOL,0.0000</span>
 </pre></details>
 <details id="ev-metrics-metrics-csv-L13452-c35318"><summary><span class="mono">metrics/metrics.csv#L13452</span> <span class="muted">lines</span></summary>
 <pre><span class="">13449  2026-11-15T03:30:00Z,delivered_rows,raw_scans,AMD,216.2286</span>
@@ -436,6 +352,17 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 <span class="">  184  2026-11-15T02:17:20Z ERROR [scanlink_api] HTTP 429 Too Many Requests for hub=MUM (retry 2/3)</span>
 <span class="hl">  185  2026-11-15T03:00:00Z WARN [scanlink_api] HTTP 503 Service Unavailable (retry 1/3) - retry succeeded</span>
 </pre></details>
+<details id="ev-derived-replay-e7ee29"><summary><span class="mono">derived:replay</span> <span class="muted">derived</span></summary>
+<pre>replay broken=0.9378 healthy=0.9637 observed=0.8978</pre></details>
+<details id="ev-runs-job-runs-csv-L1010-d63b5e"><summary><span class="mono">runs/job_runs.csv#L1010</span> <span class="muted">lines</span></summary>
+<pre><span class=""> 1007  ingest_scanlink_pnq,2026-11-15T02:05:00Z,2026-11-15T02:08:00Z,success,434,,PNQ</span>
+<span class=""> 1008  event_normalizer,2026-11-15T02:17:00Z,2026-11-15T02:18:00Z,success,,,</span>
+<span class=""> 1009  kpi_on_time,2026-11-15T02:25:00Z,2026-11-15T02:27:00Z,success,,,</span>
+<span class="hl"> 1010  ingest_scanlink_mum,2026-11-15T03:05:00Z,2026-11-15T03:11:00Z,success,379,,MUM</span>
+<span class=""> 1011  ingest_scanlink_amd,2026-11-15T03:05:00Z,2026-11-15T03:10:00Z,success,480,,AMD</span>
+<span class=""> 1012  ingest_scanlink_kol,2026-11-15T03:05:00Z,2026-11-15T03:11:00Z,success,462,,KOL</span>
+<span class=""> 1013  ingest_scanlink_pnq,2026-11-15T03:05:00Z,2026-11-15T03:08:00Z,success,434,,PNQ</span>
+</pre></details>
 <details id="ev-runs-job-runs-csv-L1010-d63b5e"><summary><span class="mono">runs/job_runs.csv#L1010</span> <span class="muted">lines</span></summary>
 <pre><span class=""> 1007  ingest_scanlink_pnq,2026-11-15T02:05:00Z,2026-11-15T02:08:00Z,success,434,,PNQ</span>
 <span class=""> 1008  event_normalizer,2026-11-15T02:17:00Z,2026-11-15T02:18:00Z,success,,,</span>
@@ -449,12 +376,12 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 
 <details class="section"><summary>Run</summary>
 <table>
-<tr><th>Usage</th><td class="mono">{"cpu_seconds": 0.606, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 186.0, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 0, "tokens_in": 0, "tokens_out": 0, "tool_calls": 3, "wall_seconds": 0.607}</td></tr>
+<tr><th>Usage</th><td class="mono">{"cpu_seconds": 1.687, "gpu": "none used", "llm_calls": 0, "llm_failed_asks": 0, "llm_truncated_replies": 0, "mode": "reduced_no_llm", "model": null, "peak_memory_mb": 104.2, "peak_memory_scope": "whole process (includes earlier runs in the same process)", "provider": "none", "quota_exhausted": false, "reasoning_tokens": 0, "sandbox_runs": 2, "tokens_in": 0, "tokens_out": 0, "tool_calls": 2, "wall_seconds": 1.687}</td></tr>
 <tr><th>Budget</th><td class="mono">{"exhausted": [], "hard_ceiling_s": 900.0, "max_loops": 2, "max_tokens": 150000, "max_tool_calls": 80, "stopped_early": null, "wall_clock_limit_s": 180.0}</td></tr>
-<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "30d10371f337f0dc", "config_digest": "de89e5a7a89cd805", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "d8f96d94bba4", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "f33fe4311532", "app_code": "c2d06e9a3103", "auth": "a6af92150a6f", "data_quality": "0cb82ed3c700", "gcp": "d505e2b26636", "generic": "8143edfb66d7", "infra_config": "35d2101dc666", "pipeline": "007b08265407", "schema": "3a359b503e6b", "sql": "3e5f694b2bbe"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.0", "replay_threshold": 0.8, "seed": 7}</td></tr>
+<tr><th>Reproducibility</th><td class="mono">{"alibi_version": "0.1.0", "bundle_digest": "30d10371f337f0dc", "config_digest": "f93c6e4a3b253573", "dependencies": {"duckdb": "1.1.3", "jinja2": "3.1.5", "pydantic": "2.10.6", "pyyaml": "6.0.2", "typer": "0.15.1"}, "git_commit": "7f6322bcc2da", "llm": {"max_retries": 2, "model": null, "provider": "none", "temperature": 0.0}, "playbook_hashes": {"api_dependency": "e8adc101281c", "app_code": "ee5285ed3ddf", "auth": "b97f65a1d069", "data_quality": "1e712f3f11f0", "gcp": "c37f8b5fa98b", "generic": "f4db101d1def", "infra_config": "1d6d731db56d", "pipeline": "ae83d8f260b8", "schema": "7c50f13afa96", "sql": "cd5d77982458"}, "prompt_hashes": {"baseline.v1": "140219de89ec", "diagnosis.v1": "45efe1f35f6c", "hypotheses.v1": "81774d7efbaf", "tool_plan.v1": "f1501eb693d4"}, "python": "3.12.3", "replay_threshold": 0.8, "seed": 7}</td></tr>
 <tr><th>Loops</th><td>none</td></tr>
 <tr><th>Bundle problems</th><td>none</td></tr>
-<tr><th>Recommendation</th><td>none (Level 2)</td></tr>
+
 <tr><th>Severity business impact</th><td class="mono">[]</td></tr>
 </table>
 </details>

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "dev_false_maintenance",
     "bundle": "dev_false_maintenance",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-03T12:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:36:29.572679Z"
+    "generated_at_utc": "2026-12-25T11:33:34.581109Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -1099,15 +1099,15 @@
     "quota_exhausted": false,
     "tool_calls": 4,
     "sandbox_runs": 0,
-    "wall_seconds": 0.662,
-    "cpu_seconds": 0.659,
-    "peak_memory_mb": 181.1,
+    "wall_seconds": 0.971,
+    "cpu_seconds": 0.968,
+    "peak_memory_mb": 104.0,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1117,16 +1117,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -1134,7 +1134,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -1143,7 +1143,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "09cd838968bf963f",
-    "git_commit": "d8f96d94bba4"
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -1271,8 +1271,94 @@
       "EMAIL": 2
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "no_change",
+    "headline": "Change nothing. The signal is a false alarm.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [],
+    "justification": [
+      {
+        "text": "the signal falls inside planned maintenance (2026-11-03T03:00:00Z to 2026-11-03T08:30:00Z) on ingest_routeiq, scans_landing: planned warehouse maintenance; partial loads expected. Underlying deviation: value 0.4333 vs baseline median 0.9763 (same hour of day, n=28), robust z=-72.5",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:otd_rate@ontime_kpi[AMD]",
+          "metrics/metrics.csv#L13442",
+          "maintenance.json#r0"
+        ]
+      }
+    ],
+    "actions": [],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no change is proposed",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [],
+    "risk_level": {
+      "level": "NONE",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "no change is proposed"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "A real fault could hide behind an expected dip.",
+        "mitigation": "Look again if the value is still low when the usual dip or the planned work is over.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "Nothing is broken.",
+      "components": [],
+      "recalculate_from_utc": null,
+      "recalculate_in_order": [],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "Nothing: the values are explained.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "derived:baseline:otd_rate@ontime_kpi[AMD]"
+      ]
+    },
+    "validation": [],
+    "rollback": {
+      "needed": false,
+      "roll_back_if": [],
+      "steps": [],
+      "patch": null,
+      "returns_to": "No change is proposed, so there is nothing to undo.",
+      "limits": ""
+    },
+    "next_steps": [
+      {
+        "text": "Close the alert as a false alarm, and keep this report with it.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      },
+      {
+        "text": "The fixed threshold of 0.9 ignores what is normal for the day and hour, or planned work. Ask the alert's owner to take that into account.",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:otd_rate@ontime_kpi[AMD]"
+        ]
+      }
+    ]
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -1285,16 +1371,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

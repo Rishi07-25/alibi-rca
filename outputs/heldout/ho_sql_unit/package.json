@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "ho_sql_unit",
     "bundle": "ho_sql_unit",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-12-07T09:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:38:24.850264Z"
+    "generated_at_utc": "2026-12-25T11:33:52.947577Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -936,6 +936,64 @@
         "ingest_scanlink_mum,2026-12-07T03:05:00Z,2026-12-07T03:08:00Z,success,368,,MUM"
       ],
       "derived_from": []
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Revert 59fa5d4 in sql/kpi.sql\nthe metric goes from 0.8943 to 0.9675 (healthy 0.9675), 100% of the damage undone; no row that was right became wrong\ndelivery_events: 817 rows, 0 changed, 0 still differ from healthy, 0 made worse\nlanding_scan_events: 1634 rows, 0 changed, 0 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Revert 59fa5d4 in sql/kpi.sql\nthe metric goes from 0.8943 to 0.9675 (healthy 0.9675), 100% of the damage undone; no row that was right became wrong\ndelivery_events: 817 rows, 0 changed, 0 still differ from healthy, 0 made worse\nlanding_scan_events: 1634 rows, 0 changed, 0 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "derived:rehearsal",
+      "source": "derived",
+      "kind": "derived",
+      "text": "fix rehearsal: Revert 59fa5d4 in sql/kpi.sql\nthe metric goes from 0.8943 to 0.9675 (healthy 0.9675), 100% of the damage undone; no row that was right became wrong\ndelivery_events: 817 rows, 0 changed, 0 still differ from healthy, 0 made worse\nlanding_scan_events: 1634 rows, 0 changed, 0 still differ from healthy, 0 made worse\nontime_kpi: 4 rows, 4 changed, 0 still differ from healthy, 0 made worse",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": [
+        "derived:replay"
+      ]
+    },
+    {
+      "id": "runs/job_runs.csv#L1010",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_scanlink_hyd,2026-12-07T03:05:00Z,2026-12-07T03:11:00Z,success,492,,HYD",
+      "line_start": 1010,
+      "line_end": 1010,
+      "context_start": 1007,
+      "context": [
+        "ingest_scanlink_mum,2026-12-07T02:05:00Z,2026-12-07T02:10:00Z,success,427,,MUM",
+        "scan_parser,2026-12-07T02:17:00Z,2026-12-07T02:20:00Z,success,,,",
+        "ontime_kpi,2026-12-07T02:25:00Z,2026-12-07T02:26:00Z,success,,,",
+        "ingest_scanlink_hyd,2026-12-07T03:05:00Z,2026-12-07T03:11:00Z,success,492,,HYD",
+        "ingest_scanlink_kol,2026-12-07T03:05:00Z,2026-12-07T03:09:00Z,success,370,,KOL",
+        "ingest_scanlink_del,2026-12-07T03:05:00Z,2026-12-07T03:09:00Z,success,404,,DEL",
+        "ingest_scanlink_mum,2026-12-07T03:05:00Z,2026-12-07T03:08:00Z,success,368,,MUM"
+      ],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -959,16 +1017,16 @@
     "reasoning_tokens": 0,
     "quota_exhausted": false,
     "tool_calls": 4,
-    "sandbox_runs": 6,
-    "wall_seconds": 1.112,
-    "cpu_seconds": 1.07,
-    "peak_memory_mb": 206.6,
+    "sandbox_runs": 9,
+    "wall_seconds": 1.801,
+    "cpu_seconds": 1.8,
+    "peak_memory_mb": 104.2,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -978,16 +1036,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -995,7 +1053,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -1004,7 +1062,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "73fe76e1bdc4efdf",
-    "git_commit": "d8f96d94bba4"
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -1127,8 +1185,262 @@
       "EMAIL": 3
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "make_change",
+    "headline": "Revert 59fa5d4 in sql/kpi.sql. In rehearsal the metric went from 0.8943 to 0.9675, and no row that was right became wrong.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "59fa5d4 is the cause (PROVEN): undo recovered 100% and inject recreated 100% of the symptom (threshold 80% each)",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/59fa5d4.diff#L1-L6",
+          "derived:replay",
+          "metrics/metrics.csv#L13422"
+        ]
+      },
+      {
+        "text": "Revert 59fa5d4 in sql/kpi.sql: the query was right before this change, and undoing it is the smallest edit that restores the old logic",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/59fa5d4.diff#L1-L6"
+        ]
+      },
+      {
+        "text": "It is a small change: 2 lines in sql/kpi.sql",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/59fa5d4.diff#L1-L6"
+        ]
+      },
+      {
+        "text": "Rehearsal: the metric goes from 0.8943 to 0.9675 (healthy 0.9675), 100% of the damage undone; no row that was right became wrong",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "revert_change",
+        "change_type": "code",
+        "title": "Revert 59fa5d4 in sql/kpi.sql",
+        "why": "the query was right before this change, and undoing it is the smallest edit that restores the old logic",
+        "fixes": "59fa5d4",
+        "component": "ontime_kpi",
+        "repository_path": "sql/kpi.sql",
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Put proposed_fix.patch on a branch of the repository that holds sql/kpi.sql, and check it with git apply --check",
+          "Open a normal pull request and get it reviewed",
+          "Release ontime_kpi the usual way"
+        ],
+        "patch": "diff --git a/sql/kpi.sql b/sql/kpi.sql\n--- a/sql/kpi.sql\n+++ b/sql/kpi.sql\n@@ -4,1 +4,1 @@\n-                     + to_seconds(grace)\n+                     + to_minutes(grace)\n",
+        "lines_changed": 2,
+        "made_by": "our team",
+        "owner": null,
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/59fa5d4.diff#L1-L6"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "passed",
+      "reason": "the metric goes from 0.8943 to 0.9675 (healthy 0.9675), 100% of the damage undone; no row that was right became wrong",
+      "assumes": null,
+      "metric_before": 0.8943089430894309,
+      "metric_after": 0.967479674796748,
+      "metric_healthy": 0.967479674796748,
+      "recovery": 1.0,
+      "threshold": 0.8,
+      "clears_alert": true,
+      "tables": [
+        {
+          "table": "delivery_events",
+          "rows": 817,
+          "rows_changed": 0,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "landing_scan_events",
+          "rows": 1634,
+          "rows_changed": 0,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        },
+        {
+          "table": "ontime_kpi",
+          "rows": 4,
+          "rows_changed": 4,
+          "rows_still_wrong": 0,
+          "rows_made_worse": 0
+        }
+      ],
+      "not_compared": [],
+      "evidence_id": "derived:rehearsal"
+    },
+    "alternatives": [
+      {
+        "title": "Act on CFG-7391 instead (ingestion batch window changed from 60 to 30 minutes)",
+        "fixes": "CFG-7391",
+        "outcome": "Undoing it alone moves the metric only to 0.8943, which is 0% of the damage.",
+        "recovery": 0.0,
+        "evidence_ids": [
+          "derived:replay"
+        ]
+      },
+      {
+        "title": "Act on 501463b instead (inventory report: stable sort by bin)",
+        "fixes": "501463b",
+        "outcome": "Not the cause: warehouse_inventory is not upstream of ontime_kpi.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r1",
+          "commits/501463b.diff#L1-L6"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "LOW",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "no service catalog, so it is not known who is affected"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "Whatever the change was meant to improve is lost until it is redone correctly.",
+        "mitigation": "Tell the author, and redo the change later with a test for this case.",
+        "evidence_ids": [
+          "changes.json#r2"
+        ]
+      },
+      {
+        "risk": "The rehearsal ran on the pipeline code and data in the evidence, not on the live system.",
+        "mitigation": "Try the change on a test environment or the smallest live part first.",
+        "evidence_ids": [
+          "derived:rehearsal"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-12-07T02:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in ontime_kpi; customer_notifications, eta_dashboard read the corrected numbers.",
+      "components": [
+        {
+          "component": "ontime_kpi",
+          "role": "changed",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "customer_notifications",
+          "role": "reads the result",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        },
+        {
+          "component": "eta_dashboard",
+          "role": "reads the result",
+          "tier": null,
+          "customer_facing": null,
+          "sla": null,
+          "owner": null
+        }
+      ],
+      "recalculate_from_utc": "2026-12-07T02:30:00Z",
+      "recalculate_in_order": [
+        "customer_notifications",
+        "eta_dashboard"
+      ],
+      "failed_runs_to_repeat": {},
+      "if_nothing_is_done": "The incident stays open at SEV2, 1.0 h old when the alert fired, and customer_notifications, eta_dashboard keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L21",
+        "runs/job_runs.csv#L1010"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Run git apply --check on the patch for sql/kpi.sql",
+        "pass_if": "It applies cleanly",
+        "evidence_ids": [
+          "changes.json#r2",
+          "commits/59fa5d4.diff#L1-L6"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Watch on_time_share@ontime_kpi[HYD]",
+        "pass_if": "At least 0.9492, the edge of the normal range for this hour, three times in a row. The rehearsal gave 0.9675",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:on_time_share@ontime_kpi[HYD]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of ontime_kpi",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13422",
+          "metrics/metrics.csv#L13442"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Run the restored query on one old period and compare it with the numbers reported before the change.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare on_time_share@ontime_kpi[HYD] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": true,
+      "roll_back_if": [
+        "The metric does not pass the check above after two scheduled runs",
+        "A part that was healthy turns abnormal",
+        "A job that used to succeed starts to fail"
+      ],
+      "steps": [
+        "Before the change, keep a copy of every table that will be recalculated",
+        "Apply rollback.patch, which brings 59fa5d4 back, and release again",
+        "Put the copies back if the recalculated tables are wrong"
+      ],
+      "patch": "diff --git a/sql/kpi.sql b/sql/kpi.sql\n--- a/sql/kpi.sql\n+++ b/sql/kpi.sql\n@@ -4,1 +4,1 @@\n-                     + to_minutes(grace)\n+                     + to_seconds(grace)\n",
+      "returns_to": "The state at the time of the alert, with the metric at about 0.8943. That is still the incident, so go back to the investigation after a rollback.",
+      "limits": "Reports already sent with recalculated numbers can't be recalled; tell their readers."
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -1141,16 +1453,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

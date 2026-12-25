@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "incident": {
     "id": "dev_gcp",
     "bundle": "dev_gcp",
@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-09T09:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-23T07:36:37.325895Z"
+    "generated_at_utc": "2026-12-25T11:33:40.264166Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -1268,6 +1268,58 @@
         "ontime_kpi,2026-11-09T03:25:00Z,2026-11-09T03:27:00Z,success,,,"
       ],
       "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r0",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"billing_extract\", \"customer_facing\": true, \"owner\": \"team-billing\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r6",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"ontime_kpi\", \"customer_facing\": false, \"owner\": \"team-ontime\", \"sla\": \"99.5% by 09:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "catalog/services.yaml#r10",
+      "source": "catalog/services.yaml",
+      "kind": "record",
+      "text": "{\"component\": \"sla_report\", \"customer_facing\": false, \"owner\": \"team-sla\", \"sla\": \"daily 06:00 IST\", \"tier\": \"tier2\"}",
+      "line_start": null,
+      "line_end": null,
+      "context_start": null,
+      "context": [],
+      "derived_from": []
+    },
+    {
+      "id": "runs/job_runs.csv#L1012",
+      "source": "runs/job_runs.csv",
+      "kind": "lines",
+      "text": "ingest_dockhand_chn,2026-11-09T03:05:00Z,2026-11-09T03:11:00Z,success,474,,CHN",
+      "line_start": 1012,
+      "line_end": 1012,
+      "context_start": 1009,
+      "context": [
+        "ontime_kpi,2026-11-09T02:25:00Z,2026-11-09T02:27:00Z,success,,,",
+        "ingest_dockhand_del,2026-11-09T03:05:00Z,2026-11-09T03:13:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",DEL",
+        "ingest_dockhand_kol,2026-11-09T03:05:00Z,2026-11-09T03:10:00Z,failed,0,\"DEADLINE_EXCEEDED: insertAll timed out after 600s\",KOL",
+        "ingest_dockhand_chn,2026-11-09T03:05:00Z,2026-11-09T03:11:00Z,success,474,,CHN",
+        "ingest_dockhand_blr,2026-11-09T03:05:00Z,2026-11-09T03:09:00Z,success,520,,BLR",
+        "scan_parser,2026-11-09T03:17:00Z,2026-11-09T03:21:00Z,success,,,",
+        "ontime_kpi,2026-11-09T03:25:00Z,2026-11-09T03:27:00Z,success,,,"
+      ],
+      "derived_from": []
     }
   ],
   "budget": {
@@ -1292,15 +1344,15 @@
     "quota_exhausted": false,
     "tool_calls": 5,
     "sandbox_runs": 0,
-    "wall_seconds": 0.607,
-    "cpu_seconds": 0.604,
-    "peak_memory_mb": 184.1,
+    "wall_seconds": 0.845,
+    "cpu_seconds": 0.844,
+    "peak_memory_mb": 104.0,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "de89e5a7a89cd805",
+    "config_digest": "f93c6e4a3b253573",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
@@ -1310,16 +1362,16 @@
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
-      "api_dependency": "f33fe4311532",
-      "app_code": "c2d06e9a3103",
-      "auth": "a6af92150a6f",
-      "data_quality": "0cb82ed3c700",
-      "gcp": "d505e2b26636",
-      "generic": "8143edfb66d7",
-      "infra_config": "35d2101dc666",
-      "pipeline": "007b08265407",
-      "schema": "3a359b503e6b",
-      "sql": "3e5f694b2bbe"
+      "api_dependency": "e8adc101281c",
+      "app_code": "ee5285ed3ddf",
+      "auth": "b97f65a1d069",
+      "data_quality": "1e712f3f11f0",
+      "gcp": "c37f8b5fa98b",
+      "generic": "f4db101d1def",
+      "infra_config": "1d6d731db56d",
+      "pipeline": "ae83d8f260b8",
+      "schema": "7c50f13afa96",
+      "sql": "cd5d77982458"
     },
     "llm": {
       "provider": "none",
@@ -1327,7 +1379,7 @@
       "temperature": 0.0,
       "max_retries": 2
     },
-    "python": "3.12.0",
+    "python": "3.12.3",
     "dependencies": {
       "pydantic": "2.10.6",
       "duckdb": "1.1.3",
@@ -1336,7 +1388,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "5abede66d63483f2",
-    "git_commit": "d8f96d94bba4"
+    "git_commit": "7f6322bcc2da"
   },
   "bundle_notes": {
     "files": [
@@ -1424,8 +1476,275 @@
       "EMAIL": 2
     }
   },
-  "recommendation": null,
-  "recommendation_reason": "Level 2",
+  "recommendation": {
+    "decision": "wait",
+    "headline": "Wait for ingest_dockhand's provider to recover, then load the missed data.",
+    "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+    "status": "proposed_not_applied",
+    "conditions": [
+      "The cause is well supported but not proven. Change the smallest part first and check it before the rest.",
+      "Someone outside the team has to act, so agree on the timing with them.",
+      "A person approves this package, and the change goes through the normal review and release."
+    ],
+    "justification": [
+      {
+        "text": "GCP-19130 is the cause (SUPPORTED): no complete replay; control comparison backs it: in-scope DEL, KOL broke; out-of-scope BLR, CHN stayed healthy",
+        "evidence_ids": [
+          "events.json#r0",
+          "lineage.yaml#L1-L21"
+        ]
+      },
+      {
+        "text": "Wait for ingest_dockhand's provider to recover, then load the missed data: the fault is in the provider's service, so nothing on our side is broken and a change here would not repair it",
+        "evidence_ids": [
+          "events.json#r0",
+          "runs/job_runs.csv#L1010"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "status": "proposed_not_applied",
+        "action": "wait_for_provider",
+        "change_type": "wait",
+        "title": "Wait for ingest_dockhand's provider to recover, then load the missed data",
+        "why": "the fault is in the provider's service, so nothing on our side is broken and a change here would not repair it",
+        "fixes": "GCP-19130",
+        "component": "ingest_dockhand",
+        "repository_path": null,
+        "setting": null,
+        "current_value": null,
+        "proposed_value": null,
+        "steps": [
+          "Follow the provider's event GCP-19130, and open a support case if there isn't one",
+          "Pause the affected jobs, so that they stop failing and retrying",
+          "When the event is closed, start the jobs again and load the missed data"
+        ],
+        "patch": null,
+        "lines_changed": null,
+        "made_by": "someone outside the team",
+        "owner": "team-ingest",
+        "evidence_ids": [
+          "events.json#r0",
+          "runs/job_runs.csv#L1010"
+        ]
+      }
+    ],
+    "rehearsal": {
+      "status": "not_possible",
+      "reason": "no rehearsal: no replay material in the bundle",
+      "assumes": null,
+      "metric_before": null,
+      "metric_after": null,
+      "metric_healthy": null,
+      "recovery": null,
+      "threshold": 0.8,
+      "clears_alert": null,
+      "tables": [],
+      "not_compared": [],
+      "evidence_id": null
+    },
+    "alternatives": [
+      {
+        "title": "Act on CFG-4187 instead (ingestion batch window changed from 60 to 45 minutes)",
+        "fixes": "CFG-4187",
+        "outcome": "Not the cause: delivered_rows@landing_scan_events[DEL] stayed normal for 3.4 h after this change before turning abnormal.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r0",
+          "lineage.yaml#L1-L21"
+        ]
+      },
+      {
+        "title": "Act on DEP-5389 instead (deploy billing_extract v6.1.0)",
+        "fixes": "DEP-5389",
+        "outcome": "Not the cause: billing_extract is not upstream of ontime_kpi.",
+        "recovery": null,
+        "evidence_ids": [
+          "changes.json#r1",
+          "lineage.yaml#L1-L21"
+        ]
+      }
+    ],
+    "risk_level": {
+      "level": "HIGH",
+      "set_by": "code (alibi/remediate/plan.py), from the factors listed",
+      "factors": [
+        "the cause is SUPPORTED, not proven",
+        "the change did not pass the rehearsal",
+        "critical or customer-facing: billing_extract",
+        "it depends on someone outside the team"
+      ]
+    },
+    "risks": [
+      {
+        "risk": "The provider sets the timing. If a deadline is close, moving the job to a healthy region is a bigger change that needs its own review.",
+        "mitigation": "Watch the provider's status page, and set a time at which to reconsider.",
+        "evidence_ids": [
+          "events.json#r0"
+        ]
+      },
+      {
+        "risk": "Numbers published since 2026-11-09T02:30:00Z stay wrong until they are recalculated.",
+        "mitigation": "Recalculate in the order given under impact, and tell the readers which period was wrong.",
+        "evidence_ids": [
+          "signal.json#r0"
+        ]
+      }
+    ],
+    "impact": {
+      "summary": "The change is made in ingest_dockhand; 4 component(s) after it have to be recalculated; billing_extract, sla_report read the corrected numbers.",
+      "components": [
+        {
+          "component": "ingest_dockhand",
+          "role": "changed",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-ingest"
+        },
+        {
+          "component": "landing_scan_events",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-landing"
+        },
+        {
+          "component": "scan_parser",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-scan"
+        },
+        {
+          "component": "delivery_events",
+          "role": "recalculated",
+          "tier": "tier3",
+          "customer_facing": false,
+          "sla": null,
+          "owner": "team-delivery"
+        },
+        {
+          "component": "ontime_kpi",
+          "role": "recalculated",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-ontime"
+        },
+        {
+          "component": "billing_extract",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": true,
+          "sla": "99.5% by 09:00 IST",
+          "owner": "team-billing"
+        },
+        {
+          "component": "sla_report",
+          "role": "reads the result",
+          "tier": "tier2",
+          "customer_facing": false,
+          "sla": "daily 06:00 IST",
+          "owner": "team-sla"
+        }
+      ],
+      "recalculate_from_utc": "2026-11-09T02:30:00Z",
+      "recalculate_in_order": [
+        "landing_scan_events",
+        "scan_parser",
+        "delivery_events",
+        "ontime_kpi",
+        "billing_extract",
+        "sla_report"
+      ],
+      "failed_runs_to_repeat": {
+        "ingest_dockhand_del": 1,
+        "ingest_dockhand_kol": 1
+      },
+      "if_nothing_is_done": "The incident stays open at SEV1, 1.0 h old when the alert fired, and billing_extract, sla_report keep showing wrong numbers.",
+      "evidence_ids": [
+        "signal.json#r0",
+        "lineage.yaml#L1-L21",
+        "catalog/services.yaml#r0",
+        "catalog/services.yaml#r6",
+        "catalog/services.yaml#r10",
+        "runs/job_runs.csv#L1012"
+      ]
+    },
+    "validation": [
+      {
+        "when": "before the change",
+        "check": "Try the change on a test environment or on the smallest part first",
+        "pass_if": "The checks below pass there",
+        "evidence_ids": []
+      },
+      {
+        "when": "after the change",
+        "check": "Watch on_time_rate@ontime_kpi[DEL]",
+        "pass_if": "At least 0.9297, the edge of the normal range for this hour, three times in a row",
+        "evidence_ids": [
+          "signal.json#r0",
+          "derived:baseline:on_time_rate@ontime_kpi[DEL]"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Run ingest_dockhand_del, ingest_dockhand_kol",
+        "pass_if": "The next three runs succeed and load the usual number of rows",
+        "evidence_ids": [
+          "runs/job_runs.csv#L1010",
+          "runs/job_runs.csv#L1011"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the output of ingest_dockhand",
+        "pass_if": "The series that changed is back in its normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13424",
+          "metrics/metrics.csv#L13444"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Check the parts that were healthy all along",
+        "pass_if": "They stay in their normal range",
+        "evidence_ids": [
+          "metrics/metrics.csv#L13457",
+          "metrics/metrics.csv#L13452"
+        ]
+      },
+      {
+        "when": "after the change",
+        "check": "Confirm on the provider's status page that the event is closed before the backfill starts.",
+        "pass_if": "Confirmed by the person making the change",
+        "evidence_ids": []
+      },
+      {
+        "when": "for the next day",
+        "check": "Compare on_time_rate@ontime_kpi[DEL] with the same hours of earlier days",
+        "pass_if": "No new alert, and no other component turns abnormal",
+        "evidence_ids": []
+      }
+    ],
+    "rollback": {
+      "needed": false,
+      "roll_back_if": [],
+      "steps": [
+        "Start the paused jobs again"
+      ],
+      "patch": null,
+      "returns_to": "Nothing on our side changes, so there is nothing to undo.",
+      "limits": ""
+    },
+    "next_steps": []
+  },
+  "changes_applied": false,
+  "review_request": null,
   "review_state": "awaiting_human_review",
   "human_gate": {
     "state": "awaiting_review",
@@ -1438,16 +1757,6 @@
     "decided_by": null,
     "decided_at": null,
     "applied": false,
-    "note": "Alibi cannot pass this gate or record a decision; a human reviewer decides."
-  },
-  "level2": {
-    "produced": false,
-    "fields_not_produced": [
-      "remediation_plan",
-      "rollback_plan",
-      "approval_package",
-      "applied_changes"
-    ],
-    "reason": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+    "note": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
   }
 }

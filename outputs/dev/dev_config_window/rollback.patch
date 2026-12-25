@@ -1,0 +1,15 @@
+PROPOSED, NOT APPLIED. Set batch_window_minutes back to 60 on ingest_scanlink. In rehearsal the metric went from 0.437 to 0.9213, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for dev_config_window.
+
+diff --git a/config/pipeline.yaml b/config/pipeline.yaml
+--- a/config/pipeline.yaml
++++ b/config/pipeline.yaml
+@@ -4,7 +4,7 @@
+   - PNQ
+   - MUM
+   - KOL
+-  batch_window_minutes: '60'
++  batch_window_minutes: '4'
+   grace_minutes: '30'
+ regions:
+   CHN: asia-south1

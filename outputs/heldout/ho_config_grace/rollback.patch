@@ -1,0 +1,15 @@
+PROPOSED, NOT APPLIED. Set grace_minutes back to 30 on otd_kpi and slow down requests to routeiq_api, then fetch the missed data again. In rehearsal the metric went from 0.8874 to 0.9685, and no row that was right became wrong.
+Needs a person's approval. Written by Alibi for ho_config_grace.
+
+diff --git a/config/pipeline.yaml b/config/pipeline.yaml
+--- a/config/pipeline.yaml
++++ b/config/pipeline.yaml
+@@ -5,7 +5,7 @@
+   - HYD
+   - DEL
+   batch_window_minutes: '60'
+-  grace_minutes: '30'
++  grace_minutes: '0'
+ regions:
+   CHN: asia-south1
+   AMD: asia-south1
