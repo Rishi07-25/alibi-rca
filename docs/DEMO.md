@@ -21,7 +21,7 @@ evidence, the uncertainty, the recommendation and the approval package. The last
 | 2:55 | `.venv/bin/alibi review out/live --by "Rishi" --ask "Why not EVT-782? It has the most errors."` | "As the reviewer I'm not convinced, so I send it back. It investigates again, looks twice as far back, and answers with a measurement." | gate |
 | 3:25 | `.venv/bin/alibi review out/live/revision-2 --by "Rishi" --approve` | "Now I approve. Look at the last line: Alibi applied nothing. I get the patch and the steps, and the change goes through our normal release." | gate |
 | 3:50 | `.venv/bin/alibi investigate examples/bundles/sample_missing_evidence --out out/live2 --no-llm` | "Here the change history is missing. It says Unknown, proposes no change, and lists what to collect." | uncertainty |
-| 4:20 | Show the first table in `docs/RESULTS.md` | "On 56 new simulated incidents, the first run got the cause and the recommendation right in 50. Blaming the loudest error gets 28. The misses are documented." | results |
+| 4:20 | Show the first table in `docs/RESULTS.md` | "On 56 new simulated incidents, the first run named the right cause in 50, and gave a fully right recommendation in 50. Blaming the loudest error finds 28. The misses are documented." | results |
 
 **If they bring their own incident:** `.venv/bin/alibi investigate path/to/folder --out out/theirs --no-llm`. Any folder with
 a signal works. If it says UNKNOWN, read out what is missing. That is the right answer, not a failure.

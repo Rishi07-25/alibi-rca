@@ -17,7 +17,7 @@ from alibi.remediate.patch import new_file_patch, remove_file_patch, reverse_dif
 from alibi.remediate.rehearse import Stage
 from alibi.replay.runner import Artifact, ReplayKit
 
-CASES = ["running_example", "t_pii", "t_missing", "t_seasonal", "t_maintenance", "t_auth", "t_no_replay"]
+CASES = ["running_example", "t_pii", "t_missing", "t_seasonal", "t_maintenance", "t_auth", "t_no_replay", "t_provider"]
 
 
 @pytest.mark.parametrize("name", CASES)
@@ -55,6 +55,13 @@ def test_fix_is_the_cause_not_the_loudest_suspect(run_once) -> None:
     assert instead.recovery < 0.1
     patch = (out / "proposed_fix.patch").read_text()
     assert patch.startswith("PROPOSED, NOT APPLIED") and rec.actions[0].patch in patch
+
+
+def test_waiting_for_a_provider_is_not_called_a_failed_rehearsal(run_once) -> None:
+    rec = run_once("t_provider")[0].recommendation
+    assert rec.decision == "wait" and rec.rehearsal.status == "not_possible"
+    assert not any("rehears" in f for f in rec.risk_level.factors), "there is no change to rehearse"
+    assert rec.risk_level.level != "HIGH"
 
 
 def test_no_change_is_proposed_without_a_cause(run_once) -> None:

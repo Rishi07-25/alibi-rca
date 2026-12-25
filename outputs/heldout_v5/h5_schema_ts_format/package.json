@@ -15,7 +15,7 @@
       "observed_at_original": "2026-11-27T06:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-25T11:35:30.805792Z"
+    "generated_at_utc": "2026-12-25T11:44:10.488333Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
@@ -1341,9 +1341,9 @@
     "quota_exhausted": false,
     "tool_calls": 5,
     "sandbox_runs": 0,
-    "wall_seconds": 0.795,
-    "cpu_seconds": 0.79,
-    "peak_memory_mb": 102.0,
+    "wall_seconds": 0.802,
+    "cpu_seconds": 0.802,
+    "peak_memory_mb": 100.8,
     "peak_memory_scope": "whole process (includes earlier runs in the same process)",
     "gpu": "none used"
   },
@@ -1385,7 +1385,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "5c276949b2dd2e77",
-    "git_commit": "7f6322bcc2da"
+    "git_commit": "d43bda40ff47"
   },
   "bundle_notes": {
     "files": [

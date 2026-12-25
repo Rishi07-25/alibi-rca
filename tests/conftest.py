@@ -24,6 +24,7 @@ SPECS = [
     Spec("t_maintenance", 505, "pipeline_partial", ("consumer_deploy",), special=("false_alarm_maintenance",)),
     Spec("t_auth", 506, "auth_iam", ("consumer_deploy", "inventory_commit")),
     Spec("t_no_replay", 507, "tz_drop", ("api_throttle", "batch_window"), replay=False),
+    Spec("t_provider", 508, "gcp_degraded", ("consumer_deploy",)),
 ]
 
 

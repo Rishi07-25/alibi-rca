@@ -216,4 +216,4 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   12/15, 13/15 and 25/26 recommendations fully right. Fixed on the way: a second fault hidden behind a bigger one, missing
   checks and rollback for requests to a partner, a quiet Sunday read as the start of a fault, and a tie reported as
   SUPPORTED (now SUSPECTED).
-- 192 tests.
+- 194 tests.

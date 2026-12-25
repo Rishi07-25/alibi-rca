@@ -437,8 +437,9 @@ def _risk_level(run: Run, plan: Plan, impact: Impact) -> tuple[list[str], str]:
     actions = [c.action for c in plan.candidates]
     changes_nothing = plan.main.action.action in NOTHING_CHANGES
     status = plan.rehearsal.status
-    if status == "not_possible" and not changes_nothing:
-        add(1, "the change could not be rehearsed")
+    if status == "not_possible":
+        if not changes_nothing:
+            add(1, "the change could not be rehearsed")
     elif status != "passed":
         add(3, "the change did not pass the rehearsal")
     critical = {norm(b["component"]) for b in business_impact(run) if b["critical"]}

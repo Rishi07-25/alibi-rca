@@ -4,7 +4,7 @@ Where each required item is in this repository. Everything is simulated data fro
 
 | item | where |
 |---|---|
-| Code | `alibi/` (the agent), `playbooks/`, `prompts/`, `config/`, `simulator/` (incident generator, never imported by the agent), `evaluation/` (scoring), `alibi/ui/` (local dashboard), `tests/` (192 tests), `scripts/setup.sh`, `Dockerfile` |
+| Code | `alibi/` (the agent), `playbooks/`, `prompts/`, `config/`, `simulator/` (incident generator, never imported by the agent), `evaluation/` (scoring), `alibi/ui/` (local dashboard), `tests/` (194 tests), `scripts/setup.sh`, `Dockerfile` |
 | README | [README.md](README.md): system requirements, setup, model configuration, input and output format, sample run, limits |
 | Design document | [docs/DESIGN.pdf](docs/DESIGN.pdf) (3 A4 pages, limit 4); the same text as [docs/DESIGN.md](docs/DESIGN.md) |
 | Approval packages | `package.json` per incident, validated against [schemas/package.schema.json](schemas/package.schema.json), with `report.html` beside it as the readable version. Each holds the diagnosis and the recommendation: action, justification with evidence, rehearsal, alternatives, risks, impact, validation and rollback. `proposed_fix.patch` and `rollback.patch` are included when a file would change. Every package ends at the human gate (`awaiting_review`, `changes_applied: false`). |

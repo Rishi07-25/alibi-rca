@@ -14,7 +14,7 @@ Simulated incidents from this project's own generator. Not real production incid
 | cited evidence IDs that resolve | 421/421 | 444/444 | n/a |
 | stable over repeats | 26/26 | n/a | n/a |
 | incidents where a model step fell back to code (LLM versions) | n/a | n/a | n/a |
-| median seconds | 0.883 | 0.868 | 0.0 |
+| median seconds | 1.315 | 0.954 | 0.0 |
 | median tokens | 0 | 0 | 0 |
 
 ## Per incident
@@ -123,7 +123,7 @@ Simulated incidents from this project's own generator. Not real production incid
 | h5_dq_null_ts | confirm_first | correct_data | not_possible | HIGH | yes |
 | h5_false_maintenance | no_change | - | not_possible | NONE | yes |
 | h5_false_seasonal | no_change | - | not_possible | NONE | yes |
-| h5_gcp_degraded | wait | wait_for_provider | not_possible | HIGH | yes |
+| h5_gcp_degraded | wait | wait_for_provider | not_possible | MEDIUM | yes |
 | h5_infra_oom | make_change | restore_value | not_possible | MEDIUM | yes |
 | h5_missing_evidence | investigate_more | - | not_possible | NONE | yes |
 | h5_pair_1 | make_change | restore_value, revert_change | passed | MEDIUM | yes |

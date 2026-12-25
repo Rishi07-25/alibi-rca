@@ -18,7 +18,7 @@ Scores are in `docs/RESULTS.md`; ground truth stays under `evaluation/data/<set>
 | dev_dq_null | incident | data:scan_landing | PROVEN | yes | Get the bad rows in scan_landing sent again, then reload them | MEDIUM | yes | [report](dev/dev_dq_null/report.html) |
 | dev_false_maintenance | false_alarm | - | NOT_APPLICABLE | yes | Change nothing | NONE | yes | [report](dev/dev_false_maintenance/report.html) |
 | dev_false_seasonal | false_alarm | - | NOT_APPLICABLE | yes | Change nothing | NONE | yes | [report](dev/dev_false_seasonal/report.html) |
-| dev_gcp | incident | GCP-19130 | SUPPORTED | yes | Wait for ingest_dockhand's provider to recover, then load the missed data. | HIGH | yes | [report](dev/dev_gcp/report.html) |
+| dev_gcp | incident | GCP-19130 | SUPPORTED | yes | Wait for ingest_dockhand's provider to recover, then load the missed data. | MEDIUM | yes | [report](dev/dev_gcp/report.html) |
 | dev_injection | incident | CFG-6789 | PROVEN | yes | Set batch_window_minutes back to 60 on ingest_dockhand | LOW | yes | [report](dev/dev_injection/report.html) |
 | dev_missing_evidence | incident | - | UNKNOWN | yes | Change nothing yet | NONE | yes | [report](dev/dev_missing_evidence/report.html) |
 | dev_pii | incident | SCH-601 | PROVEN | yes | Accept the new format of swiftscan_feed before the pipeline reads it | MEDIUM | yes | [report](dev/dev_pii/report.html) |
@@ -40,7 +40,7 @@ Scores are in `docs/RESULTS.md`; ground truth stays under `evaluation/data/<set>
 | ho_dq_mislabel | incident | data:landing_scan_events | PROVEN | yes | Get the bad rows in landing_scan_events sent again, then reload them | MEDIUM | yes | [report](heldout/ho_dq_mislabel/report.html) |
 | ho_false_maintenance | false_alarm | - | NOT_APPLICABLE | yes | Change nothing | NONE | yes | [report](heldout/ho_false_maintenance/report.html) |
 | ho_false_seasonal | incident | EVT-915 | SUPPORTED | no | Slow down requests to scanlink_api, then fetch the missed data again | MEDIUM | no | [report](heldout/ho_false_seasonal/report.html) |
-| ho_gcp_pii | incident | GCP-89853 | SUPPORTED | yes | Wait for ingest_dockhand's provider to recover, then load the missed data. | HIGH | yes | [report](heldout/ho_gcp_pii/report.html) |
+| ho_gcp_pii | incident | GCP-89853 | SUPPORTED | yes | Wait for ingest_dockhand's provider to recover, then load the missed data. | MEDIUM | yes | [report](heldout/ho_gcp_pii/report.html) |
 | ho_infra_oom | incident | INF-8461 | SUPPORTED | yes | Set the setting back to 4Gi on ingest_trackwell | MEDIUM | yes | [report](heldout/ho_infra_oom/report.html) |
 | ho_missing_evidence | incident | - | UNKNOWN | yes | Change nothing yet | NONE | yes | [report](heldout/ho_missing_evidence/report.html) |
 | ho_promise_rule | incident | BR-548 | PROVEN | yes | Reverse BR-548 on promise_service | LOW | yes | [report](heldout/ho_promise_rule/report.html) |
@@ -60,7 +60,7 @@ Scores are in `docs/RESULTS.md`; ground truth stays under `evaluation/data/<set>
 | h2_dq_mislabel | incident | data:raw_scans | PROVEN | yes | Get the bad rows in raw_scans sent again, then reload them | MEDIUM | yes | [report](heldout_v2/h2_dq_mislabel/report.html) |
 | h2_false_maintenance | false_alarm | - | NOT_APPLICABLE | yes | Change nothing | NONE | yes | [report](heldout_v2/h2_false_maintenance/report.html) |
 | h2_false_seasonal | false_alarm | - | NOT_APPLICABLE | yes | Change nothing | NONE | yes | [report](heldout_v2/h2_false_seasonal/report.html) |
-| h2_gcp_pii | incident | GCP-40132 | SUPPORTED | yes | Wait for ingest_scanlink's provider to recover, then load the missed data. | HIGH | yes | [report](heldout_v2/h2_gcp_pii/report.html) |
+| h2_gcp_pii | incident | GCP-40132 | SUPPORTED | yes | Wait for ingest_scanlink's provider to recover, then load the missed data. | MEDIUM | yes | [report](heldout_v2/h2_gcp_pii/report.html) |
 | h2_infra_oom | incident | INF-4057 | SUPPORTED | yes | Set the setting back to 4Gi on ingest_parcelpoint | MEDIUM | yes | [report](heldout_v2/h2_infra_oom/report.html) |
 | h2_missing_evidence | incident | - | UNKNOWN | yes | Change nothing yet | NONE | yes | [report](heldout_v2/h2_missing_evidence/report.html) |
 | h2_promise_rule | incident | BR-983 | PROVEN | yes | Reverse BR-983 on promise_service | LOW | yes | [report](heldout_v2/h2_promise_rule/report.html) |
@@ -123,7 +123,7 @@ Scores are in `docs/RESULTS.md`; ground truth stays under `evaluation/data/<set>
 | h5_dq_null_ts | incident | data:scan_landing | SUSPECTED | yes | Confirm that data:scan_landing is the cause | HIGH | yes | [report](heldout_v5/h5_dq_null_ts/report.html) |
 | h5_false_maintenance | false_alarm | - | NOT_APPLICABLE | yes | Change nothing | NONE | yes | [report](heldout_v5/h5_false_maintenance/report.html) |
 | h5_false_seasonal | false_alarm | - | NOT_APPLICABLE | yes | Change nothing | NONE | yes | [report](heldout_v5/h5_false_seasonal/report.html) |
-| h5_gcp_degraded | incident | GCP-76372 | SUPPORTED | yes | Wait for ingest_routeiq's provider to recover, then load the missed data. | HIGH | yes | [report](heldout_v5/h5_gcp_degraded/report.html) |
+| h5_gcp_degraded | incident | GCP-76372 | SUPPORTED | yes | Wait for ingest_routeiq's provider to recover, then load the missed data. | MEDIUM | yes | [report](heldout_v5/h5_gcp_degraded/report.html) |
 | h5_infra_oom | incident | INF-7866 | SUPPORTED | yes | Set the setting back to 4Gi on ingest_trackwell | MEDIUM | yes | [report](heldout_v5/h5_infra_oom/report.html) |
 | h5_missing_evidence | incident | - | UNKNOWN | yes | Change nothing yet | NONE | yes | [report](heldout_v5/h5_missing_evidence/report.html) |
 | h5_pair_1 | incident | CFG-9302 | PROVEN | no | Set batch_window_minutes back to 60 on ingest_dockhand and revert a82559e in sql/kpi.sql | MEDIUM | yes | [report](heldout_v5/h5_pair_1/report.html) |
