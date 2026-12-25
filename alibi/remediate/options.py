@@ -229,7 +229,12 @@ def _reverse_recorded(option: RemediationOption, f: Facts, onset: str | None) ->
     else:
         title, kind = f"Reverse {s.id} on {_place(f)}", _kind(f)
         steps = [f"Look up what {s.id} replaced. The record says: “{s.summary}”", "Put back only that, and get it reviewed"]
-    return Candidate(option, _action(option, f, kind, title, steps), f, None, [f"Make the change in {s.id} again"])
+    back = [
+        f"Ask the owner of {_place(f)} to go back to the format of {s.id}"
+        if option.outside
+        else f"Make the change in {s.id} again"
+    ]
+    return Candidate(option, _action(option, f, kind, title, steps), f, None, back)
 
 
 def _restore_access(option: RemediationOption, f: Facts, onset: str | None) -> Candidate:

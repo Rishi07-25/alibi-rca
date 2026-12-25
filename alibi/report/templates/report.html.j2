@@ -96,7 +96,7 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 {% for a in rec.actions %}
 <h3>{{ "Change" if rec.actions | length == 1 else "Change " ~ loop.index }}: {{ a.title }}</h3>
 <table>
-<tr><th>Kind</th><td>{{ a.change_type }}, made by {{ a.made_by }}{% if a.owner %} (owner: {{ a.owner }}){% endif %}</td></tr>
+<tr><th>Kind</th><td>{{ a.change_type }}, made by {{ a.made_by }}{% if a.owner %} (the component belongs to {{ a.owner }}){% endif %}</td></tr>
 {% if a.repository_path %}<tr><th>File</th><td class="mono">{{ a.repository_path }}{% if a.lines_changed is not none %} <span class="muted">({{ a.lines_changed }} lines)</span>{% endif %}</td></tr>{% endif %}
 {% if a.current_value is not none %}<tr><th>Value</th><td><span class="mono">{{ a.setting or "" }}</span> from <strong>{{ a.current_value }}</strong> to <strong>{{ a.proposed_value }}</strong></td></tr>{% endif %}
 </table>

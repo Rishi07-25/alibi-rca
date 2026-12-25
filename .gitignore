@@ -18,6 +18,9 @@ evaluation/data/heldout_v2/*
 !evaluation/data/heldout_v3/
 evaluation/data/heldout_v3/*
 !evaluation/data/heldout_v3/FROZEN.json
+!evaluation/data/heldout_v4/
+evaluation/data/heldout_v4/*
+!evaluation/data/heldout_v4/FROZEN.json
 evaluation/results/
 .DS_Store
 evaluation/results_llm/

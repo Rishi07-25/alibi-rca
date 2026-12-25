@@ -21,6 +21,7 @@ from alibi.investigate.suspects import Suspect
 from alibi.remediate.options import Candidate, Facts, build, fitting, gather, onset_text, owner_of
 from alibi.remediate.patch import has_masked_values
 from alibi.remediate.rehearse import Rehearsal, Stage
+from alibi.replay.runner import SuspectReplay
 from alibi.replay.sandbox import OutOfTime
 from alibi.report.package import (
     AffectedComponent,
@@ -40,6 +41,7 @@ from alibi.timeutil import iso
 if TYPE_CHECKING:
     from alibi.agent import Run
 
+NOTHING_CHANGES = ("wait_for_provider", "escalate")  # nothing on our side is touched
 MATERIAL = 0.02  # a leftover contributor explaining at least this share is mentioned as a risk
 
 
@@ -67,6 +69,12 @@ class _Work:
         if s.id not in self.facts:
             self.facts[s.id] = gather(self.run, s)
         return self.facts[s.id]
+
+
+def _share(x: SuspectReplay) -> float:
+    """How much of the damage a suspect accounts for. A bigger fault can hide a smaller one from the undo test alone:
+    undoing the small one changes nothing until the big one is fixed. So the inject test counts as well."""
+    return max(x.undo_recovery, x.inject_recreation)
 
 
 def recommend(run: Run, deadline: float) -> Recommendation:
@@ -151,10 +159,10 @@ def _clear_the_alert(work: _Work, plan: Plan) -> Plan:
         return plan
     done = {c.facts.suspect.id for c in plan.candidates}
     by_id = {s.id: s for s in run.suspects}
-    left = sorted((x for x in run.replay.per_suspect if x.suspect_id not in done), key=lambda x: -x.undo_recovery)
+    left = sorted((x for x in run.replay.per_suspect if x.suspect_id not in done), key=lambda x: -_share(x))
     extra: list[Candidate] = []
     for x in left:
-        if x.undo_recovery < MATERIAL or x.suspect_id not in by_id:
+        if _share(x) < MATERIAL or x.suspect_id not in by_id:
             break
         extra.append(_first_option(work, by_id[x.suspect_id]))
         both = [*plan.candidates, *extra]
@@ -229,7 +237,11 @@ def _write(work: _Work, leader: Suspect, plan: Plan) -> Recommendation:
     failed = r.status in ("insufficient", "side_effects", "failed")
     kind = main.action.change_type
     decision = (
-        "wait" if kind == "wait" else "escalate" if kind == "escalation" or (failed and level == "PROVEN") else "make_change"
+        "wait"
+        if kind == "wait"
+        else "escalate"
+        if main.action.action == "escalate" or (failed and level == "PROVEN")
+        else "make_change"
     )
     if level == "SUSPECTED":
         decision = "confirm_first"
@@ -242,7 +254,7 @@ def _write(work: _Work, leader: Suspect, plan: Plan) -> Recommendation:
         )
     if failed:
         conditions.append(f"No option passed the rehearsal ({r.reason}). A person has to work out a better fix.")
-    if main.action.made_by != "our team":
+    if any(c.action.made_by != "our team" for c in plan.candidates):
         conditions.append("Someone outside the team has to act, so agree on the timing with them.")
     if any(c.action.patch and has_masked_values(c.action.patch) for c in plan.candidates):
         conditions.append("The patch contains masked values such as <EMAIL_1>. Fill them in from the real file before using it.")
@@ -274,7 +286,7 @@ def _headline(decision: str, leader: Suspect, plan: Plan) -> str:
         return (
             f"{title}. In rehearsal the metric went from {r.before:.4g} to {r.after:.4g}, and no row that was right became wrong."
         )
-    if plan.main.action.change_type in ("wait", "escalation"):
+    if plan.main.action.action in NOTHING_CHANGES:
         return f"{title}."
     if r.status == "not_possible":
         return f"{title}. It could not be rehearsed, so check it on a small part first."
@@ -419,8 +431,10 @@ def _risk_level(run: Run, plan: Plan, impact: Impact) -> tuple[list[str], str]:
 
     if run.confidence.level != "PROVEN":
         add(2 if run.confidence.level == "SUSPECTED" else 1, f"the cause is {run.confidence.level}, not proven")
+    if run.bundle and not run.bundle.catalog:
+        add(1, "no service catalog, so it is not known who is affected")
     actions = [c.action for c in plan.candidates]
-    changes_nothing = plan.main.action.change_type in ("wait", "escalation")
+    changes_nothing = plan.main.action.action in NOTHING_CHANGES
     status = plan.rehearsal.status
     if status == "not_possible" and not changes_nothing:
         add(1, "the change could not be rehearsed")
@@ -479,10 +493,10 @@ def _risks(run: Run, plan: Plan, rehearsal_id: str | None) -> list[Risk]:
         )
     done = {c.facts.suspect.id for c in plan.candidates}
     for x in run.replay.per_suspect if run.replay.faithful else []:
-        if x.suspect_id not in done and x.undo_recovery >= MATERIAL:
+        if x.suspect_id not in done and _share(x) >= MATERIAL:
             out.append(
                 Risk(
-                    risk=f"{x.suspect_id} still explains {x.undo_recovery:.0%} of the damage after this change.",
+                    risk=f"{x.suspect_id} is not fixed by this. On its own it causes {_share(x):.0%} of the damage.",
                     mitigation="Follow it up separately. It is not needed to end this incident.",
                     evidence_ids=[run.replay.evidence_id] if run.replay.evidence_id else [],
                 )
@@ -530,7 +544,7 @@ def _goal(run: Run, plan: Plan) -> str | None:
         rest = [
             x.suspect_id
             for x in run.replay.per_suspect
-            if x.undo_recovery >= MATERIAL and x.suspect_id not in {c.facts.suspect.id for c in plan.candidates}
+            if _share(x) >= MATERIAL and x.suspect_id not in {c.facts.suspect.id for c in plan.candidates}
         ]
         gap = f", because of what is left: {', '.join(rest)}" if rest else ""
         return f"{side.capitalize()} {reach:.4g} three times in a row. The rehearsal gave {r.after:.4g}. Expect it to stay a little short of the normal {edge:.4g}{gap}"
@@ -620,11 +634,11 @@ def _validation(run: Run, leader: Suspect, plan: Plan, out: RehearsalOut) -> lis
 
 def _rollback(run: Run, plan: Plan) -> Rollback:
     r = plan.rehearsal
-    if plan.main.action.change_type in ("wait", "escalation"):
+    if plan.main.action.action in NOTHING_CHANGES:
         return Rollback(
             needed=False,
             roll_back_if=[],
-            steps=[s for c in plan.candidates for s in c.rollback_steps if c.action.change_type != "escalation"],
+            steps=[s for c in plan.candidates for s in c.rollback_steps if c.action.action != "escalate"],
             returns_to="Nothing on our side changes, so there is nothing to undo.",
             limits="",
         )
