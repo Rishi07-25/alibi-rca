@@ -10,3 +10,15 @@ evidence_first:
 tools: [read_file, search, query_metrics]
 replay_actions: [revert_sql]
 control: segments or code paths the change does not touch
+remediation:
+  - action: revert_change
+    needs: [diff]
+    why: the code behaved correctly before this commit, and a revert touches only the lines it changed
+    risks:
+      - {risk: 'Whatever the commit was meant to improve is lost until it is redone with a test.', do: 'Tell the author, and redo the commit later with a test for this case.'}
+    checks: [Add a regression test for the input that this commit handled wrongly before trying the change again.]
+  - action: reverse_recorded_change
+    needs: [recorded_change]
+    why: no diff is available, so the previous release is the last version known to work
+    risks:
+      - {risk: 'The release may contain other changes that would be undone with it.', do: 'List what else the release contains before rolling it back.'}

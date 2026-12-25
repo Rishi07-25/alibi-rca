@@ -1,6 +1,7 @@
 """The Alibi state machine. Code moves between stages; the LLM only works inside INVESTIGATE and DIAGNOSE.
 
-LOAD -> DETECT -> INVESTIGATE -> REPLAY -> DIAGNOSE -> (loop back to INVESTIGATE if evidence is thin) -> REPORT
+LOAD -> DETECT -> INVESTIGATE -> REPLAY -> DIAGNOSE -> (loop back to INVESTIGATE if evidence is thin)
+     -> RECOMMEND -> REPORT -> stop. A person decides the rest; no stage after the recommendation exists.
 """
 
 from __future__ import annotations
@@ -34,7 +35,9 @@ from alibi.llm.prompts import prompt_hashes
 from alibi.llm.provider import Provider
 from alibi.llm.schemas import DiagnosisOut, HypothesesOut, ToolPlanOut
 from alibi.playbooks import PlaybookSet, load_playbooks
+from alibi.remediate.plan import recommend, summary_for_trace
 from alibi.replay.runner import ReplayResult, run_replay
+from alibi.report.package import Recommendation, ReviewRequest
 from alibi.timeutil import iso
 from alibi.trace import Trace
 
@@ -90,6 +93,9 @@ class Run:
     llm: LLMClient | None = None
     playbooks: PlaybookSet | None = None
     stop_reason: str | None = None
+    recommendation: Recommendation | None = None
+    rehearsal_runs: int = 0
+    review_request: ReviewRequest | None = None  # set when a person sent an earlier package back
 
     def __post_init__(self) -> None:
         self.budget = Budget(self.opts.config.budget)
@@ -121,6 +127,7 @@ class Run:
             if self.det is not None and self.suspects and self.diagnosis is None:
                 self._decide()
                 self._write_diagnosis(self._heuristic_diagnosis())
+        self._recommend()
 
     # --- LOAD ------------------------------------------------------------------------------------------
     def _load(self) -> None:
@@ -326,11 +333,8 @@ class Run:
             return
         self.budget.check_time()
         observed = self.bundle.signal.value if self.bundle.signal else None
-        # Keep a reserve so diagnosis and the report still fit inside the time budget after replay.
-        reserve = min(10.0, 0.1 * self.budget.wall_limit)
-        deadline = time.monotonic() + max(0.0, self.budget.remaining_seconds() - reserve)
         self.replay = run_replay(
-            self.gw, self.bundle.replay_files, self.suspects, self.graph, observed, self.opts.config, deadline
+            self.gw, self.bundle.replay_files, self.suspects, self.graph, observed, self.opts.config, self._sandbox_deadline()
         )
         self.trace.step(
             "replay",
@@ -345,6 +349,11 @@ class Run:
             ],
             pairs=self.replay.pairs,
         )
+
+    def _sandbox_deadline(self) -> float:
+        """Keep a reserve so the steps after a sandbox run, and the report, still fit inside the time budget."""
+        reserve = min(10.0, 0.1 * self.budget.wall_limit)
+        return time.monotonic() + max(0.0, self.budget.remaining_seconds() - reserve)
 
     # --- DIAGNOSE --------------------------------------------------------------------------------------
     def _diagnose(self) -> bool:
@@ -490,6 +499,20 @@ class Run:
             claims_removed=len(checked.removed),
         )
         self._close_hypotheses()
+
+    # --- RECOMMEND ---------------------------------------------------------------------------------------
+    def _recommend(self) -> None:
+        """Propose what a person could change, with its rehearsal, risks and rollback. Code only, and it runs nothing."""
+        self.recommendation = recommend(self, self._sandbox_deadline())
+        rec = self.recommendation
+        self.trace.step("recommend", "recommendation", rec.headline, **summary_for_trace(rec))
+        self.trace.step(
+            "recommend",
+            "human_gate",
+            "the agent stops here and waits for a person; it has no way to apply a change",
+            state="awaiting_review",
+            changes_applied=False,
+        )
 
     def _replay_evidence(self) -> None:
         assert self.gw

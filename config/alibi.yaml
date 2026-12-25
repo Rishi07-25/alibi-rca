@@ -40,3 +40,4 @@ replay:
   statement_timeout_seconds: 20
   memory_limit: 512MB
   max_pairs: 6
+  max_compared_rows: 200000 # fix rehearsal compares each output table row by row up to this size

@@ -9,3 +9,11 @@ evidence_first:
 tools: [query_metrics, search, read_file]
 replay_actions: [replace_partition]
 control: other sources or segments over the same period
+remediation:
+  - action: correct_data
+    why: 'no code or setting changed, so the rows themselves have to be corrected at the source and loaded again'
+    outside: true
+    risks:
+      - {risk: 'Filling in or guessing the bad values would hide the fault.', do: 'Load only rows that the source has sent again.'}
+      - {risk: 'The source may still be sending bad rows.', do: 'Hold back rows that fail the check until the source confirms the repair.'}
+    checks: [Count empty and unexpected values in the new rows before they are loaded.]

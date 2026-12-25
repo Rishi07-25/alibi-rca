@@ -419,6 +419,7 @@ def _catalog(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
             customer_facing=None if facing is None else str(facing).strip().lower() in ("true", "yes", "1", "y"),
             sla=_str(get(rec, "sla", "slo", "sla_minutes")),
             impact=_str(get(rec, "business_impact", "impact", "consumers", "description")),
+            owner=_str(get(rec, "owner", "team", "owned_by", "contact")),
         )
     )
 

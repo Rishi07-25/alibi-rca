@@ -15,6 +15,19 @@ import yaml
 
 
 @dataclass(frozen=True)
+class RemediationOption:
+    """One way to fix this class of failure. Options are tried in file order; code decides which ones fit."""
+
+    action: str
+    why: str
+    needs: tuple[str, ...] = ()  # facts code must have found, e.g. a diff or the old value
+    match: re.Pattern[str] | None = None  # evidence text that makes this option apply
+    outside: bool = False  # someone outside the team has to make the change
+    risks: tuple[tuple[str, str], ...] = ()  # (risk, what lowers it)
+    checks: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
 class Playbook:
     id: str
     name: str
@@ -28,6 +41,7 @@ class Playbook:
     fallback: bool
     digest: str
     counter_evidence: str = ""
+    remediation: tuple[RemediationOption, ...] = ()
 
 
 @dataclass
@@ -65,6 +79,18 @@ class PlaybookSet:
         return {b.id: b.digest for b in self.books}
 
 
+def _option(raw: dict) -> RemediationOption:
+    return RemediationOption(
+        action=str(raw["action"]),
+        why=str(raw.get("why", "")),
+        needs=tuple(raw.get("needs") or ()),
+        match=re.compile(raw["match"], re.IGNORECASE) if raw.get("match") else None,
+        outside=bool(raw.get("outside", False)),
+        risks=tuple((str(r["risk"]), str(r["do"])) for r in raw.get("risks") or ()),
+        checks=tuple(raw.get("checks") or ()),
+    )
+
+
 def load_playbooks(directory: Path) -> PlaybookSet:
     books = []
     for path in sorted(directory.glob("*.y*ml")):
@@ -84,6 +110,7 @@ def load_playbooks(directory: Path) -> PlaybookSet:
                 fallback=bool(data.get("fallback", False)),
                 digest=hashlib.sha256(raw).hexdigest()[:12],
                 counter_evidence=str(data.get("counter_evidence", "")),
+                remediation=tuple(_option(o) for o in data.get("remediation") or ()),
             )
         )
     if not any(b.fallback for b in books):

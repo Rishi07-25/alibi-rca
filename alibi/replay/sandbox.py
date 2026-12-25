@@ -16,6 +16,9 @@ import re
 import tempfile
 import threading
 import time
+from collections import Counter
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -75,13 +78,47 @@ def run_queries(
     """Build the pipeline once, then evaluate each query (first column of first row) as a number.
 
     ``deadline`` is a time.monotonic() value; each statement's timeout is cut so no run outlives it."""
+    with _pipeline(state, list(queries.values()), cfg, deadline) as con:
+        return {key: _number(_timed(con, q, _limit(cfg, deadline), deadline), key) for key, q in queries.items()}
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    """What one version of the pipeline produced: the metric, and every table it built as a bag of rows."""
+
+    value: float
+    tables: dict[str, Counter]
+    skipped: tuple[str, ...] = ()  # tables too large to compare row by row
+
+
+def run_snapshot(state: ReplayState, metric_query: str, cfg: ReplayConfig, deadline: float | None = None) -> Snapshot:
+    """Build the pipeline and return the metric with the contents of each table the pipeline created."""
+    with _pipeline(state, [metric_query], cfg, deadline) as con:
+        value = _number(_timed(con, metric_query, _limit(cfg, deadline), deadline), "value")
+        names = [r[0] for r in con.execute("SELECT table_name FROM information_schema.tables ORDER BY 1").fetchall()]
+        tables, skipped = {}, []
+        for name in names:
+            if name in state.tables or name == "alibi_config":
+                continue
+            quoted = '"' + name.replace('"', '""') + '"'
+            if con.execute(f"SELECT COUNT(*) FROM {quoted}").fetchone()[0] > cfg.max_compared_rows:
+                skipped.append(name)
+                continue
+            tables[name] = Counter(_timed(con, f"SELECT * FROM {quoted}", _limit(cfg, deadline), deadline))
+    return Snapshot(value, tables, tuple(skipped))
+
+
+@contextmanager
+def _pipeline(
+    state: ReplayState, queries: list[str], cfg: ReplayConfig, deadline: float | None
+) -> Iterator[duckdb.DuckDBPyConnection]:
     for name in state.tables:
         if not _IDENT.match(name):
             raise SandboxError(f"invalid table name: {name!r}")
     missing = [n for n in state.pipeline if n not in state.sql]
     if missing:
         raise SandboxError(f"pipeline SQL missing: {missing}")
-    for text in [*(state.sql[n] for n in state.pipeline), *queries.values()]:
+    for text in [*(state.sql[n] for n in state.pipeline), *queries]:
         check_sql(text)
     con = duckdb.connect(":memory:", config={"memory_limit": cfg.memory_limit, "threads": 1})
     try:
@@ -97,10 +134,9 @@ def run_queries(
         con.execute("SET lock_configuration = true")
         for name in state.pipeline:
             _timed(con, state.sql[name], _limit(cfg, deadline), deadline)
-        results = {key: _number(_timed(con, q, _limit(cfg, deadline), deadline), key) for key, q in queries.items()}
+        yield con
     finally:
         con.close()
-    return results
 
 
 def _number(rows: list[tuple], key: str) -> float:

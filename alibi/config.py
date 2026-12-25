@@ -62,6 +62,7 @@ class ReplayConfig(_Frozen):
     statement_timeout_seconds: float = 20
     memory_limit: str = "512MB"
     max_pairs: int = 6
+    max_compared_rows: int = 200_000  # fix rehearsal: larger tables are not compared row by row
 
 
 class AlibiConfig(_Frozen):

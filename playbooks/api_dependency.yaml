@@ -12,3 +12,30 @@ tools: [search, query_metrics, read_file]
 replay_actions: [replace_partition]
 control: segments served by other providers or endpoints
 counter_evidence: errors that are retried successfully usually lose little or no data
+remediation:
+  - action: revert_change
+    needs: [diff]
+    why: the dependency worked before this change, and undoing it restores the version known to work
+    risks:
+      - {risk: 'Security fixes in the newer version are lost until the upgrade is redone.', do: 'Check the release notes for security fixes, and plan the upgrade again.'}
+  - action: restore_value
+    needs: [old_value]
+    why: the previous version or limit is on record and worked until this change
+    risks:
+      - {risk: 'Security fixes in the newer version are lost until the upgrade is redone.', do: 'Check the release notes for security fixes, and plan the upgrade again.'}
+  - action: reduce_load
+    match: '\b(429|rate.?limit|throttl|too many requests|quota)'
+    needs: [external_event]
+    why: 'the provider now accepts fewer requests, so asking more slowly and fetching the missed data again is in our hands; retrying harder would make it worse'
+    risks:
+      - {risk: 'Slower fetching can make the data arrive later.', do: 'Fetch the most urgent data first, and compare the finish time with the deadline.'}
+      - {risk: 'The provider may lower the limit again.', do: 'Ask the provider for the agreed limit in writing.'}
+    checks: [Confirm that no request is refused for a full hour.]
+  - action: wait_for_provider
+    needs: [external_event]
+    outside: true
+    why: the fault is in the provider's service, so nothing on our side can repair it
+    risks:
+      - {risk: 'The provider sets the timing.', do: 'Watch the provider''s status page, and set a time at which to reconsider.'}
+  - action: escalate
+    why: the dependency is failing and no recorded change explains it

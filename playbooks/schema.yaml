@@ -11,3 +11,21 @@ evidence_first:
 tools: [search, read_file, query_metrics]
 replay_actions: [restore_schema]
 control: segments or producers still on the old contract
+remediation:
+  - action: revert_change
+    needs: [diff]
+    why: the schema change was made in our own repository, so its own lines can go back
+    risks:
+      - {risk: 'Producers or readers that already moved to the new schema would break.', do: 'Ask each producer and reader which version it uses before reverting.'}
+  - action: adapt_input
+    needs: [adapter]
+    why: 'the producer owns the contract, so accepting both the old and the new format on our side is faster and survives the next delivery'
+    risks:
+      - {risk: 'The producer may change the format again.', do: 'Agree on the format with the producer in writing, and alert on values that can''t be read.'}
+    checks: [Count the values the new step could not read. It should be zero.]
+  - action: reverse_recorded_change
+    needs: [recorded_change]
+    outside: true
+    why: the new format can't be converted safely from the evidence, so the producer has to restore it or send a mapping
+    risks:
+      - {risk: 'The fix depends on someone outside the team and on their timing.', do: 'Send them the evidence below, and agree on a time to check back.'}

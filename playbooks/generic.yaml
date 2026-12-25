@@ -9,3 +9,27 @@ evidence_first:
 tools: [list_files, search, read_file, query_metrics, query_runs]
 replay_actions: [revert_sql, revert_config, restore_schema, replace_partition]
 control: any peers the change does not apply to
+remediation:
+  - action: revert_change
+    needs: [diff]
+    why: things worked before this change, and undoing it touches only its own lines
+    risks:
+      - {risk: 'Whatever the change was meant to improve is lost.', do: 'Tell the author, so that the improvement can be redone safely.'}
+  - action: restore_value
+    needs: [old_value]
+    why: the previous value is on record and worked until this change
+    risks:
+      - {risk: 'The value may have been changed for a reason that comes back with the old setting.', do: 'Ask whoever changed it before putting it back.'}
+  - action: wait_for_provider
+    needs: [external_event]
+    outside: true
+    why: the fault is outside our systems
+    risks:
+      - {risk: 'Someone else sets the timing.', do: 'Agree on a time to check back.'}
+  - action: reverse_recorded_change
+    needs: [recorded_change]
+    why: things worked before this change
+    risks:
+      - {risk: 'This change may be intended. If it is, the metric''s target has to change instead, and that is the owner''s decision.', do: 'Ask the owner whether the change was intended before reversing it.'}
+  - action: escalate
+    why: no recorded change explains the fault, so its owner has to look at it

@@ -125,6 +125,7 @@ class CatalogEntry:
     customer_facing: bool | None
     sla: str | None
     impact: str | None
+    owner: str | None = None
 
 
 @dataclass

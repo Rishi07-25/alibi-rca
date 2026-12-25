@@ -11,3 +11,22 @@ evidence_first:
 tools: [search, query_runs, query_metrics, read_file]
 replay_actions: [replace_partition, revert_config]
 control: same job for other segments, or other jobs with the same schedule
+remediation:
+  - action: restore_value
+    needs: [old_value]
+    why: the previous schedule or setting is on record and worked until this change
+    risks:
+      - {risk: 'A longer wait or stricter dependency can make the job finish later.', do: 'Compare the finish time with the deadline for the first few runs.'}
+  - action: revert_change
+    needs: [diff]
+    why: the change is on record as a diff, so only its own lines need to go back
+    risks:
+      - {risk: 'Whatever the change was meant to improve is lost.', do: 'Tell the author, so that the improvement can be redone safely.'}
+  - action: reverse_recorded_change
+    needs: [recorded_change]
+    why: the job was complete and on time until this change
+    risks:
+      - {risk: 'A longer wait or stricter dependency can make the job finish later.', do: 'Compare the finish time with the deadline for the first few runs.'}
+    checks: [Confirm the next run waits for all of its inputs and writes the usual number of rows.]
+  - action: escalate
+    why: the job is failing and no recorded change explains it

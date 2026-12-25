@@ -11,3 +11,21 @@ evidence_first:
 tools: [search, query_runs, read_file]
 replay_actions: []
 control: jobs in other regions or projects over the same period
+remediation:
+  - action: restore_value
+    needs: [old_value]
+    why: the previous setting is on record and worked until this change
+    risks:
+      - {risk: 'The value may have been changed for a reason that comes back with the old setting.', do: 'Ask whoever changed it before putting it back.'}
+  - action: wait_for_provider
+    needs: [external_event]
+    outside: true
+    why: 'the fault is in the provider''s service, so nothing on our side is broken and a change here would not repair it'
+    risks:
+      - {risk: 'The provider sets the timing. If a deadline is close, moving the job to a healthy region is a bigger change that needs its own review.', do: 'Watch the provider''s status page, and set a time at which to reconsider.'}
+    checks: ['Confirm on the provider''s status page that the event is closed before the backfill starts.']
+  - action: reverse_recorded_change
+    needs: [recorded_change]
+    why: the service worked until this change
+    risks:
+      - {risk: 'Reversing an infrastructure change can restart the service.', do: 'Make the change outside busy hours if the service has to restart.'}

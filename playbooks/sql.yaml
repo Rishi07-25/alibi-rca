@@ -10,3 +10,15 @@ evidence_first:
 tools: [read_file, search, query_metrics]
 replay_actions: [revert_sql]
 control: outputs built by queries that did not change
+remediation:
+  - action: revert_change
+    needs: [diff]
+    why: the query was right before this change, and undoing it is the smallest edit that restores the old logic
+    risks:
+      - {risk: 'Whatever the change was meant to improve is lost until it is redone correctly.', do: 'Tell the author, and redo the change later with a test for this case.'}
+    checks: [Run the restored query on one old period and compare it with the numbers reported before the change.]
+  - action: reverse_recorded_change
+    needs: [recorded_change]
+    why: no diff is available, so the release that contained the change is the unit to undo
+    risks:
+      - {risk: 'The release may contain other changes that would be undone with it.', do: 'List what else the release contains before rolling it back.'}

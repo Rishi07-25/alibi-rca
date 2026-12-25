@@ -66,7 +66,7 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
   <strong>Human review: {{ p.human_gate.state | replace("_", " ") }}.</strong>
   {% for o in p.human_gate.options %}<span class="opt">{{ o | replace("_", " ") }}</span>{% endfor %}
   <div class="muted">{{ p.human_gate.note }} Applied: {{ "yes" if p.human_gate.applied else "no" }}.
-  Level 2 not produced ({{ p.level2.fields_not_produced | join(", ") }}): {{ p.level2.reason }}</div>
+</div>
 </div>
 
 {% if p.causal_chain %}
@@ -169,7 +169,7 @@ Threshold {{ p.replay.threshold | pct }} for both undo and inject.</p>
 <tr><th>Reproducibility</th><td class="mono">{{ p.reproducibility | tojson }}</td></tr>
 <tr><th>Loops</th><td>{% for l in p.loops %}{{ l.reason }}<br>{% else %}none{% endfor %}</td></tr>
 <tr><th>Bundle problems</th><td>{% for x in p.bundle_notes.problems %}{{ x }}<br>{% else %}none{% endfor %}</td></tr>
-<tr><th>Recommendation</th><td>none ({{ p.recommendation_reason }})</td></tr>
+
 <tr><th>Severity business impact</th><td class="mono">{{ p.severity.business_impact | tojson }}</td></tr>
 </table>
 </details>

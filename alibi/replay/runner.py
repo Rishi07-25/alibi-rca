@@ -48,6 +48,23 @@ class SuspectReplay:
 
 
 @dataclass
+class ReplayKit:
+    """Everything needed to build another version of the pipeline from the same material (used by fix rehearsals)."""
+
+    gw: ReadOnlyGateway
+    base: str
+    manifest: dict
+    artifacts: list[Artifact]
+    metric_sql: str
+
+    def state(self, use_after: set[int]) -> ReplayState:
+        return _state(self.gw, self.base, self.manifest, self.artifacts, use_after)
+
+    def artifact_for(self, suspect_id: str) -> int | None:
+        return next((i for i, a in enumerate(self.artifacts) if a.suspect_id == suspect_id), None)
+
+
+@dataclass
 class ReplayResult:
     status: str  # not_available | not_run | skipped | failed | unfaithful | complete | partial
     detail: str
@@ -61,6 +78,7 @@ class ReplayResult:
     not_replayable: list[str] = field(default_factory=list)
     runs: int = 0
     evidence_id: str | None = None
+    kit: ReplayKit | None = None
 
 
 def run_replay(
@@ -113,7 +131,7 @@ def _run_replay(
             unmatched=unmatched,
             not_replayable=sorted(open_ids),
         )
-    res = ReplayResult("complete", "", unmatched=unmatched)
+    res = ReplayResult("complete", "", unmatched=unmatched, kit=ReplayKit(gw, base, manifest, arts, metric_sql))
     res.not_replayable = [s.id for s in suspects if s.id not in {a.suspect_id for a in arts}]
     try:
         res.broken_value = run_metric(broken, metric_sql, cfg.replay, deadline)

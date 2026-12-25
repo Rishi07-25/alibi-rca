@@ -11,3 +11,18 @@ evidence_first:
 tools: [search, query_runs, read_file]
 replay_actions: []
 control: jobs using other identities or credentials
+remediation:
+  - action: update_credential
+    match: '\b(rotat|expired?|renew|revoked? (old )?(key|token|secret)|old (key|token|secret)|certificate)'
+    why: 'the old credential was retired on purpose, so the job has to move to the new one; bringing the old one back would undo a security step'
+    risks:
+      - {risk: 'Other jobs may still use the retired credential and fail next.', do: 'Search for every use of the old credential and move them together.'}
+    checks: [List every job that uses this credential and confirm that each one has the new version.]
+  - action: restore_access
+    needs: [recorded_change]
+    why: 'the job needs exactly the access that was removed, and nothing wider'
+    risks:
+      - {risk: 'The access may have been removed for a security reason.', do: 'Get the security owner''s agreement first, and restore only what was removed.'}
+    checks: [Confirm the job has only the access it had before and no more.]
+  - action: escalate
+    why: access is failing and no recorded change explains it

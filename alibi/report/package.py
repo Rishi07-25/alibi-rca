@@ -7,7 +7,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "2.0"
 
 
 class _M(BaseModel):
@@ -103,7 +103,8 @@ class ReplayOut(_M):
 
 class HumanGate(_M):
     """Every package stops here. The agent can only create the gate in this state; the types allow nothing else,
-    so it cannot approve, reject or mark anything as applied. A human records the decision outside Alibi."""
+    so it cannot approve, reject or mark anything as applied. A person's decision is kept in review.json, which the
+    agent never reads or writes (alibi/review.py)."""
 
     state: Literal["awaiting_review"] = "awaiting_review"
     options: tuple[Literal["approve"], Literal["reject"], Literal["request_more_investigation"]] = (
@@ -115,13 +116,148 @@ class HumanGate(_M):
     decided_by: None = None
     decided_at: None = None
     applied: Literal[False] = False
-    note: str = "Alibi cannot pass this gate or record a decision; a human reviewer decides."
+    note: str = "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval."
 
 
-class Level2NotProduced(_M):
-    produced: Literal[False] = False
-    fields_not_produced: tuple[str, ...] = ("remediation_plan", "rollback_plan", "approval_package", "applied_changes")
-    reason: str = "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied."
+class Cited(_M):
+    text: str
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class ProposedAction(_M):
+    """One change a person could make. Alibi only describes it: the status has a single possible value."""
+
+    status: Literal["proposed_not_applied"] = "proposed_not_applied"
+    action: str
+    change_type: Literal["code", "configuration", "infrastructure", "permission", "data", "wait", "escalation", "none"]
+    title: str
+    why: str
+    fixes: str | None = Field(description="the suspect this action deals with")
+    component: str | None
+    repository_path: str | None = Field(description="file to change, when the evidence shows one")
+    setting: str | None = None
+    current_value: str | None = None
+    proposed_value: str | None = None
+    steps: list[str]
+    patch: str | None = Field(default=None, description="unified diff, as text only")
+    lines_changed: int | None = None
+    made_by: Literal["our team", "someone outside the team"]
+    owner: str | None = None
+    evidence_ids: list[str]
+
+
+class TableEffectOut(_M):
+    table: str
+    rows: int
+    rows_changed: int
+    rows_still_wrong: int
+    rows_made_worse: int
+
+
+class RehearsalOut(_M):
+    """The proposed fix, tried on an offline copy of the pipeline. Nothing real was changed."""
+
+    status: Literal["passed", "side_effects", "insufficient", "failed", "not_possible"]
+    reason: str
+    assumes: str | None = Field(default=None, description="what has to be true for the rehearsal to match reality")
+    metric_before: float | None = None
+    metric_after: float | None = None
+    metric_healthy: float | None = None
+    recovery: float | None = None
+    threshold: float
+    clears_alert: bool | None = None
+    tables: list[TableEffectOut] = Field(default_factory=list)
+    not_compared: list[str] = Field(default_factory=list)
+    evidence_id: str | None = None
+
+
+class Alternative(_M):
+    title: str
+    fixes: str | None
+    outcome: str = Field(description="why it was not recommended")
+    recovery: float | None = Field(default=None, description="share of the damage it undoes, when it was tested")
+    evidence_ids: list[str]
+
+
+class Risk(_M):
+    risk: str
+    mitigation: str
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class RiskLevel(_M):
+    level: Literal["LOW", "MEDIUM", "HIGH", "NONE"]
+    set_by: str = "code (alibi/remediate/plan.py), from the factors listed"
+    factors: list[str]
+
+
+class AffectedComponent(_M):
+    component: str
+    role: Literal["changed", "recalculated", "reads the result"]
+    tier: str | None = None
+    customer_facing: bool | None = None
+    sla: str | None = None
+    owner: str | None = None
+
+
+class Impact(_M):
+    summary: str
+    components: list[AffectedComponent]
+    recalculate_from_utc: str | None
+    recalculate_in_order: list[str]
+    failed_runs_to_repeat: dict[str, int]
+    if_nothing_is_done: str
+    evidence_ids: list[str]
+
+
+class ValidationCheck(_M):
+    when: Literal["before the change", "after the change", "for the next day"]
+    check: str
+    pass_if: str
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class Rollback(_M):
+    needed: bool
+    roll_back_if: list[str]
+    steps: list[str]
+    patch: str | None = None
+    returns_to: str
+    limits: str
+
+
+class Recommendation(_M):
+    decision: Literal["make_change", "confirm_first", "wait", "escalate", "no_change", "investigate_more"]
+    headline: str
+    set_by: str = "code (alibi/remediate/); a language model cannot add or edit a proposed change"
+    status: Literal["proposed_not_applied"] = "proposed_not_applied"
+    conditions: list[str] = Field(description="what has to be true before anyone makes the change")
+    justification: list[Cited]
+    actions: list[ProposedAction]
+    rehearsal: RehearsalOut
+    alternatives: list[Alternative]
+    risk_level: RiskLevel
+    risks: list[Risk]
+    impact: Impact
+    validation: list[ValidationCheck]
+    rollback: Rollback
+    next_steps: list[Cited] = Field(description="what to look at next when no change is proposed yet")
+
+
+class ReviewerAnswer(_M):
+    subject: str
+    answer: str
+    evidence_ids: list[str]
+
+
+class ReviewRequest(_M):
+    """Set when a person sent an earlier package back. The question comes from the reviewer, not from the bundle."""
+
+    revision: int
+    previous_package_sha256: str | None
+    asked_by: str
+    question: str
+    answers: list[ReviewerAnswer]
 
 
 class Package(_M):
@@ -162,11 +298,11 @@ class Package(_M):
     usage: dict[str, Any]
     reproducibility: dict[str, Any]
     bundle_notes: dict[str, Any]
-    recommendation: None = None
-    recommendation_reason: Literal["Level 2"] = "Level 2"
+    recommendation: Recommendation
+    changes_applied: Literal[False] = False
+    review_request: ReviewRequest | None = None
     review_state: Literal["awaiting_human_review"] = "awaiting_human_review"
     human_gate: HumanGate = Field(default_factory=lambda: HumanGate())
-    level2: Level2NotProduced = Field(default_factory=lambda: Level2NotProduced())
 
 
 def package_json_schema() -> dict[str, Any]:
