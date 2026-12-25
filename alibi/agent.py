@@ -86,6 +86,7 @@ class Run:
     replay: ReplayResult = field(default_factory=lambda: ReplayResult("not_run", "replay not run"))
     leader: Suspect | None = None
     joint: list[str] = field(default_factory=list)
+    tied: Suspect | None = None  # fits the evidence exactly as well as the leader
     confidence: Confidence = field(default_factory=lambda: Confidence("UNKNOWN", "investigation did not complete"))
     diagnosis: DiagnosisOut | None = None
     removed_claims: list[dict[str, str]] = field(default_factory=list)
@@ -391,7 +392,7 @@ class Run:
         """Pick the leading suspect and set the confidence level. Code only."""
         assert self.det
         thr = self.opts.config.confidence.replay_threshold
-        self.joint = []
+        self.joint, self.tied = [], None
         if self.det.verdict != "incident":
             self.leader, self.confidence = None, Confidence("UNKNOWN", f"verdict is {self.det.verdict}: {self.det.reason}")
             return
@@ -417,9 +418,10 @@ class Run:
         if self.confidence.level == "UNKNOWN":
             self.leader = None
         elif len(candidates) > 1 and candidates[1].score == candidates[0].score:
+            self.tied = candidates[1]
             self.confidence = Confidence(
-                self.confidence.level,
-                self.confidence.rule + f"; tied on evidence with {candidates[1].id}, which is not ruled out",
+                "SUSPECTED",  # two suspects that fit equally well can't both be well supported
+                f"tied on evidence with {self.tied.id}, which is not ruled out; {self.confidence.rule}",
             )
 
     def _heuristic_diagnosis(self) -> DiagnosisOut:

@@ -439,4 +439,8 @@ def _runs(s: Suspect, bundle: Bundle, graph: Lineage, observed: datetime | None)
             f"{len(fails)} failed runs of {fails[0].job} after this change ({fails[0].error[:80]})",
             [r.evidence_id for r in fails[:2]],
         )
+    if fails:
+        return Check(
+            "neutral", f"only one failed run of {fails[0].job} after this change, too few to count", [fails[0].evidence_id]
+        )
     return Check("neutral", "no job failures on this component after the change")

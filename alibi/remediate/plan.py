@@ -247,7 +247,8 @@ def _write(work: _Work, leader: Suspect, plan: Plan) -> Recommendation:
         decision = "confirm_first"
     conditions = []
     if level == "SUSPECTED":
-        conditions.append(f"First confirm that {leader.id} is the cause. So far only its timing and place fit.")
+        fits = f"{run.tied.id} fits the evidence just as well." if run.tied else "So far only its timing and place fit."
+        conditions.append(f"First confirm that {leader.id} is the cause. {fits}")
     elif level == "SUPPORTED":
         conditions.append(
             "The cause is well supported but not proven. Change the smallest part first and check it before the rest."
@@ -273,7 +274,7 @@ def _write(work: _Work, leader: Suspect, plan: Plan) -> Recommendation:
         impact=impact,
         validation=_validation(run, leader, plan, out),
         rollback=_rollback(run, plan),
-        next_steps=_ways_to_confirm(leader) if decision == "confirm_first" else [],
+        next_steps=_ways_to_confirm(run, leader) if decision == "confirm_first" else [],
     )
 
 
@@ -665,8 +666,12 @@ def _rollback(run: Run, plan: Plan) -> Rollback:
     )
 
 
-def _ways_to_confirm(s: Suspect) -> list[Cited]:
-    out = [
+def _ways_to_confirm(run: Run, s: Suspect) -> list[Cited]:
+    out = []
+    if run.tied:
+        text = f"Rule out {run.tied.id} (“{run.tied.summary[:120]}”). It fits the evidence just as well as {s.id}."
+        out.append(Cited(text=text, evidence_ids=run.tied.evidence[:1]))
+    out += [
         Cited(
             text=f"Undo {s.id} on a test environment, or on the smallest live part, and see if the metric recovers.",
             evidence_ids=s.evidence[:1],

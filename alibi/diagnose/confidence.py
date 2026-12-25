@@ -2,7 +2,7 @@
 
 PROVEN     replay is faithful, undo recovers >= threshold AND inject recreates >= threshold
 SUPPORTED  no complete replay for this suspect, but a control comparison backs it
-SUSPECTED  only timing and lineage match, with nothing against
+SUSPECTED  only timing and lineage match, with nothing against, or two suspects fit equally well
 UNKNOWN    no suspect, or evidence missing or contradictory
 """
 
