@@ -255,6 +255,9 @@ class ReviewRequest(_M):
 
     revision: int
     previous_package_sha256: str | None
+    previous_result: str = Field(description="cause, confidence and decision of the package that was sent back")
+    previous_bundle_digest: str | None
+    previous_suspects: list[str]
     asked_by: str
     question: str
     answers: list[ReviewerAnswer]

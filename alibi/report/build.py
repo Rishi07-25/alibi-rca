@@ -70,6 +70,7 @@ def build_package(run: Run) -> Package:
             *(run.det.grouped_alerts if run.det else []),
             *(run.det.duplicate_alerts if run.det else []),
             *_recommendation_ids(run.recommendation),
+            *(e for a in (run.review_request.answers if run.review_request else []) for e in a.evidence_ids),
         ]
         if e not in cited
     ]

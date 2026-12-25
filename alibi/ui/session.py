@@ -8,16 +8,25 @@ import tempfile
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
 from alibi.agent import Options, Run
 from alibi.report.build import write_outputs
+from alibi.review import record, reinvestigate
 from alibi.timeutil import iso
 
 CHART_SPAN = timedelta(hours=60)
-DECISIONS = ("approve", "reject", "request_more_investigation")
+
+
+@dataclass(frozen=True)
+class SentBack:
+    """A person returned an earlier package with a question. This run answers it."""
+
+    out_dir: Path
+    by: str
+    question: str
 
 
 @dataclass
@@ -27,6 +36,7 @@ class Session:
     out_dir: Path
     opts: Options
     description: str | None = None
+    sent_back: SentBack | None = None
     state: str = "running"  # running | done | failed
     error: str | None = None
     package: dict[str, Any] | None = None
@@ -57,7 +67,11 @@ class Session:
             self.state = "failed"
 
     def _investigate(self, bundle: Path) -> None:
-        self.run = Run(bundle, self.opts)
+        if self.sent_back:
+            back = self.sent_back
+            self.run, self.out_dir = reinvestigate(back.out_dir, bundle, self.opts, back.by, back.question)
+        else:
+            self.run = Run(bundle, self.opts)
         self.run.execute()
         write_outputs(self.run, self.out_dir)
         self.package = json.loads((self.out_dir / "package.json").read_text(encoding="utf-8"))
@@ -74,6 +88,9 @@ class Session:
         (copy / "signal.txt").write_text(f"{self.description}\n", encoding="utf-8")
         return copy
 
+    def has(self, name: str) -> bool:
+        return self.state == "done" and (self.out_dir / name).is_file()
+
     def steps(self, after: int) -> list[dict[str, Any]]:
         return list(self.run.trace.steps[after:]) if self.run else []
 
@@ -84,19 +101,8 @@ class Session:
         """A person's decision, kept in its own file. The agent's package is never edited and nothing is applied."""
         if self.state != "done":
             raise ValueError("the investigation has not finished")
-        if decision not in DECISIONS:
-            raise ValueError(f"decision must be one of {', '.join(DECISIONS)}")
-        if not reviewer.strip():
-            raise ValueError("enter the reviewer's name")
         with self.lock:
-            self.review = {
-                "decision": decision,
-                "decided_by": reviewer.strip()[:80],
-                "note": note.strip()[:1000],
-                "decided_at": iso(datetime.now(UTC)),
-                "applied": False,
-            }
-            (self.out_dir / "review.json").write_text(json.dumps(self.review, indent=2) + "\n", encoding="utf-8")
+            self.review = record(self.out_dir, decision, reviewer, note)
         return self.review
 
 

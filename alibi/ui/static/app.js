@@ -34,11 +34,13 @@ const STAGES = [
   { id: "investigate", name: "Investigate", idle: "Who could have done it?" },
   { id: "replay", name: "Replay", idle: "Undo and inject each suspect" },
   { id: "diagnose", name: "Diagnose", idle: "Name the cause, or say unknown" },
+  { id: "recommend", name: "Recommend", idle: "Rehearse a fix, then stop" },
 ];
 const CHECKS = { timing: "Timing", lineage: "Upstream", output: "Its output changed", control: "Peers stayed healthy", runs: "Job runs" };
 const CHECKS_UNKNOWN = { timing: "No time recorded", lineage: "Not in lineage", output: "No output data", control: "No peers to compare", runs: "No job runs" };
+const DECISIONS = { make_change: "Make a change", confirm_first: "Confirm the cause first", wait: "Wait for the provider", escalate: "Hand over to the owner", no_change: "Change nothing", investigate_more: "Collect more evidence" };
 const KINDS = { config: "Config change", schema: "Schema change", external: "Outside event", data: "Data shift" };
-const PAUSE = { suspect_opened: 380, verdict: 1100, replay_done: 1500, diagnosis: 700, tool_call: 260 };
+const PAUSE = { suspect_opened: 380, verdict: 1100, replay_done: 1500, diagnosis: 700, option_rehearsed: 900, recommendation: 900, tool_call: 260 };
 
 const app = { bundles: [], selected: null, evidence: new Map(), busy: false, token: 0 };
 
@@ -114,8 +116,8 @@ function resetRun() {
   showProblem("");
   closeEvidence();
   app.evidence.clear();
-  for (const id of ["preview", "chart", "suspects-section", "answer", "review", "trace"]) $(id).hidden = true;
-  for (const id of ["suspects", "answer", "review", "trace-steps", "plot"]) $(id).replaceChildren();
+  for (const id of ["preview", "chart", "suspects-section", "answer", "fix", "review", "trace"]) $(id).hidden = true;
+  for (const id of ["suspects", "answer", "fix", "review", "trace-steps", "plot"]) $(id).replaceChildren();
   $("now").textContent = "";
   drawStages(null, {});
 }
@@ -129,11 +131,11 @@ function drawStages(active, notes) {
   }));
 }
 
-async function investigate(description) {
+async function investigate(description, sentBackAs) {
   if (app.busy || !app.selected) return;
   app.busy = true;
   resetRun();
-  app.described = Boolean(description);
+  if (!sentBackAs) app.described = Boolean(description);
   const token = (app.token += 1);
   $("investigate").disabled = true;
   $("investigate").textContent = "Investigating";
@@ -146,7 +148,7 @@ async function investigate(description) {
   }
   $("trace").hidden = false;
   try {
-    const { id } = await api("/api/runs", description ? { bundle: app.selected.id, description } : { bundle: app.selected.id });
+    const { id } = sentBackAs ? { id: sentBackAs } : await api("/api/runs", description ? { bundle: app.selected.id, description } : { bundle: app.selected.id });
     await follow(id, token);
   } catch (error) {
     showProblem(`The investigation did not finish. ${error.message}`);
@@ -191,6 +193,7 @@ function showStep(step, seen) {
     $("suspects-note").textContent = "Each recorded change or event before the drop. None is cleared or blamed yet.";
     $("suspects").append(el("article", { class: "suspect" }, el("header", {}, el("h3", {}, step.suspect), el("span", { class: "stamp" }, "Checking")), checks(step.checks)));
   }
+  if (step.action === "option_rehearsed") seen.notes.recommend = step.result === "passed" ? "Fix rehearsed: it works" : "Trying the next fix";
   if (step.action === "replay_done") seen.notes.replay = step.reason.replace("(s)", "s");
   if (step.action === "skipped" && step.stage === "replay") seen.notes.replay = "No replay data";
   drawStages(stage, seen.notes);
@@ -209,12 +212,14 @@ function finish(id, update, seen) {
   if (!incident) for (const s of ["investigate", "replay"]) seen.notes[s] ??= "Not needed";
   if (pkg.replay.status === "not_available") seen.notes.replay = "No replay data";
   seen.notes.diagnose = incident ? sentence(pkg.confidence.level.toLowerCase()) : "Dismissed";
+  seen.notes.recommend = DECISIONS[pkg.recommendation.decision];
   drawStages("finished", seen.notes);
   $("now").textContent = `Finished in ${pkg.usage.wall_seconds.toFixed(1)} seconds of agent time, ${pkg.usage.llm_calls} model calls. The steps above were shown at reading speed.`;
   drawHeadline(pkg);
   if (redraw) redraw(pkg);
   if (pkg.suspects.length) drawSuspects(pkg);
   drawAnswer(pkg, path);
+  drawFix(pkg);
   drawReview(id, pkg);
 }
 
@@ -353,29 +358,69 @@ function drawAnswer(pkg, path) {
   $("answer").hidden = !parts.length;
 }
 
+// The proposed fix. It is text for a person to act on: nothing on this page can apply it.
+function drawFix(pkg) {
+  const rec = pkg.recommendation;
+  const tried = rec.rehearsal.metric_after !== null;
+  const share = isShare(rec.rehearsal.metric_before, rec.rehearsal.metric_after, rec.rehearsal.metric_healthy);
+  const worse = rec.rehearsal.tables.reduce((n, t) => n + t.rows_made_worse, 0);
+  const wide = [el("p", { class: "proposed" }, "Proposed, not applied"), el("h2", {}, rec.actions.length ? `${rec.decision === "confirm_first" ? "If the cause is confirmed: " : ""}${rec.actions.map((a) => a.title).join(", and ")}` : rec.headline)];
+  if (tried) {
+    wide.push(el("div", { class: "numbers" },
+      figure(amount(rec.rehearsal.metric_before, share), "now", "bad"), figure(amount(rec.rehearsal.metric_after, share), "with this fix, rehearsed offline", "better"),
+      figure(amount(rec.rehearsal.metric_healthy, share), "healthy"), figure(String(worse), "rows made worse")));
+  } else if (rec.actions.length) wide.push(el("p", {}, `${sentence(rec.rehearsal.reason)}.`));
+  const left = [], right = [];
+  for (const a of rec.actions) {
+    if (a.patch) left.push(block(a.repository_path, el("pre", { class: "diff" }, a.patch.split("\n").filter((x) => x && !/^(diff|index|---|\+\+\+|@@)/.test(x)).map((x) => el("span", { class: x[0] === "+" ? "added" : x[0] === "-" ? "removed" : "" }, x)))));
+    left.push(block(rec.actions.length > 1 ? a.title : "What a person would do", el("ol", { class: "chain" }, a.steps.map((x) => el("li", {}, el("div", {}, x))))));
+  }
+  if (rec.next_steps.length) left.push(block("What to do next", el("ol", { class: "chain" }, rec.next_steps.map((x) => el("li", {}, el("div", {}, plainDates(x.text), el("div", {}, chips(x.evidence_ids, 2))))))));
+  if (rec.actions.length) right.push(block(`Risk: ${rec.risk_level.level.toLowerCase()}`, el("p", { class: "note" }, `${sentence(rec.risk_level.factors.join("; "))}.`)));
+  right.push(block(rec.actions.length ? "What could go wrong" : "Risk", list(rec.risks.map((r) => [el("strong", {}, `${plainDates(r.risk)} `), r.mitigation]))));
+  const more = [];
+  const others = rec.alternatives.filter((a) => a.recovery !== null || rec.actions.length);
+  if (others.length) more.push(fold("Other options, and why not", list(others.map((a) => [el("strong", {}, `${a.title}. `), plainDates(a.outcome)]))));
+  more.push(fold("Impact", el("p", {}, `${rec.impact.summary} If nothing is done: ${rec.impact.if_nothing_is_done[0].toLowerCase()}${rec.impact.if_nothing_is_done.slice(1)}`), rec.impact.recalculate_in_order.length ? el("p", {}, `Recalculate in this order: ${rec.impact.recalculate_in_order.join(", ")}.`) : null));
+  if (rec.validation.length) more.push(fold("How to check that it worked", list(rec.validation.map((v) => [el("strong", {}, `${sentence(v.when)}: ${v.check}. `), plainDates(v.pass_if), "."]))));
+  if (rec.rollback.needed) more.push(fold("How to undo it", el("p", {}, `Roll back if: ${rec.rollback.roll_back_if.join("; ")}.`), el("ol", { class: "chain" }, rec.rollback.steps.map((x) => el("li", {}, el("div", {}, x))))));
+  $("fix").replaceChildren(...[
+    pkg.review_request ? el("div", { class: "wide reply" }, el("h2", {}, `You asked: “${pkg.review_request.question}”`), list(pkg.review_request.answers.map((a) => [el("strong", {}, `${a.subject}. `), plainDates(a.answer), el("div", {}, chips(a.evidence_ids, 3))]))) : null,
+    el("div", { class: "wide" }, wide), el("div", {}, left), el("div", {}, right), el("div", { class: "wide folds" }, more)].filter(Boolean));
+  $("fix").hidden = false;
+}
+
+function fold(title, ...children) {
+  return el("details", {}, el("summary", {}, title), ...children);
+}
+
 function drawReview(id, pkg) {
-  const status = el("p", { role: "status" }, "Waiting for a person. Alibi can't approve its own answer, and nothing has been changed or applied.");
+  const status = el("p", { role: "status" }, "Alibi stops here and waits for a person. It can't approve its own answer, and nothing has been changed or applied.");
   const reviewer = el("input", { id: "reviewer", autocomplete: "name", maxlength: "80" });
   const note = el("input", { id: "review-note", maxlength: "1000" });
-  const labels = { approve: "Approve", reject: "Reject", request_more_investigation: "Investigate more" };
+  const labels = { approve: "Approve", reject: "Reject", request_more_investigation: "Send back with a question" };
   const buttons = pkg.human_gate.options.map((option) => el("button", {
     type: "button", "aria-pressed": "false",
     onclick: async (event) => {
       const pressed = event.currentTarget;
       try {
         const saved = await api(`/api/runs/${id}/review`, { decision: option, reviewer: reviewer.value, note: note.value });
+        if (saved.next_run) {
+          await investigate(null, saved.next_run);
+          return;
+        }
         for (const b of buttons) b.setAttribute("aria-pressed", String(b === pressed));
         status.textContent = `${labels[saved.decision] || human(saved.decision)}: recorded for ${saved.decided_by}. Saved in review.json next to the report. Nothing was applied.`;
       } catch (error) {
         status.textContent = `Not saved: ${error.message}.`;
-        if (!reviewer.value.trim()) reviewer.focus();
+        (reviewer.value.trim() ? note : reviewer).focus();
       }
     },
   }, labels[option] || human(option)));
   const file = (name, text) => el("a", { href: `/runs/${id}/${name}`, target: "_blank", rel: "noopener" }, text);
   $("review").replaceChildren(
-    el("div", {}, el("h2", {}, "A person decides"), status, el("div", { class: "files" }, file("report.html", "Full report"), file("package.json", "JSON package"), file("trace.jsonl", "Trace"))),
-    el("form", {}, el("label", { for: "reviewer" }, "Your name", reviewer), el("label", { for: "review-note" }, "Note (optional)", note), el("div", { class: "choices" }, buttons)));
+    el("div", {}, el("h2", {}, "A person decides"), status, el("div", { class: "files" }, ...[file("report.html", "Full report"), file("package.json", "JSON package"), file("trace.jsonl", "Trace"), pkg.recommendation.actions.some((a) => a.patch) ? file("proposed_fix.patch", "Patch") : null].filter(Boolean))),
+    el("form", {}, el("label", { for: "reviewer" }, "Your name", reviewer), el("label", { for: "review-note" }, "Reason or question", note), el("div", { class: "choices" }, buttons)));
   $("review").querySelector("form").addEventListener("submit", (event) => event.preventDefault());
   $("review").hidden = false;
 }

@@ -68,7 +68,7 @@ h1 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -.0
 
 .preview pre { font: 13px/1.6 "Mono", monospace; background: var(--night); color: #f2b48f; border-radius: 6px; margin: 10px 0 0; padding: 12px 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-.stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .stage { background: var(--panel); border-radius: 6px; padding: 11px 16px; transition: background .25s, color .25s; }
 .stage b { display: block; color: var(--ink); font-size: 17px; }
 .stage span { font-size: 14px; }
@@ -136,6 +136,22 @@ h1 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -.0
 .root_cause .chip { background: #2f4254; color: #cfe2fa; }
 .warning { background: #fbe6db; border-radius: 6px; padding: 14px 18px; color: #6b2a06; }
 .warning h2 { color: #6b2a06; font-size: 18px; }
+
+.fix { background: var(--card); border-radius: 8px; padding: 24px 28px; box-shadow: 0 1px 2px rgb(20 33 46 / .12); }
+.fix h2 { font-size: 18px; }
+.fix .wide > h2 { font-size: 24px; }
+.proposed { color: var(--break); font-weight: 600; }
+.numbers .better b { color: var(--ok); }
+.diff { font: 13px/1.6 "Mono", monospace; background: var(--paper); border-radius: 6px; padding: 10px 0; margin: 10px 0 0; }
+.diff span { display: block; padding: 0 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.diff .added { background: #dcefe3; color: #135c34; }
+.diff .removed { background: #fbe0d6; color: #7c2f05; }
+.folds { border-top: 1px solid var(--line); }
+.folds details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.folds summary { cursor: pointer; font-weight: 600; color: var(--undo); min-height: 28px; }
+.folds p { margin-top: 8px; max-width: 90ch; }
+.reply { background: #dfe9f6; border-radius: 6px; padding: 14px 18px; }
+.reply h2 { font-size: 18px; }
 
 .review { background: var(--night); color: var(--night-text); border-radius: 8px; padding: 24px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 40px; }
 .review h2, .review strong { color: #fff; }

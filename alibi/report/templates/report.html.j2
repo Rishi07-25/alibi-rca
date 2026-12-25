@@ -34,11 +34,20 @@ ol.chain li { margin-bottom:6px; }
 .gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
 details.section { border:none; padding:0; margin:0; }
 details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
+.rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
 svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
 </style>
 </head>
 <body>
 <main>
+{% macro cite(ids) %}{% for e in ids %} <a class="mono" href="#{{ e | anchor }}">[{{ e }}]</a>{% endfor %}{% endmacro %}
+{% macro diff(text) %}<pre class="diff">{% for line in text.splitlines() %}<span class="{{ 'add' if line.startswith('+') and not line.startswith('+++') else 'del' if line.startswith('-') and not line.startswith('---') else 'same' }}">{{ line or " " }}</span>{% endfor %}</pre>{% endmacro %}
+{% set rec = p.recommendation %}
+{% set decisions = {"make_change": "Make a change", "confirm_first": "Confirm the cause first", "wait": "Wait for someone else's fix", "escalate": "Hand over to the owner", "no_change": "Change nothing", "investigate_more": "Collect more evidence"} %}
 <h1>{{ p.incident.id }}: {{ p.symptom.text }}</h1>
 <div class="meta">Generated {{ p.incident.generated_at_utc }} · Alibi {{ p.reproducibility.alibi_version }} · mode {{ p.mode }} ·
   review state: {{ p.review_state }}</div>
@@ -52,6 +61,8 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
   <dt>Why</dt><dd>{{ p.root_cause.why if p.root_cause else p.confidence.rule }}</dd>
   <dt>Confidence</dt><dd><span class="badge {{ p.confidence.level }}">{{ p.confidence.level }}</span> {{ p.confidence.rule }}
     <span class="muted">(set by code)</span></dd>
+  <dt>What to change</dt><dd><strong>{{ decisions[rec.decision] }}.</strong> {{ rec.headline }} <a href="#recommendation">Details</a></dd>
+  <dt>Risk of the change</dt><dd><span class="badge {{ rec.risk_level.level }}">{{ rec.risk_level.level }}</span> {{ rec.risk_level.factors | join("; ") }}</dd>
   <dt>Domain / severity</dt><dd>{{ p.domain.name }} · <strong>{{ p.severity.level }}</strong> <span class="muted">({{ p.severity.reason }})</span>
     {% for e in p.severity.evidence_ids %}<a class="mono" href="#{{ e | anchor }}">[{{ e }}]</a> {% endfor %}</dd>
   <dt>Alerts</dt><dd>{{ p.alerts.grouped | length }} grouped into this incident{% if p.alerts.duplicates %}, {{ p.alerts.duplicates | length }} duplicate notification(s){% endif %}{% if p.alerts.unrelated %}, {{ p.alerts.unrelated | length }} judged unrelated{% endif %}
@@ -68,6 +79,54 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
   <div class="muted">{{ p.human_gate.note }} Applied: {{ "yes" if p.human_gate.applied else "no" }}.
 </div>
 </div>
+
+{% if p.review_request %}
+<section>
+<h2>Revision {{ p.review_request.revision }}: answers for {{ p.review_request.asked_by }}</h2>
+<p>“{{ p.review_request.question }}”</p>
+<table>{% for a in p.review_request.answers %}<tr><th>{{ a.subject }}</th><td>{{ a.answer }}{{ cite(a.evidence_ids) }}</td></tr>{% endfor %}</table>
+</section>
+{% endif %}
+
+<section class="rec" id="recommendation" aria-label="Recommendation">
+<h2>Recommendation <span class="tag">PROPOSED, NOT APPLIED</span></h2>
+<p><strong>{{ rec.headline }}</strong></p>
+{% if rec.conditions %}<h3>Before anyone does it</h3><ul>{% for c in rec.conditions %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+{% if rec.justification %}<h3>Why this</h3><ul>{% for c in rec.justification %}<li>{{ c.text }}{{ cite(c.evidence_ids) }}</li>{% endfor %}</ul>{% endif %}
+{% for a in rec.actions %}
+<h3>{{ "Change" if rec.actions | length == 1 else "Change " ~ loop.index }}: {{ a.title }}</h3>
+<table>
+<tr><th>Kind</th><td>{{ a.change_type }}, made by {{ a.made_by }}{% if a.owner %} (owner: {{ a.owner }}){% endif %}</td></tr>
+{% if a.repository_path %}<tr><th>File</th><td class="mono">{{ a.repository_path }}{% if a.lines_changed is not none %} <span class="muted">({{ a.lines_changed }} lines)</span>{% endif %}</td></tr>{% endif %}
+{% if a.current_value is not none %}<tr><th>Value</th><td><span class="mono">{{ a.setting or "" }}</span> from <strong>{{ a.current_value }}</strong> to <strong>{{ a.proposed_value }}</strong></td></tr>{% endif %}
+</table>
+{% if a.patch %}{{ diff(a.patch) }}{% endif %}
+<ol>{% for x in a.steps %}<li>{{ x }}</li>{% endfor %}</ol>
+{% endfor %}
+{% if rec.actions %}
+<h3>Rehearsal on an offline copy: {{ rec.rehearsal.status | replace("_", " ") }}</h3>
+<p>{{ rec.rehearsal.reason }}.{% if rec.rehearsal.assumes %} This assumes that {{ rec.rehearsal.assumes }}.{% endif %}{% if rec.rehearsal.evidence_id %}{{ cite([rec.rehearsal.evidence_id]) }}{% endif %}</p>
+{% if rec.rehearsal.tables %}<table><tr><th>Table the pipeline builds</th><th>Rows</th><th>Changed by the fix</th><th>Still wrong</th><th>Right before, wrong now</th></tr>
+{% for t in rec.rehearsal.tables %}<tr><td class="mono">{{ t.table }}</td><td>{{ t.rows }}</td><td>{{ t.rows_changed }}</td><td>{{ t.rows_still_wrong }}</td><td>{{ t.rows_made_worse }}</td></tr>{% endfor %}</table>{% endif %}
+{% endif %}
+{% if rec.alternatives %}<h3>What else was considered</h3>
+<table>{% for a in rec.alternatives %}<tr><td>{{ a.title }}</td><td>{{ a.outcome }}{{ cite(a.evidence_ids[:2]) }}</td></tr>{% endfor %}</table>{% endif %}
+{% if rec.risks %}<h3>Risks</h3>
+<table><tr><th>Risk</th><th>What to do about it</th></tr>{% for r in rec.risks %}<tr><td>{{ r.risk }}</td><td>{{ r.mitigation }}</td></tr>{% endfor %}</table>{% endif %}
+<h3>Impact</h3>
+<p>{{ rec.impact.summary }} <strong>If nothing is done:</strong> {{ rec.impact.if_nothing_is_done }}</p>
+{% if rec.impact.recalculate_in_order %}<p>Recalculate from {{ rec.impact.recalculate_from_utc or "the start of the incident" }}, in this order: {{ rec.impact.recalculate_in_order | join(", ") }}.{% if rec.impact.failed_runs_to_repeat %} Failed runs to repeat: {% for j, n in rec.impact.failed_runs_to_repeat.items() %}{{ j }} ({{ n }}){{ ", " if not loop.last }}{% endfor %}.{% endif %}</p>{% endif %}
+{% if rec.impact.components %}<table><tr><th>Component</th><th>What happens to it</th><th>Tier</th><th>SLA</th><th>Owner</th></tr>
+{% for c in rec.impact.components %}<tr><td class="mono">{{ c.component }}</td><td>{{ c.role }}{% if c.customer_facing %}, customer-facing{% endif %}</td><td>{{ c.tier or "" }}</td><td>{{ c.sla or "" }}</td><td>{{ c.owner or "" }}</td></tr>{% endfor %}</table>{% endif %}
+{% if rec.validation %}<h3>How to check that it worked</h3>
+<table><tr><th>When</th><th>Check</th><th>Passes if</th></tr>{% for v in rec.validation %}<tr><td>{{ v.when }}</td><td>{{ v.check }}</td><td>{{ v.pass_if }}</td></tr>{% endfor %}</table>{% endif %}
+<h3>How to undo it</h3>
+{% if rec.rollback.needed %}<p>Roll back if: {{ rec.rollback.roll_back_if | join("; ") }}.</p>
+<ol>{% for x in rec.rollback.steps %}<li>{{ x }}</li>{% endfor %}</ol>
+{% if rec.rollback.patch %}<details><summary>rollback.patch</summary>{{ diff(rec.rollback.patch) }}</details>{% endif %}{% endif %}
+<p class="muted">{{ rec.rollback.returns_to }} {{ rec.rollback.limits }}</p>
+{% if rec.next_steps %}<h3>Next</h3><ol>{% for x in rec.next_steps %}<li>{{ x.text }}{{ cite(x.evidence_ids) }}</li>{% endfor %}</ol>{% endif %}
+</section>
 
 {% if p.causal_chain %}
 <h2>Causal chain</h2>

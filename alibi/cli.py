@@ -1,4 +1,4 @@
-"""Command line: alibi investigate | generate | evaluate | demo | ui."""
+"""Command line: alibi investigate | review | generate | evaluate | demo | ui."""
 
 from __future__ import annotations
 
@@ -10,6 +10,9 @@ from alibi.agent import Options
 from alibi.api import investigate as run_investigation
 from alibi.config import REPO_ROOT, load_config
 from alibi.llm.provider import ProviderUnavailable, make_provider
+from alibi.report.console import summary
+from alibi.report.package import Package
+from alibi.review import ReviewError, load_package, record, send_back, status
 
 app = typer.Typer(add_completion=False, help="Alibi: incident root cause agent that tests its suspects.")
 
@@ -42,11 +45,54 @@ def investigate(
 ) -> None:
     """Investigate one incident bundle."""
     pkg = run_investigation(bundle, out, _options(config, no_llm, no_replay))
+    _show(pkg, out)
+
+
+def _show(pkg: Package, out: Path) -> None:
     rc = pkg.root_cause.suspect_id if pkg.root_cause else "none"
+    typer.echo(summary(load_package(out), status(out)[1]))
     typer.echo(
-        f"verdict={pkg.verdict} root_cause={rc} confidence={pkg.confidence['level']} "
-        f"time={pkg.usage['wall_seconds']}s -> {out}/report.html"
+        f"\nverdict={pkg.verdict} root_cause={rc} confidence={pkg.confidence['level']} "
+        f"recommendation={pkg.recommendation.decision} time={pkg.usage['wall_seconds']}s -> {out}/report.html"
     )
+    typer.echo(f'Decide with: alibi review {out} --by "your name" --approve | --reject "why" | --ask "what to look at"')
+
+
+@app.command()
+def review(
+    package: Path = typer.Argument(..., exists=True, file_okay=False, help="output directory of an investigation"),
+    by: str = typer.Option("", "--by", help="your name"),
+    approve: bool = typer.Option(False, "--approve", help="approve the recommendation (nothing is applied)"),
+    note: str = typer.Option("", "--note", help="a note with an approval; needed when the risk is HIGH"),
+    reject: str = typer.Option("", "--reject", help="reject it, with the reason"),
+    ask: str = typer.Option("", "--ask", help="send it back with a question, and investigate again"),
+    bundle: Path | None = typer.Option(None, "--bundle", exists=True, file_okay=False, help="the evidence, needed with --ask"),
+    no_llm: bool = typer.Option(True, "--no-llm/--llm", help="for the new investigation after --ask"),
+    config: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """The human gate: show a package, then approve it, reject it or send it back. Never applies anything."""
+    try:
+        if approve + bool(reject) + bool(ask) > 1:
+            raise ReviewError("choose one of --approve, --reject and --ask")
+        if ask:
+            source = bundle or REPO_ROOT / "examples" / "bundles" / str(load_package(package)["incident"]["bundle"])
+            if not source.is_dir():
+                raise ReviewError("give the evidence folder with --bundle, so that it can be investigated again")
+            pkg, new_dir = send_back(package, source, _options(config, no_llm, False), by, ask)
+            _show(pkg, new_dir)
+            return
+        if approve or reject:
+            record(package, "approve" if approve else "reject", by, note if approve else reject)
+        pkg_data = load_package(package)
+        gate = status(package)[1]
+        typer.echo(gate if approve or reject else summary(pkg_data, gate))
+        if approve and pkg_data["recommendation"]["actions"]:
+            typer.echo("\nFor the person who makes the change:")
+            for i, step in enumerate((x for a in pkg_data["recommendation"]["actions"] for x in a["steps"]), 1):
+                typer.echo(f"  {i}. {step}")
+    except ReviewError as exc:
+        typer.secho(f"Not recorded: {exc}", fg="red", err=True)
+        raise typer.Exit(2) from exc
 
 
 @app.command()
@@ -100,15 +146,7 @@ def demo(
 
         write_sets(REPO_ROOT / "examples", "examples")
     pkg = run_investigation(bundle, out, _options(None, no_llm, False))
-    rc = pkg.root_cause
-    typer.echo(f"verdict: {pkg.verdict}")
-    typer.echo(f"root cause: {rc.suspect_id + ' - ' + rc.summary if rc else 'none'}")
-    typer.echo(f"confidence: {pkg.confidence['level']} ({pkg.confidence['rule']})")
-    for c in pkg.contributors:
-        typer.echo(f"contributor: {c['suspect_id']} - {c['reason']}")
-    for r in pkg.rejected_suspects:
-        typer.echo(f"rejected: {r['suspect_id']} - {r['reason']}")
-    typer.echo(f"report: {out / 'report.html'}")
+    _show(pkg, out)
 
 
 @app.command()

@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from alibi.agent import Options
 from alibi.gateway.adapter import LocalDirAdapter
 from alibi.gateway.gateway import ReadOnlyGateway
-from alibi.ui.session import Session
+from alibi.ui.session import SentBack, Session
 
 STATIC = Path(__file__).parent / "static"
 PAGES = {
@@ -29,6 +29,8 @@ OUTPUTS = {
     "report.html": "text/html; charset=utf-8",
     "package.json": "application/json; charset=utf-8",
     "trace.jsonl": "text/plain; charset=utf-8",
+    "proposed_fix.patch": "text/plain; charset=utf-8",
+    "rollback.patch": "text/plain; charset=utf-8",
 }
 PAGE_POLICY = (
     "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src data:; "
@@ -38,7 +40,7 @@ ERROR_LINE = re.compile(r"\b(?:ERROR|CRITICAL|FATAL|SEVERE)\b")
 SHOWN_ERRORS = 9
 MAX_BODY = 16_000
 MAX_DESCRIPTION = 1000
-RUN_PATH = re.compile(r"^/(?:api/runs|runs)/([a-z0-9-]+)(?:/([a-z.]+))?$")
+RUN_PATH = re.compile(r"^/(?:api/runs|runs)/([a-z0-9-]+)(?:/([a-z._]+))?$")
 
 
 class RequestError(Exception):
@@ -102,13 +104,34 @@ class Dashboard:
                 raise RequestError(HTTPStatus.BAD_REQUEST, "write a short description first")
             if len(text) > MAX_DESCRIPTION:
                 raise RequestError(HTTPStatus.BAD_REQUEST, f"keep the description under {MAX_DESCRIPTION} characters")
+        self._take_turn()
+        return self._launch(self.bundles[bundle], text)
+
+    def _take_turn(self) -> None:
         if not self._busy.acquire(blocking=False):
             raise RequestError(HTTPStatus.CONFLICT, "an investigation is already running")
+
+    def _launch(self, bundle: Path, description: str | None, sent_back: SentBack | None = None) -> Session:
+        """Start a run. The caller holds the turn, and the run gives it back when it ends."""
         run_id = f"run-{next(self._numbers)}"
-        session = Session(run_id, self.bundles[bundle], self.out / run_id, self.opts, text)
+        session = Session(run_id, bundle, self.out / run_id, self.opts, description, sent_back)
         self.sessions[run_id] = session
         session.start(self._busy.release)
         return session
+
+    def review(self, run_id: str, decision: str, reviewer: str, note: str) -> dict[str, Any]:
+        """Record a person's decision. Sending a package back also starts the investigation that answers it."""
+        session = self.session(run_id)
+        if decision != "request_more_investigation":
+            return session.record_review(decision, reviewer, note)
+        self._take_turn()
+        try:
+            review = session.record_review(decision, reviewer, note)
+        except Exception:
+            self._busy.release()
+            raise
+        back = SentBack(session.out_dir, review["decided_by"], review["note"])
+        return review | {"next_run": self._launch(session.bundle, session.description, back).id}
 
     def session(self, run_id: str) -> Session:
         if run_id not in self.sessions:
@@ -215,7 +238,7 @@ def _handler(dash: Dashboard) -> type[BaseHTTPRequestHandler]:
             if url.path.startswith("/api/") and name is None:
                 after = parse_qs(url.query).get("after", ["0"])[0]
                 self._json(_progress(session, int(after) if after.isdigit() else 0))
-            elif url.path.startswith("/runs/") and name in OUTPUTS and session.state == "done":
+            elif url.path.startswith("/runs/") and name in OUTPUTS and session.has(name):
                 self._send((session.out_dir / name).read_bytes(), OUTPUTS[name])
             else:
                 raise RequestError(HTTPStatus.NOT_FOUND, "not found")
@@ -231,8 +254,8 @@ def _handler(dash: Dashboard) -> type[BaseHTTPRequestHandler]:
             if match is None or not path.startswith("/api/") or match[2] != "review":
                 raise RequestError(HTTPStatus.NOT_FOUND, "not found")
             try:
-                review = dash.session(match[1]).record_review(
-                    str(body.get("decision", "")), str(body.get("reviewer", "")), str(body.get("note", ""))
+                review = dash.review(
+                    match[1], str(body.get("decision", "")), str(body.get("reviewer", "")), str(body.get("note", ""))
                 )
             except ValueError as exc:
                 raise RequestError(HTTPStatus.BAD_REQUEST, str(exc)) from exc

@@ -26,6 +26,7 @@ from alibi.diagnose.citations import Claim, check_claims
 from alibi.diagnose.confidence import Confidence, level_for
 from alibi.gateway import LocalDirAdapter, ReadOnlyGateway
 from alibi.investigate.lineage import Lineage
+from alibi.investigate.questions import answer
 from alibi.investigate.suspects import Suspect, extract_suspects, run_checks
 from alibi.investigate.timeline import TimelineEntry, build_timeline, describe, window
 from alibi.investigate.tools import TOOL_DESCRIPTIONS, ToolContext, call_tool
@@ -506,6 +507,12 @@ class Run:
         self.recommendation = recommend(self, self._sandbox_deadline())
         rec = self.recommendation
         self.trace.step("recommend", "recommendation", rec.headline, **summary_for_trace(rec))
+        if self.review_request is not None:
+            if self.gw:
+                self.review_request.question = self.gw.masker.mask(self.review_request.question)
+            self.review_request.answers = answer(self)
+            for a in self.review_request.answers:
+                self.trace.step("recommend", "reviewer_answered", a.answer, subject=a.subject, evidence_ids=a.evidence_ids)
         self.trace.step(
             "recommend",
             "human_gate",

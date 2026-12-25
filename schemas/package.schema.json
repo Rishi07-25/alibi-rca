@@ -1,5 +1,130 @@
 {
   "$defs": {
+    "AffectedComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "title": "Component",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "changed",
+            "recalculated",
+            "reads the result"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tier"
+        },
+        "customer_facing": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Customer Facing"
+        },
+        "sla": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sla"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner"
+        }
+      },
+      "required": [
+        "component",
+        "role"
+      ],
+      "title": "AffectedComponent",
+      "type": "object"
+    },
+    "Alternative": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "fixes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fixes"
+        },
+        "outcome": {
+          "description": "why it was not recommended",
+          "title": "Outcome",
+          "type": "string"
+        },
+        "recovery": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "share of the damage it undoes, when it was tested",
+          "title": "Recovery"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "fixes",
+        "outcome",
+        "evidence_ids"
+      ],
+      "title": "Alternative",
+      "type": "object"
+    },
     "ChainStepOut": {
       "additionalProperties": false,
       "properties": {
@@ -53,6 +178,27 @@
         "evidence_ids"
       ],
       "title": "CheckOut",
+      "type": "object"
+    },
+    "Cited": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Cited",
       "type": "object"
     },
     "EvidenceOut": {
@@ -138,7 +284,7 @@
     },
     "HumanGate": {
       "additionalProperties": false,
-      "description": "Every package stops here. The agent can only create the gate in this state; the types allow nothing else,\nso it cannot approve, reject or mark anything as applied. A human records the decision outside Alibi.",
+      "description": "Every package stops here. The agent can only create the gate in this state; the types allow nothing else,\nso it cannot approve, reject or mark anything as applied. A person's decision is kept in review.json, which the\nagent never reads or writes (alibi/review.py).",
       "properties": {
         "state": {
           "const": "awaiting_review",
@@ -193,7 +339,7 @@
           "type": "boolean"
         },
         "note": {
-          "default": "Alibi cannot pass this gate or record a decision; a human reviewer decides.",
+          "default": "Alibi stops here. It cannot approve its own recommendation, and nothing is applied, even after approval.",
           "title": "Note",
           "type": "string"
         }
@@ -201,35 +347,492 @@
       "title": "HumanGate",
       "type": "object"
     },
-    "Level2NotProduced": {
+    "Impact": {
       "additionalProperties": false,
       "properties": {
-        "produced": {
-          "const": false,
-          "default": false,
-          "title": "Produced",
-          "type": "boolean"
+        "summary": {
+          "title": "Summary",
+          "type": "string"
         },
-        "fields_not_produced": {
-          "default": [
-            "remediation_plan",
-            "rollback_plan",
-            "approval_package",
-            "applied_changes"
+        "components": {
+          "items": {
+            "$ref": "#/$defs/AffectedComponent"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "recalculate_from_utc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
           ],
+          "title": "Recalculate From Utc"
+        },
+        "recalculate_in_order": {
           "items": {
             "type": "string"
           },
-          "title": "Fields Not Produced",
+          "title": "Recalculate In Order",
           "type": "array"
         },
-        "reason": {
-          "default": "Level 2 (remediation and approval) is out of scope for Level 1; nothing was proposed or applied.",
-          "title": "Reason",
+        "failed_runs_to_repeat": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Failed Runs To Repeat",
+          "type": "object"
+        },
+        "if_nothing_is_done": {
+          "title": "If Nothing Is Done",
           "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
         }
       },
-      "title": "Level2NotProduced",
+      "required": [
+        "summary",
+        "components",
+        "recalculate_from_utc",
+        "recalculate_in_order",
+        "failed_runs_to_repeat",
+        "if_nothing_is_done",
+        "evidence_ids"
+      ],
+      "title": "Impact",
+      "type": "object"
+    },
+    "ProposedAction": {
+      "additionalProperties": false,
+      "description": "One change a person could make. Alibi only describes it: the status has a single possible value.",
+      "properties": {
+        "status": {
+          "const": "proposed_not_applied",
+          "default": "proposed_not_applied",
+          "title": "Status",
+          "type": "string"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "change_type": {
+          "enum": [
+            "code",
+            "configuration",
+            "infrastructure",
+            "permission",
+            "data",
+            "wait",
+            "escalation",
+            "none"
+          ],
+          "title": "Change Type",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        },
+        "fixes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "the suspect this action deals with",
+          "title": "Fixes"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Component"
+        },
+        "repository_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "file to change, when the evidence shows one",
+          "title": "Repository Path"
+        },
+        "setting": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Setting"
+        },
+        "current_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Value"
+        },
+        "proposed_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposed Value"
+        },
+        "steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "patch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "unified diff, as text only",
+          "title": "Patch"
+        },
+        "lines_changed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lines Changed"
+        },
+        "made_by": {
+          "enum": [
+            "our team",
+            "someone outside the team"
+          ],
+          "title": "Made By",
+          "type": "string"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "change_type",
+        "title",
+        "why",
+        "fixes",
+        "component",
+        "repository_path",
+        "steps",
+        "made_by",
+        "evidence_ids"
+      ],
+      "title": "ProposedAction",
+      "type": "object"
+    },
+    "Recommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "make_change",
+            "confirm_first",
+            "wait",
+            "escalate",
+            "no_change",
+            "investigate_more"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "headline": {
+          "title": "Headline",
+          "type": "string"
+        },
+        "set_by": {
+          "default": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
+          "title": "Set By",
+          "type": "string"
+        },
+        "status": {
+          "const": "proposed_not_applied",
+          "default": "proposed_not_applied",
+          "title": "Status",
+          "type": "string"
+        },
+        "conditions": {
+          "description": "what has to be true before anyone makes the change",
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "justification": {
+          "items": {
+            "$ref": "#/$defs/Cited"
+          },
+          "title": "Justification",
+          "type": "array"
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ProposedAction"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "rehearsal": {
+          "$ref": "#/$defs/RehearsalOut"
+        },
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/Alternative"
+          },
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "risk_level": {
+          "$ref": "#/$defs/RiskLevel"
+        },
+        "risks": {
+          "items": {
+            "$ref": "#/$defs/Risk"
+          },
+          "title": "Risks",
+          "type": "array"
+        },
+        "impact": {
+          "$ref": "#/$defs/Impact"
+        },
+        "validation": {
+          "items": {
+            "$ref": "#/$defs/ValidationCheck"
+          },
+          "title": "Validation",
+          "type": "array"
+        },
+        "rollback": {
+          "$ref": "#/$defs/Rollback"
+        },
+        "next_steps": {
+          "description": "what to look at next when no change is proposed yet",
+          "items": {
+            "$ref": "#/$defs/Cited"
+          },
+          "title": "Next Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "decision",
+        "headline",
+        "conditions",
+        "justification",
+        "actions",
+        "rehearsal",
+        "alternatives",
+        "risk_level",
+        "risks",
+        "impact",
+        "validation",
+        "rollback",
+        "next_steps"
+      ],
+      "title": "Recommendation",
+      "type": "object"
+    },
+    "RehearsalOut": {
+      "additionalProperties": false,
+      "description": "The proposed fix, tried on an offline copy of the pipeline. Nothing real was changed.",
+      "properties": {
+        "status": {
+          "enum": [
+            "passed",
+            "side_effects",
+            "insufficient",
+            "failed",
+            "not_possible"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "assumes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "what has to be true for the rehearsal to match reality",
+          "title": "Assumes"
+        },
+        "metric_before": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metric Before"
+        },
+        "metric_after": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metric After"
+        },
+        "metric_healthy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metric Healthy"
+        },
+        "recovery": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recovery"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "clears_alert": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clears Alert"
+        },
+        "tables": {
+          "items": {
+            "$ref": "#/$defs/TableEffectOut"
+          },
+          "title": "Tables",
+          "type": "array"
+        },
+        "not_compared": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Not Compared",
+          "type": "array"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "threshold"
+      ],
+      "title": "RehearsalOut",
       "type": "object"
     },
     "ReplayOut": {
@@ -381,6 +984,215 @@
         "passes"
       ],
       "title": "ReplaySuspectOut",
+      "type": "object"
+    },
+    "ReviewRequest": {
+      "additionalProperties": false,
+      "description": "Set when a person sent an earlier package back. The question comes from the reviewer, not from the bundle.",
+      "properties": {
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "previous_package_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previous Package Sha256"
+        },
+        "previous_result": {
+          "description": "cause, confidence and decision of the package that was sent back",
+          "title": "Previous Result",
+          "type": "string"
+        },
+        "previous_bundle_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previous Bundle Digest"
+        },
+        "previous_suspects": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Previous Suspects",
+          "type": "array"
+        },
+        "asked_by": {
+          "title": "Asked By",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "answers": {
+          "items": {
+            "$ref": "#/$defs/ReviewerAnswer"
+          },
+          "title": "Answers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "revision",
+        "previous_package_sha256",
+        "previous_result",
+        "previous_bundle_digest",
+        "previous_suspects",
+        "asked_by",
+        "question",
+        "answers"
+      ],
+      "title": "ReviewRequest",
+      "type": "object"
+    },
+    "ReviewerAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "answer": {
+          "title": "Answer",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "subject",
+        "answer",
+        "evidence_ids"
+      ],
+      "title": "ReviewerAnswer",
+      "type": "object"
+    },
+    "Risk": {
+      "additionalProperties": false,
+      "properties": {
+        "risk": {
+          "title": "Risk",
+          "type": "string"
+        },
+        "mitigation": {
+          "title": "Mitigation",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "risk",
+        "mitigation"
+      ],
+      "title": "Risk",
+      "type": "object"
+    },
+    "RiskLevel": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "NONE"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "set_by": {
+          "default": "code (alibi/remediate/plan.py), from the factors listed",
+          "title": "Set By",
+          "type": "string"
+        },
+        "factors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Factors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "level",
+        "factors"
+      ],
+      "title": "RiskLevel",
+      "type": "object"
+    },
+    "Rollback": {
+      "additionalProperties": false,
+      "properties": {
+        "needed": {
+          "title": "Needed",
+          "type": "boolean"
+        },
+        "roll_back_if": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Roll Back If",
+          "type": "array"
+        },
+        "steps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "patch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Patch"
+        },
+        "returns_to": {
+          "title": "Returns To",
+          "type": "string"
+        },
+        "limits": {
+          "title": "Limits",
+          "type": "string"
+        }
+      },
+      "required": [
+        "needed",
+        "roll_back_if",
+        "steps",
+        "returns_to",
+        "limits"
+      ],
+      "title": "Rollback",
       "type": "object"
     },
     "RootCauseOut": {
@@ -555,6 +1367,40 @@
       "title": "SuspectOut",
       "type": "object"
     },
+    "TableEffectOut": {
+      "additionalProperties": false,
+      "properties": {
+        "table": {
+          "title": "Table",
+          "type": "string"
+        },
+        "rows": {
+          "title": "Rows",
+          "type": "integer"
+        },
+        "rows_changed": {
+          "title": "Rows Changed",
+          "type": "integer"
+        },
+        "rows_still_wrong": {
+          "title": "Rows Still Wrong",
+          "type": "integer"
+        },
+        "rows_made_worse": {
+          "title": "Rows Made Worse",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "table",
+        "rows",
+        "rows_changed",
+        "rows_still_wrong",
+        "rows_made_worse"
+      ],
+      "title": "TableEffectOut",
+      "type": "object"
+    },
     "TimelineOut": {
       "additionalProperties": false,
       "properties": {
@@ -612,12 +1458,48 @@
       ],
       "title": "TimelineOut",
       "type": "object"
+    },
+    "ValidationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "when": {
+          "enum": [
+            "before the change",
+            "after the change",
+            "for the next day"
+          ],
+          "title": "When",
+          "type": "string"
+        },
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "pass_if": {
+          "title": "Pass If",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "when",
+        "check",
+        "pass_if"
+      ],
+      "title": "ValidationCheck",
+      "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "default": "1.0",
+      "default": "2.0",
       "title": "Schema Version",
       "type": "string"
     },
@@ -847,15 +1729,24 @@
       "type": "object"
     },
     "recommendation": {
-      "default": null,
-      "title": "Recommendation",
-      "type": "null"
+      "$ref": "#/$defs/Recommendation"
     },
-    "recommendation_reason": {
-      "const": "Level 2",
-      "default": "Level 2",
-      "title": "Recommendation Reason",
-      "type": "string"
+    "changes_applied": {
+      "const": false,
+      "default": false,
+      "title": "Changes Applied",
+      "type": "boolean"
+    },
+    "review_request": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReviewRequest"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "review_state": {
       "const": "awaiting_human_review",
@@ -865,9 +1756,6 @@
     },
     "human_gate": {
       "$ref": "#/$defs/HumanGate"
-    },
-    "level2": {
-      "$ref": "#/$defs/Level2NotProduced"
     }
   },
   "required": [
@@ -902,7 +1790,8 @@
     "budget",
     "usage",
     "reproducibility",
-    "bundle_notes"
+    "bundle_notes",
+    "recommendation"
   ],
   "title": "Package",
   "type": "object"
