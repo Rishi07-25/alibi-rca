@@ -5,8 +5,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import random
 from pathlib import Path
 
+from simulator.faults import FAULTS, HERRINGS
 from simulator.generate import Spec, generate
 
 LOUD = ("api_throttle", "batch_window", "consumer_deploy")
@@ -119,6 +121,33 @@ HELDOUT_V4 = [
     Spec("h4_missing_evidence", 9415, "config_grace", (), special=("missing_evidence",)),
 ]
 
+
+def _every_fault_once(seed: int) -> list[Spec]:
+    """Each fault type once, with everything else drawn at random, plus two pairs of faults and three special cases."""
+    rng = random.Random(seed)
+
+    def herrings(fault: str | None) -> tuple[str, ...]:
+        pool = [h for h in HERRINGS if not (h == "api_throttle" and fault == "api_throttle_major")]
+        return tuple(rng.sample(pool, rng.randint(1, 3)))
+
+    specs = []
+    for i, fault in enumerate(FAULTS):
+        special = tuple(x for x in ("injection", "pii") if rng.random() < 0.2)
+        specs.append(Spec(f"h5_{fault}", seed + i, fault, herrings(fault), replay=rng.random() < 0.7, special=special))
+    replayable = ("tz_drop", "schema_codes_padded", "sql_extra_filter", "sql_interval_unit", "config_window", "dq_null_ts")
+    for i in range(2):
+        a, b = rng.sample(replayable, 2)
+        specs.append(Spec(f"h5_pair_{i + 1}", seed + 50 + i, a, ("consumer_deploy",), second_fault=b))
+    specs.append(Spec("h5_false_seasonal", seed + 60, None, ("batch_window",), special=("false_alarm_seasonal",)))
+    specs.append(Spec("h5_false_maintenance", seed + 61, "dq_null_ts", ("batch_window",), special=("false_alarm_maintenance",)))
+    specs.append(Spec("h5_missing_evidence", seed + 62, "tz_drop", (), special=("missing_evidence",)))
+    return specs
+
+
+# Fifth and last held-out set (2026-12-25): the check on the final Level 2 version. Set 4 showed that a quiet Sunday
+# could be mistaken for the start of a fault; that was fixed, and this set was frozen before the fixed version ran.
+HELDOUT_V5 = _every_fault_once(9500)
+
 SETS = {
     "examples": EXAMPLES,
     "dev": DEV,
@@ -126,8 +155,9 @@ SETS = {
     "heldout_v2": HELDOUT_V2,
     "heldout_v3": HELDOUT_V3,
     "heldout_v4": HELDOUT_V4,
+    "heldout_v5": HELDOUT_V5,
 }
-FROZEN_SETS = ("heldout", "heldout_v2", "heldout_v3", "heldout_v4")
+FROZEN_SETS = ("heldout", "heldout_v2", "heldout_v3", "heldout_v4", "heldout_v5")
 
 
 def write_sets(out: Path, which: str = "all") -> dict[str, int]:

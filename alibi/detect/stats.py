@@ -134,6 +134,12 @@ class MetricIndex:
                 best = p
         return best
 
+    def _usual_for_weekday(self, key: SeriesKey, p: MetricPoint, direction: str | None) -> bool:
+        """True for a value that is odd for the hour but usual for this day of the week, such as a quiet Sunday.
+        Without this, a normal dip just before a fault looks like the start of it."""
+        bl = self.baseline(key, p.ts, weekday=True)
+        return bl is not None and not is_anomalous(bl.z(p.value), direction, self.cfg.robust_z_threshold)
+
     def analyse(self, key: SeriesKey, start: datetime, end: datetime, direction: str | None) -> Finding:
         """Is the series anomalous between start and end? Onset = first anomalous point of the final run."""
         pts = [p for p in self._series.get(key, []) if start <= p.ts <= end]
@@ -146,7 +152,7 @@ class MetricIndex:
         onset = None
         run: list[MetricPoint] = []
         for p, z in zs:
-            if is_anomalous(z, direction, thr):
+            if is_anomalous(z, direction, thr) and not self._usual_for_weekday(key, p, direction):
                 run.append(p)
             else:
                 run = []
