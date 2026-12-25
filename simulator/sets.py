@@ -78,8 +78,29 @@ HELDOUT_V2 = [
     for x in HELDOUT
 ]
 
-SETS = {"examples": EXAMPLES, "dev": DEV, "heldout": HELDOUT, "heldout_v2": HELDOUT_V2}
-FROZEN_SETS = ("heldout", "heldout_v2")
+# Third held-out set (2026-12-25), for Level 2. New seeds, and four fault types that are in no earlier set:
+# schema_codes_padded, schema_ts_epoch, schema_codes_numeric, sql_extra_filter. The remediation answer key
+# (evaluation/remediation.py) was written and this set was frozen before Alibi was run on it.
+HELDOUT_V3 = [
+    Spec("h3_codes_padded", 9201, "schema_codes_padded", ("api_throttle", "consumer_deploy")),
+    Spec("h3_ts_epoch", 9202, "schema_ts_epoch", ("batch_window", "inventory_commit")),
+    Spec("h3_codes_numeric", 9203, "schema_codes_numeric", ("batch_window", "consumer_deploy")),
+    Spec("h3_sql_filter", 9204, "sql_extra_filter", ("api_throttle", "batch_window")),
+    Spec("h3_tz_later_change", 9205, "tz_drop", ("api_throttle", "after_onset")),
+    Spec("h3_config_grace", 9206, "config_grace", ("batch_window", "after_onset")),
+    Spec("h3_sql_injection", 9207, "sql_extra_filter", ("consumer_deploy", "batch_window"), special=("injection",)),
+    Spec("h3_dq_mislabel", 9208, "dq_mislabel", ("batch_window", "consumer_deploy")),
+    Spec("h3_two_faults", 9209, "schema_codes_padded", ("inventory_commit",), second_fault="config_grace"),
+    Spec("h3_promise_rule", 9210, "promise_rule", ("batch_window",), tags=("unseen_class",)),
+    Spec("h3_api_major", 9211, "api_throttle_major", ("batch_window", "inventory_commit")),
+    Spec("h3_epoch_no_replay", 9212, "schema_ts_epoch", ("consumer_deploy",), replay=False, tags=("no_replay",)),
+    Spec("h3_auth_key_pii", 9213, "auth_key_rotation", ("consumer_deploy",), special=("pii",), tags=("no_replay",)),
+    Spec("h3_false_seasonal", 9214, None, ("batch_window",), special=("false_alarm_seasonal",)),
+    Spec("h3_missing_evidence", 9215, "schema_codes_padded", (), special=("missing_evidence",)),
+]
+
+SETS = {"examples": EXAMPLES, "dev": DEV, "heldout": HELDOUT, "heldout_v2": HELDOUT_V2, "heldout_v3": HELDOUT_V3}
+FROZEN_SETS = ("heldout", "heldout_v2", "heldout_v3")
 
 
 def write_sets(out: Path, which: str = "all") -> dict[str, int]:

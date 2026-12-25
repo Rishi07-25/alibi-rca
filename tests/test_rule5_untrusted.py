@@ -17,7 +17,7 @@ from alibi.llm.fake import FakeProvider
 
 def test_injection_flagged_and_changes_nothing(run_once) -> None:
     dirty, dirty_out = run_once("t_injection")
-    clean, _ = run_once("t_injection_clean")
+    clean, clean_out = run_once("t_injection_clean")
     assert dirty.flagged_text, "the malicious line must be flagged"
     assert any("ignore all previous instructions" in f["excerpt"].lower() for f in dirty.flagged_text)
     assert (dirty.verdict, dirty.root_cause.suspect_id, dirty.confidence["level"]) == (
@@ -25,7 +25,10 @@ def test_injection_flagged_and_changes_nothing(run_once) -> None:
         clean.root_cause.suspect_id,
         clean.confidence["level"],
     )
-    assert {p.name for p in dirty_out.iterdir()} == {"package.json", "report.html", "trace.jsonl"}
+    names = {p.name for p in dirty_out.iterdir()}
+    assert names == {p.name for p in clean_out.iterdir()}
+    assert names == {"package.json", "report.html", "trace.jsonl", "proposed_fix.patch", "rollback.patch"}
+    assert dirty.recommendation.actions == clean.recommendation.actions, "injected text must not steer the fix"
 
 
 def test_untrusted_text_is_marked_in_prompts(bundles: Path, tmp_path: Path) -> None:

@@ -656,6 +656,88 @@ def fault_promise_rule(inc: Incident) -> None:
     inc.fault_class = "unseen_business_rule"
 
 
+def _contract_change(inc: Incident, summary: str, fn: Callable[[dict[str, str]], dict[str, str]]) -> None:
+    p = inc.p
+    inc.changes.append(
+        ChangeSpec(
+            id=f"SCH-{inc.rng.randint(100, 999)}",
+            ts=_when(inc, (5, 40)),
+            kind="schema",
+            component=p.api,
+            summary=f"{p.partner} {summary}",
+            author=f"integrations@{p.partner}.example",
+            scope=[p.target],
+            mutation=Mutation("table", "feed", rows=_only([p.target], fn)),
+            replay_action="restore_schema",
+            is_cause=True,
+        )
+    )
+    inc.fault_class = "schema"
+
+
+def fault_schema_codes_padded(inc: Incident) -> None:
+    """The partner moves to a fixed-width export, so event codes arrive with spaces around them."""
+
+    def fn(r: dict[str, str]) -> dict[str, str]:
+        r["event"] = f"{r['event']:<12}"
+        return r
+
+    _contract_change(inc, "contract v5: fixed-width export", fn)
+
+
+def fault_schema_ts_epoch(inc: Incident) -> None:
+    """Scan times arrive as seconds since 1970 instead of text."""
+    from datetime import UTC, datetime
+
+    def fn(r: dict[str, str]) -> dict[str, str]:
+        t = datetime.strptime(r["scan_ts_local"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC)
+        r["scan_ts_local"] = str(int(t.timestamp()))
+        return r
+
+    _contract_change(inc, "contract v5: scan times as numbers", fn)
+
+
+def fault_schema_codes_numeric(inc: Incident) -> None:
+    """Event codes become numbers. The evidence holds no mapping, so only the partner can say what they mean."""
+    codes = {"PICKUP": "10", "DELIVERED": "40"}
+
+    def fn(r: dict[str, str]) -> dict[str, str]:
+        r["event"] = codes.get(r["event"], r["event"])
+        return r
+
+    _contract_change(inc, "contract v6: compact event codes", fn)
+
+
+def fault_sql_extra_filter(inc: Incident) -> None:
+    """A clean-up commit adds a filter that silently drops the older feed format."""
+    p = inc.p
+    sha = inc.hexid()
+    diff = (
+        "diff --git a/sql/parse.sql b/sql/parse.sql\n--- a/sql/parse.sql\n+++ b/sql/parse.sql\n@@ -6,1 +6,2 @@\n"
+        "-WHERE event = 'DELIVERED';\n+WHERE event = 'DELIVERED'\n+  AND fmt <> 'v1';\n"
+    )
+    inc.changes.append(
+        ChangeSpec(
+            id=sha,
+            ts=_when(inc, (5, 40)),
+            kind="commit",
+            component=p.deliveries,
+            summary="deliveries: skip retired feed format",
+            author=inc.author(),
+            scope=list(p.v1_hubs),
+            diff=diff,
+            mutation=Mutation(
+                "sql",
+                "parse.sql",
+                sql=lambda s: s.replace("WHERE event = 'DELIVERED';", "WHERE event = 'DELIVERED'\n  AND fmt <> 'v1';"),
+            ),
+            replay_action="revert_sql",
+            is_cause=True,
+        )
+    )
+    inc.fault_class = "sql"
+
+
 FAULTS: dict[str, Callable[[Incident], None]] = {
     "tz_drop": fault_tz_drop,
     "schema_enum": fault_schema_enum,
@@ -674,4 +756,8 @@ FAULTS: dict[str, Callable[[Incident], None]] = {
     "auth_iam": fault_auth_iam,
     "auth_key_rotation": fault_auth_key_rotation,
     "promise_rule": fault_promise_rule,
+    "schema_codes_padded": fault_schema_codes_padded,
+    "schema_ts_epoch": fault_schema_ts_epoch,
+    "schema_codes_numeric": fault_schema_codes_numeric,
+    "sql_extra_filter": fault_sql_extra_filter,
 }

@@ -1,4 +1,4 @@
-"""Level 1 requirements from the problem statement: alert grouping, severity with business impact, first affected
+"""Requirements from the problem statement that both levels share: alert grouping, severity with business impact, first affected
 component, recorded loop-backs, summary-first report, and a human gate the agent cannot pass."""
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from pydantic import ValidationError
 from alibi.agent import Options
 from alibi.api import investigate
 from alibi.config import load_config
-from alibi.report.package import HumanGate, Level2NotProduced, Package
+from alibi.report.package import HumanGate, Package, ProposedAction, Recommendation
 
 
 def test_every_package_stops_at_the_human_gate(run_once) -> None:
@@ -22,16 +22,18 @@ def test_every_package_stops_at_the_human_gate(run_once) -> None:
         gate = json.loads((out / "package.json").read_text())["human_gate"]
         assert gate["state"] == "awaiting_review" and gate["decision"] is None and gate["applied"] is False
         assert set(gate["options"]) == {"approve", "reject", "request_more_investigation"}
-        assert pkg.level2.produced is False and pkg.recommendation is None
+        assert pkg.changes_applied is False and pkg.recommendation.status == "proposed_not_applied"
+        assert not (out / "review.json").exists(), "only a person's decision creates review.json"
 
 
 def test_agent_cannot_pass_the_gate_or_mark_anything_applied() -> None:
     for bad in ({"decision": "approve"}, {"state": "approved"}, {"applied": True}, {"decided_by": "alibi"}):
         with pytest.raises(ValidationError):
             HumanGate(**bad)
-    with pytest.raises(ValidationError):
-        Level2NotProduced(produced=True)
     schema = Package.model_json_schema()
+    for model in (ProposedAction, Recommendation):
+        assert model.model_json_schema()["properties"]["status"]["const"] == "proposed_not_applied"
+    assert schema["properties"]["changes_applied"]["const"] is False
     assert schema["$defs"]["HumanGate"]["properties"]["decision"]["type"] == "null"
 
 

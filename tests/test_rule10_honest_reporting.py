@@ -23,7 +23,7 @@ def test_package_validates_and_reduced_mode_is_labelled(run_once) -> None:
     assert data["mode"] == "reduced_no_llm"
     assert "REDUCED MODE" in data["mode_note"]
     assert "REDUCED MODE" in (out / "report.html").read_text()
-    assert data["recommendation"] is None and data["recommendation_reason"] == "Level 2"
+    assert data["recommendation"]["status"] == "proposed_not_applied" and data["changes_applied"] is False
     assert data["review_state"] == "awaiting_human_review"
     assert data["usage"]["provider"] == "none" and data["usage"]["tokens_in"] == 0
 
@@ -54,6 +54,6 @@ def test_trace_records_every_stage(run_once) -> None:
     _, out = run_once("running_example")
     steps = [json.loads(line) for line in (out / "trace.jsonl").read_text().splitlines()]
     stages = {s["stage"] for s in steps}
-    assert {"load", "detect", "investigate", "replay", "diagnose", "report"} <= stages
+    assert {"load", "detect", "investigate", "replay", "diagnose", "recommend", "report"} <= stages
     assert any(s["action"] == "tool_call" and "evidence_ids" in s for s in steps)
     assert any(s["action"] == "suspect_opened" for s in steps)

@@ -24,6 +24,7 @@ from alibi.config import AlibiConfig
 from alibi.llm.provider import Provider
 from alibi.report.package import Package
 from evaluation.baselines import loudest_error, plain_llm
+from evaluation.remediation import render_recommendations, score_recommendation, summarise_recommendations
 from evaluation.score import Prediction, score_one, summarise
 from simulator.sets import verify_frozen
 
@@ -82,6 +83,7 @@ def evaluate_set(
     rows: dict[str, list[dict[str, Any]]] = {}
     stability: dict[str, list[bool]] = {}
     fallbacks: dict[str, list[str]] = {}
+    recommendations: list[dict[str, Any]] = []
     llm_totals: dict[str, dict[str, int]] = {}
     stopped: str | None = None
     cache = out / "_llm_cache"
@@ -100,6 +102,7 @@ def evaluate_set(
             keys.append(pred.key())
             if r == 0:
                 add("alibi", truth, pred)
+                recommendations.append(score_recommendation(truth, pkg))
             else:
                 shutil.rmtree(target, ignore_errors=True)
         stability.setdefault("alibi", []).append(len(set(keys)) == 1)
@@ -130,6 +133,8 @@ def evaluate_set(
         "note": "Simulated incidents from this project's own generator. Not real production incidents.",
         "summary": summary,
         "rows": rows,
+        "recommendation_summary": summarise_recommendations(recommendations),
+        "recommendations": recommendations,
     }
     (out / "results.json").write_text(json.dumps(result, indent=1) + "\n")
     md = render_markdown(result)
@@ -268,4 +273,6 @@ def render_markdown(result: dict[str, Any]) -> str:
                 f"| {r['incident']} | {version} | {r['verdict']} | {r['level']} ({r['expected_level']}) | "
                 f"{', '.join(map(str, r['named'])) or '-'} | {'yes' if r['correct'] else 'no'} |"
             )
+    if result.get("recommendations"):
+        lines += render_recommendations(result["recommendations"])
     return "\n".join(lines) + "\n"
