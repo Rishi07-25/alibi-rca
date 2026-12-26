@@ -35,6 +35,7 @@ WEIGHTS = {
     "runs": (1.0, 0.0),
     "wording": (2.0, 0.0),
 }
+EXPLAINED_PENALTY = 3.0
 DERIVED_PENALTY = 1.0  # suspects inferred from symptoms are less specific than recorded changes
 
 
@@ -43,6 +44,7 @@ class Check:
     result: str  # for | against | neutral | unknown
     detail: str
     evidence: list[str] = field(default_factory=list)
+    about: str | None = None  # the component whose errors this check read
     decisive: bool = False  # strong enough to count as a before-and-after comparison
 
 
@@ -522,7 +524,7 @@ def _runs(s: Suspect, bundle: Bundle, graph: Lineage, observed: datetime | None)
 
 
 _WORD = re.compile(r"<[A-Z_]+_\d+>|[A-Za-z0-9][\w]*")
-_NUMBER = re.compile(r"(?<![\w.])(?:\d{4,6}|[45]\d\d)(?![\w.])")  # ports, limits and HTTP error codes
+_NUMBER = re.compile(r"(?<![\w.])(?:\d{4,6}|[45]\d\d|\d+\.\d+\.\d+)(?![\w.])")  # ports, HTTP errors, versions
 _YEAR = re.compile(r"^(?:19|20)\d\d$")
 _CHANGED_LINE = re.compile(r"^[+-](?![+-]{2}).*$", re.M)
 
@@ -533,6 +535,15 @@ def _specific(text: str) -> dict[str, str]:
     named = {w for w in words if w.startswith("<") or "_" in w or (re.search(r"\d", w) and re.search(r"[A-Za-z]", w))}
     named |= {w for w in _NUMBER.findall(text) if not _YEAR.match(w)}
     return {w.lower(): w for w in sorted(named)}
+
+
+def explained_bursts(suspects: list[Suspect]) -> None:
+    """Errors that name what a recorded change altered are its effect, so they step back behind that change."""
+    causes = [s for s in suspects if s.source in ("change", "event") and s.checks["timing"].result == "for"]
+    broken = {norm(c.about) for s in causes if (c := s.checks.get("wording")) and c.result == "for" and c.about}
+    for s in suspects:
+        if s.source in ("error_burst", "run_failures") and norm(s.component) in broken:
+            s.score -= EXPLAINED_PENALTY
 
 
 def _squash(text: str) -> str:
@@ -546,11 +557,12 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
     text = s.summary
     if change:
         text += f" {change.before or ''} {change.after or ''} " + " ".join(_CHANGED_LINE.findall(change.diff[:20000]))
-    before = {template(ln.message) for ln in bundle.logs if ln.ts and ln.ts < s.ts}
+    lines = bundle.logs + [LogLine(r.evidence_id, r.started_at, None, "ERROR", r.job, r.error) for r in bundle.runs if r.error]
+    before = {template(ln.message) for ln in lines if ln.ts and ln.ts < s.ts}
     feeds = {n for n, _ in graph.upstream(det.signal_node)} if det.signal_node else set()
     new = [
         ln
-        for ln in bundle.logs
+        for ln in lines
         if ln.ts and s.ts <= ln.ts <= observed and ln.level in ("ERROR", "CRITICAL") and template(ln.message) not in before
     ]
     new = [ln for ln in new if not feeds or graph.resolve(ln.component) in feeds]
@@ -571,6 +583,6 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
         if worked and broke and not fine_after:
             detail += f"; {ln.component} worked in {len(worked)} run(s) before the change and in none after it"
             ids += [worked[-1].evidence_id, broke[0].evidence_id]
-            return Check("for", detail, ids, decisive=True)
-        return Check("for", detail, ids)
+            return Check("for", detail, ids, ln.component, decisive=True)
+        return Check("for", detail, ids, ln.component)
     return Check("neutral", "no new error names anything this change altered")

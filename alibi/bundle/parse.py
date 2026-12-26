@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
 from typing import Any
 
 import yaml
@@ -112,6 +113,24 @@ def get(record: Record, *names: str) -> Any:
         v = lowered.get(name)
         if v not in (None, ""):
             return v
+    joined = {plain_key(k): v for k, v in reversed(record.items())}  # deployedAt, DEPLOYED_AT and deployed-at are one name
+    for name in names:
+        v = joined.get(plain_key(name))
+        if v not in (None, ""):
+            return v
+    return None
+
+
+def plain_key(key: Any) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(key).lower())
+
+
+def get_ending(record: Record, *endings: str) -> Any:
+    """First present value whose key ends in one of these words, such as EXECUTION_STATUS or state_name for "status"."""
+    for ending in endings:
+        for k, v in record.items():
+            if v not in (None, "") and not isinstance(v, dict | list) and plain_key(k).endswith(ending):
+                return v
     return None
 
 

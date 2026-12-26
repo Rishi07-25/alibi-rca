@@ -27,7 +27,7 @@ from alibi.diagnose.confidence import Confidence, level_for
 from alibi.gateway import LocalDirAdapter, ReadOnlyGateway
 from alibi.investigate.lineage import Lineage
 from alibi.investigate.questions import answer
-from alibi.investigate.suspects import Suspect, extract_suspects, run_checks
+from alibi.investigate.suspects import Suspect, explained_bursts, extract_suspects, run_checks
 from alibi.investigate.timeline import TimelineEntry, build_timeline, describe, window
 from alibi.investigate.tools import TOOL_DESCRIPTIONS, ToolContext, call_tool
 from alibi.llm import heuristic
@@ -190,6 +190,7 @@ class Run:
                     checks={k: c.result for k, c in s.checks.items()},
                     score=s.score,
                 )
+        explained_bursts(self.suspects)
         self.timeline = build_timeline(self.bundle, lo, hi, self._metric_entries())
         self.trace.step(
             "investigate",

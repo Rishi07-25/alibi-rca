@@ -46,6 +46,9 @@ _PATTERNS: list[tuple[str, re.Pattern[str], int]] = [
     ),
 ]
 
+# "address" is also what infrastructure tools call a resource, as in google_pubsub_subscription.orders
+_RESOURCE_NAME = re.compile(r"^[a-z][a-z0-9]*_[a-z0-9_]+(\.[A-Za-z0-9_\-\[\]]+)+$")
+
 _PII_COLUMNS = re.compile(
     r"(?i)^(customer[_ ]?name|recipient(_name)?|full[_ ]?name|consignee|contact[_ ]?name|address|home_address|"
     r"email|phone|mobile|password|secret|token|api_key)$"
@@ -73,6 +76,8 @@ class Masker:
         whole = m.group(0)
         value = m.group(group) if group else whole
         if value.startswith("<") and value.endswith(">"):
+            return whole
+        if category == "PERSON" and _RESOURCE_NAME.match(value.strip()):
             return whole
         ph = self.placeholder(category, value.strip())
         if group == 0:

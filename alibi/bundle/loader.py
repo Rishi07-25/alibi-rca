@@ -12,7 +12,7 @@ from pathlib import PurePosixPath
 from typing import Any
 
 from alibi.bundle import formats
-from alibi.bundle.parse import ParseError, Record, as_float, as_list, get, raw_structure, structured
+from alibi.bundle.parse import ParseError, Record, as_float, as_list, get, get_ending, raw_structure, structured
 from alibi.bundle.records import (
     Alert,
     Bundle,
@@ -36,17 +36,32 @@ SIGNAL_TS_KEYS = ("executed_at", "occurred_at", "detected_at", "opened_at", "sta
 CATALOG_KEYS = ("tier", "criticality", "customer_facing", "business_impact", "sla", "slo", "consumers")
 COMPONENT_KEYS = ("component", "service", "job", "job_name", "table", "source", "pipeline", "task", "resource", "target")
 COMPONENT_KEYS += ("task_id", "dag_id", "workflow", "table_id", "model", "dataset", "test", "cmdb_ci")
+COMPONENT_KEYS += (
+    "entity",
+    "app",
+    "application",
+    "task_name",
+    "flow_name",
+    "workflow_name",
+    "deployment",
+    "container",
+    "function",
+)
+VERSION_KEYS = ("revision", "version", "image_tag", "tag", "release")
+READ_ONLY_ACTIONS = ("read", "get", "list", "describe", "login", "lookup")
 SEGMENT_KEYS = ("segment", "hub", "region", "partition", "dimension", "label", "site", "tenant")
 
 _LEVEL = re.compile(r"\b(TRACE|DEBUG|INFO|NOTICE|WARN|WARNING|ERROR|ERR|CRITICAL|FATAL|SEVERE)\b")
 _BRACKET_COMPONENT = re.compile(r"\[([A-Za-z][\w.\-/]{1,80})\]")
 _KV_COMPONENT = re.compile(r"\b(?:component|service|job|logger|source)=([\w.\-/]+)")
 _COLON_COMPONENT = re.compile(r"^\s*([A-Za-z][\w.\-]{1,60}):\s")
+_THREAD_THEN_LOGGER = re.compile(r"^\[[^\]]+\]\s+[\w.$]+\s+-\s")  # Java: ERROR [thread-1] c.a.Planner - message
 _EXCEPTION_NAME = re.compile(r"(?:Error|Exception|Warning)$")
 _NAME_FIRST = re.compile(r"^\s*([A-Za-z][A-Za-z0-9]*(?:[_\-][A-Za-z0-9]+)+)\s")  # "orders_load batch 12 written"
 _FROM_TO = re.compile(r"(?i)\bfrom\s+([\d.]+\s?\w{0,4}?|true|false)\s+to\s+([\d.]+\s?\w{0,4}?|true|false)\b")
 _OLD_TO_NEW = re.compile(r"^(?:[^\n:=]{1,120}[:=]\s*)?(\S[^\n]{0,80}?)\s*(?:->|=>|→)\s*(\S[^\n]{0,80})$")
 _GITLOG = re.compile(r"^commit ([0-9a-f]{7,40})\b[^\n]*$", re.M)
+_SNAKE = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
 _GIT_STAT = re.compile(r"^\s(\S[^|\n]*?)\s+\|\s+(?:\d+|Bin)\b")
 _LOG_SOURCE = re.compile(r"^\{[^}]{1,80}\}\s*")  # Airflow writes {file.py:123} between the time and the level
 _LOG_OWNER = (re.compile(r"\btask_id=([\w.\-]+)"), re.compile(r"\bdag_id=([\w.\-]+)"))
@@ -74,6 +89,7 @@ _PLAIN_FILE_NAMES = (
     "job",
 )
 _PLAIN_FILE_NAMES += ("schema", "export", "deployment", "encoder", "writer", "reader", "fetch", "client", "service", "model")
+_PLAIN_FILE_NAMES += ("requirements", "package", "pyproject", "pom", "build", "dockerfile", "chart", "main_test")
 SAME_RUN_SECONDS = 120
 
 CHANGE_KIND_WORDS = {
@@ -272,7 +288,7 @@ def _is_log(text: str) -> bool:
 def _structured_kind(hint: str | None, records: list[tuple[Record, int | None]], relpath: str, text: str) -> str:
     keys: set[str] = set()
     for rec, _ in records[:20]:
-        keys |= {str(k).lower() for k in rec}
+        keys |= {str(k).lower() for k in rec} | {_SNAKE.sub("_", str(k)).lower() for k in rec}
     if hint == "signal":
         return "signal"
     by_content = _content_kind(keys, records, relpath, text)
@@ -304,6 +320,8 @@ def _content_kind(keys: set[str], records: list[tuple[Record, int | None]], relp
     if has("sha", "commit", "change_id", "diff", "diff_file", "patch") or (
         has("kind", "type", "change_type", "category") and has("author", "summary", "description", "old_value", "new_value")
     ):
+        return "changes"
+    if has("deployed_at") or (has("revision", "image_tag") and not has("status", "state", "result")):
         return "changes"
     if (
         has("status", "state", "result")
@@ -434,27 +452,35 @@ def _metric(bundle: Bundle, relpath: str, eid: str, rec: Record, numeric: list[s
 
 
 def _run(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
-    started, _ = _ts(bundle, relpath, get(rec, "started_at", "start", "start_time", *TS_KEYS))
+    started, _ = _ts(bundle, relpath, get(rec, "started_at", "start", "start_time", *TS_KEYS) or get_ending(rec, "time", "at"))
     ended, _ = _ts(bundle, relpath, get(rec, "ended_at", "end", "end_time", "finished_at"))
     bundle.runs.append(
         RunRecord(
             evidence_id=eid,
-            job=str(get(rec, "job", "job_name", "task", "pipeline", "dag", "name") or _stem(relpath)),
+            job=str(get(rec, "job", "job_name", "task", "pipeline", "dag", "name", *COMPONENT_KEYS) or _stem(relpath)),
             started_at=started,
             ended_at=ended,
-            status=str(get(rec, "status", "state", "result") or "unknown").lower(),
-            error=str(get(rec, "error", "message", "reason") or ""),
-            rows=as_float(get(rec, "rows", "records", "row_count", "rows_written")),
+            status=str(
+                get(rec, "status", "state", "result")
+                or get_ending(rec, "status", "statename", "conclusion", "outcome")
+                or "unknown"
+            ).lower(),
+            error=str(get(rec, "error", "message", "reason") or get_ending(rec, "errormessage", "message", "exception") or ""),
+            rows=as_float(get(rec, "rows", "records", "row_count", "rows_written", "rows_produced", "rows_affected")),
             segment=_str(get(rec, *SEGMENT_KEYS)),
         )
     )
 
 
 def _change(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
+    rec = _with_nested(rec)
+    if str(get(rec, "operation", "action", "method") or "").lower() in READ_ONLY_ACTIONS:
+        return  # audit logs also record who looked at something
     ts, raw = _ts(
         bundle,
         relpath,
-        get(rec, "deployed_at", "applied_at", "committed_at", "merged_at", "start_date", "implemented_at", *TS_KEYS),
+        get(rec, "deployed_at", "applied_at", "committed_at", "merged_at", "start_date", "implemented_at", *TS_KEYS)
+        or get_ending(rec, "timestamp", "date", "time", "at"),
     )
     inline = str(get(rec, "diff", "patch") or "").strip()
     inline = "" if "\n" in inline else inline
@@ -463,6 +489,12 @@ def _change(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
         summary = f"{summary}: {inline}".strip(": ")
     brief = str(get(rec, "short_description") or "")
     summary = f"{brief}: {summary}" if brief and brief not in summary else summary or brief
+    component, version = _str(get(rec, *COMPONENT_KEYS, "repo")), get(rec, *VERSION_KEYS)
+    earlier = None
+    if not summary and version is not None:
+        summary = f"released {component or 'a new version'} {version}"
+        earlier = next((c.after for c in reversed(bundle.changes) if c.component == component and c.after), None)
+    summary = summary or _all_text(rec)
     moved = _OLD_TO_NEW.match(inline) or _FROM_TO.search(summary)
     cid = str(
         get(rec, "id", "change_id", "sha", "commit", "hash", "number", "key") or f"{_stem(relpath)}-{len(bundle.changes) + 1}"
@@ -476,17 +508,23 @@ def _change(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
             ts=ts,
             ts_raw=raw,
             kind=normalise_change_kind(raw_kind, summary),
-            component=_str(get(rec, *COMPONENT_KEYS, "repo")),
+            component=component,
             summary=summary,
             author=str(get(rec, "author", "user", "actor", "by") or ""),
             scope=as_list(get(rec, "scope", "segments", "affected", "hubs", "regions", "applies_to")),
             files=files,
             diff=str(get(rec, "diff", "patch") or "") if "\n" in str(get(rec, "diff", "patch") or "") else "",
             diff_evidence_id=_str(get(rec, "diff_file", "patch_file")),
-            before=_str(get(rec, "before", "old", "old_value", "from")) or (moved.group(1) if moved else None),
-            after=_str(get(rec, "after", "new", "new_value", "to")) or (moved.group(2) if moved else None),
+            before=_str(get(rec, "before", "old", "old_value", "from")) or (moved.group(1) if moved else earlier),
+            after=_str(get(rec, "after", "new", "new_value", "to")) or (moved.group(2) if moved else _str(version)),
         )
     )
+
+
+def _all_text(rec: Record) -> str:
+    """A change without any description is described by its own fields, except times and long IDs."""
+    parts = [str(v) for v in rec.values() if isinstance(v, str | int) and str(v).strip() and parse_ts(v)[0] is None]
+    return " ".join(dict.fromkeys(p for p in parts if not re.fullmatch(r"[0-9a-f\-]{16,}", p)))[:400]
 
 
 def _event(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
@@ -604,12 +642,16 @@ def _parse_text_log(bundle: Bundle, relpath: str, text: str) -> int:
         lm = _LEVEL.search(rest[:40])
         level = _level(lm.group(1)) if lm else "INFO"
         after_level = rest[lm.end() :].strip(" -|:]") if lm else rest
-        component = None
+        component = default_component if _THREAD_THEN_LOGGER.match(after_level) else None
         for rx, target in (
-            (_KV_COMPONENT, rest),
-            (_BRACKET_COMPONENT, after_level[:80]),
-            (_COLON_COMPONENT, after_level),
-            (_NAME_FIRST, after_level),
+            ()
+            if component
+            else (
+                (_KV_COMPONENT, rest),
+                (_BRACKET_COMPONENT, after_level[:80]),
+                (_COLON_COMPONENT, after_level),
+                (_NAME_FIRST, after_level),
+            )
         ):
             cm = rx.search(target)
             if cm and not _EXCEPTION_NAME.search(cm.group(1)):
@@ -691,7 +733,9 @@ def _attach_diffs(bundle: Bundle, gw: ReadOnlyGateway, diffs: list[tuple[str, st
                 ts_raw=raw,
                 kind="commit",
                 component=_component_from_files(files),
-                summary=subject.group(1).strip() if subject else f"diff {PurePosixPath(relpath).name}",
+                summary=re.sub(r"^\[PATCH[^\]]*\]\s*", "", subject.group(1).strip())
+                if subject
+                else f"diff {PurePosixPath(relpath).name}",
                 files=files,
             )
             bundle.changes.append(target)
@@ -756,6 +800,8 @@ def _parse_arrow_lineage(bundle: Bundle, relpath: str, text: str) -> None:
 
 def _choose_signal(bundle: Bundle, gw: ReadOnlyGateway, candidates: list[tuple[int, str, Any]]) -> None:
     candidates.sort(key=lambda c: (c[0], c[1]))
+    if not candidates and len(bundle.alerts) <= 1:
+        candidates = _lone_notifications(bundle, gw)
     for _, eid, rec in candidates:
         signal = _signal_from(bundle, eid, rec)
         if signal is not None:
@@ -773,6 +819,20 @@ def _choose_signal(bundle: Bundle, gw: ReadOnlyGateway, candidates: list[tuple[i
             message=first.message,
             name=first.name,
         )
+
+
+_NOTIFICATION = ("alert", "alarm", "page", "incident", "notif", "event", "webhook", "message", "ticket")
+
+
+def _lone_notifications(bundle: Bundle, gw: ReadOnlyGateway) -> list[tuple[int, str, Any]]:
+    """Files that hold one single object and are named like a notification, however their tool nests the fields."""
+    out: list[tuple[int, str, Any]] = []
+    for note in bundle.files:
+        if note.kind in ("alerts", "unknown", "events", "incidents") and any(w in note.path.lower() for w in _NOTIFICATION):
+            obj = _whole(note.path, gw.read_text(note.path))
+            if isinstance(obj, dict) and (get(_with_nested(obj), "root_cause", "resolution") is None):
+                out.append((2, _rid(gw, note.path, obj, None, 0), obj))
+    return out
 
 
 def _signal_from(bundle: Bundle, eid: str, rec: Any) -> Signal | None:
@@ -838,12 +898,20 @@ def _with_nested(rec: Record) -> Record:
     def walk(node: Any, depth: int) -> None:
         for k, v in node.items():
             if isinstance(v, dict) and depth < 4:
+                label = _first_text(v, "name", "summary", "id") if str(k).lower() in COMPONENT_KEYS else None
+                if label and not isinstance(out.get(k), str):
+                    out[k] = label
+                    v = {a: b for a, b in v.items() if b != label}
                 walk(v, depth + 1)
             elif not isinstance(v, dict | list):
                 out.setdefault(k, v)
 
     walk({k: v for k, v in rec.items() if isinstance(v, dict)}, 0)
     return out
+
+
+def _first_text(node: Record, *names: str) -> str | None:
+    return next((str(node[n]) for n in names if isinstance(node.get(n), str) and node[n]), None)
 
 
 def normalise_change_kind(raw: str, summary: str) -> str:

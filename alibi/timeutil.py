@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from datetime import UTC, datetime, timezone
+from email.utils import parsedate_to_datetime
 
 _EPOCH = re.compile(r"^\d{10}(\.\d+)?$|^\d{13}$")
 _OFFSET_SUFFIX = re.compile(r"\s*(UTC|GMT|Z)$", re.IGNORECASE)
@@ -56,8 +57,11 @@ def parse_ts(value: object, default_tz: timezone = UTC) -> tuple[datetime | None
                 break
             except ValueError:
                 continue
-        if dt is None:
-            return None, False
+        if dt is None:  # mail and patch files: Wed, 21 Oct 2026 05:31:00 +0000
+            try:
+                dt = parsedate_to_datetime(text)
+            except (TypeError, ValueError, IndexError):
+                return None, False
     if dt.tzinfo is None:
         if zone is not None:
             return dt.replace(tzinfo=zone).astimezone(UTC), False

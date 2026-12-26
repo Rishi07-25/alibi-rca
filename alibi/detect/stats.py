@@ -57,6 +57,9 @@ def _robust(values: list[float]) -> tuple[float, float]:
     return med, mad
 
 
+ONSET_SHARE = 0.1
+
+
 def _scale(med: float, mad: float) -> float:
     return max(1.4826 * mad, 1e-6 + 0.005 * abs(med))
 
@@ -144,10 +147,12 @@ class MetricIndex:
         """Is the series anomalous between start and end? Onset = first anomalous point of the final run."""
         pts = [p for p in self._series.get(key, []) if start <= p.ts <= end]
         zs: list[tuple[MetricPoint, float]] = []
+        size: dict[str, float] = {}  # distance from the usual value, by evidence ID
         for p in pts:
             bl = self.baseline(key, p.ts)
             if bl is not None:
                 zs.append((p, bl.z(p.value)))
+                size[p.evidence_id] = abs(p.value - bl.median)
         thr = self.cfg.robust_z_threshold
         onset = None
         run: list[MetricPoint] = []
@@ -157,6 +162,9 @@ class MetricIndex:
             else:
                 run = []
         if run:
+            biggest = max(size[p.evidence_id] for p in run)
+            while size[run[0].evidence_id] < ONSET_SHARE * biggest:  # a wobble just before the break is not its start
+                run.pop(0)
             onset = run[0].ts
         peak = max((abs(z) for _, z in zs), default=0.0)
         last_z = zs[-1][1] if zs else None
