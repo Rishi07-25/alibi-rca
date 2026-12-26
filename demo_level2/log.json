@@ -1,0 +1,62 @@
+{
+ "seg": [
+  [
+   "v01",
+   2.35
+  ],
+  [
+   "v02",
+   14.19
+  ],
+  [
+   "v03",
+   29.35
+  ],
+  [
+   "v04",
+   44.76
+  ],
+  [
+   "v05",
+   59.49
+  ],
+  [
+   "v06",
+   68.87
+  ],
+  [
+   "v07",
+   78.22
+  ],
+  [
+   "v08",
+   86.75
+  ],
+  [
+   "v09",
+   103.2
+  ],
+  [
+   "v10",
+   112.08
+  ],
+  [
+   "v11",
+   123.0
+  ]
+ ],
+ "end": 142.64,
+ "video": "console_take.mp4",
+ "clock": "seconds from the first video frame (0.2 s launch-to-first-frame lag removed, measured from when the first prompt appears)",
+ "report_take": {
+  "video": "report_take.mp4",
+  "length_s": 26.0,
+  "arrivals_s": {
+   "Recommendation": 0.2,
+   "Risks": 5.5,
+   "How to check that it worked": 10.5,
+   "How to undo it": 15.5
+  },
+  "note": "each heading's scroll starts at that second and settles within about 0.7 s; recorded with ffmpeg avfoundation because screencapture -v hung with this Chrome window open"
+ }
+}
