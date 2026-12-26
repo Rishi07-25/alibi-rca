@@ -75,9 +75,12 @@ checks of our own demo, not an accuracy estimate:
 - **Five planned faults, three times each, on a team member's laptop** (2026-12-26, commit 7695fb9, no model, harmless
   errors switched on). The right cause came first 15 of 15 times. The nine faults in our own files were PROVEN. Of the six
   outside them (partner format, permission), four were SUPPORTED and two only SUSPECTED. From the fault to the package took
-  12 to 33 s, and Alibi's own part of that 3 to 19 s. In the cloud the same investigation takes about 1.4 s; we are
-  looking into the difference.
-- **One repair of the 15 did not hold.** A fix that was still uncommitted got swept into the next fault's commit. Alibi
+  12 to 33 s, and Alibi's own part of that 3 to 19 s. In the cloud the same investigation takes about 1.4 s. The
+  laptop was busy with other programs, so Alibi waited for the processor about two thirds of the time.
+- **The same 15 again after the fixes** (commit e28ad48): right cause 15 of 15, and every repair held. 13 at the expected
+  level. The other two were a permission lost for the second and third time, which came out as SUSPECTED because the same error
+  had been seen before. An error from an earlier outage no longer counts as old news, and a test covers it.
+- **In the first round, one repair of the 15 did not hold.** A fix that was still uncommitted got swept into the next fault's commit. Alibi
   then rightly reverted that whole commit, and the older fault came back. The platform now commits hand edits before
   anything else, and a commit that touches several files is replayed and undone as one. Both have a test. The two
   SUSPECTED cases came from a tie between an old change and the new one. Now a change after which the metric stayed healthy

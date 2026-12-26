@@ -585,7 +585,12 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
         edited = " ".join(_CHANGED_LINE.findall(change.diff[:20000]))
         text += f" {change.before or ''} {change.after or ''} {edited}"
     lines = bundle.logs + [LogLine(r.evidence_id, r.started_at, None, "ERROR", r.job, r.error) for r in bundle.runs if r.error]
-    before = {template(ln.message) for ln in lines if ln.ts and ln.ts < s.ts}
+    # An error is old news if it also came up while the job worked. The same error in an earlier outage doesn't make it so.
+    outages = [(norm(r.job), r.started_at, r.ended_at or r.started_at) for r in bundle.runs if r.started_at and failed(r.status)]
+    in_outage = {
+        ln.evidence_id for ln in lines if ln.ts and any(j == norm(ln.component) and t0 <= ln.ts <= t1 for j, t0, t1 in outages)
+    }
+    before = {template(ln.message) for ln in lines if ln.ts and ln.ts < s.ts and ln.evidence_id not in in_outage}
     feeds = {n for n, _ in graph.upstream(det.signal_node)} if det.signal_node else set()
     new = [
         ln

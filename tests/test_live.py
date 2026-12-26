@@ -136,6 +136,18 @@ def test_the_second_partner_change_is_not_confused_with_the_first(platform: Plat
     assert pkg.confidence["level"] == "SUPPORTED"
 
 
+def test_a_permission_lost_twice_is_as_clear_as_the_first_time(platform: Platform, tmp_path: Path) -> None:
+    FAULTS["access"].cause(platform)
+    _answer(platform, tmp_path, "first")
+    repair_outside(platform)
+    for _ in range(3):
+        platform.tick()
+    FAULTS["access"].cause(platform)
+    pkg = _answer(platform, tmp_path, "second")
+    assert pkg.root_cause and pkg.root_cause.suspect_id == platform.audit[-1]["insertId"]
+    assert pkg.confidence["level"] == "SUPPORTED"
+
+
 def test_a_broken_settings_file_stops_the_job_and_not_the_platform(platform: Platform, tmp_path: Path) -> None:
     (platform.repo / "config/pipeline.yaml").write_text("settings:\n  grace_min: [30\n")
     pkg = _answer(platform, tmp_path)
