@@ -9,3 +9,8 @@ v08|I'm the reviewer, and I'm not convinced. The partner has the most errors, so
 v09|Now I approve. Read the first line. Alibi applied nothing. The team gets the patch and the steps, and releases it the normal way.
 v10|When the evidence is missing, Alibi says so. Here there is no change history, so the answer is unknown. It proposes no change, and lists what to collect.
 v11|On fifty-six new simulated incidents, the first run found the right cause in fifty, and made a fully right recommendation in fifty. Blaming the loudest error finds twenty-eight. Four times, Alibi was wrong and confident, and our results show each one. Don't guess who did it. Check the alibis.
+l1|You can also break it yourself. This is a small parcel platform on the same laptop. The code repository and the SQL jobs are real, and the parcels are simulated. One hour passes every four seconds.
+l2|I press one button, and a commit flips one sign in the on-time rule. Nobody tells Alibi. The numbers fall, the alert fires, and Alibi starts by itself.
+l3|It reads the evidence, tests the changes, and names the commit. Undo it, and the whole drop goes away. The noisy partner errors didn't fool it. The cause is proven.
+l4|A person applies the patch. And the next hour is healthy again.
+m1|Sometimes no number points to the cause. This job can't find its file, and rules alone say unknown. So a small language model on this laptop reads the team chat. It points to the moved spreadsheets. That is a lead and not proof, so it stays at suspected. On our twelve hardest cases, the model took Alibi from three right to eleven.
