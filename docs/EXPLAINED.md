@@ -88,6 +88,19 @@ for Chennai falls from 0.97 to 0.24. A partner API is throwing 429 errors (141 l
 
 ## Likely judge questions
 
+**The live platform: isn't it rigged?** No. `live/faults.py` makes a real commit, removes a real permission or changes the
+partner's feed. Alibi gets an alert and a read-only address with commits, logs, metrics and runs, and nothing in there names
+the fault (`tests/test_live.py` checks that). Take the editor and change any line you like. The limit is honest too: it is our
+pipeline and our simulated parcels, and a break that changes no number raises no alert.
+
+**What happens when a judge breaks it in a way that you did not plan?** We tried six such edits: a misspelt column, SQL that
+doesn't parse, the wrong event, a wrong time offset, a comparison turned around and a negative grace time. Three of them got
+no proper answer at first and showed us gaps, which we closed. Now all six are proven. A commit that breaks a number or stops a job can be replayed, so it can be proven.
+
+**Why not let a language model find the cause?** Rules find it when names, numbers and times connect. When they don't, a model
+may read the lines and point at one. It can only choose a line that exists, code checks the time and place, and its word
+alone never gets above SUSPECTED. So a model can add an answer, but never a confident mistake.
+
 **Level 2: How do you know that the fix works?**
 We run the pipeline with only that fix, in the sandbox, before anyone sees it. In the main example, on-time delivery goes
 from 24% to 93% and no correct row changes to a wrong one. The honest limit: it is the pipeline copy in the evidence, not

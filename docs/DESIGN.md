@@ -3,7 +3,7 @@
 ## 1. The idea
 
 An alert fires on a symptom, such as a KPI that drops several steps after the real fault. Alibi starts from that one
-signal and a read-only folder of evidence. It decides whether the alert is real, tests every change and event that
+signal and read-only evidence, from a folder or an HTTP address that only answers reads. It decides whether the alert is real, tests every change and event that
 could explain it, names the cause, and recommends a fix. Then it stops, and a person decides.
 
 Two tests in an offline sandbox carry the whole design. When the evidence holds the pipeline's SQL and data:
@@ -29,10 +29,10 @@ masking  verdict    checks, tools  inject     fixed rules rehearse it    report.
 
 | stage | what it does |
 |---|---|
-| Load (`gateway/`, `bundle/`) | The only door to the evidence: list, read, search. Text is masked and scanned for instructions aimed at the agent. Files are recognised by content first, then name. Times go to UTC, and the original is kept. |
+| Load (`gateway/`, `bundle/`) | The only door to the evidence: list, read, search. Text is masked and scanned for instructions aimed at the agent. Files are recognised by content first, then name; exports of 14 common tools are read as they are. Times go to UTC, and the original is kept. |
 | Detect (`detect/`) | Median and MAD for the same hour of day and the same weekday. Verdict: `incident`, `false_alarm` (weekly pattern, planned maintenance) or `insufficient_data`. Related alerts are grouped by lineage and time. |
-| Investigate (`investigate/`) | Lineage graph, one timeline, and suspects: recorded changes and events, output shifts, error bursts, failed runs. Five checks each: timing, lineage, output, healthy peers, job runs. |
-| Replay (`replay/`) | First a fidelity check: the broken replay must match the observed value. Then undo and inject for each suspect, and for pairs if none passes alone. |
+| Investigate (`investigate/`) | Lineage graph, one timeline, and suspects: recorded changes and events, output shifts, error bursts, failed runs. Checks: timing, lineage, output, healthy peers, job runs, and whether a new error names what the change altered. |
+| Replay (`replay/`) | First a fidelity check: the broken replay must match the observed value (or stop with production's error), and undoing every change must bring back normal. Then undo and inject for each suspect, and for pairs if none passes alone. |
 | Diagnose (`diagnose/`) | Code picks the leader and sets the level. Claims without valid evidence are removed. |
 | Recommend (`remediate/`) | Section 4. Code only. |
 | Report (`report/`) | A typed package with a published JSON schema. The HTML is rendered from the package alone and opens with a one-screen summary. |
@@ -51,7 +51,7 @@ A claim must cite IDs retrieved in this run, and a quote must appear in the cite
 | level | rule (fixed in code; a model cannot set it) |
 |---|---|
 | PROVEN | Faithful replay, and undo ≥ 80% and inject ≥ 80%, for one suspect or a pair |
-| SUPPORTED | No passing replay, but peers inside the change's scope broke and peers outside stayed healthy |
+| SUPPORTED | No passing replay, but peers inside the change's scope broke and peers outside stayed healthy; or a job worked until the change and never after it, and its new error names what the change altered |
 | SUSPECTED | Timing and place fit and nothing contradicts them, or two suspects fit equally well |
 | UNKNOWN | No suspect, contradicting evidence, or a root-cause claim that fails the citation check. No cause is named, and the missing evidence is listed. |
 

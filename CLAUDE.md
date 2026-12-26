@@ -41,6 +41,9 @@ remediation answer key (`evaluation/remediation.py`) and the frozen sets may not
 .venv/bin/alibi evaluate --set heldout_v5 --no-llm
 .venv/bin/alibi demo
 .venv/bin/alibi review <out> --by NAME [--approve | --reject WHY | --ask QUESTION --bundle <bundle>]
+.venv/bin/alibi watch --source <url>    # wait for alerts, investigate each one (POST /alert)
+.venv/bin/python -m live                # the live platform to break, http://127.0.0.1:8800
+.venv/bin/python -m evaluation.tool_formats.run --set v1|v2|v3 [--config config/local.yaml --out DIR]
 .venv/bin/alibi ui [--bundles <dir>] [--port 8765] [--llm] [--no-browser]   # local dashboard
 python -m alibi.report.schema           # republish schemas/package.schema.json after changing the package model
 ```
@@ -49,10 +52,10 @@ python -m alibi.report.schema           # republish schemas/package.schema.json 
 
 ```
 alibi/agent.py          state machine: LOAD -> DETECT -> INVESTIGATE -> REPLAY -> DIAGNOSE (-> loop) -> RECOMMEND -> REPORT
-alibi/gateway/          read-only access, masking, injection flags
-alibi/bundle/           tolerant loader and records
+alibi/gateway/          read-only access (folder or http_source.py), masking, injection flags
+alibi/bundle/           tolerant loader and records; formats.py reads the exports of common tools
 alibi/detect/           baselines (median/MAD), verdicts, non-metric signals
-alibi/investigate/      lineage, timeline, suspects and checks, LLM tools
+alibi/investigate/      lineage, timeline, suspects and checks, LLM tools; leads.py asks a model only when the checks name no cause
 alibi/replay/           sandbox and undo/inject runner
 alibi/diagnose/         confidence rules, severity, citation checker
 alibi/remediate/        Level 2: options from playbooks, patches, input adapters, rehearsal, the recommendation (code only)
@@ -63,5 +66,7 @@ alibi/ui/               local dashboard: stdlib server on 127.0.0.1, one session
 playbooks/              one YAML per failure class + generic.yaml; `remediation:` lists its fixes in order
 prompts/                versioned prompt files
 simulator/              parcel-platform generator and fault injector (never imported by the agent)
+live/                   the platform a person can break: Git repo, hourly SQL runs, alerts, faults, page (never imported by the agent)
+evaluation/tool_formats three frozen sets of 12 hand-written incidents in tool formats
 evaluation/             scoring and comparison runner; generated data under evaluation/data (git-ignored)
 ```

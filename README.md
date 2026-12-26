@@ -102,6 +102,25 @@ head -20 out/demo/trace.jsonl          # every step the agent took
 .venv/bin/alibi evaluate --set heldout_v5 --no-llm
 ```
 
+## Break it live
+
+A small parcel platform runs on your computer: a real Git repository with three SQL steps, one hour of parcels every few
+seconds, logs, metrics and alerts. You break it, and its alert starts Alibi by itself. Use two terminals:
+
+```
+.venv/bin/alibi watch --source http://127.0.0.1:8800/evidence      # Alibi, waiting for an alert
+.venv/bin/python -m live                                           # the platform, with a page to break it
+```
+
+- **Break it** with one of the five buttons, or edit any line of its SQL yourself. Alibi is not told what you did. It
+  reads the platform over an address that answers only reads, and the page counts every attempt to write.
+- **Read the answer** in the first terminal or on Alibi's page: the cause, the proof and the rehearsed fix.
+- **Repair it yourself** with the patch. Alibi never applies it:
+  `git -C out/live/repo apply ../../watch/run-1/proposed_fix.patch`. The next hour of parcels is healthy again.
+
+The data is simulated, but the commits, the SQL runs, the failures and the repair are real. `live/` holds the platform.
+Alibi's code never imports it.
+
 ## System requirements
 
 - macOS or Linux (set up and tested on a Mac and on a clean Linux container). A Dockerfile is included but has not
@@ -176,9 +195,11 @@ their reduced-mode outputs are in `examples/outputs/`.
 
 ## Input format
 
-A bundle is a folder. Files are recognised by content first and by name second: JSON, JSONL, CSV, YAML, plain logs,
-`git log` text and diffs, in many timestamp formats (timestamps without a zone are assumed UTC, and the report says
-so). Nothing is required; a bundle holding only a signal still gives a report that says what is missing.
+A bundle is a folder, or the address of a read-only evidence source (`alibi investigate http://host/evidence`). Files are
+recognised by content first and by name second: JSON, JSONL, CSV, YAML, plain logs, `git log` text and diffs, in many
+timestamp formats (timestamps without a zone are assumed UTC, and the report says so). These exports are read as the
+tools write them: Alertmanager and Prometheus, Google Cloud Monitoring, Logging and audit logs, BigQuery jobs, Airflow,
+dbt, Kubernetes events, Terraform plans, OpenLineage, GitHub commits, status pages and tickets. Nothing is required; a bundle holding only a signal still gives a report that says what is missing.
 
 - **Signal:** a structured alert (`signal.json`: metric, component, value, threshold, time), a job failure, or a
   free-text description (`signal.txt`). A description says where to look; values and times come from the data.
@@ -262,10 +283,23 @@ fully right in 25 of 26. On the two Level 1 sets, Alibi named the cause in 12/15
 [docs/RESULTS.md](docs/RESULTS.md) has every set, every miss and what was not measured. The package, report and trace
 of every incident are in [outputs/](outputs/INDEX.md).
 
+**Other companies, other tools.** We also wrote 36 incidents by hand, in the export formats of the tools listed under
+[input format](#input-format), about other systems and with no replay material. Each set was frozen before its first run.
+
+| set, no model | first run | after we fixed what it showed |
+|---|---|---|
+| tools 1 | 5/12 (the version before we started: 1/12) | 12/12 |
+| tools 2 | 6/12 | 12/12 |
+| tools 3, where half the incidents have to be understood, not matched | 6/12 | not tuned: see [results](docs/RESULTS.md) |
+
+In all of these runs Alibi was never wrong at high confidence. When it did not know, it said so.
+
 ## Limits
 
-- **Only tested on our own simulator.** All incidents come from one simulated parcel platform. We have not seen
+- **Only tested on incidents that we made.** 105 come from our simulator and 36 are written by hand. We have not seen
   the incidents the judges may use, and the organisers set no fixed input format.
+- **Without replay material, a new kind of incident is about even odds.** That is what the first runs on the tool sets
+  say: 17 of 36.
 - **Little model-backed testing so far.** All scores above are from reduced mode, and the model runs were made for Level 1. With Gemini (`gemini-3.6-flash`,
   free tier) we have run the running example, one dev incident and 8 of the 15 incidents in held-out set 2 (6 clean
   and correct, 2 hit by model timeouts or overload; a small sample, not an accuracy estimate); see [docs/RESULTS.md](docs/RESULTS.md). The Anthropic provider has not been run with a real key.

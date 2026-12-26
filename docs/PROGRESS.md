@@ -222,3 +222,15 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 
 - Recorded in the terminal on the team's laptop: `docs/demo/alibi_level2_demo.mp4`, 2:21, both levels, no model. The
   Level 1 videos stay beside it. The code is unchanged since the last full test run (194 passed).
+
+## 2026-12-26 (evening): formats of real tools, a live platform, a local model
+
+- **Readers for 14 tool exports** (`alibi/bundle/formats.py`), lineage from SQL and workflow code, and a check that reads
+  errors when there is no lineage, metric or control group. Three frozen sets of 12 hand-written incidents: first runs 5, 6
+  and 6 right, never wrong at high confidence.
+- **A model only when needed** (`alibi/investigate/leads.py`, `config/local.yaml`): asked only when the checks name no cause.
+  It answers with line numbers of the evidence, code checks the choice, and the level never rises above SUSPECTED. It can
+  run on a laptop with Ollama, with no key and no network.
+- **Live platform** (`live/`) with five faults and an editor, `alibi watch`, and evidence over HTTP (`HttpAdapter`, GET only).
+- **Two faults found with it and fixed:** a replay whose "healthy" side was broken could prove the wrong change, and jobs that
+  stop with an error could not be replayed.

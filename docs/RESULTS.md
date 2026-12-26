@@ -1,7 +1,7 @@
 # Results
 
-**Read this first.** Every incident here comes from this project's own simulator (`simulator/`). None is a real
-production incident. Every score in the tables below is from **reduced mode** (`--no-llm`): no language model was
+**Read this first.** Every incident here was made by us: 105 come from this project's own simulator (`simulator/`), and 36
+were written by hand in the export formats of common tools. None is a real production incident. Every score in the tables below is from **reduced mode** (`--no-llm`): no language model was
 used. The only held-out runs with a model are a small free-tier sample (8 of the 15 incidents of held-out set 2), reported
 separately in [Held-out set 2 with Gemini](#held-out-set-2-with-gemini-free-tier-small-sample). There is no plain-LLM
 score on a held-out set.
@@ -9,6 +9,52 @@ score on a held-out set.
 **Two parts.** [Level 2](#level-2-recommendations-and-three-new-held-out-sets) is the current version. Everything
 from [the two Level 1 sets](#both-held-out-sets-side-by-side-alibi--full-version-reduced-mode) on is the record as it
 was submitted for Level 1, and is unchanged.
+
+## Other systems, other tools: 36 hand-written incidents
+
+Our simulator knows one company and one file format. The judges' incidents will look different, so we wrote three sets of
+twelve about other systems, in the formats that real tools export (Alertmanager, Prometheus, Google Cloud Monitoring and
+Logging, BigQuery, Airflow, dbt, Kubernetes, Terraform, OpenLineage, GitHub, status pages, tickets). None has replay
+material, so nothing here can be PROVEN. Bundles, answers and a checksum were committed before the first run.
+A cause counts only if the named root cause itself is the true change or fault, not if a cited file contains it.
+
+| set | version before this work | first run | after fixes | wrong at high confidence |
+|---|---|---|---|---|
+| tools 1 (12) | 1/12 | 5/12 | 12/12 | 0 |
+| tools 2 (12) | not run | 6/12 | 12/12 | 0 |
+| tools 3 (12) | not run | 6/12 | not tuned | 0 |
+
+**The first-run column is the fair one: 17 of 36.** The next column shows that the misses could be fixed, and nothing more.
+In every miss but two Alibi said UNKNOWN. In those two it named something else as SUSPECTED, which means "confirm first".
+
+**What the first runs taught us.** The old version could not read these files. After the readers were in, the misses were
+about joining facts: a new error that quotes the exact name a commit changed, a job that worked until a grant was removed,
+two spellings of one component. Those became checks that work without lineage or metrics.
+
+**Tools 3 needs understanding.** In half of its incidents the change and the failure share no word, name or number: "the
+office DNS zone was moved" and "cannot resolve host". Code can't join those. This is where a language model could help, so
+we measured one (next section).
+
+<!-- local-model -->
+Files: `evaluation/tool_formats/` and `evaluation/results/tool_formats/`. Run them with
+`python -m evaluation.tool_formats.run --set v1`.
+
+## The live platform
+
+`live/` runs a pipeline that a person can break, and its alert starts Alibi (see the README). These are
+checks of our own demo, not an accuracy estimate:
+
+<!-- live -->
+- **Six edits that nobody had planned for** (a misspelt column, SQL that doesn't parse, the wrong event, a wrong time offset, a
+  comparison turned around, a negative grace time). Three got no proper answer at first. After the fixes below, all six are
+  PROVEN, and the proposed patch repaired the platform each time.
+
+Two faults of Alibi itself came to light here and nowhere else. When several repairs and faults followed each other, a
+replay could compare against a "healthy" version that was itself broken, and Alibi blamed a repair as PROVEN. A replay now
+counts only if undoing every change brings the metric back to normal. And a job that stops with an error had no replay at
+all. Now the sandbox has to stop with the same error as production, and to run through without the change.
+All 105 simulated incidents were run again after these changes: every cause, decision and score stayed the same, except one
+development incident whose level rose from SUSPECTED to SUPPORTED, which is the expected level.
 
 ## Level 2: recommendations, and three new held-out sets
 
