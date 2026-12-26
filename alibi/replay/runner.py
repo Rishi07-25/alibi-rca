@@ -90,9 +90,9 @@ def run_replay(
     graph: Lineage,
     observed: float | None,
     cfg: AlibiConfig,
-    deadline: float | None = None,
     normal: float | None = None,
     error: str | None = None,
+    deadline: float | None = None,
 ) -> ReplayResult:
     try:
         return _run_replay(gw, replay_files, suspects, graph, observed, cfg, deadline, normal, error)

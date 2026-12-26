@@ -375,9 +375,9 @@ class Run:
             self.graph,
             observed,
             self.opts.config,
+            median if isinstance(median, float) else None,
+            self._failing_job_error(),
             self._sandbox_deadline(),
-            normal=median if isinstance(median, float) else None,
-            error=self._failing_job_error(),
         )
         self.trace.step(
             "replay",

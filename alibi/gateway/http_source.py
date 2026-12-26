@@ -20,7 +20,7 @@ from alibi.gateway.adapter import MAX_FILE_BYTES, AccessDenied
 
 TIMEOUT = 15
 MAX_FILES = 2000
-MAX_LIST_BYTES = 1_000_000
+MAX_INDEX_BYTES = 1_000_000
 LOOPBACK = ("127.0.0.1", "localhost", "::1")
 _SNAPSHOT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 
@@ -73,7 +73,7 @@ class HttpAdapter:
 
     def _listing(self) -> dict[str, Any]:
         try:
-            data = json.loads(self._get(f"{self._base}/", MAX_LIST_BYTES))
+            data = json.loads(self._get(f"{self._base}/", MAX_INDEX_BYTES))
         except ValueError as exc:
             raise SourceUnavailable("the evidence address did not send a list of files") from exc
         if not isinstance(data, dict):
