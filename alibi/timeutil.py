@@ -73,3 +73,11 @@ def _from_epoch(x: float) -> datetime:
 
 def iso(dt: datetime | None) -> str | None:
     return dt.astimezone(UTC).isoformat().replace("+00:00", "Z") if dt else None
+
+
+_DIGITS = re.compile(r"\d+")
+
+
+def template(message: str) -> str:
+    """A log message with its numbers blanked, so repeats of the same message compare equal."""
+    return _DIGITS.sub("#", message)[:120]

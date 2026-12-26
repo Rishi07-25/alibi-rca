@@ -8,6 +8,7 @@ burst, a shift in a component's output data, or a run of job failures. Each susp
 * output        did its own component's output become abnormal after it, and not before?
 * control       for a change with a declared scope, did peers outside the scope stay healthy?
 * runs          did jobs on its component start failing after it?
+* wording       without metrics or lineage: do the new errors name exactly what this change altered?
 
 The number of error lines attached to a suspect is recorded as ``loudness`` and deliberately not scored.
 """
@@ -18,14 +19,13 @@ import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
-from alibi.bundle.records import Bundle
+from alibi.bundle.records import Bundle, LogLine
 from alibi.config import AlibiConfig
 from alibi.detect.detector import Detection, failed
 from alibi.detect.stats import MetricIndex
 from alibi.evidence import EvidenceStore
 from alibi.investigate.lineage import Lineage, norm
-from alibi.investigate.timeline import template
-from alibi.timeutil import iso
+from alibi.timeutil import iso, template
 
 WEIGHTS = {
     "timing": (1.0, -4.0),
@@ -33,6 +33,7 @@ WEIGHTS = {
     "output": (2.0, -2.0),
     "control": (3.0, -3.0),
     "runs": (1.0, 0.0),
+    "wording": (2.0, 0.0),
 }
 DERIVED_PENALTY = 1.0  # suspects inferred from symptoms are less specific than recorded changes
 
@@ -42,13 +43,14 @@ class Check:
     result: str  # for | against | neutral | unknown
     detail: str
     evidence: list[str] = field(default_factory=list)
+    decisive: bool = False  # strong enough to count as a before-and-after comparison
 
 
 @dataclass
 class Suspect:
     id: str
     kind: str
-    source: str  # change | event | error_burst | data_shift | run_failures
+    source: str  # change | event | error_burst | data_shift | run_failures | log_event
     component: str | None
     node: str | None
     ts: datetime | None
@@ -124,7 +126,55 @@ def extract_suspects(
     _attach_or_add_bursts(bundle, suspects, graph, lo, hi, cfg)
     _add_data_shifts(det, suspects, graph, index, store, lo, hi)
     _add_run_failures(bundle, suspects, graph, lo, hi)
+    if not any(s.source in ("change", "event") for s in suspects):
+        _add_log_events(bundle, det, suspects, graph, anchor, lo)
     return suspects
+
+
+def _add_log_events(
+    bundle: Bundle, det: Detection, suspects: list[Suspect], graph: Lineage, onset: datetime, lo: datetime
+) -> None:
+    """With no recorded change, a warning that is new, comes before the symptom and sits upstream of it is a lead."""
+    feeds = {n for n, _ in graph.upstream(det.signal_node)} if det.signal_node else set()
+    old = {template(ln.message) for ln in bundle.logs if ln.ts and ln.ts < lo}
+    groups: dict[tuple[str, str], list[LogLine]] = {}
+    for ln in bundle.logs:
+        node = graph.resolve(ln.component)
+        near = node in feeds or (not feeds and norm(ln.component) == det.signal_node)
+        if ln.level == "WARN" and ln.ts and lo <= ln.ts <= onset and near and template(ln.message) not in old:
+            groups.setdefault((norm(ln.component), template(ln.message)), []).append(ln)
+    for (comp, _), lines in groups.items():
+        first = lines[0]
+        same = [ln for ln in bundle.logs if ln.ts and norm(ln.component) == comp]
+        around = [ln for ln in same if abs((ln.ts - first.ts).total_seconds()) <= 1800]
+        repeats = _repeats(around)
+        text = f"{first.message[:200]}" + (
+            f" (the same line was then logged twice: {repeats[0].message[:120]})" if repeats else ""
+        )
+        suspects.append(
+            Suspect(
+                f"log:{comp}:{len([s for s in suspects if s.source == 'log_event']) + 1}",
+                "data" if repeats else "log",
+                "log_event",
+                first.component,
+                graph.resolve(first.component),
+                first.ts,
+                first.ts_raw,
+                text,
+                list(dict.fromkeys([first.evidence_id, *(ln.evidence_id for ln in repeats)])),
+            )
+        )
+
+
+def _repeats(lines: list[LogLine]) -> list[LogLine]:
+    """The first message with identifying numbers that was logged twice word for word: the same work done again."""
+    seen: dict[str, LogLine] = {}
+    for ln in lines:
+        if ln.level == "INFO" and sum(ch.isdigit() for ch in ln.message) >= 4:
+            if ln.message in seen:
+                return [seen[ln.message], ln]
+            seen[ln.message] = ln
+    return []
 
 
 def _node_from_files(graph: Lineage, files: list[str]) -> str | None:
@@ -274,6 +324,8 @@ def run_checks(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, index
     s.checks["output"] = _output(s, det, graph, index, observed)
     s.checks["control"] = _control(s, bundle, det, index, observed)
     s.checks["runs"] = _runs(s, bundle, graph, observed)
+    if graph.empty or not bundle.metrics:  # the stronger checks need both, so read the errors themselves
+        s.checks["wording"] = _wording(s, bundle, det, graph, observed)
     s.score = score(s)
 
 
@@ -282,7 +334,7 @@ def score(s: Suspect) -> float:
     for name, check in s.checks.items():
         plus, minus = WEIGHTS[name]
         total += plus if check.result == "for" else minus if check.result == "against" else 0.0
-    if s.source in ("data_shift", "error_burst", "run_failures"):
+    if s.source in ("data_shift", "error_burst", "run_failures", "log_event"):
         total -= DERIVED_PENALTY
     return total
 
@@ -299,6 +351,8 @@ def _timing(s: Suspect, onset: datetime | None, cfg: AlibiConfig) -> Check:
 
 
 def _lineage(s: Suspect, det: Detection, graph: Lineage) -> Check:
+    if graph.empty and det.signal_node and norm(s.component) == det.signal_node:
+        return Check("for", f"it is on {s.component}, the component that raised the signal", s.evidence[:1])
     if graph.empty:
         return Check("unknown", "no lineage provided")
     if not det.signal_node or det.signal_node not in graph.names:
@@ -444,3 +498,52 @@ def _runs(s: Suspect, bundle: Bundle, graph: Lineage, observed: datetime | None)
             "neutral", f"only one failed run of {fails[0].job} after this change, too few to count", [fails[0].evidence_id]
         )
     return Check("neutral", "no job failures on this component after the change")
+
+
+_WORD = re.compile(r"<[A-Z_]+_\d+>|[A-Za-z0-9][\w]*")
+_CHANGED_LINE = re.compile(r"^[+-](?![+-]{2}).*$", re.M)
+
+
+def _specific(text: str) -> dict[str, str]:
+    """Words that identify one thing: names with an underscore, values with a unit, masked identities."""
+    words = {w for w in _WORD.findall(text) if len(w) >= 4}
+    return {
+        w.lower(): w
+        for w in sorted(words)
+        if w.startswith("<") or "_" in w or (re.search(r"\d", w) and re.search(r"[A-Za-z]", w))
+    }
+
+
+def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observed: datetime | None) -> Check:
+    if s.source not in ("change", "event") or s.ts is None or observed is None:
+        return Check("unknown", "")
+    change = next((c for c in bundle.changes if c.id == s.id), None)
+    text = s.summary
+    if change:
+        text += f" {change.before or ''} {change.after or ''} " + " ".join(_CHANGED_LINE.findall(change.diff[:20000]))
+    before = {template(ln.message) for ln in bundle.logs if ln.ts and ln.ts < s.ts}
+    feeds = {n for n, _ in graph.upstream(det.signal_node)} if det.signal_node else set()
+    new = [
+        ln
+        for ln in bundle.logs
+        if ln.ts and s.ts <= ln.ts <= observed and ln.level in ("ERROR", "CRITICAL") and template(ln.message) not in before
+    ]
+    new = [ln for ln in new if not feeds or graph.resolve(ln.component) in feeds]
+    parts = {norm(x) for x in (*graph.names, *(ln.component for ln in new), *(r.job for r in bundle.runs))}
+    for ln in new:
+        named, touched = _specific(ln.message), _specific(text)
+        shared = [named[w] for w in sorted(named) if w in touched and (norm(w) not in parts or w.startswith("<"))]
+        if not shared:
+            continue
+        runs = [r for r in bundle.runs if r.started_at and r.started_at <= observed and norm(r.job) == norm(ln.component)]
+        worked = [r for r in runs if r.started_at < s.ts and not failed(r.status)]
+        broke = [r for r in runs if r.started_at >= s.ts and failed(r.status)]
+        fine_after = [r for r in runs if r.started_at >= s.ts and not failed(r.status)]
+        detail = f"the new error in {ln.component} names {', '.join(shared[:3])}, which this change touched"
+        ids = [ln.evidence_id, *s.evidence[:1]]
+        if worked and broke and not fine_after:
+            detail += f"; {ln.component} worked in {len(worked)} run(s) before the change and in none after it"
+            ids += [worked[-1].evidence_id, broke[0].evidence_id]
+            return Check("for", detail, ids, decisive=True)
+        return Check("for", detail, ids)
+    return Check("neutral", "no new error names anything this change altered")

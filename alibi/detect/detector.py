@@ -6,15 +6,15 @@ Statistics and rules only. No LLM.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
-from alibi.bundle.records import Bundle, RunRecord, Signal
+from alibi.bundle.records import Bundle, LogLine, RunRecord, Signal
 from alibi.config import DetectConfig
 from alibi.detect.freetext import resolve_free_text
 from alibi.detect.stats import Baseline, MetricIndex, SeriesKey, is_anomalous
 from alibi.evidence import EvidenceStore
 from alibi.investigate.lineage import Lineage, norm
-from alibi.timeutil import iso
+from alibi.timeutil import iso, template
 
 FAILED = ("fail", "error", "timeout", "timed_out", "killed", "skipped", "aborted", "cancel")
 
@@ -48,7 +48,7 @@ def detect(bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceSt
     elif sig.kind == "job_failure":
         det = _job_failure(sig, bundle, store)
     else:
-        det = _error_alert(sig, bundle, index, store, cfg)
+        det = _error_alert(sig, bundle, graph, store)
     det.signal_node = node
     if det.verdict == "incident":
         _maintenance(det, sig, bundle, graph, node)
@@ -236,7 +236,7 @@ def _first_of_last_failure_run(runs: list[RunRecord]) -> datetime | None:
     return first
 
 
-def _error_alert(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStore, cfg: DetectConfig) -> Detection:
+def _error_alert(sig: Signal, bundle: Bundle, graph: Lineage, store: EvidenceStore) -> Detection:
     if sig.free_text and sig.component is None:
         return Detection(
             "insufficient_data",
@@ -247,9 +247,11 @@ def _error_alert(sig: Signal, bundle: Bundle, index: MetricIndex, store: Evidenc
     if sig.observed_at is None:
         return Detection("insufficient_data", "alert has no usable timestamp", symptom=_symptom(sig))
     comp = norm(sig.component)
-    errors = [
-        ln for ln in bundle.logs if ln.ts and ln.level in ("ERROR", "CRITICAL") and (not comp or norm(ln.component) == comp)
-    ]
+    all_errors = [ln for ln in bundle.logs if ln.ts and ln.level in ("ERROR", "CRITICAL")]
+    errors = [ln for ln in all_errors if not comp or norm(ln.component) == comp]
+    if not errors:  # the alert may be on a table while the errors are in the job that builds it
+        feeds = {n for n, _ in graph.upstream(graph.resolve(sig.component) or "")}
+        errors = [ln for ln in all_errors if graph.resolve(ln.component) in feeds] if feeds else []
     if not errors:
         return Detection(
             "incident",
@@ -268,10 +270,77 @@ def _error_alert(sig: Signal, bundle: Bundle, index: MetricIndex, store: Evidenc
         [e.evidence_id for e in window[:3]],
     )
     if len(window) <= max(2, 3 * rate):
+        open_run = _open_failure(sig, bundle, graph)
+        if open_run is not None:
+            since = store.derived(
+                f"runs:open:{norm(open_run.job)}",
+                f"{open_run.job} failed at {iso(open_run.started_at)} and has not succeeded since: {open_run.error[:160]}",
+                [open_run.evidence_id],
+            )
+            return Detection(
+                "incident",
+                f"{open_run.job}, which feeds the alerting component, has failed since {iso(open_run.started_at)} without a success",
+                [since],
+                open_run.started_at,
+                _symptom(sig),
+            )
+        unseen = _unseen_errors(errors, sig.observed_at)
+        if unseen and _too_little_history(bundle, sig.observed_at):
+            first = unseen[0]
+            new = store.derived(
+                f"errors:new:{comp or 'all'}",
+                f"{len(unseen)} error line(s) of a kind not logged before, the first at {iso(first.ts)}: {first.message[:160]}",
+                [e.evidence_id for e in unseen[:3]],
+            )
+            return Detection(
+                "incident",
+                f"{len(unseen)} error line(s) of a kind not seen before; the logs start too late to call this rate usual",
+                [new],
+                first.ts,
+                _symptom(sig),
+                notes=["missing: enough log history to know the usual error rate"],
+            )
         return Detection(
             "false_alarm", f"error volume ({len(window)}/h) is not above the usual rate ({rate:.1f}/h)", [ev], None, _symptom(sig)
         )
     return Detection("incident", f"error volume {len(window)}/h vs usual {rate:.1f}/h", [ev], window[0].ts, _symptom(sig))
+
+
+NORMAL_STRETCH = timedelta(days=2)
+
+
+def _too_little_history(bundle: Bundle, observed: datetime) -> bool:
+    """A low error rate only means "usual" when the logs also cover a normal stretch before the alert."""
+    first = min((ln.ts for ln in bundle.logs if ln.ts), default=observed)
+    return observed - first < NORMAL_STRETCH
+
+
+def _open_failure(sig: Signal, bundle: Bundle, graph: Lineage) -> RunRecord | None:
+    """The first failure of a job at or upstream of the alert that worked before and has not worked since."""
+    node = graph.resolve(sig.component)
+    feeds = {n for n, _ in graph.upstream(node)} if node else set()
+    by_job: dict[str, list[RunRecord]] = {}
+    for r in bundle.runs:
+        if (
+            r.started_at
+            and r.started_at <= sig.observed_at
+            and (graph.resolve(r.job) in feeds or norm(r.job) == norm(sig.component))
+        ):
+            by_job.setdefault(norm(r.job), []).append(r)
+    found = []
+    for runs in by_job.values():
+        runs.sort(key=lambda r: r.started_at)
+        streak = [r for r in runs if r.started_at >= (_first_of_last_failure_run(runs) or datetime.max.replace(tzinfo=UTC))]
+        if streak and len(streak) < len(runs):
+            found.append(streak[0])
+    return min(found, key=lambda r: r.started_at, default=None)
+
+
+def _unseen_errors(errors: list[LogLine], observed: datetime) -> list[LogLine]:
+    """Errors in the last day whose wording never appeared earlier, oldest first."""
+    start = observed - timedelta(hours=24)
+    old = {template(e.message) for e in errors if e.ts < start}
+    return sorted((e for e in errors if start <= e.ts <= observed and template(e.message) not in old), key=lambda e: e.ts)
 
 
 def _maintenance(det: Detection, sig: Signal, bundle: Bundle, graph: Lineage, node: str | None) -> None:

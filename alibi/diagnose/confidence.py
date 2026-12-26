@@ -1,7 +1,8 @@
 """The confidence rules. Code sets the level; nothing an LLM writes can change it.
 
 PROVEN     replay is faithful, undo recovers >= threshold AND inject recreates >= threshold
-SUPPORTED  no complete replay for this suspect, but a control comparison backs it
+SUPPORTED  no complete replay for this suspect, but a control comparison backs it, or the new error names what the
+           change altered and the job worked in every run before it and in none after it
 SUSPECTED  only timing and lineage match, with nothing against, or two suspects fit equally well
 UNKNOWN    no suspect, or evidence missing or contradictory
 """
@@ -51,6 +52,11 @@ def level_for(s: Suspect | None, replay: ReplayResult, threshold: float, pair: d
     if control and control.result == "for":
         return Confidence("SUPPORTED", f"no complete replay; control comparison backs it: {control.detail}")
     timing, lineage = s.checks.get("timing"), s.checks.get("lineage")
+    wording = s.checks.get("wording")
+    if timing and timing.result == "for" and wording and wording.result == "for" and not s.against():
+        if wording.decisive:
+            return Confidence("SUPPORTED", f"no complete replay; before and after differ: {wording.detail}")
+        return Confidence("SUSPECTED", f"not replayed and no control comparison, but {wording.detail}")
     if timing and timing.result == "for" and lineage and lineage.result == "for":
         if s.checks.get("output") and s.checks["output"].result == "against":
             return Confidence(

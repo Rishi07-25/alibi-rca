@@ -2,15 +2,12 @@
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from alibi.bundle.records import Bundle
 from alibi.detect.detector import failed
-from alibi.timeutil import iso
-
-_TEMPLATE = re.compile(r"\d+")
+from alibi.timeutil import iso, template
 
 
 @dataclass(frozen=True)
@@ -22,10 +19,6 @@ class TimelineEntry:
     component: str | None
     text: str
     evidence_id: str
-
-
-def template(message: str) -> str:
-    return _TEMPLATE.sub("#", message)[:120]
 
 
 def build_timeline(bundle: Bundle, start: datetime, end: datetime, extra: list[TimelineEntry]) -> list[TimelineEntry]:

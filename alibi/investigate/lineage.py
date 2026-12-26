@@ -45,6 +45,9 @@ class Lineage:
             return None
         if n in self.names:
             return n
+        tails = [k for k, shown in self.names.items() if norm(shown.rsplit(".", 1)[-1]) == n]
+        if len(tails) == 1:  # orders -> staging.orders
+            return tails[0]
         candidates = [k for k in self.names if min(len(k), len(n)) >= 4 and (k in n or n in k)]
         if not candidates:
             return None
