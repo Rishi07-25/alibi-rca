@@ -1,0 +1,7 @@
+{
+ "alert": "margin-check failed",
+ "job": "margin-check",
+ "status": "failed",
+ "fired_at": "2026-08-03T05:15:00Z",
+ "message": "margin-check failed"
+}

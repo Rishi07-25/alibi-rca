@@ -1,0 +1,7 @@
+{
+ "alert": "courier-sync failed",
+ "job": "courier-sync",
+ "status": "failed",
+ "fired_at": "2026-06-10T22:00:00Z",
+ "message": "courier-sync failed"
+}

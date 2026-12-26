@@ -1,0 +1,3 @@
+2026-03-25T04:00:00Z new rain jackets can be picked up at the depot
+2026-03-25T23:00:00Z two vans are in the workshop
+2026-03-26T21:00:00Z all handhelds got their update tonight, drivers can now type names with accents

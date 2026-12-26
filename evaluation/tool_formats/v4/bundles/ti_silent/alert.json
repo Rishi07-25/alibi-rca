@@ -1,0 +1,7 @@
+{
+ "alert": "returns-merge failed",
+ "job": "returns-merge",
+ "status": "failed",
+ "fired_at": "2025-11-04T03:00:00Z",
+ "message": "returns-merge failed"
+}

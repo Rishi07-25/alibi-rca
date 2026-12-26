@@ -1,0 +1,7 @@
+{
+ "alert": "dock-schedule failed",
+ "job": "dock-schedule",
+ "status": "failed",
+ "fired_at": "2026-01-20T11:00:00Z",
+ "message": "dock-schedule failed"
+}

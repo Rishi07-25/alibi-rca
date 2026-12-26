@@ -1,0 +1,8 @@
+{
+ "incident": "ti_new_area",
+ "verdict": "incident",
+ "cause": [
+  "501"
+ ],
+ "class": "Data source"
+}

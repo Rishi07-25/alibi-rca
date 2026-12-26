@@ -1,0 +1,8 @@
+{
+ "incident": "ti_second_factor",
+ "verdict": "incident",
+ "cause": [
+  "one-time code"
+ ],
+ "class": "Authentication and connectivity"
+}

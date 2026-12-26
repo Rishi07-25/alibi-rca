@@ -1,0 +1,7 @@
+{
+ "alert": "recipient-names-load failed",
+ "job": "recipient-names-load",
+ "status": "failed",
+ "fired_at": "2026-03-27T04:00:00Z",
+ "message": "recipient-names-load failed"
+}

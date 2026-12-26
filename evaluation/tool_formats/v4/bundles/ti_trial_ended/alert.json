@@ -1,0 +1,7 @@
+{
+ "alert": "tour-planner failed",
+ "job": "tour-planner",
+ "status": "failed",
+ "fired_at": "2026-09-14T08:30:00Z",
+ "message": "tour-planner failed"
+}

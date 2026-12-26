@@ -1,0 +1,8 @@
+{
+ "incident": "ti_price_currency",
+ "verdict": "incident",
+ "cause": [
+  "euros"
+ ],
+ "class": "Data source"
+}

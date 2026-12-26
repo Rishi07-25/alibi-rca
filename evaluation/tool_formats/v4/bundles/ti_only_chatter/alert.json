@@ -1,0 +1,7 @@
+{
+ "alert": "pallet-count failed",
+ "job": "pallet-count",
+ "status": "failed",
+ "fired_at": "2026-02-11T10:00:00Z",
+ "message": "pallet-count failed"
+}

@@ -1,0 +1,7 @@
+{
+ "alert": "seal-audit failed",
+ "job": "seal-audit",
+ "status": "failed",
+ "fired_at": "2025-12-09T06:45:00Z",
+ "message": "seal-audit failed"
+}

@@ -1,0 +1,7 @@
+{
+ "alert": "bank-statement-import failed",
+ "job": "bank-statement-import",
+ "status": "failed",
+ "fired_at": "2026-10-02T06:00:00Z",
+ "message": "bank-statement-import failed"
+}

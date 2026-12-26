@@ -1,0 +1,7 @@
+{
+ "alert": "tariff-lookup failed",
+ "job": "tariff-lookup",
+ "status": "failed",
+ "fired_at": "2026-04-18T09:00:00Z",
+ "message": "tariff-lookup failed"
+}

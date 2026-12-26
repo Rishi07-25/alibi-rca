@@ -1,0 +1,8 @@
+{
+ "incident": "ti_trial_ended",
+ "verdict": "incident",
+ "cause": [
+  "trial"
+ ],
+ "class": "Third-party"
+}

@@ -1,0 +1,9 @@
+2026-09-08T08:30:00Z INFO tour-planner planned 212 tours
+2026-09-09T08:30:00Z INFO tour-planner planned 212 tours
+2026-09-10T08:30:00Z INFO tour-planner planned 212 tours
+2026-09-11T08:30:00Z INFO tour-planner planned 212 tours
+2026-09-12T08:30:00Z INFO tour-planner planned 212 tours
+2026-09-13T08:30:00Z INFO tour-planner planned 212 tours
+2026-09-14T08:18:00Z ERROR tour-planner optimiser refused the request: feature is not enabled for this account
+2026-09-14T08:24:00Z ERROR tour-planner optimiser refused the request: feature is not enabled for this account
+2026-09-14T08:30:00Z ERROR tour-planner optimiser refused the request: feature is not enabled for this account
