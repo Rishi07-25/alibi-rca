@@ -1,0 +1,62 @@
+{
+ "metadata": {
+  "generated_at": "2026-11-10T03:40:00Z",
+  "dbt_version": "1.8.3"
+ },
+ "results": [
+  {
+   "unique_id": "model.acme.stg_routes",
+   "status": "success",
+   "timing": [
+    {
+     "name": "execute",
+     "started_at": "2026-11-10T03:40:00Z",
+     "completed_at": "2026-11-10T03:42:00Z"
+    }
+   ],
+   "adapter_response": {
+    "rows_affected": 20210
+   }
+  },
+  {
+   "unique_id": "model.acme.int_stop_costs",
+   "status": "success",
+   "timing": [
+    {
+     "name": "execute",
+     "started_at": "2026-11-10T03:40:00Z",
+     "completed_at": "2026-11-10T03:42:00Z"
+    }
+   ],
+   "adapter_response": {
+    "rows_affected": 20210
+   }
+  },
+  {
+   "unique_id": "model.acme.fct_route_costs",
+   "status": "success",
+   "timing": [
+    {
+     "name": "execute",
+     "started_at": "2026-11-10T03:40:00Z",
+     "completed_at": "2026-11-10T03:42:00Z"
+    }
+   ],
+   "adapter_response": {
+    "rows_affected": 20210
+   }
+  },
+  {
+   "unique_id": "test.acme.not_null_fct_route_costs_driver_rate.8f3a",
+   "status": "pass",
+   "failures": 0,
+   "timing": [
+    {
+     "name": "execute",
+     "started_at": "2026-11-10T03:40:00Z",
+     "completed_at": "2026-11-10T03:40:00Z"
+    }
+   ]
+  }
+ ]
+}

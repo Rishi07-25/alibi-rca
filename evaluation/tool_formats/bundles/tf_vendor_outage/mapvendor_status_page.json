@@ -1,0 +1,29 @@
+{
+ "page": {
+  "id": "k1",
+  "name": "MapVendor",
+  "url": "https://status.mapvendor.example"
+ },
+ "incidents": [
+  {
+   "id": "9qk1x7z",
+   "name": "Elevated error rates on Geocoding API",
+   "status": "monitoring",
+   "impact": "major",
+   "created_at": "2026-11-06T14:19:00Z",
+   "started_at": "2026-11-06T14:19:00Z",
+   "resolved_at": null,
+   "components": [
+    {
+     "name": "Geocoding API"
+    }
+   ],
+   "incident_updates": [
+    {
+     "body": "We are investigating 503 responses from the geocoding endpoint.",
+     "created_at": "2026-11-06T14:40:00Z"
+    }
+   ]
+  }
+ ]
+}

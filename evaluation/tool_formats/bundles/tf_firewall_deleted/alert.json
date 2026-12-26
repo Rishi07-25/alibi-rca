@@ -1,0 +1,16 @@
+{
+ "incident": {
+  "incident_id": "0.zz9",
+  "policy_name": "Cloud Run job failing",
+  "condition_name": "crm-replica-sync failed executions",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "started_at": 1796422500,
+  "state": "open",
+  "summary": "crm-replica-sync has failed 4 times"
+ }
+}

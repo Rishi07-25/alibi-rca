@@ -1,0 +1,19 @@
+{
+ "receiver": "data-oncall",
+ "status": "firing",
+ "alerts": [
+  {
+   "status": "firing",
+   "labels": {
+    "alertname": "JobErrorRateHigh",
+    "job_name": "rate-card-sync",
+    "severity": "page"
+   },
+   "annotations": {
+    "summary": "rate-card-sync error ratio above 50% for 30m"
+   },
+   "startsAt": "2026-11-18T09:00:00Z",
+   "endsAt": "0001-01-01T00:00:00Z"
+  }
+ ]
+}

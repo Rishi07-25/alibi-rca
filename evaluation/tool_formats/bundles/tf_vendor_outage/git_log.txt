@@ -1,0 +1,8 @@
+commit ab12cd34ef567890ab12cd34ef567890ab12cd34
+Author: Kofi Mensah <kofi@acme.example>
+Date:   Wed Nov 4 09:15:00 2026 +0000
+
+    address-geocoder: log row counts
+
+ jobs/address_geocoder/main.py | 3 +++
+ 1 file changed, 3 insertions(+)

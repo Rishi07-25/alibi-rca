@@ -1,0 +1,6 @@
+{
+ "alert": "Dataset stale",
+ "table": "stock_levels",
+ "message": "stock_levels has no rows for 2026-11-20",
+ "fired_at": "2026-11-20T04:30:00Z"
+}

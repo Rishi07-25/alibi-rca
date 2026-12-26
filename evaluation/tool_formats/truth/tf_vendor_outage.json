@@ -1,0 +1,8 @@
+{
+ "incident": "tf_vendor_outage",
+ "verdict": "incident",
+ "cause": [
+  "9qk1x7z"
+ ],
+ "class": "API and external dependency"
+}

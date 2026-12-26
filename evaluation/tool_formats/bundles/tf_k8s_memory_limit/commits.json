@@ -1,0 +1,50 @@
+[
+ {
+  "sha": "e07d3aa94c1b2d3e4f5061728394a5b6c7d8e9f0",
+  "commit": {
+   "message": "Cut memory requests to save cost",
+   "author": {
+    "name": "ravi",
+    "email": "ravi@acme.example",
+    "date": "2026-12-02T13:22:40Z"
+   },
+   "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-02T13:22:40Z"
+   }
+  },
+  "files": [
+   {
+    "filename": "deploy/geo-enricher/values.yaml",
+    "status": "modified",
+    "changes": 2,
+    "patch": "@@ -8,3 +8,3 @@ resources:\n   limits:\n-    memory: 3Gi\n+    memory: 768Mi\n     cpu: 1\n"
+   }
+  ]
+ },
+ {
+  "sha": "19ab44c0d1e2f30415263748596a7b8c9d0e1f2a",
+  "commit": {
+   "message": "Bump invoice-api to 3.4.1",
+   "author": {
+    "name": "ines",
+    "email": "ines@acme.example",
+    "date": "2026-12-02T11:05:02Z"
+   },
+   "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-02T11:05:02Z"
+   }
+  },
+  "files": [
+   {
+    "filename": "deploy/invoice-api/values.yaml",
+    "status": "modified",
+    "changes": 2,
+    "patch": "@@ -2,2 +2,2 @@\n-  tag: 3.4.0\n+  tag: 3.4.1\n"
+   }
+  ]
+ }
+]

@@ -1,0 +1,36 @@
+{
+ "metadata": {
+  "project_name": "acme"
+ },
+ "nodes": {
+  "model.acme.stg_routes": {
+   "depends_on": {
+    "nodes": [
+     "source.acme.tms.routes"
+    ]
+   }
+  },
+  "model.acme.int_stop_costs": {
+   "depends_on": {
+    "nodes": [
+     "model.acme.stg_routes",
+     "source.acme.hr.driver_rates"
+    ]
+   }
+  },
+  "model.acme.fct_route_costs": {
+   "depends_on": {
+    "nodes": [
+     "model.acme.int_stop_costs"
+    ]
+   }
+  },
+  "test.acme.not_null_fct_route_costs_driver_rate.8f3a": {
+   "depends_on": {
+    "nodes": [
+     "model.acme.fct_route_costs"
+    ]
+   }
+  }
+ }
+}

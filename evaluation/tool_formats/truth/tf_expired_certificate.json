@@ -1,0 +1,9 @@
+{
+ "incident": "tf_expired_certificate",
+ "verdict": "incident",
+ "cause": [
+  "certificate has expired"
+ ],
+ "class": "Authentication and connectivity",
+ "or_unknown_with": "certificate"
+}

@@ -1,0 +1,8 @@
+{
+ "incident": "tf_sql_timezone",
+ "verdict": "incident",
+ "cause": [
+  "5d90ac3"
+ ],
+ "class": "Data transformation and SQL"
+}

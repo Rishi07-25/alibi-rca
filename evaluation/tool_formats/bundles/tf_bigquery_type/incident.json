@@ -1,0 +1,17 @@
+{
+ "incident": {
+  "incident_id": "0.nq1",
+  "policy_name": "Scheduled query failed",
+  "condition_name": "parcel_weights insert failed",
+  "resource": {
+   "type": "bigquery_dts_config",
+   "labels": {
+    "table_id": "parcel_weights"
+   }
+  },
+  "started_at": 1796800200,
+  "state": "open",
+  "summary": "Scheduled query for mart.parcel_weights failed"
+ },
+ "version": "1.2"
+}

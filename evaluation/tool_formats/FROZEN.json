@@ -1,0 +1,6 @@
+{
+ "frozen_at": "2026-12-26",
+ "agent_commit_at_freeze": "8c465f5",
+ "sha256": "87a2769a09a7599923f6e3a98f98886c1fd8484cf52029de39789ffe705809a7",
+ "note": "Frozen before Alibi was run on this set. Only the four incidents used while building the readers were seen before."
+}

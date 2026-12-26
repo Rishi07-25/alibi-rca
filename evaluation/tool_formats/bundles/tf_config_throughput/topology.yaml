@@ -1,0 +1,3 @@
+edges:
+  - {from: scan-reader, to: scan-writer}
+  - {from: scan-writer, to: scans_table}

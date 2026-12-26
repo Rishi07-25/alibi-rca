@@ -1,0 +1,9 @@
+{
+ "incident": "tf_config_throughput",
+ "verdict": "incident",
+ "cause": [
+  "batch_max_messages",
+  "CHG0041877"
+ ],
+ "class": "Infrastructure and configuration"
+}

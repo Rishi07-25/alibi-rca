@@ -1,0 +1,197 @@
+[
+ {
+  "insertId": "12dfd280e5ba30",
+  "timestamp": "2026-11-30T09:45:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "job completed successfully, rows=88120",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "fe59202998209a",
+  "timestamp": "2026-11-30T21:45:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "job completed successfully, rows=88120",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "d5f24db393e8cc",
+  "timestamp": "2026-12-01T09:45:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "job completed successfully, rows=88120",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "3abf6f2bb34fe5",
+  "timestamp": "2026-12-01T21:45:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "job completed successfully, rows=88120",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "84380ae3f38584",
+  "timestamp": "2026-12-02T09:45:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "job completed successfully, rows=88120",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "71125b3aa43523",
+  "timestamp": "2026-12-02T21:45:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "job completed successfully, rows=88120",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "58424bc4638553",
+  "timestamp": "2026-12-03T09:45:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "job completed successfully, rows=88120",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "bc0eee126de5ff",
+  "timestamp": "2026-12-03T21:45:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "job completed successfully, rows=88120",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "bd11f2efd63d09",
+  "timestamp": "2026-12-04T09:45:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "job completed successfully, rows=88120",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "730805c9253a95",
+  "timestamp": "2026-12-04T21:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "psycopg2.OperationalError: connection to server at \"10.20.0.14\", port 5432 failed: Connection timed out. Is the server running on that host and accepting TCP/IP connections?",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "62889257441b51",
+  "timestamp": "2026-12-04T21:52:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "psycopg2.OperationalError: connection to server at \"10.20.0.14\", port 5432 failed: Connection timed out. Is the server running on that host and accepting TCP/IP connections?",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "80ede5b54758b7",
+  "timestamp": "2026-12-04T21:59:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "psycopg2.OperationalError: connection to server at \"10.20.0.14\", port 5432 failed: Connection timed out. Is the server running on that host and accepting TCP/IP connections?",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4f3c1e57545d22",
+  "timestamp": "2026-12-04T22:06:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "crm-replica-sync"
+   }
+  },
+  "textPayload": "psycopg2.OperationalError: connection to server at \"10.20.0.14\", port 5432 failed: Connection timed out. Is the server running on that host and accepting TCP/IP connections?",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ }
+]

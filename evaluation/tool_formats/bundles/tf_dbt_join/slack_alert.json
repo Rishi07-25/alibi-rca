@@ -1,0 +1,7 @@
+{
+ "text": "dbt test failed",
+ "test": "not_null_fct_route_costs_driver_rate",
+ "status": "fail",
+ "failures": 1874,
+ "ts": "1794368640"
+}

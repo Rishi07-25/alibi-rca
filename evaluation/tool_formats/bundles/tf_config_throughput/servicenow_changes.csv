@@ -1,0 +1,3 @@
+number,opened_at,start_date,cmdb_ci,short_description,description,assigned_to
+CHG0041877,2026-11-29 15:00:00,2026-11-30 06:45:00,scan-writer,Tune scan-writer batching,Set batch_max_messages from 500 to 50 to cut latency,Ravi K
+CHG0041869,2026-11-28 10:00:00,2026-11-30 02:00:00,office-wifi,Replace access point,Level 2 access point swap,IT desk

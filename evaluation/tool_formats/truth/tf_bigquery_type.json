@@ -1,0 +1,8 @@
+{
+ "incident": "tf_bigquery_type",
+ "verdict": "incident",
+ "cause": [
+  "3fa8d10"
+ ],
+ "class": "Schema and data contract"
+}

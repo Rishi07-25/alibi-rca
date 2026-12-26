@@ -1,0 +1,1 @@
+Airflow: dag partner_manifest failed at 2026-10-30 00:20 UTC (task pull_manifest, 3 attempts)

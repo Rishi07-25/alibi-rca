@@ -1,0 +1,132 @@
+[
+ {
+  "job_id": "bquxjob_5a1",
+  "creation_time": "2026-12-04T07:00:00Z",
+  "start_time": "2026-12-04T07:00:00Z",
+  "end_time": "2026-12-04T07:00:41Z",
+  "statement_type": "INSERT",
+  "state": "DONE",
+  "destination_table": {
+   "project_id": "acme-data",
+   "dataset_id": "mart",
+   "table_id": "parcel_weights"
+  },
+  "referenced_tables": [
+   {
+    "project_id": "acme-data",
+    "dataset_id": "raw",
+    "table_id": "scale_readings"
+   }
+  ],
+  "error_result": null
+ },
+ {
+  "job_id": "bquxjob_4a1",
+  "creation_time": "2026-12-05T07:00:00Z",
+  "start_time": "2026-12-05T07:00:00Z",
+  "end_time": "2026-12-05T07:00:41Z",
+  "statement_type": "INSERT",
+  "state": "DONE",
+  "destination_table": {
+   "project_id": "acme-data",
+   "dataset_id": "mart",
+   "table_id": "parcel_weights"
+  },
+  "referenced_tables": [
+   {
+    "project_id": "acme-data",
+    "dataset_id": "raw",
+    "table_id": "scale_readings"
+   }
+  ],
+  "error_result": null
+ },
+ {
+  "job_id": "bquxjob_3a1",
+  "creation_time": "2026-12-06T07:00:00Z",
+  "start_time": "2026-12-06T07:00:00Z",
+  "end_time": "2026-12-06T07:00:41Z",
+  "statement_type": "INSERT",
+  "state": "DONE",
+  "destination_table": {
+   "project_id": "acme-data",
+   "dataset_id": "mart",
+   "table_id": "parcel_weights"
+  },
+  "referenced_tables": [
+   {
+    "project_id": "acme-data",
+    "dataset_id": "raw",
+    "table_id": "scale_readings"
+   }
+  ],
+  "error_result": null
+ },
+ {
+  "job_id": "bquxjob_2a1",
+  "creation_time": "2026-12-07T07:00:00Z",
+  "start_time": "2026-12-07T07:00:00Z",
+  "end_time": "2026-12-07T07:00:41Z",
+  "statement_type": "INSERT",
+  "state": "DONE",
+  "destination_table": {
+   "project_id": "acme-data",
+   "dataset_id": "mart",
+   "table_id": "parcel_weights"
+  },
+  "referenced_tables": [
+   {
+    "project_id": "acme-data",
+    "dataset_id": "raw",
+    "table_id": "scale_readings"
+   }
+  ],
+  "error_result": null
+ },
+ {
+  "job_id": "bquxjob_1a1",
+  "creation_time": "2026-12-08T07:00:00Z",
+  "start_time": "2026-12-08T07:00:00Z",
+  "end_time": "2026-12-08T07:00:41Z",
+  "statement_type": "INSERT",
+  "state": "DONE",
+  "destination_table": {
+   "project_id": "acme-data",
+   "dataset_id": "mart",
+   "table_id": "parcel_weights"
+  },
+  "referenced_tables": [
+   {
+    "project_id": "acme-data",
+    "dataset_id": "raw",
+    "table_id": "scale_readings"
+   }
+  ],
+  "error_result": null
+ },
+ {
+  "job_id": "bquxjob_0a1",
+  "creation_time": "2026-12-09T07:00:00Z",
+  "start_time": "2026-12-09T07:00:00Z",
+  "end_time": "2026-12-09T07:00:41Z",
+  "statement_type": "INSERT",
+  "state": "DONE",
+  "destination_table": {
+   "project_id": "acme-data",
+   "dataset_id": "mart",
+   "table_id": "parcel_weights"
+  },
+  "referenced_tables": [
+   {
+    "project_id": "acme-data",
+    "dataset_id": "raw",
+    "table_id": "scale_readings"
+   }
+  ],
+  "error_result": {
+   "reason": "invalidQuery",
+   "location": "query",
+   "message": "Query column 3 has type STRING which cannot be inserted into column weight_kg, which has type FLOAT64 at [4:1]"
+  }
+ }
+]

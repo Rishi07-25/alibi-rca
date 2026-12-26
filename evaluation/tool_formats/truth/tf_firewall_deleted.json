@@ -1,0 +1,8 @@
+{
+ "incident": "tf_firewall_deleted",
+ "verdict": "incident",
+ "cause": [
+  "allow-crm-db"
+ ],
+ "class": "Authentication and connectivity"
+}

@@ -1,0 +1,19 @@
+{
+ "version": "4",
+ "groupKey": "x",
+ "alerts": [
+  {
+   "status": "firing",
+   "labels": {
+    "alertname": "KubePodCrashLooping",
+    "deployment": "geo-enricher",
+    "namespace": "prod",
+    "severity": "critical"
+   },
+   "annotations": {
+    "description": "Deployment prod/geo-enricher has been restarting for 30 minutes"
+   },
+   "startsAt": "2026-12-02T14:30:00Z"
+  }
+ ]
+}

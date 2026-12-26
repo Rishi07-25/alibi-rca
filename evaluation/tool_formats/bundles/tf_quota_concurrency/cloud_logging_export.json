@@ -1,0 +1,3152 @@
+[
+ {
+  "insertId": "96a67df81b2579",
+  "timestamp": "2026-11-15T21:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4400 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "f186fbe4903fdd",
+  "timestamp": "2026-11-15T21:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-0",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e2364bde656d9c",
+  "timestamp": "2026-11-15T21:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-1",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "fc3b5a6fede31e",
+  "timestamp": "2026-11-15T21:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-2",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b05e2f6887dc36",
+  "timestamp": "2026-11-15T22:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4401 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "84874536e23172",
+  "timestamp": "2026-11-15T22:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-3",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "6026b593ae362d",
+  "timestamp": "2026-11-15T22:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-4",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "f5bd18394047c6",
+  "timestamp": "2026-11-15T23:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4402 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "180e8e37167da3",
+  "timestamp": "2026-11-15T23:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-5",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "0ec03421c0c456",
+  "timestamp": "2026-11-15T23:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-6",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "1f4f6fe942bf67",
+  "timestamp": "2026-11-15T23:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-7",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "434257c0ae9a45",
+  "timestamp": "2026-11-16T00:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4403 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "0150ebca4a0f79",
+  "timestamp": "2026-11-16T00:20:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-8",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "6f7697e3a37a8b",
+  "timestamp": "2026-11-16T00:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-9",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e1c56fc0ae46d3",
+  "timestamp": "2026-11-16T01:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4404 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "709161c46282e7",
+  "timestamp": "2026-11-16T01:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-10",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b1edafc8aadcaf",
+  "timestamp": "2026-11-16T01:35:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-11",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "ce66fb3c2858a6",
+  "timestamp": "2026-11-16T02:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4405 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "2e71553d1d1eb4",
+  "timestamp": "2026-11-16T02:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-12",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "35f3da05e12317",
+  "timestamp": "2026-11-16T02:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-13",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "35fe490893eb64",
+  "timestamp": "2026-11-16T02:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-14",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "cff4046d1b6649",
+  "timestamp": "2026-11-16T03:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4406 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e04049d8ae8b75",
+  "timestamp": "2026-11-16T03:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-15",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "8a27e571522179",
+  "timestamp": "2026-11-16T03:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-16",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "bf902e11c75028",
+  "timestamp": "2026-11-16T04:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4407 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "40438c8cc02c7d",
+  "timestamp": "2026-11-16T04:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-17",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "7b0f56ecfb0d8d",
+  "timestamp": "2026-11-16T04:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-18",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "9d062833ae1f69",
+  "timestamp": "2026-11-16T04:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-19",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "c049f0ec02fc5e",
+  "timestamp": "2026-11-16T05:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4408 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "c3d20319eae790",
+  "timestamp": "2026-11-16T05:20:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-20",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b2e96c006a2afe",
+  "timestamp": "2026-11-16T05:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-21",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "f57293805d69b1",
+  "timestamp": "2026-11-16T06:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4409 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "98c89c2d254a71",
+  "timestamp": "2026-11-16T06:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-22",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "0afc5c5a6c49c2",
+  "timestamp": "2026-11-16T06:35:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-23",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "364e45af6a4037",
+  "timestamp": "2026-11-16T07:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4410 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "d07ba425e0f789",
+  "timestamp": "2026-11-16T07:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-24",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "defbf67ba68377",
+  "timestamp": "2026-11-16T07:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-25",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "747cbcec2ef199",
+  "timestamp": "2026-11-16T07:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-26",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "5935df23abad61",
+  "timestamp": "2026-11-16T08:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4411 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "5a6f5f739977d4",
+  "timestamp": "2026-11-16T08:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-27",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "bfe69bb5eca3d4",
+  "timestamp": "2026-11-16T08:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-28",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "c20e676eda898c",
+  "timestamp": "2026-11-16T09:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4412 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "15a3a285acd09e",
+  "timestamp": "2026-11-16T09:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-29",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "1c8953f767148e",
+  "timestamp": "2026-11-16T09:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-30",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "c126a73e97e5c4",
+  "timestamp": "2026-11-16T09:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-31",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "f3ad9a8943c726",
+  "timestamp": "2026-11-16T10:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4413 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "028a9e9f758907",
+  "timestamp": "2026-11-16T10:20:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-32",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b9378133fc93c7",
+  "timestamp": "2026-11-16T10:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-33",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "5560ddd34dbdb2",
+  "timestamp": "2026-11-16T11:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4414 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b6830679814307",
+  "timestamp": "2026-11-16T11:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-34",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "d93500008cfc21",
+  "timestamp": "2026-11-16T11:35:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-35",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "fab79fa8acca9f",
+  "timestamp": "2026-11-16T12:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4415 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "af81654a014aed",
+  "timestamp": "2026-11-16T12:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-36",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "a0b201cc1e3522",
+  "timestamp": "2026-11-16T12:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-37",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "3d204286623e92",
+  "timestamp": "2026-11-16T12:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-38",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "ddcd2503b5b66b",
+  "timestamp": "2026-11-16T13:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4416 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "3958f0b56f1907",
+  "timestamp": "2026-11-16T13:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-39",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "50a62443c0cecf",
+  "timestamp": "2026-11-16T13:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-40",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "7cace056c76cab",
+  "timestamp": "2026-11-16T14:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4417 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "8fdb0d06fbbec9",
+  "timestamp": "2026-11-16T14:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-41",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "6e1d09a918c910",
+  "timestamp": "2026-11-16T14:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-42",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "67406958a19185",
+  "timestamp": "2026-11-16T14:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-43",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "22c724371fee29",
+  "timestamp": "2026-11-16T15:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4418 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e60a22a0774acb",
+  "timestamp": "2026-11-16T15:20:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-44",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b53fe276cee7ca",
+  "timestamp": "2026-11-16T15:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-45",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4e6a2a748e930c",
+  "timestamp": "2026-11-16T16:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4419 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "5b18ac44b966d6",
+  "timestamp": "2026-11-16T16:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-46",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b8fe55f057092f",
+  "timestamp": "2026-11-16T16:35:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-47",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4bb5240371be71",
+  "timestamp": "2026-11-16T17:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4420 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "c52cce70efb1ac",
+  "timestamp": "2026-11-16T17:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-48",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "75c8934658ff6c",
+  "timestamp": "2026-11-16T17:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-49",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "2e7ca4cb5a96b5",
+  "timestamp": "2026-11-16T17:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-50",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "80bfd4b883a152",
+  "timestamp": "2026-11-16T18:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4421 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "22e82f982f5be3",
+  "timestamp": "2026-11-16T18:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-51",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "2d0d0bbef8edff",
+  "timestamp": "2026-11-16T18:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-52",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "0993f7e6bd3d49",
+  "timestamp": "2026-11-16T19:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4422 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4fc8b418badb99",
+  "timestamp": "2026-11-16T19:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-53",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b8eeb8f778c891",
+  "timestamp": "2026-11-16T19:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-54",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "93716784576f0a",
+  "timestamp": "2026-11-16T19:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-55",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "3969ad6ff4d288",
+  "timestamp": "2026-11-16T20:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4423 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "02cf6e5da6ab08",
+  "timestamp": "2026-11-16T20:20:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-56",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "9b3420851040dc",
+  "timestamp": "2026-11-16T20:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-57",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "c8d54b8003a7b3",
+  "timestamp": "2026-11-16T21:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4424 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "5b22e020c283ae",
+  "timestamp": "2026-11-16T21:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-58",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "42b4f3dc5bc3f3",
+  "timestamp": "2026-11-16T21:35:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-59",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "fc277e0d95f3b4",
+  "timestamp": "2026-11-16T22:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4425 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "9ba6fed760fd6f",
+  "timestamp": "2026-11-16T22:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-60",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "87bd6c1c0292ca",
+  "timestamp": "2026-11-16T22:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-61",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "cc707dc40c5afe",
+  "timestamp": "2026-11-16T22:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-62",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "1d6de40f2674ee",
+  "timestamp": "2026-11-16T23:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4426 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "3b3bfc0bc56442",
+  "timestamp": "2026-11-16T23:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-63",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "03020871735cc1",
+  "timestamp": "2026-11-16T23:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-64",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "0df2ff6e58a785",
+  "timestamp": "2026-11-17T00:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4427 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "887dc3cc1733cc",
+  "timestamp": "2026-11-17T00:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-65",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "145c0a0dd5f005",
+  "timestamp": "2026-11-17T00:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-66",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e95f4729d11621",
+  "timestamp": "2026-11-17T00:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-67",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "5137d26a5c6d99",
+  "timestamp": "2026-11-17T01:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4428 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "0f8a8ee2192ca9",
+  "timestamp": "2026-11-17T01:20:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-68",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "7feaac62040c5d",
+  "timestamp": "2026-11-17T01:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-69",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "82061a27defbdf",
+  "timestamp": "2026-11-17T02:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4429 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "21620ceebea60e",
+  "timestamp": "2026-11-17T02:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-70",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "abecfd81d1735d",
+  "timestamp": "2026-11-17T02:35:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-71",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "fcce9068cfcb1e",
+  "timestamp": "2026-11-17T03:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4430 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "88597b222eee29",
+  "timestamp": "2026-11-17T03:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-72",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "a3c644c14c47b8",
+  "timestamp": "2026-11-17T03:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-73",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "6fbaa99d9a0ffe",
+  "timestamp": "2026-11-17T03:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-74",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "674f1c4da21d4a",
+  "timestamp": "2026-11-17T04:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4431 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "f8cfa018d3a2f5",
+  "timestamp": "2026-11-17T04:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-75",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "300e596d67be68",
+  "timestamp": "2026-11-17T04:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-76",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "3b3cb83f67f51c",
+  "timestamp": "2026-11-17T05:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4432 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "d8a864e82bc869",
+  "timestamp": "2026-11-17T05:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-77",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "831ef11e85bb47",
+  "timestamp": "2026-11-17T05:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-78",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "97e08d8a7e0f74",
+  "timestamp": "2026-11-17T05:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-79",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "cfd643e3877412",
+  "timestamp": "2026-11-17T06:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4433 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "879c1a9b6e415e",
+  "timestamp": "2026-11-17T06:20:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-80",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "7763d0ebc6fc6b",
+  "timestamp": "2026-11-17T06:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-81",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "c4e4c6e58275a7",
+  "timestamp": "2026-11-17T07:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4434 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "3d8270b02f2497",
+  "timestamp": "2026-11-17T07:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-82",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b64e634ae1e0e7",
+  "timestamp": "2026-11-17T07:35:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-83",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "fc771ac1bce77f",
+  "timestamp": "2026-11-17T08:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4435 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "6cd334e70829c0",
+  "timestamp": "2026-11-17T08:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-84",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "7f62cec88a1de9",
+  "timestamp": "2026-11-17T08:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-85",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "ac43793960ee17",
+  "timestamp": "2026-11-17T08:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-86",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b97d525a7a68cf",
+  "timestamp": "2026-11-17T09:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4436 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "11f31d23e6da13",
+  "timestamp": "2026-11-17T09:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-87",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "fa6efc44f76414",
+  "timestamp": "2026-11-17T09:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-88",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "ab2f1176f990d0",
+  "timestamp": "2026-11-17T10:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4437 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "bdeda86f496914",
+  "timestamp": "2026-11-17T10:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-89",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "d4fed5387ba93a",
+  "timestamp": "2026-11-17T10:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-90",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "45efd422f4e744",
+  "timestamp": "2026-11-17T10:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-91",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "1b05a3a79c8d7a",
+  "timestamp": "2026-11-17T11:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4438 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "6e6b50c8e5f51d",
+  "timestamp": "2026-11-17T11:20:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-92",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "20070febd2daf1",
+  "timestamp": "2026-11-17T11:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-93",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "1b10c2e8cf1ced",
+  "timestamp": "2026-11-17T12:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4439 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "8f94223eea1d4b",
+  "timestamp": "2026-11-17T12:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-94",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "5782aa39242340",
+  "timestamp": "2026-11-17T12:35:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-95",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "98184c182a73ba",
+  "timestamp": "2026-11-17T13:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4440 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "650c44eb403369",
+  "timestamp": "2026-11-17T13:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-96",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "475837b64b7df0",
+  "timestamp": "2026-11-17T13:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-97",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "f9eee8822ecaca",
+  "timestamp": "2026-11-17T13:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-98",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "5ecfa3c4bcc973",
+  "timestamp": "2026-11-17T14:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4441 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4b04c07f7d90d5",
+  "timestamp": "2026-11-17T14:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-99",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "9ed26b3a5ec19b",
+  "timestamp": "2026-11-17T14:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-100",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4f7ceeccedd95c",
+  "timestamp": "2026-11-17T15:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4442 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "dac3abbea887af",
+  "timestamp": "2026-11-17T15:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-101",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "481c521f59f812",
+  "timestamp": "2026-11-17T15:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-102",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "d4d2e63775a68f",
+  "timestamp": "2026-11-17T15:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-103",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "37595c27d28687",
+  "timestamp": "2026-11-17T16:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4443 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e7b968b787d275",
+  "timestamp": "2026-11-17T16:20:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-104",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "f4274b48d9e5a0",
+  "timestamp": "2026-11-17T16:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-105",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "404e6832123f11",
+  "timestamp": "2026-11-17T17:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4444 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "bd3819f99beef7",
+  "timestamp": "2026-11-17T17:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-106",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "88e67a440b6106",
+  "timestamp": "2026-11-17T17:35:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-107",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "ed8859164cf5c3",
+  "timestamp": "2026-11-17T18:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4445 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "1147d6cd97d545",
+  "timestamp": "2026-11-17T18:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-108",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b305fe2a90187c",
+  "timestamp": "2026-11-17T18:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-109",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "238ee277c2900e",
+  "timestamp": "2026-11-17T18:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-110",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "a85c47f6821983",
+  "timestamp": "2026-11-17T19:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4446 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "3765be1652c340",
+  "timestamp": "2026-11-17T19:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-111",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "a166c2a68953e8",
+  "timestamp": "2026-11-17T19:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-112",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "1d9c48cc1f938d",
+  "timestamp": "2026-11-17T20:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4447 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "87dc90d2abd3d8",
+  "timestamp": "2026-11-17T20:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-113",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "63fcc22442c61e",
+  "timestamp": "2026-11-17T20:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-114",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b38e3a8c821213",
+  "timestamp": "2026-11-17T20:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-115",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "12eb0760a8f90b",
+  "timestamp": "2026-11-17T21:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4448 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e145898b4a99d3",
+  "timestamp": "2026-11-17T21:20:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-116",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "515745c5ec2aa9",
+  "timestamp": "2026-11-17T21:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-117",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "26967b5a5fa8f7",
+  "timestamp": "2026-11-17T22:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4449 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "58c21250824199",
+  "timestamp": "2026-11-17T22:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-118",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "96921fab25077e",
+  "timestamp": "2026-11-17T22:35:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-119",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "2185d040eb7496",
+  "timestamp": "2026-11-17T23:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4450 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "44e0f57f94b581",
+  "timestamp": "2026-11-17T23:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-120",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "304c211077b4bc",
+  "timestamp": "2026-11-17T23:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-121",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "277735353ffaac",
+  "timestamp": "2026-11-17T23:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-122",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "ffd0dc6ee7b2a1",
+  "timestamp": "2026-11-18T00:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4451 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "3822146d660cd5",
+  "timestamp": "2026-11-18T00:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-123",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b90252698939c3",
+  "timestamp": "2026-11-18T00:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-124",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "34fe1745fa7d47",
+  "timestamp": "2026-11-18T01:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4452 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "3e83971cf8ef5b",
+  "timestamp": "2026-11-18T01:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-125",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "66fd88d616b149",
+  "timestamp": "2026-11-18T01:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-126",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "c5f06b59ba517a",
+  "timestamp": "2026-11-18T01:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-127",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "d176ed2df1c5d1",
+  "timestamp": "2026-11-18T02:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4453 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b1cba8056bfbe6",
+  "timestamp": "2026-11-18T02:20:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-128",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "cc9ef7cf423ecc",
+  "timestamp": "2026-11-18T02:45:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-129",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4d8f3d789fe1c7",
+  "timestamp": "2026-11-18T03:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4454 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "ff2dd92ebd6bf2",
+  "timestamp": "2026-11-18T03:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-130",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b56f975941a9c6",
+  "timestamp": "2026-11-18T03:35:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-131",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e279f94408ef89",
+  "timestamp": "2026-11-18T04:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4455 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "dbb3a71bcb1fb4",
+  "timestamp": "2026-11-18T04:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-132",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "492153eb749377",
+  "timestamp": "2026-11-18T04:25:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-133",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "70bc64b5341692",
+  "timestamp": "2026-11-18T04:50:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-134",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "49a3360b6c4c66",
+  "timestamp": "2026-11-18T05:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4456 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b4398709a38256",
+  "timestamp": "2026-11-18T05:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-135",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4733e4181016a4",
+  "timestamp": "2026-11-18T05:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-136",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "cad65d470acba3",
+  "timestamp": "2026-11-18T06:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "fetched page batch=4457 status=200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "8455f592bb08a2",
+  "timestamp": "2026-11-18T06:05:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-137",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "61158b42e11d34",
+  "timestamp": "2026-11-18T06:30:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-138",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "56e87a42bc6bb4",
+  "timestamp": "2026-11-18T06:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "label-thumbnailer"
+   }
+  },
+  "textPayload": "thumbnail worker: cannot identify image file part-139",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4bd20e7eceaa16",
+  "timestamp": "2026-11-18T07:10:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4460",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e43de6415e43d6",
+  "timestamp": "2026-11-18T07:19:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4461",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "c16aee74a1af05",
+  "timestamp": "2026-11-18T07:28:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4462",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "7d25e86bc1f3ec",
+  "timestamp": "2026-11-18T07:37:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4463",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4df7d6a7c9f106",
+  "timestamp": "2026-11-18T07:46:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4464",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "33e4f4e01368dc",
+  "timestamp": "2026-11-18T07:55:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4465",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "2178bd19f031a6",
+  "timestamp": "2026-11-18T08:04:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4466",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "1f33b6780ceb66",
+  "timestamp": "2026-11-18T08:13:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4467",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e5050dab244f9b",
+  "timestamp": "2026-11-18T08:22:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4468",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "d9cb1ce1ff632f",
+  "timestamp": "2026-11-18T08:31:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4469",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "80802511e5d131",
+  "timestamp": "2026-11-18T08:40:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4470",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "a032f9639bc190",
+  "timestamp": "2026-11-18T08:49:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "rate-card-sync"
+   }
+  },
+  "textPayload": "googleapiclient.errors.HttpError: 429 Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user', max_workers=64 batch=4471",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ }
+]

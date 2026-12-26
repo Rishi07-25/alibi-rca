@@ -1,0 +1,27 @@
+commit 5d90ac3e7f1b2c4d5e6f708192a3b4c5d6e7f809
+Author: Lena Fischer <lena@acme.example>
+Date:   Tue Nov 24 18:41:09 2026 +0000
+
+    orders_hourly: tidy up date filter
+
+diff --git a/models/orders_hourly.sql b/models/orders_hourly.sql
+index 88a1b2c..91d2e3f 100644
+--- a/models/orders_hourly.sql
++++ b/models/orders_hourly.sql
+@@ -3,5 +3,5 @@ SELECT TIMESTAMP_TRUNC(created_at, HOUR) AS hour, COUNT(*) AS orders
+ FROM raw.orders
+-WHERE DATE(created_at, 'Asia/Kolkata') = CURRENT_DATE('Asia/Kolkata')
++WHERE DATE(created_at) = CURRENT_DATE()
+ GROUP BY 1
+
+commit 1f0e9d8c7b6a594837261504f3e2d1c0b9a8f7e6
+Author: Sam Okoro <sam@acme.example>
+Date:   Mon Nov 23 10:02:30 2026 +0000
+
+    ci: cache pip wheels
+
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -9,3 +9,4 @@
++      - uses: actions/cache@v4

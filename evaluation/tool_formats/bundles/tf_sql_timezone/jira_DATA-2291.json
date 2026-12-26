@@ -1,0 +1,11 @@
+{
+ "key": "DATA-2291",
+ "fields": {
+  "summary": "Orders per hour dashboard is about 30% too low",
+  "description": "orders_per_hour on the ops dashboard dropped last night and has stayed low. Nothing is failing as far as we can see.",
+  "created": "2026-11-25T05:00:00.000+0000",
+  "priority": {
+   "name": "High"
+  }
+ }
+}

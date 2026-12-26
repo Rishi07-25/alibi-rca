@@ -1,0 +1,8 @@
+{
+ "dag_id": "fx_rates",
+ "task_id": "download_rates",
+ "state": "failed",
+ "start_date": "2026-11-14T08:00:00Z",
+ "timestamp": "2026-11-14T08:02:00Z",
+ "message": "Task download_rates failed: ReadTimeout"
+}

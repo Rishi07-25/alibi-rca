@@ -1,0 +1,50 @@
+[
+ {
+  "sha": "b6620fe5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9",
+  "commit": {
+   "message": "Keep stops without a rate card",
+   "author": {
+    "name": "anouk",
+    "email": "anouk@acme.example",
+    "date": "2026-11-10T15:30:00Z"
+   },
+   "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-11-10T15:30:00Z"
+   }
+  },
+  "files": [
+   {
+    "filename": "models/intermediate/int_stop_costs.sql",
+    "status": "modified",
+    "changes": 2,
+    "patch": "@@ -6,3 +6,3 @@\n from {{ ref('stg_routes') }} r\n-join {{ source('hr', 'driver_rates') }} d using (driver_id)\n+left join {{ source('hr', 'driver_rates') }} d using (driver_id)\n"
+   }
+  ]
+ },
+ {
+  "sha": "0c9d8e7f6a5b4c3d2e1f00112233445566778899",
+  "commit": {
+   "message": "Add exposures for finance dashboard",
+   "author": {
+    "name": "tomas",
+    "email": "tomas@acme.example",
+    "date": "2026-11-10T16:12:00Z"
+   },
+   "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-11-10T16:12:00Z"
+   }
+  },
+  "files": [
+   {
+    "filename": "models/exposures.yml",
+    "status": "modified",
+    "changes": 2,
+    "patch": "@@ -1,1 +1,5 @@\n+exposures:\n+  - name: finance\n"
+   }
+  ]
+ }
+]

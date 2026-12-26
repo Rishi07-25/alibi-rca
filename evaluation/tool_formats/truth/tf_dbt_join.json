@@ -1,0 +1,8 @@
+{
+ "incident": "tf_dbt_join",
+ "verdict": "incident",
+ "cause": [
+  "b6620fe"
+ ],
+ "class": "Data transformation and SQL"
+}

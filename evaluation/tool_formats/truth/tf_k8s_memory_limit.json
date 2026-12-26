@@ -1,0 +1,8 @@
+{
+ "incident": "tf_k8s_memory_limit",
+ "verdict": "incident",
+ "cause": [
+  "e07d3aa"
+ ],
+ "class": "Infrastructure and configuration"
+}

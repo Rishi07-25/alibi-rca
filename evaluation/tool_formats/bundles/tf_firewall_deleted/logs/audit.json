@@ -1,0 +1,47 @@
+[
+ {
+  "insertId": "a17bef040b34",
+  "timestamp": "2026-12-04T21:03:00Z",
+  "severity": "NOTICE",
+  "logName": "projects/acme-data/logs/cloudaudit.googleapis.com%2Factivity",
+  "protoPayload": {
+   "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+   "methodName": "v1.compute.firewalls.delete",
+   "resourceName": "projects/acme-data/global/firewalls/allow-crm-db-5432",
+   "authenticationInfo": {
+    "principalEmail": "netadmin@acme.example"
+   },
+   "request": {
+    "@type": "type.googleapis.com/compute.firewalls.delete"
+   }
+  }
+ },
+ {
+  "insertId": "ff9b2e639b64",
+  "timestamp": "2026-12-04T02:15:00Z",
+  "severity": "NOTICE",
+  "logName": "projects/acme-data/logs/cloudaudit.googleapis.com%2Factivity",
+  "protoPayload": {
+   "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+   "methodName": "google.cloud.bigquery.v2.TableService.InsertTable",
+   "resourceName": "projects/acme-data/datasets/tmp/tables/scratch_41",
+   "authenticationInfo": {
+    "principalEmail": "lena@acme.example"
+   }
+  }
+ },
+ {
+  "insertId": "9580ce4eacf5",
+  "timestamp": "2026-12-04T19:15:00Z",
+  "severity": "NOTICE",
+  "logName": "projects/acme-data/logs/cloudaudit.googleapis.com%2Factivity",
+  "protoPayload": {
+   "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+   "methodName": "storage.buckets.get",
+   "resourceName": "projects/_/buckets/acme-exports",
+   "authenticationInfo": {
+    "principalEmail": "kofi@acme.example"
+   }
+  }
+ }
+]

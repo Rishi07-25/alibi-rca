@@ -1,0 +1,18 @@
+commit 3fa8d10b2c3d4e5f60718293a4b5c6d7e8f90a1b
+Author: Jun Park <jun@acme.example>
+Date:   Tue Dec 8 13:47:55 2026 +0000
+
+    scale gateway: send weight_kg as text to keep trailing zeros
+
+ gateway/scale_readings/encoder.go | 6 +++---
+ gateway/scale_readings/schema.json | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+commit 77c0b1a29384756f0e1d2c3b4a5968778695a4b3
+Author: Lena Fischer <lena@acme.example>
+Date:   Tue Dec 8 09:12:10 2026 +0000
+
+    mart: partition route_costs by day
+
+ sql/route_costs.sql | 1 +
+ 1 file changed, 1 insertion(+)

@@ -1,0 +1,26 @@
+[2026-10-26T00:20:00.000+0000] {taskinstance.py:1157} INFO - Starting attempt 1 of 3
+[2026-10-26T00:23:00.000+0000] {taskinstance.py:1400} INFO - Marking task as SUCCESS. dag_id=partner_manifest, task_id=pull_manifest
+[2026-10-27T00:20:00.000+0000] {taskinstance.py:1157} INFO - Starting attempt 1 of 3
+[2026-10-27T00:23:00.000+0000] {taskinstance.py:1400} INFO - Marking task as SUCCESS. dag_id=partner_manifest, task_id=pull_manifest
+[2026-10-28T00:20:00.000+0000] {taskinstance.py:1157} INFO - Starting attempt 1 of 3
+[2026-10-28T00:23:00.000+0000] {taskinstance.py:1400} INFO - Marking task as SUCCESS. dag_id=partner_manifest, task_id=pull_manifest
+[2026-10-29T00:20:00.000+0000] {taskinstance.py:1157} INFO - Starting attempt 1 of 3
+[2026-10-29T00:23:00.000+0000] {taskinstance.py:1400} INFO - Marking task as SUCCESS. dag_id=partner_manifest, task_id=pull_manifest
+[2026-10-30T00:05:00.000+0000] {taskinstance.py:1157} INFO - Starting attempt 1 of 3
+[2026-10-30T00:05:00.000+0000] {taskinstance.py:1824} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/opt/airflow/dags/partner_manifest.py", line 41, in pull
+[2026-10-30T00:05:00.000+0000] {logging_mixin.py:150} ERROR - ssl.SSLCertVerificationError: certificate verify failed: certificate has expired (_ssl.c:1129) host=sftp-gw.partner.example
+[2026-10-30T00:05:00.000+0000] {taskinstance.py:1345} ERROR - Marking task as FAILED. dag_id=partner_manifest, task_id=pull_manifest
+[2026-10-30T00:10:00.000+0000] {taskinstance.py:1157} INFO - Starting attempt 2 of 3
+[2026-10-30T00:10:00.000+0000] {taskinstance.py:1824} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/opt/airflow/dags/partner_manifest.py", line 41, in pull
+[2026-10-30T00:10:00.000+0000] {logging_mixin.py:150} ERROR - ssl.SSLCertVerificationError: certificate verify failed: certificate has expired (_ssl.c:1129) host=sftp-gw.partner.example
+[2026-10-30T00:10:00.000+0000] {taskinstance.py:1345} ERROR - Marking task as FAILED. dag_id=partner_manifest, task_id=pull_manifest
+[2026-10-30T00:15:00.000+0000] {taskinstance.py:1157} INFO - Starting attempt 3 of 3
+[2026-10-30T00:15:00.000+0000] {taskinstance.py:1824} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/opt/airflow/dags/partner_manifest.py", line 41, in pull
+[2026-10-30T00:15:00.000+0000] {logging_mixin.py:150} ERROR - ssl.SSLCertVerificationError: certificate verify failed: certificate has expired (_ssl.c:1129) host=sftp-gw.partner.example
+[2026-10-30T00:15:00.000+0000] {taskinstance.py:1345} ERROR - Marking task as FAILED. dag_id=partner_manifest, task_id=pull_manifest
