@@ -1,6 +1,39 @@
 # Demo videos: narration
 
-## Terminal demo (the main video)
+## Level 2 terminal demo (the main video)
+
+[alibi_level2_demo.mp4](alibi_level2_demo.mp4), 2:21, with captions in the picture and as
+[alibi_level2_demo.srt](alibi_level2_demo.srt).
+
+It is a real recording of the Terminal on the team's laptop on 26 December 2026, on simulated data and in no-LLM mode.
+A script typed the commands so the screen matches the words; every command really ran, and no output was edited. Long
+outputs are shown in two steps, so that each part is on screen while it is explained. In the approval step, the typing is
+played at double speed. The report shown for about eight seconds at 1:08 is the one that run wrote; it was filmed
+separately in a browser. The voice, captions and label were added afterwards; the voice is synthetic (macOS
+text-to-speech).
+
+| time | on screen | said |
+|---|---|---|
+| 0:00 | The alert file, then the end of the API log | In Chennai, on-time deliveries just fell from ninety-seven percent to twenty-four. The logs are full of errors from a partner company. It looks obvious who did it. But is it true? |
+| 0:12 | `alibi investigate` runs live | This is Alibi, running live on our laptop, on simulated data, with no language model. Every recent change is a suspect. In a safe, offline copy, Alibi undoes each one, and asks: does the problem go away? |
+| 0:27 | Its answer: cause, confidence, and what is not the cause | A small code change is the cause. Undo it, and ninety-four percent of the drop disappears. Add it alone to a healthy pipeline, and ninety-nine percent comes back. The partner errors are real, but undoing them repairs only one percent. |
+| 0:43 | The same output, continued: the recommended fix, risk, impact, checks and rollback | Level Two starts here. What should we do about it? Alibi builds a fix from the evidence, and rehearses it before anyone sees it. On-time delivery goes from twenty-four percent to ninety-three, and no correct row becomes wrong. |
+| 0:57 | `proposed_fix.patch` | This is the whole fix. Three lines go back in. They come from the recorded change itself. No language model can write or edit a fix. |
+| 1:07 | The files of the package, then the report in a browser | The approval package also covers the risks, who is affected, how to check the fix, and how to undo it. The claims link to their evidence. |
+| 1:16 | `trace.jsonl`, one line per step | Every tool call and decision is on record. And the last decision is always the same. The agent stops, and waits for a person. |
+| 1:25 | `alibi review --ask`, run live | I'm the reviewer, and I'm not convinced. The partner has the most errors, so I send it back with a question. Alibi investigates again, looks twice as far back, and answers with a measurement. The partner explains six percent of the damage at most. |
+| 1:41 | `alibi review --approve`, run live | Now I approve. Read the first line. Alibi applied nothing. The team gets the patch and the steps, and releases it the normal way. |
+| 1:50 | Missing evidence, run live: UNKNOWN | When the evidence is missing, Alibi says so. Here there is no change history, so the answer is unknown. It proposes no change, and lists what to collect. |
+| 2:01 | The results table from the README | On fifty-six new simulated incidents, the first run found the right cause in fifty, and made a fully right recommendation in fifty. Blaming the loudest error finds twenty-eight. Four times, Alibi was wrong and confident, and our results show each one. Don't guess who did it. Check the alibis. |
+
+| said | source |
+|---|---|
+| 97% to 24%; 24% to 93% | baseline median 0.9665, signal value 0.2431 and rehearsal result 0.9266, `examples/outputs/running_example/package.json` |
+| 94% and 99%; 1% and at most 6% | replay results in the same package |
+| twice as far back | the first run looks back 72 hours, a case that is sent back 144 hours |
+| 50, 50, 28 and 4 of 56 | first runs on held-out sets 3 to 5, [RESULTS.md](../RESULTS.md), no-LLM mode |
+
+## Level 1 terminal demo
 
 [alibi_console_demo.mp4](alibi_console_demo.mp4), 2:17, with captions in the picture and as
 [alibi_console_demo.srt](alibi_console_demo.srt).
@@ -26,7 +59,7 @@ captions and the "simulated data" label were added afterwards; the voice is synt
 | 1:47 | No replay material, run live: SUPPORTED | There are limits. The replay test needs the pipeline's code and data, and some faults can't be replayed at all. Without a replay, this case stops at Supported, not Proven. |
 | 1:58 | The results table from the README | On thirty simulated incidents that we held back for testing, Alibi was right on twenty-seven. Blaming the loudest error was right on fifteen. Testing the fixes comes next, in Level 2. Don't guess who did it. Check the alibis. |
 
-## Dashboard demo
+## Level 1 dashboard demo
 
 [alibi_demo.mp4](alibi_demo.mp4), 2:13, with captions in the picture and as [alibi_demo.srt](alibi_demo.srt).
 
@@ -50,7 +83,7 @@ The closing slide is a still picture; it was updated on 24 December to match the
 | 1:45 | No replay material, run live: Supported | There are limits. The replay test needs the pipeline's code and data, and some faults can't be replayed at all. Without a replay, this case stops at Supported, not Proven. |
 | 1:57 | Slide 14: results | On thirty simulated incidents that we held back for testing, Alibi was right on twenty-seven. Blaming the loudest error was right on fifteen. Testing the fixes comes next, in Level 2. Don't guess who did it. Check the alibis. |
 
-## Where each number comes from (both videos)
+## Where each number comes from (both Level 1 videos)
 
 | said | source |
 |---|---|

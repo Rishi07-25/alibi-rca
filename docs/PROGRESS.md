@@ -217,3 +217,8 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   checks and rollback for requests to a partner, a quiet Sunday read as the start of a fault, and a tie reported as
   SUPPORTED (now SUSPECTED).
 - 194 tests.
+
+## 2026-12-26: Level 2 demo video
+
+- Recorded in the terminal on the team's laptop: `docs/demo/alibi_level2_demo.mp4`, 2:21, both levels, no model. The
+  Level 1 videos stay beside it. The code is unchanged since the last full test run (194 passed).

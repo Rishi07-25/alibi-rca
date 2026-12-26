@@ -1,0 +1,167 @@
+1
+00:00:00,750 --> 00:00:06,047
+In Chennai, on-time deliveries just fell from 97% to 24%.
+
+2
+00:00:06,047 --> 00:00:08,904
+The logs are full of errors from a partner company.
+
+3
+00:00:08,904 --> 00:00:10,706
+It looks obvious who did it.
+
+4
+00:00:10,706 --> 00:00:12,441
+But is it true?
+
+5
+00:00:12,589 --> 00:00:18,609
+This is Alibi, running live on our laptop, on simulated data, with no language model.
+
+6
+00:00:18,609 --> 00:00:20,867
+Every recent change is a suspect.
+
+7
+00:00:20,867 --> 00:00:27,597
+In a safe, offline copy, Alibi undoes each one, and asks: does the problem go away?
+
+8
+00:00:27,750 --> 00:00:29,993
+A small code change is the cause.
+
+9
+00:00:29,993 --> 00:00:33,551
+Undo it, and 94% of the drop disappears.
+
+10
+00:00:33,551 --> 00:00:38,247
+Add it alone to a healthy pipeline, and 99% comes back.
+
+11
+00:00:38,247 --> 00:00:43,017
+The partner errors are real, but undoing them repairs only 1%.
+
+12
+00:00:43,159 --> 00:00:44,669
+Level 2 starts here.
+
+13
+00:00:44,669 --> 00:00:46,298
+What should we do about it?
+
+14
+00:00:46,298 --> 00:00:51,109
+Alibi builds a fix from the evidence, and rehearses it before anyone sees it.
+
+15
+00:00:51,109 --> 00:00:57,731
+On-time delivery goes from 24% to 93%, and no correct row becomes wrong.
+
+16
+00:00:57,890 --> 00:00:59,347
+This is the whole fix.
+
+17
+00:00:59,347 --> 00:01:01,081
+Three lines go back in.
+
+18
+00:01:01,081 --> 00:01:03,740
+They come from the recorded change itself.
+
+19
+00:01:03,740 --> 00:01:07,118
+No language model can write or edit a fix.
+
+20
+00:01:07,269 --> 00:01:12,651
+The approval package also covers the risks, who is affected, how to check the fix,
+
+21
+00:01:12,651 --> 00:01:13,922
+and how to undo it.
+
+22
+00:01:13,922 --> 00:01:16,459
+The claims link to their evidence.
+
+23
+00:01:16,620 --> 00:01:19,040
+Every tool call and decision is on record.
+
+24
+00:01:19,040 --> 00:01:21,570
+And the last decision is always the same.
+
+25
+00:01:21,570 --> 00:01:24,991
+The agent stops, and waits for a person.
+
+26
+00:01:25,150 --> 00:01:27,789
+I'm the reviewer, and I'm not convinced.
+
+27
+00:01:27,789 --> 00:01:31,945
+The partner has the most errors, so I send it back with a question.
+
+28
+00:01:31,945 --> 00:01:37,468
+Alibi investigates again, looks twice as far back, and answers with a measurement.
+
+29
+00:01:37,468 --> 00:01:41,447
+The partner explains 6% of the damage at most.
+
+30
+00:01:41,599 --> 00:01:42,783
+Now I approve.
+
+31
+00:01:42,783 --> 00:01:44,156
+Read the first line.
+
+32
+00:01:44,156 --> 00:01:45,738
+Alibi applied nothing.
+
+33
+00:01:45,738 --> 00:01:50,331
+The team gets the patch and the steps, and releases it the normal way.
+
+34
+00:01:50,480 --> 00:01:53,567
+When the evidence is missing, Alibi says so.
+
+35
+00:01:53,567 --> 00:01:57,245
+Here there is no change history, so the answer is unknown.
+
+36
+00:01:57,245 --> 00:02:01,247
+It proposes no change, and lists what to collect.
+
+37
+00:02:01,400 --> 00:02:06,853
+On 56 new simulated incidents, the first run found the right cause in 50,
+
+38
+00:02:06,853 --> 00:02:09,802
+and made a fully right recommendation in 50.
+
+39
+00:02:09,802 --> 00:02:12,401
+Blaming the loudest error finds 28.
+
+40
+00:02:12,401 --> 00:02:17,568
+4 times, Alibi was wrong and confident, and our results show each one.
+
+41
+00:02:17,568 --> 00:02:19,015
+Don't guess who did it.
+
+42
+00:02:19,015 --> 00:02:20,893
+Check the alibis.
