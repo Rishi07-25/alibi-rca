@@ -1,0 +1,6 @@
+{
+ "frozen_at": "2026-12-26",
+ "agent_commit_at_freeze": "98bf292",
+ "sha256": "c253670347b90c1128181c0e680bda0edf055f5b2f7029fd06f5c6e98c8329cc",
+ "note": "Frozen before Alibi was run on this set, with or without a model."
+}
