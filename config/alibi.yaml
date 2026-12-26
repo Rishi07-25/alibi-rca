@@ -30,7 +30,7 @@ budget:
   llm_reserve_seconds: 45   # model calls stop this long before the limit, so replay always gets its turn
 
 llm:
-  provider: none            # none | fake | anthropic | openai_compatible
+  provider: none            # none | fake | anthropic | openai_compatible | ollama
   model: null
   temperature: 0
   max_output_tokens: 2000

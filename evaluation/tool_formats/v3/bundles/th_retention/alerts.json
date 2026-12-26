@@ -1,0 +1,15 @@
+{
+ "alerts": [
+  {
+   "status": "firing",
+   "labels": {
+    "alertname": "ConsumerErrors",
+    "container": "returns-consumer"
+   },
+   "annotations": {
+    "summary": "returns-consumer is failing"
+   },
+   "startsAt": "2026-11-09T14:00:00Z"
+  }
+ ]
+}

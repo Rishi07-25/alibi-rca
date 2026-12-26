@@ -1,0 +1,7 @@
+{
+ "alert": "nightly-settlement failed",
+ "job": "nightly-settlement",
+ "status": "failed",
+ "fired_at": "2026-11-05T03:30:00Z",
+ "message": "nightly-settlement failed after 3 retries"
+}

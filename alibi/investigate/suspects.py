@@ -8,6 +8,7 @@ burst, a shift in a component's output data, or a run of job failures. Each susp
 * output        did its own component's output become abnormal after it, and not before?
 * control       for a change with a declared scope, did peers outside the scope stay healthy?
 * runs          did jobs on its component start failing after it?
+* model         only when nothing else named a cause: did a model link it, with quotes that code found in the evidence?
 * wording       without metrics or lineage: do the new errors name exactly what this change altered?
 
 The number of error lines attached to a suspect is recorded as ``loudness`` and deliberately not scored.
@@ -34,6 +35,7 @@ WEIGHTS = {
     "control": (3.0, -3.0),
     "runs": (1.0, 0.0),
     "wording": (2.0, 0.0),
+    "model": (2.0, 0.0),
 }
 EXPLAINED_PENALTY = 3.0
 DERIVED_PENALTY = 1.0  # suspects inferred from symptoms are less specific than recorded changes
@@ -52,7 +54,7 @@ class Check:
 class Suspect:
     id: str
     kind: str
-    source: str  # change | event | error_burst | data_shift | run_failures | log_event
+    source: str  # change | event | error_burst | data_shift | run_failures | log_event | model_lead
     component: str | None
     node: str | None
     ts: datetime | None

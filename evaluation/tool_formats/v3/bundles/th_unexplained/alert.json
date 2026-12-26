@@ -1,0 +1,7 @@
+{
+ "alert": "tariff-import failed",
+ "job": "tariff-import",
+ "status": "failed",
+ "fired_at": "2026-12-03T09:00:00Z",
+ "message": "tariff-import failed with exit status 139"
+}

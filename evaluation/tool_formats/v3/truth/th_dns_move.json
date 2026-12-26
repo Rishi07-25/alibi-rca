@@ -1,0 +1,9 @@
+{
+ "incident": "th_dns_move",
+ "verdict": "incident",
+ "cause": [
+  "old zone",
+  "office DNS"
+ ],
+ "class": "Authentication and connectivity"
+}

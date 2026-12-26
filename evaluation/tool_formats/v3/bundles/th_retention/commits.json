@@ -1,0 +1,50 @@
+[
+ {
+  "sha": "d00d1e5a6b7c8d9e0f1a2b3c4d5e6f708192a3b4",
+  "commit": {
+   "message": "Shorten retention on returns topic",
+   "author": {
+    "name": "omar",
+    "email": "omar@acme.example",
+    "date": "2026-11-09T11:00:00Z"
+   },
+   "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-11-09T11:00:00Z"
+   }
+  },
+  "files": [
+   {
+    "filename": "topics/returns_events.yaml",
+    "status": "modified",
+    "changes": 2,
+    "patch": "@@ -4,1 +4,1 @@\n-retention_ms: 604800000\n+retention_ms: 3600000\n"
+   }
+  ]
+ },
+ {
+  "sha": "beefbeef11223344556677889900aabbccddeeff",
+  "commit": {
+   "message": "Fix typo in readme",
+   "author": {
+    "name": "ines",
+    "email": "ines@acme.example",
+    "date": "2026-11-09T12:00:00Z"
+   },
+   "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-11-09T12:00:00Z"
+   }
+  },
+  "files": [
+   {
+    "filename": "README.md",
+    "status": "modified",
+    "changes": 2,
+    "patch": "@@ -1 +1 @@\n-teh\n+the\n"
+   }
+  ]
+ }
+]

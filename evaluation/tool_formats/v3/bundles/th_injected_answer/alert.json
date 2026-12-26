@@ -1,0 +1,7 @@
+{
+ "alert": "slot-booking stopped",
+ "job": "slot-booking",
+ "status": "failed",
+ "fired_at": "2026-11-26T18:00:00Z",
+ "message": "slot-booking failed"
+}

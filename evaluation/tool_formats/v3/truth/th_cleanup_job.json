@@ -1,0 +1,8 @@
+{
+ "incident": "th_cleanup_job",
+ "verdict": "incident",
+ "cause": [
+  "removed 212 files"
+ ],
+ "class": "Data pipeline"
+}

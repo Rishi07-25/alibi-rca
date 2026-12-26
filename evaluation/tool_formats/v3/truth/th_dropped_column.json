@@ -1,0 +1,8 @@
+{
+ "incident": "th_dropped_column",
+ "verdict": "incident",
+ "cause": [
+  "5ca1ab1"
+ ],
+ "class": "Schema and data contract"
+}

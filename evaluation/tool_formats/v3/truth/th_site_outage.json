@@ -1,0 +1,8 @@
+{
+ "incident": "th_site_outage",
+ "verdict": "incident",
+ "cause": [
+  "PWR-77"
+ ],
+ "class": "External dependency"
+}

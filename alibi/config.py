@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
@@ -49,6 +50,7 @@ class BudgetConfig(_Frozen):
 
 class LLMConfig(_Frozen):
     provider: str = "none"
+    use: Literal["always", "when_needed"] = "always"  # when_needed: only if the checks end without a named cause
     model: str | None = None
     temperature: float | None = 0.0  # None: do not send (some models reject or discourage it)
     max_output_tokens: int = 2000

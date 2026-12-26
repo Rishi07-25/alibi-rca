@@ -73,6 +73,18 @@ class DiagnosisOut(_Out):
     needs_more_evidence: bool = False
 
 
+class Lead(_Out):
+    cause_id: str
+    cause_quote: str = Field(max_length=400)
+    effect_id: str
+    effect_quote: str = Field(max_length=400)
+    why: str = Field(max_length=400)
+
+
+class LeadsOut(_Out):
+    leads: list[Lead] = Field(default_factory=list, max_length=4)
+
+
 class BaselineOut(_Out):
     verdict: str
     root_cause_id: str | None

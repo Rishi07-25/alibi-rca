@@ -1,0 +1,9 @@
+{
+ "incident": "th_clock_change",
+ "verdict": "incident",
+ "cause": [
+  "clocks went back",
+  "winter time"
+ ],
+ "class": "Scheduling"
+}

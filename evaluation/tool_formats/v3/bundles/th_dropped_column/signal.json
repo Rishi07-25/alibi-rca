@@ -1,0 +1,6 @@
+{
+ "unique_id": "model.acme.dim_drivers",
+ "status": "error",
+ "executed_at": "2026-12-10T04:00:00Z",
+ "message": "model failed"
+}

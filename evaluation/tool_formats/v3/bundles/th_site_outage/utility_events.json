@@ -1,0 +1,12 @@
+[
+ {
+  "id": "PWR-77",
+  "provider": "grid operator",
+  "start": "2026-11-16T10:40:00Z",
+  "status": "outage",
+  "description": "Power cut in the harbour district",
+  "affected": [
+   "porto"
+  ]
+ }
+]

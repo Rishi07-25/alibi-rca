@@ -1,0 +1,76 @@
+{
+ "task_instances": [
+  {
+   "dag_id": "invoice_batch",
+   "task_id": "render_invoices",
+   "state": "success",
+   "start_date": "2026-11-04T04:00:00Z",
+   "end_date": "2026-11-04T05:10:00Z"
+  },
+  {
+   "dag_id": "invoice_batch",
+   "task_id": "render_invoices",
+   "state": "success",
+   "start_date": "2026-11-05T04:00:00Z",
+   "end_date": "2026-11-05T05:10:00Z"
+  },
+  {
+   "dag_id": "invoice_batch",
+   "task_id": "render_invoices",
+   "state": "success",
+   "start_date": "2026-11-06T04:00:00Z",
+   "end_date": "2026-11-06T05:10:00Z"
+  },
+  {
+   "dag_id": "invoice_batch",
+   "task_id": "render_invoices",
+   "state": "success",
+   "start_date": "2026-11-07T04:00:00Z",
+   "end_date": "2026-11-07T05:10:00Z"
+  },
+  {
+   "dag_id": "invoice_batch",
+   "task_id": "render_invoices",
+   "state": "success",
+   "start_date": "2026-11-08T04:00:00Z",
+   "end_date": "2026-11-08T05:10:00Z"
+  },
+  {
+   "dag_id": "invoice_batch",
+   "task_id": "render_invoices",
+   "state": "success",
+   "start_date": "2026-11-09T04:00:00Z",
+   "end_date": "2026-11-09T05:10:00Z"
+  },
+  {
+   "dag_id": "invoice_batch",
+   "task_id": "render_invoices",
+   "state": "success",
+   "start_date": "2026-11-10T04:00:00Z",
+   "end_date": "2026-11-10T05:10:00Z"
+  },
+  {
+   "dag_id": "invoice_batch",
+   "task_id": "render_invoices",
+   "state": "success",
+   "start_date": "2026-11-11T04:00:00Z",
+   "end_date": "2026-11-11T05:10:00Z"
+  },
+  {
+   "dag_id": "invoice_batch",
+   "task_id": "render_invoices",
+   "state": "success",
+   "start_date": "2026-11-12T04:00:00Z",
+   "end_date": "2026-11-12T05:10:00Z"
+  },
+  {
+   "dag_id": "invoice_batch",
+   "task_id": "render_invoices",
+   "state": "failed",
+   "start_date": "2026-11-13T04:00:00Z",
+   "end_date": "2026-11-13T06:00:00Z",
+   "note": "Task timed out after 7200 s, processed 41000 of 126000 items"
+  }
+ ],
+ "total_entries": 10
+}

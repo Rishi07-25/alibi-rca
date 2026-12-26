@@ -1,0 +1,16 @@
+{
+ "incident": {
+  "incident_id": "0.lr",
+  "policy_name": "lane-report failed",
+  "condition_name": "job failed",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "job_name": "lane-report"
+   }
+  },
+  "started_at": 1795507200,
+  "state": "open",
+  "summary": "lane-report failed"
+ }
+}

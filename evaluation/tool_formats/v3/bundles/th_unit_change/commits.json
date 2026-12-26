@@ -1,0 +1,26 @@
+[
+ {
+  "sha": "a1a2a3a4b5b6c7c8d9d0e1e2f3f4a5a6b7b8c9c0",
+  "commit": {
+   "message": "Update dashboard colours",
+   "author": {
+    "name": "lena",
+    "email": "lena@acme.example",
+    "date": "2026-12-06T18:00:00Z"
+   },
+   "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-06T18:00:00Z"
+   }
+  },
+  "files": [
+   {
+    "filename": "web/theme.css",
+    "status": "modified",
+    "changes": 2,
+    "patch": "@@ -1 +1 @@\n-blue\n+teal\n"
+   }
+  ]
+ }
+]

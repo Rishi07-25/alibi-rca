@@ -1,0 +1,7 @@
+{
+ "alert": "daily close incomplete",
+ "service": "daily-close",
+ "severity": "critical",
+ "fired_at": "2026-10-25T00:20:00Z",
+ "description": "daily-close failed: the previous day is still open"
+}

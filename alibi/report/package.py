@@ -266,7 +266,7 @@ class ReviewRequest(_M):
 class Package(_M):
     schema_version: str = SCHEMA_VERSION
     incident: dict[str, Any]
-    mode: Literal["full", "no_replay", "reduced_no_llm", "reduced_no_llm_no_replay"]
+    mode: Literal["full", "model_when_needed", "no_replay", "reduced_no_llm", "reduced_no_llm_no_replay"]
     mode_note: str
     verdict: Literal["incident", "false_alarm", "insufficient_data"]
     verdict_reason: str

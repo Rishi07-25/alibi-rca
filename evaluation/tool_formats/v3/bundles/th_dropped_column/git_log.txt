@@ -1,0 +1,8 @@
+commit 5ca1ab1e2b3c4d5e6f708192a3b4c5d6e7f80912
+Author: Priya N <priya@acme.example>
+Date:   2026-12-09 15:00:00 +0000
+
+    stg_drivers: stop selecting licence_no, privacy review
+
+ models/staging/stg_drivers.sql | 1 -
+ 1 file changed, 1 deletion(-)

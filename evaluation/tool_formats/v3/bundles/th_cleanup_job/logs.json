@@ -1,0 +1,167 @@
+[
+ {
+  "insertId": "ab0ef63fd4d8e0",
+  "timestamp": "2026-11-17T08:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "lane-report"
+   }
+  },
+  "textPayload": "report sent to 14 recipients",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "a0b04c2aea1174",
+  "timestamp": "2026-11-18T08:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "lane-report"
+   }
+  },
+  "textPayload": "report sent to 14 recipients",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "66dae22012780d",
+  "timestamp": "2026-11-19T08:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "lane-report"
+   }
+  },
+  "textPayload": "report sent to 14 recipients",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "0fb6eed0525b82",
+  "timestamp": "2026-11-20T08:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "lane-report"
+   }
+  },
+  "textPayload": "report sent to 14 recipients",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "a3c6004185e8c8",
+  "timestamp": "2026-11-21T08:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "lane-report"
+   }
+  },
+  "textPayload": "report sent to 14 recipients",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "ef83c33586f782",
+  "timestamp": "2026-11-22T08:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "lane-report"
+   }
+  },
+  "textPayload": "report sent to 14 recipients",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "990325f9186962",
+  "timestamp": "2026-11-23T08:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "lane-report"
+   }
+  },
+  "textPayload": "report sent to 14 recipients",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "d9faa175ee9879",
+  "timestamp": "2026-11-24T01:58:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "storage-janitor"
+   }
+  },
+  "textPayload": "started",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "a74db15d3aa699",
+  "timestamp": "2026-11-24T02:00:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "storage-janitor"
+   }
+  },
+  "textPayload": "removed 212 files not opened in 90 days from shared reference folder",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "1cde56109cdac3",
+  "timestamp": "2026-11-24T07:56:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "lane-report"
+   }
+  },
+  "textPayload": "lookup table is empty, refusing to send",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "8455b7f6da965d",
+  "timestamp": "2026-11-24T07:59:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "cloud_run_job",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "job_name": "lane-report"
+   }
+  },
+  "textPayload": "lookup table is empty, refusing to send",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ }
+]

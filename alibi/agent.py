@@ -25,6 +25,7 @@ from alibi.detect.stats import MetricIndex
 from alibi.diagnose.citations import Claim, check_claims
 from alibi.diagnose.confidence import Confidence, level_for
 from alibi.gateway import LocalDirAdapter, ReadOnlyGateway
+from alibi.investigate.leads import follow_leads
 from alibi.investigate.lineage import Lineage
 from alibi.investigate.questions import answer
 from alibi.investigate.suspects import Suspect, explained_bursts, extract_suspects, run_checks
@@ -65,7 +66,13 @@ class Options:
     def mode(self) -> str:
         if self.provider is None:
             return "reduced_no_llm" if self.use_replay else "reduced_no_llm_no_replay"
-        return "full" if self.use_replay else "no_replay"
+        if not self.use_replay:
+            return "no_replay"
+        return "model_when_needed" if self.when_needed else "full"
+
+    @property
+    def when_needed(self) -> bool:
+        return self.config.llm.use == "when_needed"
 
 
 @dataclass
@@ -97,6 +104,7 @@ class Run:
     stop_reason: str | None = None
     recommendation: Recommendation | None = None
     rehearsal_runs: int = 0
+    model_leads: int = 0  # leads from the model that passed every check, when it is asked as a last resort
     review_request: ReviewRequest | None = None  # set when a person sent an earlier package back
 
     def __post_init__(self) -> None:
@@ -123,6 +131,7 @@ class Run:
                 reason = f"evidence thin ({self.confidence.rule}); widening lookback to {self.lookback_hours} h"
                 self.loops.append({"loop": loop + 1, "reason": reason})
                 self.trace.step("diagnose", "loop_back", reason, loop=loop + 1)
+            self._ask_model_if_needed()
         except BudgetExceeded as exc:
             self.stop_reason = str(exc)
             self.trace.step("control", "budget_exhausted", "reporting the best supported result so far", limit=exc.limit)
@@ -130,6 +139,26 @@ class Run:
                 self._decide()
                 self._write_diagnosis(self._heuristic_diagnosis())
         self._recommend()
+
+    def _model_always(self) -> bool:
+        return self.llm is not None and not self.opts.when_needed
+
+    def _ask_model_if_needed(self) -> None:
+        if self.llm is None or not self.opts.when_needed or self.det is None:
+            return
+        if self.det.verdict != "incident" or (self.leader is not None and self.tied is None):
+            self.trace.step("investigate", "model_not_needed", "the checks reached a result without it")
+            return
+        self.model_leads = follow_leads(self)
+        if self.model_leads:
+            self._diagnose()
+
+    def add_suspect(self, s: Suspect) -> None:
+        """A suspect found after the first pass gets exactly the same checks as the others."""
+        assert self.bundle and self.det and self.index and self.playbooks
+        run_checks(s, self.bundle, self.det, self.graph, self.index, self.opts.config)
+        s.playbook = self.playbooks.classify(s.kind, s.summary)[0].id
+        self.suspects.append(s)
 
     # --- LOAD ------------------------------------------------------------------------------------------
     def _load(self) -> None:
@@ -204,7 +233,7 @@ class Run:
         if not ranked:
             self.hypotheses = []
             self.trace.step("investigate", "no_suspects", "nothing changed before the onset that the bundle records")
-        elif self.llm is not None:
+        elif self._model_always():
             self._llm_investigate(ranked)
         else:
             self._playbook_evidence(ranked)
@@ -368,7 +397,8 @@ class Run:
             self._write_diagnosis(None)
             return False
         self._decide()
-        if self.llm is not None and self.det.verdict == "incident":
+        if self._model_always() and self.det.verdict == "incident":
+            assert self.llm
             out = self.llm.ask(
                 "diagnosis.v1",
                 DiagnosisOut,

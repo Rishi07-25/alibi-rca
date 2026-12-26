@@ -1,0 +1,9 @@
+{
+ "incident": "th_volume_spike",
+ "verdict": "incident",
+ "cause": [
+  "free shipping",
+  "Free shipping"
+ ],
+ "class": "Capacity"
+}

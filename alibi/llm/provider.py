@@ -37,6 +37,9 @@ class QuotaExhausted(ProviderUnavailable):
     """A daily or billing quota is used up. Retrying will not help; an evaluation stops and saves progress."""
 
 
+LOCAL_OLLAMA = "http://localhost:11434/v1"
+
+
 def make_provider(cfg: LLMConfig) -> Provider | None:
     """None means --no-llm (reduced mode). Real providers need a key in the environment / .env."""
     if cfg.provider in ("none", "", None):
@@ -53,4 +56,8 @@ def make_provider(cfg: LLMConfig) -> Provider | None:
         return AnthropicProvider(cfg.model)
     if cfg.provider == "openai_compatible":
         return OpenAICompatibleProvider(cfg.model, cfg.reasoning_effort, cfg.min_seconds_between_calls)
+    if cfg.provider == "ollama":  # a model on this machine: no key, and nothing leaves it
+        return OpenAICompatibleProvider(
+            cfg.model, cfg.reasoning_effort, cfg.min_seconds_between_calls, base=LOCAL_OLLAMA, key="local"
+        )
     raise ProviderUnavailable(f"unknown llm provider {cfg.provider!r}")

@@ -1,0 +1,7 @@
+{
+ "task_id": "render_invoices",
+ "dag_id": "invoice_batch",
+ "state": "failed",
+ "timestamp": "2026-11-13T06:00:00Z",
+ "message": "render_invoices failed: timed out"
+}

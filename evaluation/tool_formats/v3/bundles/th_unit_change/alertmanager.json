@@ -1,0 +1,15 @@
+{
+ "alerts": [
+  {
+   "status": "firing",
+   "labels": {
+    "alertname": "AverageWeightHigh",
+    "service": "weights-dashboard"
+   },
+   "annotations": {
+    "summary": "avg_parcel_weight is above 50"
+   },
+   "startsAt": "2026-12-07T10:00:00Z"
+  }
+ ]
+}

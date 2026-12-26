@@ -1,0 +1,16 @@
+[
+ {
+  "ticket": "OPS-311",
+  "completed_at": "2026-10-26T15:15:00Z",
+  "owner": "finops",
+  "title": "Save money: virtual machines are now stopped outside office hours",
+  "team": "platform"
+ },
+ {
+  "ticket": "OPS-309",
+  "completed_at": "2026-10-25T18:15:00Z",
+  "owner": "facilities",
+  "title": "New badge readers on floor 2",
+  "team": "facilities"
+ }
+]

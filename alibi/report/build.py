@@ -28,6 +28,8 @@ from alibi.timeutil import iso
 
 MODE_NOTES = {
     "full": "Full Alibi: LLM hypotheses and prose, code checks, replay.",
+    "model_when_needed": "Checks, replay and confidence are code. A language model is asked only when they end without a named "
+    "cause, and its quotes are checked against the evidence.",
     "no_replay": "Alibi without replay (comparison mode): replay was deliberately not run.",
     "reduced_no_llm": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. "
     "Detection, checks, replay and confidence rules are unchanged.",
@@ -35,6 +37,14 @@ MODE_NOTES = {
 }
 MAX_TIMELINE = 200
 MINOR_SHARE = 0.02  # a replayed suspect explaining at least this share of the symptom is reported as a contributor
+
+
+def _when_needed_note(run: Run) -> str:
+    if run.opts.mode != "model_when_needed":
+        return ""
+    if run.llm is None or not run.llm.calls + run.llm.failures:
+        return " It was not needed for this incident."
+    return f" It was asked for this incident, and {run.model_leads} of its leads held up."
 
 
 def build_package(run: Run) -> Package:
@@ -95,7 +105,7 @@ def build_package(run: Run) -> Package:
             "generated_at_utc": iso(datetime.now(UTC)),
         },
         mode=run.opts.mode,  # type: ignore[arg-type]
-        mode_note=MODE_NOTES[run.opts.mode] + _fallback_note(run),
+        mode_note=MODE_NOTES[run.opts.mode] + _when_needed_note(run) + _fallback_note(run),
         verdict=det.verdict if det else "insufficient_data",  # type: ignore[arg-type]
         verdict_reason=det.reason if det else (run.stop_reason or "bundle could not be analysed"),
         verdict_evidence=det.evidence if det else [],

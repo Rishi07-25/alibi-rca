@@ -1,0 +1,30 @@
+{
+ "metadata": {
+  "generated_at": "2026-12-10T04:00:00Z"
+ },
+ "results": [
+  {
+   "unique_id": "model.acme.stg_drivers",
+   "status": "success",
+   "timing": [
+    {
+     "name": "execute",
+     "started_at": "2026-12-10T04:00:00Z",
+     "completed_at": "2026-12-10T04:00:00Z"
+    }
+   ]
+  },
+  {
+   "unique_id": "model.acme.dim_drivers",
+   "status": "error",
+   "message": "Database Error in model dim_drivers: column \"licence_no\" does not exist",
+   "timing": [
+    {
+     "name": "execute",
+     "started_at": "2026-12-10T04:01:00Z",
+     "completed_at": "2026-12-10T04:01:00Z"
+    }
+   ]
+  }
+ ]
+}

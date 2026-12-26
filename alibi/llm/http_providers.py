@@ -230,12 +230,19 @@ class OpenAICompatibleProvider:
     timeout: float = 120.0
     deadline: float | None = None
 
-    def __init__(self, model: str, reasoning_effort: str | None = None, min_seconds_between_calls: float = 0.0) -> None:
+    def __init__(
+        self,
+        model: str,
+        reasoning_effort: str | None = None,
+        min_seconds_between_calls: float = 0.0,
+        base: str | None = None,
+        key: str | None = None,
+    ) -> None:
         self.model = model
         self.reasoning_effort = reasoning_effort
         self.min_gap = min_seconds_between_calls
-        self._key = _env("LLM_API_KEY")
-        self._base = _env("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+        self._key = key or _env("LLM_API_KEY")
+        self._base = (base or _env("LLM_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
         self._last_call = 0.0
         self.requests = 0  # HTTP requests sent, retries included (a free tier counts each one)
         self.request_cap: int | None = None  # set by a runner; a request over the cap is refused, not sent

@@ -1510,6 +1510,7 @@
     "mode": {
       "enum": [
         "full",
+        "model_when_needed",
         "no_replay",
         "reduced_no_llm",
         "reduced_no_llm_no_replay"

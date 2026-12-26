@@ -1,0 +1,9 @@
+{
+ "incident": "th_night_shutdown",
+ "verdict": "incident",
+ "cause": [
+  "office hours",
+  "outside"
+ ],
+ "class": "Infrastructure and configuration"
+}

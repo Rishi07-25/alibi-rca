@@ -1,0 +1,10 @@
+{
+ "child_map": {
+  "model.acme.stg_drivers": [
+   "model.acme.dim_drivers"
+  ],
+  "source.acme.hr.drivers": [
+   "model.acme.stg_drivers"
+  ]
+ }
+}

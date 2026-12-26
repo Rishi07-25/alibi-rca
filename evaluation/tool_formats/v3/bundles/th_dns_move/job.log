@@ -1,0 +1,9 @@
+2026-10-30T03:30:00Z INFO nightly-settlement finished, 5120 rows
+2026-10-31T03:30:00Z INFO nightly-settlement finished, 5120 rows
+2026-11-01T03:30:00Z INFO nightly-settlement finished, 5120 rows
+2026-11-02T03:30:00Z INFO nightly-settlement finished, 5120 rows
+2026-11-03T03:30:00Z INFO nightly-settlement finished, 5120 rows
+2026-11-04T03:30:00Z INFO nightly-settlement finished, 5120 rows
+2026-11-05T03:10:00Z ERROR nightly-settlement getaddrinfo failed: Name or service not known
+2026-11-05T03:20:00Z ERROR nightly-settlement getaddrinfo failed: Name or service not known
+2026-11-05T03:30:00Z ERROR nightly-settlement getaddrinfo failed: Name or service not known

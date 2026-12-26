@@ -1,0 +1,8 @@
+{
+ "incident": "th_retention",
+ "verdict": "incident",
+ "cause": [
+  "d00d1e5"
+ ],
+ "class": "Infrastructure and configuration"
+}
