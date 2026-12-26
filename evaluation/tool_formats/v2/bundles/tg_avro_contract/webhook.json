@@ -1,0 +1,16 @@
+{
+ "receiver": "t",
+ "alerts": [
+  {
+   "status": "firing",
+   "labels": {
+    "alertname": "ConsumerStuck",
+    "container": "scan-ingestor"
+   },
+   "annotations": {
+    "summary": "scan-ingestor has not committed offsets for 25 minutes"
+   },
+   "startsAt": "2026-10-21T06:20:00Z"
+  }
+ ]
+}

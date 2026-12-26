@@ -1,0 +1,707 @@
+[
+ {
+  "insertId": "acd1cfe228683c",
+  "timestamp": "2026-10-19T14:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=81000",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "ac72c02a21379b",
+  "timestamp": "2026-10-19T15:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=81900",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "2286a9c43408ef",
+  "timestamp": "2026-10-19T16:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=82800",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "66e806289cceb5",
+  "timestamp": "2026-10-19T17:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=83700",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "3fbf6d31e87545",
+  "timestamp": "2026-10-19T18:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=84600",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "cc1643ae3d432a",
+  "timestamp": "2026-10-19T19:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=85500",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "dbfec5e4bc36d1",
+  "timestamp": "2026-10-19T20:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=86400",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "7521b12f3f8ab6",
+  "timestamp": "2026-10-19T21:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=87300",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "f549f5db7f0868",
+  "timestamp": "2026-10-19T22:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=88200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "cd2c81ae8d5104",
+  "timestamp": "2026-10-19T23:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=89100",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4d89b83f2d17c6",
+  "timestamp": "2026-10-20T00:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=90000",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "b3a8db027c8e80",
+  "timestamp": "2026-10-20T01:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=90900",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "da3a89fe18e306",
+  "timestamp": "2026-10-20T02:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=91800",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "99f29ab24e89c3",
+  "timestamp": "2026-10-20T03:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=92700",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "2b0506e6bcddd8",
+  "timestamp": "2026-10-20T04:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=93600",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "1353fa36eb939e",
+  "timestamp": "2026-10-20T05:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=94500",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "5d349f97b58d6e",
+  "timestamp": "2026-10-20T06:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=95400",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "8c85eb81fb0012",
+  "timestamp": "2026-10-20T07:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=96300",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "65999dd853fdba",
+  "timestamp": "2026-10-20T08:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=97200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "d137d0afd5e18f",
+  "timestamp": "2026-10-20T09:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=98100",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "6e9b7568f4fd9c",
+  "timestamp": "2026-10-20T10:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=99000",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e57cc935f80890",
+  "timestamp": "2026-10-20T11:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=99900",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "7176d3da6894a7",
+  "timestamp": "2026-10-20T12:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=100800",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "cd09084318c500",
+  "timestamp": "2026-10-20T13:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=101700",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "cdea02c8979d56",
+  "timestamp": "2026-10-20T14:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=102600",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "e7125aff287546",
+  "timestamp": "2026-10-20T15:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=103500",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "8f128bfcfe6aae",
+  "timestamp": "2026-10-20T16:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=104400",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "949062a893bc44",
+  "timestamp": "2026-10-20T17:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=105300",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "bcf5a1af5b8455",
+  "timestamp": "2026-10-20T18:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=106200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "5665fde0ffdc8b",
+  "timestamp": "2026-10-20T19:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=107100",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "0fedcf8bf081d7",
+  "timestamp": "2026-10-20T20:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=108000",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "f2940dd7ad6339",
+  "timestamp": "2026-10-20T21:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=108900",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "7c0e542c8887cf",
+  "timestamp": "2026-10-20T22:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=109800",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "775722eaded5db",
+  "timestamp": "2026-10-20T23:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=110700",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "265a9fd975ac25",
+  "timestamp": "2026-10-21T00:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=111600",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "62dd8cde39526e",
+  "timestamp": "2026-10-21T01:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=112500",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "ad10cf33f256f8",
+  "timestamp": "2026-10-21T02:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=113400",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "bbc3b5f272c3a7",
+  "timestamp": "2026-10-21T03:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=114300",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "0a10300be44d52",
+  "timestamp": "2026-10-21T04:20:00Z",
+  "severity": "INFO",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "committed offsets topic=pod.scans partition=3 offset=115200",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "4be2a847c83b22",
+  "timestamp": "2026-10-21T05:54:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "org.apache.avro.AvroTypeException: Found string, expecting double: field signature_score in topic pod.scans",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "c509164eec927d",
+  "timestamp": "2026-10-21T05:57:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "org.apache.avro.AvroTypeException: Found string, expecting double: field signature_score in topic pod.scans",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "f965b5dc9262d3",
+  "timestamp": "2026-10-21T06:00:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "org.apache.avro.AvroTypeException: Found string, expecting double: field signature_score in topic pod.scans",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "65e4e3de3fe809",
+  "timestamp": "2026-10-21T06:03:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "org.apache.avro.AvroTypeException: Found string, expecting double: field signature_score in topic pod.scans",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "5e5ee4a8d9d400",
+  "timestamp": "2026-10-21T06:06:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "org.apache.avro.AvroTypeException: Found string, expecting double: field signature_score in topic pod.scans",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "6cbd057a495f2c",
+  "timestamp": "2026-10-21T06:09:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "org.apache.avro.AvroTypeException: Found string, expecting double: field signature_score in topic pod.scans",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "43c773f4bd3f4a",
+  "timestamp": "2026-10-21T06:12:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "org.apache.avro.AvroTypeException: Found string, expecting double: field signature_score in topic pod.scans",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ },
+ {
+  "insertId": "d5748cf438ba54",
+  "timestamp": "2026-10-21T06:15:00Z",
+  "severity": "ERROR",
+  "resource": {
+   "type": "k8s_container",
+   "labels": {
+    "project_id": "acme-data",
+    "location": "asia-south1",
+    "container_name": "scan-ingestor"
+   }
+  },
+  "textPayload": "org.apache.avro.AvroTypeException: Found string, expecting double: field signature_score in topic pod.scans",
+  "logName": "projects/acme-data/logs/run.googleapis.com%2Fstderr"
+ }
+]

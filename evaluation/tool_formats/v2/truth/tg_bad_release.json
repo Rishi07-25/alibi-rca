@@ -1,0 +1,8 @@
+{
+ "incident": "tg_bad_release",
+ "verdict": "incident",
+ "cause": [
+  "2.18.0"
+ ],
+ "class": "Application code"
+}

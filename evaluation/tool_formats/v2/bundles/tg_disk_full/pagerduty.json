@@ -1,0 +1,14 @@
+{
+ "event": {
+  "event_type": "incident.triggered",
+  "occurred_at": "2026-11-27T13:00:00Z",
+  "data": {
+   "type": "incident",
+   "title": "tracking-db write errors",
+   "service": {
+    "summary": "tracking-db"
+   },
+   "urgency": "high"
+  }
+ }
+}

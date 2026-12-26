@@ -10,7 +10,7 @@ from datetime import UTC, datetime, timedelta
 
 from alibi.bundle.records import Bundle, LogLine, RunRecord, Signal
 from alibi.config import DetectConfig
-from alibi.detect.freetext import resolve_free_text
+from alibi.detect.freetext import resolve_free_text, resolve_named_metric
 from alibi.detect.stats import Baseline, MetricIndex, SeriesKey, is_anomalous
 from alibi.evidence import EvidenceStore
 from alibi.investigate.lineage import Lineage, norm
@@ -42,6 +42,8 @@ def detect(bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceSt
         return Detection("insufficient_data", "no signal could be found in the bundle")
     if sig.free_text:
         sig = bundle.signal = resolve_free_text(sig, bundle, index, graph, store)
+    elif sig.kind in ("other", "error_alert") and sig.metric is None:
+        sig = bundle.signal = resolve_named_metric(sig, index, store)
     node = _signal_node(sig, graph, bundle)
     if sig.kind == "metric":
         det = _metric(sig, bundle, index, store, cfg)
@@ -53,7 +55,7 @@ def detect(bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceSt
     if det.verdict == "incident":
         _maintenance(det, sig, bundle, graph, node)
     _group_alerts(det, sig, bundle, graph, node, cfg)
-    if sig.free_text and store.exists("derived:signal:resolved"):
+    if store.exists("derived:signal:resolved"):
         det.evidence.insert(0, "derived:signal:resolved")
     if sig.evidence_id not in det.evidence:
         det.evidence.insert(0, sig.evidence_id)
@@ -201,7 +203,19 @@ def _job_failure(sig: Signal, bundle: Bundle, store: EvidenceStore) -> Detection
     history = [r for r in before if r.started_at < sig.observed_at - timedelta(hours=24)]
     hist_fail = sum(failed(r.status) for r in history) / len(history) if history else 0.0
     recent_fail = [r for r in before[-6:] if failed(r.status)]
-    onset = _first_of_last_failure_run(before) or sig.observed_at
+    onset = _first_of_last_failure_run(before)
+    if onset is None:  # the runs show no failure, so the job's own new errors say when it began
+        errors = [ln for ln in bundle.logs if ln.ts and ln.level in ("ERROR", "CRITICAL") and norm(ln.component) == norm(job)]
+        unseen = _unseen_errors(errors, sig.observed_at)
+        if unseen:
+            eid = store.derived(
+                f"errors:new:{norm(job)}",
+                f"{len(unseen)} new error line(s) in {job}, the first at {iso(unseen[0].ts)}: {unseen[0].message[:160]}",
+                [e.evidence_id for e in unseen[:3]],
+            )
+            reason = f"{job} was reported as failed and has logged {len(unseen)} error(s) of a new kind since {iso(unseen[0].ts)}"
+            return Detection("incident", reason, [eid], unseen[0].ts, _symptom(sig))
+    onset = onset or sig.observed_at
     evidence = [r.evidence_id for r in recent_fail[-3:]]
     fid = store.derived(
         f"runs:{norm(job)}",

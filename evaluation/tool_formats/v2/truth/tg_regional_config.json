@@ -1,0 +1,8 @@
+{
+ "incident": "tg_regional_config",
+ "verdict": "incident",
+ "cause": [
+  "cutoff"
+ ],
+ "class": "Infrastructure and configuration"
+}

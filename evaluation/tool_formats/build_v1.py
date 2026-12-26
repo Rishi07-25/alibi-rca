@@ -4,7 +4,7 @@ They do not come from the simulator: each one is written by hand here, in the la
 different names, so they test whether Alibi copes with bundles it was not built around. The set was frozen (see
 FROZEN.json) before Alibi was run on it.
 
-    python -m evaluation.tool_formats.build        # writes bundles/ and truth/
+    python -m evaluation.tool_formats.build_v1        # writes v1/bundles/ and truth/
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import shutil
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent / "v1"
 T = lambda s: datetime.fromisoformat(s).replace(tzinfo=UTC)  # noqa: E731
 Z = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
 FILES: dict[str, dict[str, object]] = {}

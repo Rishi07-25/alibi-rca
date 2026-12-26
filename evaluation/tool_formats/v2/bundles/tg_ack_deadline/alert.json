@@ -1,0 +1,22 @@
+{
+ "incident": {
+  "incident_id": "0.ack",
+  "policy_name": "Duplicate deliveries",
+  "condition_name": "deliveries_per_message above 1.5",
+  "metric": {
+   "type": "custom.googleapis.com/deliveries_per_message",
+   "displayName": "deliveries_per_message"
+  },
+  "resource": {
+   "type": "pubsub_subscription",
+   "labels": {
+    "subscription_id": "pod-events-sub"
+   }
+  },
+  "observed_value": "1.88",
+  "threshold_value": "1.5",
+  "started_at": 1795122000,
+  "state": "open",
+  "summary": "deliveries_per_message is above the threshold"
+ }
+}

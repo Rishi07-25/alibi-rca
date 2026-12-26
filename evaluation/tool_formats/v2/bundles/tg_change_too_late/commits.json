@@ -1,0 +1,26 @@
+[
+ {
+  "sha": "99887766554433221100ffeeddccbbaa99887766",
+  "commit": {
+   "message": "hub-capacity-report: add more logging",
+   "author": {
+    "name": "ravi",
+    "email": "ravi@acme.example",
+    "date": "2026-10-14T12:45:00Z"
+   },
+   "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-10-14T12:45:00Z"
+   }
+  },
+  "files": [
+   {
+    "filename": "jobs/hub_capacity_report/main.py",
+    "status": "modified",
+    "changes": 1,
+    "patch": "@@ -1 +1,2 @@\n+log.info('start')\n"
+   }
+  ]
+ }
+]

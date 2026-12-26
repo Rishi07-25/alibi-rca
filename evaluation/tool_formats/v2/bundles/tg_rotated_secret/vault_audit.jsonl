@@ -1,0 +1,2 @@
+{"time": "2026-12-01T08:07:00Z", "type": "response", "auth": {"display_name": "sec-bot"}, "request": {"operation": "update", "path": "oauth/clients/carrier_portal_v2/rotate"}}
+{"time": "2026-12-01T00:40:00Z", "type": "response", "auth": {"display_name": "ci"}, "request": {"operation": "read", "path": "kv/data/label-printer"}}

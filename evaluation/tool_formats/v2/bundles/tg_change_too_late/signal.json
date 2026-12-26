@@ -1,0 +1,7 @@
+{
+ "type": "job_failure",
+ "job": "hub-capacity-report",
+ "status": "failed",
+ "timestamp": "2026-10-14T12:00:00Z",
+ "error": "exit status 1"
+}

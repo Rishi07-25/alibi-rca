@@ -1,0 +1,4 @@
+sftp-watcher:
+  downstream: [customs-loader]
+edges:
+  - {from: sftp-watcher, to: customs-loader}

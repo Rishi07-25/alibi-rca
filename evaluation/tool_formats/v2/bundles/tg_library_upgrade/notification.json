@@ -1,0 +1,6 @@
+{
+ "subject": "Flow run failed",
+ "flow_name": "forecast-volumes",
+ "state_name": "Failed",
+ "timestamp": "2026-11-12T05:24:00Z"
+}

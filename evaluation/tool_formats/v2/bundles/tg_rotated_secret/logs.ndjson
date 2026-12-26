@@ -1,0 +1,201 @@
+{"time": "2026-11-29T11:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 300 bookings, job completed successfully"}
+{"time": "2026-11-29T12:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 301 bookings, job completed successfully"}
+{"time": "2026-11-29T13:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 302 bookings, job completed successfully"}
+{"time": "2026-11-29T14:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 303 bookings, job completed successfully"}
+{"time": "2026-11-29T15:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 304 bookings, job completed successfully"}
+{"time": "2026-11-29T16:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 305 bookings, job completed successfully"}
+{"time": "2026-11-29T17:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 306 bookings, job completed successfully"}
+{"time": "2026-11-29T18:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 307 bookings, job completed successfully"}
+{"time": "2026-11-29T19:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7149 not registered"}
+{"time": "2026-11-29T19:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 308 bookings, job completed successfully"}
+{"time": "2026-11-29T19:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7148 not registered"}
+{"time": "2026-11-29T19:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7147 not registered"}
+{"time": "2026-11-29T20:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7146 not registered"}
+{"time": "2026-11-29T20:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7145 not registered"}
+{"time": "2026-11-29T20:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 309 bookings, job completed successfully"}
+{"time": "2026-11-29T20:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7144 not registered"}
+{"time": "2026-11-29T20:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7143 not registered"}
+{"time": "2026-11-29T21:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7142 not registered"}
+{"time": "2026-11-29T21:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7141 not registered"}
+{"time": "2026-11-29T21:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 310 bookings, job completed successfully"}
+{"time": "2026-11-29T21:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7140 not registered"}
+{"time": "2026-11-29T21:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7139 not registered"}
+{"time": "2026-11-29T22:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7138 not registered"}
+{"time": "2026-11-29T22:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7137 not registered"}
+{"time": "2026-11-29T22:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 311 bookings, job completed successfully"}
+{"time": "2026-11-29T22:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7136 not registered"}
+{"time": "2026-11-29T22:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7135 not registered"}
+{"time": "2026-11-29T23:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7134 not registered"}
+{"time": "2026-11-29T23:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7133 not registered"}
+{"time": "2026-11-29T23:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 312 bookings, job completed successfully"}
+{"time": "2026-11-29T23:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7132 not registered"}
+{"time": "2026-11-29T23:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7131 not registered"}
+{"time": "2026-11-30T00:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7130 not registered"}
+{"time": "2026-11-30T00:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7129 not registered"}
+{"time": "2026-11-30T00:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 313 bookings, job completed successfully"}
+{"time": "2026-11-30T00:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7128 not registered"}
+{"time": "2026-11-30T00:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7127 not registered"}
+{"time": "2026-11-30T01:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7126 not registered"}
+{"time": "2026-11-30T01:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7125 not registered"}
+{"time": "2026-11-30T01:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 314 bookings, job completed successfully"}
+{"time": "2026-11-30T01:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7124 not registered"}
+{"time": "2026-11-30T01:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7123 not registered"}
+{"time": "2026-11-30T02:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7122 not registered"}
+{"time": "2026-11-30T02:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7121 not registered"}
+{"time": "2026-11-30T02:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 315 bookings, job completed successfully"}
+{"time": "2026-11-30T02:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7120 not registered"}
+{"time": "2026-11-30T02:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7119 not registered"}
+{"time": "2026-11-30T03:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7118 not registered"}
+{"time": "2026-11-30T03:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7117 not registered"}
+{"time": "2026-11-30T03:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 316 bookings, job completed successfully"}
+{"time": "2026-11-30T03:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7116 not registered"}
+{"time": "2026-11-30T03:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7115 not registered"}
+{"time": "2026-11-30T04:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7114 not registered"}
+{"time": "2026-11-30T04:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7113 not registered"}
+{"time": "2026-11-30T04:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 317 bookings, job completed successfully"}
+{"time": "2026-11-30T04:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7112 not registered"}
+{"time": "2026-11-30T04:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7111 not registered"}
+{"time": "2026-11-30T05:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7110 not registered"}
+{"time": "2026-11-30T05:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7109 not registered"}
+{"time": "2026-11-30T05:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 318 bookings, job completed successfully"}
+{"time": "2026-11-30T05:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7108 not registered"}
+{"time": "2026-11-30T05:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7107 not registered"}
+{"time": "2026-11-30T06:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7106 not registered"}
+{"time": "2026-11-30T06:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7105 not registered"}
+{"time": "2026-11-30T06:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 319 bookings, job completed successfully"}
+{"time": "2026-11-30T06:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7104 not registered"}
+{"time": "2026-11-30T06:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7103 not registered"}
+{"time": "2026-11-30T07:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7102 not registered"}
+{"time": "2026-11-30T07:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7101 not registered"}
+{"time": "2026-11-30T07:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 320 bookings, job completed successfully"}
+{"time": "2026-11-30T07:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7100 not registered"}
+{"time": "2026-11-30T07:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7099 not registered"}
+{"time": "2026-11-30T08:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7098 not registered"}
+{"time": "2026-11-30T08:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7097 not registered"}
+{"time": "2026-11-30T08:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 321 bookings, job completed successfully"}
+{"time": "2026-11-30T08:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7096 not registered"}
+{"time": "2026-11-30T08:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7095 not registered"}
+{"time": "2026-11-30T09:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7094 not registered"}
+{"time": "2026-11-30T09:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7093 not registered"}
+{"time": "2026-11-30T09:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 322 bookings, job completed successfully"}
+{"time": "2026-11-30T09:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7092 not registered"}
+{"time": "2026-11-30T09:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7091 not registered"}
+{"time": "2026-11-30T10:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7090 not registered"}
+{"time": "2026-11-30T10:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7089 not registered"}
+{"time": "2026-11-30T10:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 323 bookings, job completed successfully"}
+{"time": "2026-11-30T10:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7088 not registered"}
+{"time": "2026-11-30T10:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7087 not registered"}
+{"time": "2026-11-30T11:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7086 not registered"}
+{"time": "2026-11-30T11:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7085 not registered"}
+{"time": "2026-11-30T11:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 324 bookings, job completed successfully"}
+{"time": "2026-11-30T11:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7084 not registered"}
+{"time": "2026-11-30T11:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7083 not registered"}
+{"time": "2026-11-30T12:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7082 not registered"}
+{"time": "2026-11-30T12:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7081 not registered"}
+{"time": "2026-11-30T12:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 325 bookings, job completed successfully"}
+{"time": "2026-11-30T12:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7080 not registered"}
+{"time": "2026-11-30T12:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7079 not registered"}
+{"time": "2026-11-30T13:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7078 not registered"}
+{"time": "2026-11-30T13:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7077 not registered"}
+{"time": "2026-11-30T13:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 326 bookings, job completed successfully"}
+{"time": "2026-11-30T13:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7076 not registered"}
+{"time": "2026-11-30T13:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7075 not registered"}
+{"time": "2026-11-30T14:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7074 not registered"}
+{"time": "2026-11-30T14:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7073 not registered"}
+{"time": "2026-11-30T14:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 327 bookings, job completed successfully"}
+{"time": "2026-11-30T14:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7072 not registered"}
+{"time": "2026-11-30T14:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7071 not registered"}
+{"time": "2026-11-30T15:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7070 not registered"}
+{"time": "2026-11-30T15:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7069 not registered"}
+{"time": "2026-11-30T15:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 328 bookings, job completed successfully"}
+{"time": "2026-11-30T15:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7068 not registered"}
+{"time": "2026-11-30T15:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7067 not registered"}
+{"time": "2026-11-30T16:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7066 not registered"}
+{"time": "2026-11-30T16:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7065 not registered"}
+{"time": "2026-11-30T16:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 329 bookings, job completed successfully"}
+{"time": "2026-11-30T16:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7064 not registered"}
+{"time": "2026-11-30T16:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7063 not registered"}
+{"time": "2026-11-30T17:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7062 not registered"}
+{"time": "2026-11-30T17:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7061 not registered"}
+{"time": "2026-11-30T17:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 330 bookings, job completed successfully"}
+{"time": "2026-11-30T17:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7060 not registered"}
+{"time": "2026-11-30T17:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7059 not registered"}
+{"time": "2026-11-30T18:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7058 not registered"}
+{"time": "2026-11-30T18:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7057 not registered"}
+{"time": "2026-11-30T18:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 331 bookings, job completed successfully"}
+{"time": "2026-11-30T18:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7056 not registered"}
+{"time": "2026-11-30T18:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7055 not registered"}
+{"time": "2026-11-30T19:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7054 not registered"}
+{"time": "2026-11-30T19:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7053 not registered"}
+{"time": "2026-11-30T19:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 332 bookings, job completed successfully"}
+{"time": "2026-11-30T19:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7052 not registered"}
+{"time": "2026-11-30T19:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7051 not registered"}
+{"time": "2026-11-30T20:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7050 not registered"}
+{"time": "2026-11-30T20:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7049 not registered"}
+{"time": "2026-11-30T20:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 333 bookings, job completed successfully"}
+{"time": "2026-11-30T20:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7048 not registered"}
+{"time": "2026-11-30T20:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7047 not registered"}
+{"time": "2026-11-30T21:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7046 not registered"}
+{"time": "2026-11-30T21:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7045 not registered"}
+{"time": "2026-11-30T21:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 334 bookings, job completed successfully"}
+{"time": "2026-11-30T21:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7044 not registered"}
+{"time": "2026-11-30T21:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7043 not registered"}
+{"time": "2026-11-30T22:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7042 not registered"}
+{"time": "2026-11-30T22:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7041 not registered"}
+{"time": "2026-11-30T22:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 335 bookings, job completed successfully"}
+{"time": "2026-11-30T22:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7040 not registered"}
+{"time": "2026-11-30T22:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7039 not registered"}
+{"time": "2026-11-30T23:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7038 not registered"}
+{"time": "2026-11-30T23:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7037 not registered"}
+{"time": "2026-11-30T23:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 336 bookings, job completed successfully"}
+{"time": "2026-11-30T23:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7036 not registered"}
+{"time": "2026-11-30T23:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7035 not registered"}
+{"time": "2026-12-01T00:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7034 not registered"}
+{"time": "2026-12-01T00:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7033 not registered"}
+{"time": "2026-12-01T00:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 337 bookings, job completed successfully"}
+{"time": "2026-12-01T00:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7032 not registered"}
+{"time": "2026-12-01T00:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7031 not registered"}
+{"time": "2026-12-01T01:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7030 not registered"}
+{"time": "2026-12-01T01:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7029 not registered"}
+{"time": "2026-12-01T01:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 338 bookings, job completed successfully"}
+{"time": "2026-12-01T01:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7028 not registered"}
+{"time": "2026-12-01T01:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7027 not registered"}
+{"time": "2026-12-01T02:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7026 not registered"}
+{"time": "2026-12-01T02:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7025 not registered"}
+{"time": "2026-12-01T02:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 339 bookings, job completed successfully"}
+{"time": "2026-12-01T02:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7024 not registered"}
+{"time": "2026-12-01T02:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7023 not registered"}
+{"time": "2026-12-01T03:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7022 not registered"}
+{"time": "2026-12-01T03:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7021 not registered"}
+{"time": "2026-12-01T03:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 340 bookings, job completed successfully"}
+{"time": "2026-12-01T03:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7020 not registered"}
+{"time": "2026-12-01T03:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7019 not registered"}
+{"time": "2026-12-01T04:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7018 not registered"}
+{"time": "2026-12-01T04:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7017 not registered"}
+{"time": "2026-12-01T04:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 341 bookings, job completed successfully"}
+{"time": "2026-12-01T04:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7016 not registered"}
+{"time": "2026-12-01T04:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7015 not registered"}
+{"time": "2026-12-01T05:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7014 not registered"}
+{"time": "2026-12-01T05:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7013 not registered"}
+{"time": "2026-12-01T05:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 342 bookings, job completed successfully"}
+{"time": "2026-12-01T05:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7012 not registered"}
+{"time": "2026-12-01T05:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7011 not registered"}
+{"time": "2026-12-01T06:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7010 not registered"}
+{"time": "2026-12-01T06:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7009 not registered"}
+{"time": "2026-12-01T06:40:00Z", "level": "info", "logger": "carrier-sync", "msg": "synced 343 bookings, job completed successfully"}
+{"time": "2026-12-01T06:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7008 not registered"}
+{"time": "2026-12-01T06:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7007 not registered"}
+{"time": "2026-12-01T07:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7006 not registered"}
+{"time": "2026-12-01T07:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7005 not registered"}
+{"time": "2026-12-01T07:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7004 not registered"}
+{"time": "2026-12-01T07:55:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7003 not registered"}
+{"time": "2026-12-01T08:10:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7002 not registered"}
+{"time": "2026-12-01T08:12:00Z", "level": "error", "logger": "carrier-sync", "msg": "token request rejected: 401 invalid_client for client_id=carrier_portal_v2"}
+{"time": "2026-12-01T08:16:00Z", "level": "error", "logger": "carrier-sync", "msg": "token request rejected: 401 invalid_client for client_id=carrier_portal_v2"}
+{"time": "2026-12-01T08:20:00Z", "level": "error", "logger": "carrier-sync", "msg": "token request rejected: 401 invalid_client for client_id=carrier_portal_v2"}
+{"time": "2026-12-01T08:24:00Z", "level": "error", "logger": "carrier-sync", "msg": "token request rejected: 401 invalid_client for client_id=carrier_portal_v2"}
+{"time": "2026-12-01T08:25:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7001 not registered"}
+{"time": "2026-12-01T08:28:00Z", "level": "error", "logger": "carrier-sync", "msg": "token request rejected: 401 invalid_client for client_id=carrier_portal_v2"}
+{"time": "2026-12-01T08:32:00Z", "level": "error", "logger": "carrier-sync", "msg": "token request rejected: 401 invalid_client for client_id=carrier_portal_v2"}
+{"time": "2026-12-01T08:36:00Z", "level": "error", "logger": "carrier-sync", "msg": "token request rejected: 401 invalid_client for client_id=carrier_portal_v2"}
+{"time": "2026-12-01T08:40:00Z", "level": "error", "logger": "push-notifier", "msg": "device token 7000 not registered"}

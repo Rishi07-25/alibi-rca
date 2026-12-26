@@ -1,0 +1,26 @@
+[
+ {
+  "sha": "12ab34cd56ef7890a1b2c3d4e5f60718293a4b5c",
+  "commit": {
+   "message": "pickup-api: rename variable",
+   "author": {
+    "name": "sam",
+    "email": "sam@acme.example",
+    "date": "2026-11-27T09:00:00Z"
+   },
+   "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-11-27T09:00:00Z"
+   }
+  },
+  "files": [
+   {
+    "filename": "services/pickup_api/app.py",
+    "status": "modified",
+    "changes": 2,
+    "patch": "@@ -1 +1 @@\n-x = 1\n+count = 1\n"
+   }
+  ]
+ }
+]

@@ -198,7 +198,7 @@ def _attach_or_add_bursts(
             continue
         groups.setdefault((norm(ln.component), template(ln.message)), []).append(ln)
     merge = timedelta(minutes=cfg.investigate.burst_merge_minutes)
-    for (comp, _), lines in sorted(groups.items(), key=lambda kv: kv[1][0].ts):
+    for (comp, _), lines in sorted(_one_per_failure(groups).items(), key=lambda kv: kv[1][0].ts):
         inside = [ln for ln in lines if lo <= ln.ts <= hi]
         before = [ln for ln in lines if ln.ts < lo]
         if len(inside) < 3 or len(before) >= len(inside):
@@ -236,6 +236,25 @@ def _attach_or_add_bursts(
                 loudness=len(inside),
             )
         )
+
+
+_OUTCOME = re.compile(
+    r"(?i)^(marking task as failed|task failed|job failed|failed|error|aborting|giving up|exiting|traceback|retrying)\b"
+    r"(?!.*:\s*\S+.*\w)"
+)
+
+
+def _one_per_failure(groups: dict[tuple[str, str], list[LogLine]]) -> dict[tuple[str, str], list[LogLine]]:
+    """One failed attempt often logs several lines. Lines that only say it failed give way to the one that says why."""
+    out = dict(groups)
+    for key, lines in groups.items():
+        if not _OUTCOME.search(lines[0].message):
+            continue
+        for other, theirs in groups.items():
+            together = other[0] == key[0] and abs((theirs[0].ts - lines[0].ts).total_seconds()) <= 120
+            if together and len(theirs) >= len(lines) and not _OUTCOME.search(theirs[0].message):
+                out.pop(key, None)
+    return out
 
 
 def _add_data_shifts(
@@ -285,6 +304,8 @@ def _add_run_failures(bundle: Bundle, suspects: list[Suspect], graph: Lineage, l
     for job, runs in sorted(by_job.items()):
         node = graph.resolve(job)
         if len(runs) < 2 or any(s.node == node and s.source in ("change", "event") for s in suspects if node):
+            continue
+        if any(s.source == "error_burst" and norm(s.component) == norm(job) for s in suspects):  # the burst says why
             continue
         runs.sort(key=lambda r: r.started_at)
         suspects.append(
@@ -501,17 +522,21 @@ def _runs(s: Suspect, bundle: Bundle, graph: Lineage, observed: datetime | None)
 
 
 _WORD = re.compile(r"<[A-Z_]+_\d+>|[A-Za-z0-9][\w]*")
+_NUMBER = re.compile(r"(?<![\w.])(?:\d{4,6}|[45]\d\d)(?![\w.])")  # ports, limits and HTTP error codes
+_YEAR = re.compile(r"^(?:19|20)\d\d$")
 _CHANGED_LINE = re.compile(r"^[+-](?![+-]{2}).*$", re.M)
 
 
 def _specific(text: str) -> dict[str, str]:
     """Words that identify one thing: names with an underscore, values with a unit, masked identities."""
     words = {w for w in _WORD.findall(text) if len(w) >= 4}
-    return {
-        w.lower(): w
-        for w in sorted(words)
-        if w.startswith("<") or "_" in w or (re.search(r"\d", w) and re.search(r"[A-Za-z]", w))
-    }
+    named = {w for w in words if w.startswith("<") or "_" in w or (re.search(r"\d", w) and re.search(r"[A-Za-z]", w))}
+    named |= {w for w in _NUMBER.findall(text) if not _YEAR.match(w)}
+    return {w.lower(): w for w in sorted(named)}
+
+
+def _squash(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
 def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observed: datetime | None) -> Check:
@@ -533,6 +558,8 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
     for ln in new:
         named, touched = _specific(ln.message), _specific(text)
         shared = [named[w] for w in sorted(named) if w in touched and (norm(w) not in parts or w.startswith("<"))]
+        provider = (s.component, s.summary.split(":")[0]) if s.source == "event" else ()
+        shared += [p for p in provider if p and len(norm(p)) >= 5 and norm(p).replace("_", "") in _squash(ln.message)][:1]
         if not shared:
             continue
         runs = [r for r in bundle.runs if r.started_at and r.started_at <= observed and norm(r.job) == norm(ln.component)]

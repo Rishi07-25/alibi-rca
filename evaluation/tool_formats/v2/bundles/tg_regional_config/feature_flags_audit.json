@@ -1,0 +1,24 @@
+{
+ "items": [
+  {
+   "date": "2026-12-08T11:35:00Z",
+   "name": "route-planner",
+   "description": "changed cutoff_hour from 14 to 18",
+   "scope": [
+    "west"
+   ],
+   "member": "dispatch-lead"
+  },
+  {
+   "date": "2026-12-08T06:00:00Z",
+   "name": "driver-app",
+   "description": "turned dark_mode on",
+   "scope": [
+    "north",
+    "south",
+    "west"
+   ],
+   "member": "ui-team"
+  }
+ ]
+}

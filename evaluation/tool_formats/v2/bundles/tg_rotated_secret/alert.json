@@ -1,0 +1,7 @@
+{
+ "alert": "carrier-sync failing",
+ "service": "carrier-sync",
+ "severity": "critical",
+ "fired_at": "2026-12-01T08:40:00Z",
+ "description": "carrier-sync has not synced bookings for 30 minutes"
+}

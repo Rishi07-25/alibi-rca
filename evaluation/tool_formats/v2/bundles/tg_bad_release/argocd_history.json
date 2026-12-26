@@ -1,0 +1,20 @@
+[
+ {
+  "app": "sort-planner",
+  "revision": "2.17.3",
+  "deployedAt": "2026-10-28T10:45:00Z",
+  "initiatedBy": "ci"
+ },
+ {
+  "app": "sort-planner",
+  "revision": "2.18.0",
+  "deployedAt": "2026-11-03T10:04:00Z",
+  "initiatedBy": "ci"
+ },
+ {
+  "app": "returns-portal",
+  "revision": "9.2.1",
+  "deployedAt": "2026-11-03T09:50:00Z",
+  "initiatedBy": "ci"
+ }
+]

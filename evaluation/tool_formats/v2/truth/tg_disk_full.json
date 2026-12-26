@@ -1,0 +1,8 @@
+{
+ "incident": "tg_disk_full",
+ "verdict": "incident",
+ "cause": [
+  "No space left"
+ ],
+ "class": "Infrastructure"
+}

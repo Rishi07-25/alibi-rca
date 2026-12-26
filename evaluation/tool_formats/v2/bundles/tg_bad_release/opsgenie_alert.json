@@ -1,0 +1,11 @@
+{
+ "action": "Create",
+ "alert": {
+  "alertId": "0a1",
+  "message": "sort-planner error rate critical",
+  "entity": "sort-planner",
+  "priority": "P1",
+  "createdAt": 1793702700000,
+  "description": "Consumers of sort-planner are failing"
+ }
+}

@@ -1,7 +1,7 @@
 """Run Alibi on the incidents in real tool formats and score them. Usage: python -m evaluation.tool_formats.run [--out DIR]
 
-A cause counts as right when the named root cause, or the evidence it cites, contains the text that identifies the true
-cause (a commit, a change number, an error). ``high_confidence_wrong`` means PROVEN or SUPPORTED with a wrong cause.
+A cause counts as right only when the named root cause itself contains the text that identifies the true cause (a commit,
+a change number, an error). Citing a file that happens to contain it is not enough. ``high_confidence_wrong`` means PROVEN or SUPPORTED with a wrong cause.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from alibi.report.package import Package
 HERE = Path(__file__).resolve().parent
 
 
-def check_frozen(root: Path = HERE) -> str:
+def check_frozen(root: Path) -> str:
     """The digest of the set. It has to match FROZEN.json, so nobody can edit an incident or an answer unnoticed."""
     digest = hashlib.sha256()
     for sub in ("bundles", "truth"):
@@ -31,15 +31,14 @@ def check_frozen(root: Path = HERE) -> str:
 
 def score(package: Package, truth: dict) -> dict[str, object]:
     rc = package.root_cause
-    texts = {e.id: e.text for e in package.evidence}
-    said = " ".join([rc.suspect_id, rc.summary, *(texts.get(i, "") for i in rc.evidence_ids)]) if rc else ""
+    said = f"{rc.suspect_id} {rc.summary}" if rc else ""
     if truth["verdict"] == "incident":
         right = package.verdict == "incident" and any(token in said for token in truth["cause"])
     elif truth["verdict"] == "false_alarm":
         right = package.verdict == "false_alarm"
     else:
         right = rc is None and package.verdict != "false_alarm"
-    level = package.confidence.level
+    level = str(package.confidence["level"])
     return {
         "incident": truth["incident"],
         "class": truth["class"],
@@ -55,17 +54,19 @@ def score(package: Package, truth: dict) -> dict[str, object]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--set", default="v2", help="v1 or v2")
     ap.add_argument("--out", type=Path, default=None, help="keep the packages here")
     args = ap.parse_args()
+    root = HERE / args.set
     out = args.out or Path(tempfile.mkdtemp())
-    frozen = json.loads((HERE / "FROZEN.json").read_text())
-    if check_frozen() != frozen["sha256"]:
+    frozen = json.loads((root / "FROZEN.json").read_text())
+    if check_frozen(root) != frozen["sha256"]:
         raise SystemExit("the set does not match FROZEN.json")
     rows = []
-    for path in sorted((HERE / "truth").glob("*.json")):
+    for path in sorted((root / "truth").glob("*.json")):
         truth = json.loads(path.read_text())
         name = truth["incident"]
-        rows.append(score(investigate(HERE / "bundles" / name, out / name, Options(config=load_config())), truth))
+        rows.append(score(investigate(root / "bundles" / name, out / name, Options(config=load_config())), truth))
         r = rows[-1]
         print(f"{'right' if r['right'] else 'WRONG':6} {name:26} {r['verdict']:18} {r['level']:14} {r['root_cause']}")
     wrong = sum(bool(r["high_confidence_wrong"]) for r in rows)

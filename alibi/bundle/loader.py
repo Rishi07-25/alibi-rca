@@ -35,13 +35,16 @@ TS_KEYS = ("ts", "timestamp", "time", "datetime", "observed_at", "fired_at", "at
 SIGNAL_TS_KEYS = ("executed_at", "occurred_at", "detected_at", "opened_at", "started_at", "created", "eventtime", "updated_at")
 CATALOG_KEYS = ("tier", "criticality", "customer_facing", "business_impact", "sla", "slo", "consumers")
 COMPONENT_KEYS = ("component", "service", "job", "job_name", "table", "source", "pipeline", "task", "resource", "target")
+COMPONENT_KEYS += ("task_id", "dag_id", "workflow", "table_id", "model", "dataset", "test", "cmdb_ci")
 SEGMENT_KEYS = ("segment", "hub", "region", "partition", "dimension", "label", "site", "tenant")
 
 _LEVEL = re.compile(r"\b(TRACE|DEBUG|INFO|NOTICE|WARN|WARNING|ERROR|ERR|CRITICAL|FATAL|SEVERE)\b")
 _BRACKET_COMPONENT = re.compile(r"\[([A-Za-z][\w.\-/]{1,80})\]")
 _KV_COMPONENT = re.compile(r"\b(?:component|service|job|logger|source)=([\w.\-/]+)")
 _COLON_COMPONENT = re.compile(r"^\s*([A-Za-z][\w.\-]{1,60}):\s")
+_EXCEPTION_NAME = re.compile(r"(?:Error|Exception|Warning)$")
 _NAME_FIRST = re.compile(r"^\s*([A-Za-z][A-Za-z0-9]*(?:[_\-][A-Za-z0-9]+)+)\s")  # "orders_load batch 12 written"
+_FROM_TO = re.compile(r"(?i)\bfrom\s+([\d.]+\s?\w{0,4}?|true|false)\s+to\s+([\d.]+\s?\w{0,4}?|true|false)\b")
 _OLD_TO_NEW = re.compile(r"^(?:[^\n:=]{1,120}[:=]\s*)?(\S[^\n]{0,80}?)\s*(?:->|=>|→)\s*(\S[^\n]{0,80})$")
 _GITLOG = re.compile(r"^commit ([0-9a-f]{7,40})\b[^\n]*$", re.M)
 _GIT_STAT = re.compile(r"^\s(\S[^|\n]*?)\s+\|\s+(?:\d+|Bin)\b")
@@ -56,6 +59,21 @@ _RUN_BAD = re.compile(
 )
 _FAILURE_WORDS = re.compile(r"(?i)\b(?:fail(?:ed|s|ing|ure)?|crash(?:ed|es|ing)?|aborted)\b")
 _NOT_A_TICKET = ("readme", "runbook", "postmortem", "post_mortem", "design", "notes", "license")
+_PLAIN_FILE_NAMES = (
+    "main",
+    "app",
+    "index",
+    "__init__",
+    "setup",
+    "values",
+    "config",
+    "settings",
+    "utils",
+    "handler",
+    "run",
+    "job",
+)
+_PLAIN_FILE_NAMES += ("schema", "export", "deployment", "encoder", "writer", "reader", "fetch", "client", "service", "model")
 SAME_RUN_SECONDS = 120
 
 CHANGE_KIND_WORDS = {
@@ -150,12 +168,12 @@ def _ingest(
         return "replay", "under replay/"
     if not text.strip():
         return "empty", "empty file"
-    if lower.endswith((".diff", ".patch")) or text.startswith("diff --git") or ("\n+++ " in text and "\n--- " in text):
-        diffs.append((relpath, text))
-        return "diff", "unified diff content"
     if _GITLOG.search(text) and text.lstrip().startswith("commit "):
         n = _parse_gitlog(bundle, relpath, text)
         return "changes", f"git log text ({n} commits)"
+    if lower.endswith((".diff", ".patch")) or text.startswith("diff --git") or ("\n+++ " in text and "\n--- " in text):
+        diffs.append((relpath, text))
+        return "diff", "unified diff content"
     hint = _hint(relpath)
     if lower.endswith(".sql"):
         (bundle.schema_files if hint == "schema" else bundle.sql_files).append(relpath)
@@ -433,14 +451,22 @@ def _run(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
 
 
 def _change(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
-    ts, raw = _ts(bundle, relpath, get(rec, "deployed_at", "applied_at", "committed_at", "merged_at", *TS_KEYS))
+    ts, raw = _ts(
+        bundle,
+        relpath,
+        get(rec, "deployed_at", "applied_at", "committed_at", "merged_at", "start_date", "implemented_at", *TS_KEYS),
+    )
     inline = str(get(rec, "diff", "patch") or "").strip()
     inline = "" if "\n" in inline else inline
     summary = str(get(rec, "summary", "message", "description", "title", "subject") or get(rec, "change") or "")
     if inline and not get(rec, "summary", "message", "description"):
         summary = f"{summary}: {inline}".strip(": ")
-    moved = _OLD_TO_NEW.match(inline)
-    cid = str(get(rec, "id", "change_id", "sha", "commit", "hash") or f"{_stem(relpath)}-{len(bundle.changes) + 1}")
+    brief = str(get(rec, "short_description") or "")
+    summary = f"{brief}: {summary}" if brief and brief not in summary else summary or brief
+    moved = _OLD_TO_NEW.match(inline) or _FROM_TO.search(summary)
+    cid = str(
+        get(rec, "id", "change_id", "sha", "commit", "hash", "number", "key") or f"{_stem(relpath)}-{len(bundle.changes) + 1}"
+    )
     raw_kind = str(get(rec, "kind", "type", "change_type", "category") or "")
     files = as_list(get(rec, "files", "paths", "changed_files"))
     bundle.changes.append(
@@ -586,7 +612,7 @@ def _parse_text_log(bundle: Bundle, relpath: str, text: str) -> int:
             (_NAME_FIRST, after_level),
         ):
             cm = rx.search(target)
-            if cm:
+            if cm and not _EXCEPTION_NAME.search(cm.group(1)):
                 component = cm.group(1)
                 break
         bundle.logs.append(LogLine(f"{relpath}#L{i}", ts, raw, level, component or default_component, after_level))
@@ -678,9 +704,13 @@ def _attach_diffs(bundle: Bundle, gw: ReadOnlyGateway, diffs: list[tuple[str, st
 
 
 def _component_from_files(files: list[str]) -> str | None:
+    """The file's name, or its folder's when the name says nothing, as in jobs/orders_load/main.py."""
     if not files:
         return None
-    return PurePosixPath(files[0]).stem
+    path = PurePosixPath(files[0])
+    if path.stem.lower() in _PLAIN_FILE_NAMES and len(path.parts) > 1:
+        return path.parts[-2]
+    return path.stem
 
 
 def _parse_lineage(
@@ -736,7 +766,7 @@ def _choose_signal(bundle: Bundle, gw: ReadOnlyGateway, candidates: list[tuple[i
         bundle.problems.append(f"no signal file; using earliest alert {first.evidence_id} as the signal")
         bundle.signal = Signal(
             evidence_id=first.evidence_id,
-            kind="error_alert",
+            kind="job_failure" if first.component and _FAILURE_WORDS.search(f"{first.name} {first.message}") else "error_alert",
             observed_at=first.fired_at,
             observed_at_raw=first.fired_at_raw,
             component=first.component,

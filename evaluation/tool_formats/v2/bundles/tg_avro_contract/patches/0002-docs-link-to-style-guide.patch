@@ -1,0 +1,10 @@
+From 5df2e10b88c2 Mon Sep 17 00:00:00 2001
+From: Noor A <noor@acme.example>
+Date: Wed, 21 Oct 2026 05:44:00 +0000
+Subject: [PATCH] docs: link to the style guide
+
+diff --git a/docs/index.md b/docs/index.md
+--- a/docs/index.md
++++ b/docs/index.md
+@@ -1,1 +1,2 @@
++See the style guide.

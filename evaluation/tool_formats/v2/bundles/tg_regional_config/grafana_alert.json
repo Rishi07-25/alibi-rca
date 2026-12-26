@@ -1,0 +1,17 @@
+{
+ "title": "[FIRING:1] First attempt rate",
+ "state": "alerting",
+ "alerts": [
+  {
+   "status": "firing",
+   "labels": {
+    "alertname": "first_attempt_rate low",
+    "region": "west"
+   },
+   "annotations": {
+    "summary": "first_attempt_rate for west is below 0.85"
+   },
+   "startsAt": "2026-12-08T17:00:00Z"
+  }
+ ]
+}

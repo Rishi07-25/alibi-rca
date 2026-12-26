@@ -1,0 +1,8 @@
+{
+ "incident": "tg_avro_contract",
+ "verdict": "incident",
+ "cause": [
+  "signature_score"
+ ],
+ "class": "Schema and data contract"
+}

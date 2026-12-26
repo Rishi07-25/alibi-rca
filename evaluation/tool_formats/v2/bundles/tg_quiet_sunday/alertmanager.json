@@ -1,0 +1,15 @@
+{
+ "alerts": [
+  {
+   "status": "firing",
+   "labels": {
+    "alertname": "PickupsLow",
+    "service": "pickup-api"
+   },
+   "annotations": {
+    "summary": "pickups_per_hour is below 1000"
+   },
+   "startsAt": "2026-11-29T11:00:00Z"
+  }
+ ]
+}

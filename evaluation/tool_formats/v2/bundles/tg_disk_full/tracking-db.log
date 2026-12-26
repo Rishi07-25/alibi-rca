@@ -1,0 +1,34 @@
+2026-11-25 01:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 900 buffers
+2026-11-25 03:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 901 buffers
+2026-11-25 05:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 902 buffers
+2026-11-25 07:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 903 buffers
+2026-11-25 09:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 904 buffers
+2026-11-25 11:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 905 buffers
+2026-11-25 13:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 906 buffers
+2026-11-25 15:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 907 buffers
+2026-11-25 17:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 908 buffers
+2026-11-25 19:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 909 buffers
+2026-11-25 21:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 910 buffers
+2026-11-25 23:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 911 buffers
+2026-11-26 01:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 912 buffers
+2026-11-26 03:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 913 buffers
+2026-11-26 05:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 914 buffers
+2026-11-26 07:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 915 buffers
+2026-11-26 09:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 916 buffers
+2026-11-26 11:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 917 buffers
+2026-11-26 13:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 918 buffers
+2026-11-26 15:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 919 buffers
+2026-11-26 17:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 920 buffers
+2026-11-26 19:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 921 buffers
+2026-11-26 21:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 922 buffers
+2026-11-26 23:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 923 buffers
+2026-11-27 01:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 924 buffers
+2026-11-27 03:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 925 buffers
+2026-11-27 05:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 926 buffers
+2026-11-27 07:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 927 buffers
+2026-11-27 09:00:00.000 UTC [412] LOG:  checkpoint complete: wrote 928 buffers
+2026-11-27 12:38:00.000 UTC [880] ERROR:  could not extend file "base/16402/88123": No space left on device
+2026-11-27 12:42:00.000 UTC [881] ERROR:  could not extend file "base/16402/88123": No space left on device
+2026-11-27 12:46:00.000 UTC [882] ERROR:  could not extend file "base/16402/88123": No space left on device
+2026-11-27 12:50:00.000 UTC [883] ERROR:  could not extend file "base/16402/88123": No space left on device
+2026-11-27 12:54:00.000 UTC [884] ERROR:  could not extend file "base/16402/88123": No space left on device

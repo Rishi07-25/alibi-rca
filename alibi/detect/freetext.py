@@ -58,6 +58,32 @@ def resolve_free_text(sig: Signal, bundle: Bundle, index: MetricIndex, graph: Li
     return replace(sig, component=component)
 
 
+def resolve_named_metric(sig: Signal, index: MetricIndex, store: EvidenceStore) -> Signal:
+    """An alert that names a metric in full, but carries no value of it, is about that metric."""
+    if sig.observed_at is None:
+        return sig
+    text = f"{sig.name} {sig.message}"
+    keys = [k for k in index.series_keys() if "_" in k.metric and re.search(rf"(?<!\w){re.escape(k.metric)}(?!\w)", text)]
+    same = [k for k in keys if norm(k.component) == norm(sig.component)] or keys
+    if not same:
+        return sig
+    direction = _direction(_words(text))
+    key = max(same, key=lambda k: (_abnormality(index, k, sig.observed_at, direction), k.label()))
+    point = index.point_at(key, sig.observed_at)
+    if point is None:
+        return sig
+    _record(store, sig, f"the alert names {key.label()}, whose value at {iso(sig.observed_at)} is {point.value:.4g}")
+    return replace(
+        sig,
+        kind="metric",
+        metric=key.metric,
+        component=key.component or sig.component,
+        segment=key.segment,
+        value=point.value,
+        direction=direction,
+    )
+
+
 def _words(text: str) -> set[str]:
     return set(norm(text).split("_"))
 

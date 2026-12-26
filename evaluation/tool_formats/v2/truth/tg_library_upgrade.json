@@ -1,0 +1,8 @@
+{
+ "incident": "tg_library_upgrade",
+ "verdict": "incident",
+ "cause": [
+  "8e71f3c"
+ ],
+ "class": "Application code"
+}

@@ -1,0 +1,24 @@
+2026-10-01T03:00:00Z INFO sftp-watcher waiting for customs_feed_20261001.csv
+2026-10-01T03:04:00Z INFO sftp-watcher received customs_feed_20261001.csv size=48721
+2026-10-01T04:00:00Z INFO customs-loader loaded 19740 rows
+2026-10-02T03:00:00Z INFO sftp-watcher waiting for customs_feed_20261002.csv
+2026-10-02T03:04:00Z INFO sftp-watcher received customs_feed_20261002.csv size=48621
+2026-10-02T04:00:00Z INFO customs-loader loaded 19640 rows
+2026-10-03T03:00:00Z INFO sftp-watcher waiting for customs_feed_20261003.csv
+2026-10-03T03:04:00Z INFO sftp-watcher received customs_feed_20261003.csv size=48521
+2026-10-03T04:00:00Z INFO customs-loader loaded 19540 rows
+2026-10-04T03:00:00Z INFO sftp-watcher waiting for customs_feed_20261004.csv
+2026-10-04T03:04:00Z INFO sftp-watcher received customs_feed_20261004.csv size=48421
+2026-10-04T04:00:00Z INFO customs-loader loaded 19440 rows
+2026-10-05T03:00:00Z INFO sftp-watcher waiting for customs_feed_20261005.csv
+2026-10-05T03:04:00Z INFO sftp-watcher received customs_feed_20261005.csv size=48321
+2026-10-05T04:00:00Z INFO customs-loader loaded 19340 rows
+2026-10-06T03:00:00Z INFO sftp-watcher waiting for customs_feed_20261006.csv
+2026-10-06T03:04:00Z INFO sftp-watcher received customs_feed_20261006.csv size=48221
+2026-10-06T04:00:00Z INFO customs-loader loaded 19240 rows
+2026-10-07T03:00:00Z INFO sftp-watcher waiting for customs_feed_20261007.csv
+2026-10-07T03:04:00Z INFO sftp-watcher received customs_feed_20261007.csv size=48121
+2026-10-07T04:00:00Z INFO customs-loader loaded 19140 rows
+2026-10-08T03:00:00Z INFO sftp-watcher waiting for customs_feed_20261008.csv
+2026-10-08T03:30:00Z WARN sftp-watcher customs_feed_20261008.csv not received after 30 min, partner upload is late
+2026-10-08T04:00:00Z ERROR customs-loader loaded 0 rows, expected at least 15000

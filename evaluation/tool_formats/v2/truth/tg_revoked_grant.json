@@ -1,0 +1,8 @@
+{
+ "incident": "tg_revoked_grant",
+ "verdict": "incident",
+ "cause": [
+  "REVOKE SELECT"
+ ],
+ "class": "Authentication and permissions"
+}

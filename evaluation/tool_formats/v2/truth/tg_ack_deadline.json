@@ -1,0 +1,8 @@
+{
+ "incident": "tg_ack_deadline",
+ "verdict": "incident",
+ "cause": [
+  "ack_deadline_seconds"
+ ],
+ "class": "Infrastructure and configuration"
+}
