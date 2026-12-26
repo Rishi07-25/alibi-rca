@@ -1,0 +1,11 @@
+v01|In Chennai, on-time deliveries just fell from ninety-seven percent to twenty-four. The logs are full of errors from a partner company. It looks obvious who did it. But is it true?
+v02|This is Alibi, running live on our laptop, on simulated data, with no language model. Every recent change is a suspect. In a safe, offline copy, Alibi undoes each one, and asks: does the problem go away?
+v03|A small code change is the cause. Undo it, and ninety-four percent of the drop disappears. Add it alone to a healthy pipeline, and ninety-nine percent comes back. The partner errors are real, but undoing them repairs only one percent.
+v04|Level Two starts here. What should we do about it? Alibi builds a fix from the evidence, and rehearses it before anyone sees it. On-time delivery goes from twenty-four percent to ninety-three, and no correct row becomes wrong.
+v05|This is the whole fix. Three lines go back in. They come from the recorded change itself. No language model can write or edit a fix.
+v06|The approval package also covers the risks, who is affected, how to check the fix, and how to undo it. The claims link to their evidence.
+v07|Every tool call and decision is on record. And the last decision is always the same. The agent stops, and waits for a person.
+v08|I'm the reviewer, and I'm not convinced. The partner has the most errors, so I send it back with a question. Alibi investigates again, looks twice as far back, and answers with a measurement. The partner explains six percent of the damage at most.
+v09|Now I approve. Read the first line. Alibi applied nothing. The team gets the patch and the steps, and releases it the normal way.
+v10|When the evidence is missing, Alibi says so. Here there is no change history, so the answer is unknown. It proposes no change, and lists what to collect.
+v11|On fifty-six new simulated incidents, the first run found the right cause in fifty, and made a fully right recommendation in fifty. Blaming the loudest error finds twenty-eight. Four times, Alibi was wrong and confident, and our results show each one. Don't guess who did it. Check the alibis.
