@@ -23,7 +23,7 @@ from datetime import datetime, timedelta
 from alibi.bundle.records import Bundle, LogLine
 from alibi.config import AlibiConfig
 from alibi.detect.detector import Detection, failed
-from alibi.detect.stats import MetricIndex
+from alibi.detect.stats import ONSET_SHARE, Finding, MetricIndex
 from alibi.evidence import EvidenceStore
 from alibi.investigate.lineage import Lineage, norm
 from alibi.timeutil import iso, template
@@ -454,6 +454,10 @@ def _output(s: Suspect, det: Detection, graph: Lineage, index: MetricIndex, obse
     )
 
 
+def _moved(f: Finding) -> float:
+    return abs(f.last_value - f.baseline_median) if f.last_value is not None and f.baseline_median is not None else 0.0
+
+
 def _control(s: Suspect, bundle: Bundle, det: Detection, index: MetricIndex, observed: datetime | None) -> Check:
     if not s.scope or s.source == "data_shift" or observed is None or s.ts is None:
         return Check("unknown", "no declared scope, so no control group")
@@ -473,7 +477,8 @@ def _control(s: Suspect, bundle: Bundle, det: Detection, index: MetricIndex, obs
         tf = [index.analyse(k, s.ts, observed, None) for k in treated]
         cf = [index.analyse(k, s.ts, observed, None) for k in controls]
         t_bad = [f for f in tf if f.anomalous]
-        c_bad = [f for f in cf if f.anomalous]
+        # A peer that only wobbles while the affected segment collapses did not break.
+        c_bad = [f for f in cf if f.anomalous and _moved(f) >= ONSET_SHARE * max(map(_moved, t_bad), default=0.0)]
         ev = [i for f in (t_bad[:1] + cf[:2]) for i in f.evidence_ids]
         if t_bad and not c_bad:
             return Check(

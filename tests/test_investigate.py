@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from alibi.agent import Options
 from alibi.api import investigate
 from alibi.config import load_config
@@ -134,6 +136,18 @@ def test_control_comparison_supports_scoped_change(tmp_path: Path) -> None:
     pkg = investigate(tmp_path / "b", tmp_path / "o", Options(config=load_config()))
     assert pkg.root_cause.suspect_id == "C-1"
     assert pkg.confidence["level"] == "SUPPORTED"
+
+
+@pytest.mark.parametrize(("peer", "level"), [(0.96, "SUPPORTED"), (0.6, "UNKNOWN")])
+def test_a_peer_that_only_wobbles_is_still_a_healthy_control(tmp_path: Path, peer: float, level: str) -> None:
+    _mini_bundle(tmp_path / "b", 3)
+    path = tmp_path / "b" / "metrics.csv"
+    rows = path.read_text().splitlines()
+    last = max(i for i, row in enumerate(rows) if ",B," in row)
+    rows[last] = f"{rows[last].rsplit(',', 1)[0]},{peer}"
+    path.write_text("\n".join(rows) + "\n")
+    pkg = investigate(tmp_path / "b", tmp_path / "o", Options(config=load_config()))
+    assert pkg.confidence["level"] == level
 
 
 def test_thin_evidence_loops_back_and_widens_window(tmp_path: Path) -> None:

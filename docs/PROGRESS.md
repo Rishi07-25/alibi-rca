@@ -239,4 +239,6 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   files is undone as one, an older harmless change steps back behind the one that broke the metric, and a job stopped by a
   broken settings file is traced to that file.
 - **Qwen3 8B on tools 4:** 11 of 12, against 3 of 12 without a model. On tools 3: 10 of 12, against 6 of 12.
-- 268 tests. The 105 simulated incidents gave the same results as before.
+- 270 tests. The 105 simulated incidents gave the same results as before.
+- **Found while preparing the video:** a small wobble at one other hub made the comparison between hubs undecided, so a partner
+  change ended as UNKNOWN. A peer now counts as broken only if it moved at least a tenth as far as the affected hub.
