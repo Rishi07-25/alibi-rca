@@ -91,7 +91,9 @@ replay could compare against a "healthy" version that was itself broken, and Ali
 counts only if undoing every change brings the metric back to normal. And a job that stops with an error had no replay at
 all. Now the sandbox has to stop with the same error as production, and to run through without the change.
 All 105 simulated incidents were run again after these changes: every cause, decision and score stayed the same, except one
-development incident whose level rose from SUSPECTED to SUPPORTED, which is the expected level.
+development incident whose level rose from SUSPECTED to SUPPORTED, which is the expected level. The comparison version without
+replay got one worse: on an incident of set 5 with two causes, it now names one of the two at SUPPORTED, which counts as wrong
+at high confidence. The full version proves both causes there. The first-run tables below are unchanged.
 
 ## Level 2: recommendations, and three new held-out sets
 
