@@ -101,6 +101,47 @@ def test_a_repair_from_earlier_is_not_blamed_for_the_next_fault(platform: Platfo
         assert platform.open_alert is None
 
 
+def test_one_commit_that_touches_two_files_is_undone_as_a_whole(platform: Platform, tmp_path: Path) -> None:
+    for path, old, new in (
+        ("sql/02_parse.sql", "INTERVAL 330 MINUTE", "INTERVAL 30 MINUTE"),
+        ("config/pipeline.yaml", "late_scan_window_min: 60", "late_scan_window_min: 3"),
+    ):
+        (platform.repo / path).write_text(platform.read(path).replace(old, new))
+    pkg = _answer(platform, tmp_path)
+    assert pkg.root_cause and "sql/02_parse.sql" in pkg.root_cause.summary and "pipeline.yaml" in pkg.root_cause.summary
+    assert pkg.confidence["level"] == "PROVEN"
+    subprocess.run(["git", "-C", str(platform.repo), "apply", str(tmp_path / "x" / "out" / "proposed_fix.patch")], check=True)
+    platform.tick()
+    assert platform.open_alert is None and platform.healthy_files() == {}
+
+
+def test_a_repair_does_not_slip_into_the_next_commit(both: tuple[Live, Dashboard, list]) -> None:
+    live, _, _ = both
+    p = live.platform
+    (p.repo / "sql/02_parse.sql").write_text(p.read("sql/02_parse.sql") + "-- looked at\n")
+    _call(f"{live.url}api/break", {"fault": "window"})
+    assert p.git("show", "--format=", "--name-only", "HEAD").split() == ["config/pipeline.yaml"]
+    assert p.git("show", "--format=", "--name-only", "HEAD~1").split() == ["sql/02_parse.sql"]
+
+
+def test_the_second_partner_change_is_not_confused_with_the_first(platform: Platform, tmp_path: Path) -> None:
+    FAULTS["partner"].cause(platform)
+    _answer(platform, tmp_path, "first")
+    repair_outside(platform)
+    for _ in range(3):
+        platform.tick()
+    FAULTS["partner"].cause(platform)
+    pkg = _answer(platform, tmp_path, "second")
+    assert pkg.root_cause and pkg.root_cause.suspect_id == platform.partner_news[-1]["id"]
+    assert pkg.confidence["level"] == "SUPPORTED"
+
+
+def test_a_broken_settings_file_stops_the_job_and_not_the_platform(platform: Platform, tmp_path: Path) -> None:
+    (platform.repo / "config/pipeline.yaml").write_text("settings:\n  grace_min: [30\n")
+    pkg = _answer(platform, tmp_path)
+    assert pkg.root_cause and "pipeline.yaml" in pkg.root_cause.summary
+
+
 def test_the_evidence_does_not_name_the_fault(platform: Platform) -> None:
     FAULTS["partner"].cause(platform)
     platform.tick()

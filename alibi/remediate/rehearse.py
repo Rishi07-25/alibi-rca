@@ -64,10 +64,10 @@ class Stage:
         everything = set(range(len(self.kit.artifacts)))
         undone = set()
         for sid in undo:
-            i = self.kit.artifact_for(sid)
-            if i is None:
+            own = self.kit.artifacts_for(sid)
+            if not own:
                 return Rehearsal("not_possible", f"the replay material does not cover {sid}")
-            undone.add(i)
+            undone |= own
         key = (frozenset(undone), tuple(a.sql for a in adapters))
         if key not in self.seen:
             self.seen[key] = self._try(everything, undone, adapters)

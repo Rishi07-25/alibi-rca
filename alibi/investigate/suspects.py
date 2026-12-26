@@ -546,13 +546,25 @@ def _specific(text: str) -> dict[str, str]:
     return {w.lower(): w for w in sorted(named)}
 
 
-def explained_bursts(suspects: list[Suspect]) -> None:
-    """Errors that name what a recorded change altered are its effect, so they step back behind that change."""
+def explained_bursts(suspects: list[Suspect], failed_job: str | None = None) -> None:
+    """Errors that name what a recorded change altered are its effect, so they step back behind that change.
+
+    ``failed_job`` is the job that the alert is about, if it is about one. When a change is named by that job's own error,
+    and the job worked until then, changes that only fit an error somewhere else step back as well.
+    """
     causes = [s for s in suspects if s.source in ("change", "event") and s.checks["timing"].result == "for"]
     broken = {norm(c.about) for s in causes if (c := s.checks.get("wording")) and c.result == "for" and c.about}
     for s in suspects:
         if s.source in SYMPTOM_SOURCES and norm(s.component) in broken:
             s.score -= EXPLAINED_PENALTY
+    if failed_job is None:
+        return
+    named = [s for s in causes if (w := s.checks.get("wording")) and w.decisive and norm(w.about or "") == norm(failed_job)]
+    if named:
+        limit = max(s.score for s in named) - 0.5
+        for s in suspects:
+            if s not in named and s.checks["control"].result != "for":
+                s.score = min(s.score, limit)
 
 
 def _squash(text: str) -> str:
@@ -583,6 +595,7 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
         provider = (s.component, s.summary.split(":")[0]) if s.source == "event" else ()
         provider = tuple(p for p in provider if p and len(norm(p)) >= 5 and norm(p) not in parts)
         shared += [p for p in provider if norm(p).replace("_", "") in _squash(ln.message)][:1]
+        shared += [f for f in (change.files if change else []) if "/" in f and f.lower() in ln.message.lower()][:1]
         if not shared:
             continue
         runs = [r for r in bundle.runs if r.started_at and r.started_at <= observed and norm(r.job) == norm(ln.component)]

@@ -131,6 +131,7 @@ class Live:
             if name == "break" and body.get("fault") in FAULTS:
                 if p.open_alert:
                     raise ValueError("something is broken already; put everything back and wait for the next run")
+                p.commit_edits()  # a repair that nobody has committed yet must not end up in the next commit
                 fault = FAULTS[body["fault"]]
                 fault.cause(p)
                 return {"done": f"{fault.title}: done. The next run will show it."}

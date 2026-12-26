@@ -1,9 +1,9 @@
 # Results
 
 **Read this first.** Every incident here was made by us: 105 come from this project's own simulator (`simulator/`), and 48
-were written by hand in the export formats of common tools. None is a real production incident. Every score in the tables below is from **reduced mode** (`--no-llm`): no language model was
-used. The only held-out runs with a model are a small free-tier sample (8 of the 15 incidents of held-out set 2), reported
-separately in [Held-out set 2 with Gemini](#held-out-set-2-with-gemini-free-tier-small-sample). There is no plain-LLM
+were written by hand in the export formats of common tools. None is a real production incident. The scores below are from **reduced mode** (`--no-llm`), with no
+language model, except in two places that say so: a [model on a laptop](#with-a-language-model-on-a-laptop-asked-only-when-the-checks-name-no-cause)
+on the hand-written incidents, and a small free-tier sample (8 of the 15 incidents of held-out set 2) in [Held-out set 2 with Gemini](#held-out-set-2-with-gemini-free-tier-small-sample). There is no plain-LLM
 score on a held-out set.
 
 **Two parts.** [Level 2](#level-2-recommendations-and-three-new-held-out-sets) is the current version. Everything
@@ -22,7 +22,7 @@ A cause counts only if the named root cause itself is the true change or fault, 
 |---|---|---|---|---|
 | tools 1 (12) | 1/12 | 5/12 | 12/12 | 0 |
 | tools 2 (12) | not run | 6/12 | 12/12 | 0 |
-| tools 3 (12) | not run | 6/12 | not tuned | 0 |
+| tools 3 (12) | not run | 6/12 | 6/12 | 0 |
 | tools 4 (12) | not run | 0/12 | 3/12 | 0 |
 
 **The first-run column is the fair one: 17 of 36 on the first three sets, and 0 of 12 on the fourth.** The next column shows
@@ -39,9 +39,31 @@ two spellings of one component. Those became checks that work without lineage or
 
 **Tools 3 needs understanding.** In half of its incidents the change and the failure share no word, name or number: "the
 office DNS zone was moved" and "cannot resolve host". Code can't join those. This is where a language model could help, so
-we measured one (next section).
+we measured one (below).
 
-<!-- local-model -->
+### With a language model on a laptop, asked only when the checks name no cause
+
+The model is Qwen3 8B, run by Ollama on a team member's laptop (`config/local.yaml`): no key, no cost, and no data leaves
+the computer. It sees the failure and the numbered lines that came before it, and answers with a line number. Code checks
+that the line exists, came before the failure and does not try to instruct the agent. The level never goes above SUSPECTED.
+
+| set | rules only, current code | rules and the local model | causes named by the model | wrong at high confidence |
+|---|---|---|---|---|
+| tools 4 (12), first run with a model | 3/12 | **11/12** | 8 | 0 |
+| tools 3 (12), third try | 6/12 | 10/12 | 6 | 0 |
+| tools 2 (12) | 12/12 | 12/12 | not asked | 0 |
+| tools 1 (12) | 12/12 | 12/12 | 1 | 0 |
+
+**How fair this is.** Tools 4 is the row to look at. Its incidents were frozen before the final prompt (`leads.v3`) was
+committed, and no model had seen them before this run. But the same people wrote the incidents and the prompt, and the rule
+that answers UNKNOWN came after the rules-only first run on this set. An outside set would be a harder test. On tools 3 the
+prompt was changed after its results were seen: the first prompt named no right cause (6/12), and the second named two and
+got 7/12.
+
+**Where it was wrong.** In tools 4, one incident has no cause to find. The model said so, but the SUSPECTED answer from the rules
+stayed. In tools 3, the model blamed a harmless note once, and missed a sudden rise in volume once. All three are
+at most SUSPECTED, which means "confirm first". A question took 4 to 10 s and about 560 to 710 tokens.
+
 Files: `evaluation/tool_formats/` and `evaluation/results/tool_formats/`. Run them with
 `python -m evaluation.tool_formats.run --set v1`.
 
@@ -50,12 +72,21 @@ Files: `evaluation/tool_formats/` and `evaluation/results/tool_formats/`. Run th
 `live/` runs a pipeline that a person can break, and its alert starts Alibi (see the README). These are
 checks of our own demo, not an accuracy estimate:
 
-<!-- live -->
+- **Five planned faults, three times each, on a team member's laptop** (2026-12-26, commit 7695fb9, no model, harmless
+  errors switched on). The right cause came first 15 of 15 times. The nine faults in our own files were PROVEN. Of the six
+  outside them (partner format, permission), four were SUPPORTED and two only SUSPECTED. From the fault to the package took
+  12 to 33 s, and Alibi's own part of that 3 to 19 s. In the cloud the same investigation takes about 1.4 s; we are
+  looking into the difference.
+- **One repair of the 15 did not hold.** A fix that was still uncommitted got swept into the next fault's commit. Alibi
+  then rightly reverted that whole commit, and the older fault came back. The platform now commits hand edits before
+  anything else, and a commit that touches several files is replayed and undone as one. Both have a test. The two
+  SUSPECTED cases came from a tie between an old change and the new one. Now a change after which the metric stayed healthy
+  steps back behind the one after which it broke.
 - **Six edits that nobody had planned for** (a misspelt column, SQL that doesn't parse, the wrong event, a wrong time offset, a
   comparison turned around, a negative grace time). Three got no proper answer at first. After the fixes below, all six are
   PROVEN, and the proposed patch repaired the platform each time.
 
-Two faults of Alibi itself came to light here and nowhere else. When several repairs and faults followed each other, a
+Two more faults of Alibi itself came to light here and nowhere else. When several repairs and faults followed each other, a
 replay could compare against a "healthy" version that was itself broken, and Alibi blamed a repair as PROVEN. A replay now
 counts only if undoing every change brings the metric back to normal. And a job that stops with an error had no replay at
 all. Now the sandbox has to stop with the same error as production, and to run through without the change.

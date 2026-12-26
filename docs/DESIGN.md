@@ -121,8 +121,9 @@ masked at the gateway · honest uncertainty · budget: 180 s by default, never a
 limits · reproducible: pinned versions, prompt, playbook and config hashes · honest labels: "no model" and "proposed,
 not applied" are on every output.
 
-**Language model (optional).** It may suggest hypotheses, ask for read-only tools and write the explanation. It
-cannot set the level, change the cause that code chose, or write or edit a proposed fix. If it fails, code-only
+**Language model (optional).** Code finds the cause when names, numbers and times connect. When they don't, a model can
+be asked to pick one of the numbered evidence lines, even a small one on a laptop. Code checks the pick, and a model's word
+alone never gets above SUSPECTED. A model may also suggest hypotheses and write the explanation. It cannot set the level, change the cause that code chose, or write or edit a proposed fix. If it fails, code-only
 output is used and counted. We made the fix code-only on purpose: a reviewer can then trace every changed line back
 to evidence.
 
@@ -133,7 +134,13 @@ the recommendation fully right in 50: action, target, exact file and value, effe
 error got the cause right in 28. Two sets showed faults that we then fixed. Details and misses are in
 `docs/RESULTS.md`.
 
-- **Only our own simulator.** We have not seen the organisers' incidents, and formats may differ.
+**Other systems.** On 48 hand-written incidents in the export formats of 14 tools, with no replay material, the first runs
+without a model got 17 of 36 right on three sets, and 0 of 12 on a set where every cause has to be understood. With Qwen3
+8B on a laptop the current code gets 11 of 12 on that set. Alibi was never wrong at high confidence on these sets.
+
+**A platform to break.** `live/` runs a small pipeline that a person can break by hand, and its alert starts Alibi.
+
+- **Only incidents that we made.** We have not seen the organisers' incidents, and formats may differ.
 - **Rehearsal needs replay material.** Cloud, access and infrastructure faults have none, so their fixes are marked
   as not rehearsed, and their risk is never LOW.
 - **The rehearsal covers the pipeline copy in the evidence,** not the live system or its later changes.

@@ -39,6 +39,9 @@ Checked against the code on 2026-12-21; problem-statement rows added 2026-12-22;
 | Approve, reject or ask for more investigation | **True** | `alibi review` and the dashboard. An approval is tied to the package's SHA-256. |
 | A language model can't write or edit the fix | **True** | The recommendation stage has no model call. |
 | 50 of 56 | **True, first runs, simulated** | Sets 3, 4 and 5 (`docs/results/heldout_v*_first_run.md`). Say "simulated", "first run" and "no model". |
+| Reads the exports of real tools | **True, tested on files we wrote ourselves** | 48 hand-written incidents (`evaluation/tool_formats/`). Say "in the export formats of common tools", never "real incidents". |
+| 11 of 12 with a model on a laptop | **True, one run, small set** | `evaluation/results/tool_formats/v4_first_run_local_model.json`. We wrote the incidents and the prompt. Say "small test", and give the 3 of 12 without a model beside it. |
+| A person can break the live platform | **True** | `live/`. 15 of 15 planned faults and 6 of 6 free edits, after fixes. Say "our own demo platform", not an accuracy. |
 
 ## Results to quote (reduced mode, no model, simulated incidents)
 

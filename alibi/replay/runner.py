@@ -62,8 +62,9 @@ class ReplayKit:
         state = _state(self.gw, self.base, self.manifest, self.artifacts, use_after)
         return replace(state, same_error=self.same_error)
 
-    def artifact_for(self, suspect_id: str) -> int | None:
-        return next((i for i, a in enumerate(self.artifacts) if a.suspect_id == suspect_id), None)
+    def artifacts_for(self, suspect_id: str | None) -> set[int]:
+        """Every file and setting that one change touched. They are undone together, as a revert would do."""
+        return {i for i, a in enumerate(self.artifacts) if a.suspect_id == suspect_id}
 
 
 @dataclass
@@ -185,15 +186,15 @@ def _run_replay(
                 "so the cause is not among the changes that can be replayed"
             )
             return res
-    matched = [i for i, a in enumerate(arts) if a.suspect_id]
-    for i in matched:
-        a = arts[i]
+    for sid in dict.fromkeys(a.suspect_id for a in arts if a.suspect_id):
+        own = kit.artifacts_for(sid)
+        a = arts[min(own)]
         try:
-            undo = run_metric(kit.state(everything - {i}), metric_sql, cfg.replay, deadline)
-            inject = run_metric(kit.state({i}), metric_sql, cfg.replay, deadline)
+            undo = run_metric(kit.state(everything - own), metric_sql, cfg.replay, deadline)
+            inject = run_metric(kit.state(own), metric_sql, cfg.replay, deadline)
         except SandboxError as exc:
             res.status = "partial"
-            res.detail += f"{a.suspect_id}: replay failed ({exc}). "
+            res.detail += f"{sid}: replay failed ({exc}). "
             continue
         except OutOfTime as exc:
             res.status = "partial"
@@ -204,9 +205,9 @@ def _run_replay(
         rcr = (inject - res.healthy_value) / (res.broken_value - res.healthy_value)
         res.per_suspect.append(
             SuspectReplay(
-                a.suspect_id,
+                sid,
                 a.action,
-                a.target,
+                ", ".join(arts[i].target for i in sorted(own)),
                 undo,
                 inject,
                 round(rec, 4) + 0.0,
@@ -216,7 +217,7 @@ def _run_replay(
         )
     if not any(r.passes for r in res.per_suspect):
         try:
-            _pairs(kit, matched, res, cfg, deadline)
+            _pairs(kit, res, cfg, deadline)
         except OutOfTime as exc:
             res.status = "partial"
             res.detail += f"pair replay stopped: {exc}. "
@@ -224,16 +225,15 @@ def _run_replay(
     return res
 
 
-def _pairs(kit: ReplayKit, matched: list[int], res: ReplayResult, cfg: AlibiConfig, deadline: float | None) -> None:
-    arts, metric_sql, everything = kit.artifacts, kit.metric_sql, set(range(len(kit.artifacts)))
+def _pairs(kit: ReplayKit, res: ReplayResult, cfg: AlibiConfig, deadline: float | None) -> None:
+    metric_sql, everything = kit.metric_sql, set(range(len(kit.artifacts)))
     thr = cfg.confidence.replay_threshold
     contributing = [r for r in res.per_suspect if r.undo_recovery > 0.05 or r.inject_recreation > 0.05]
-    idx = {arts[i].suspect_id: i for i in matched}
     for a, b in list(itertools.combinations(sorted(contributing, key=lambda r: -r.undo_recovery), 2))[: cfg.replay.max_pairs]:
-        i, j = idx[a.suspect_id], idx[b.suspect_id]
+        both = kit.artifacts_for(a.suspect_id) | kit.artifacts_for(b.suspect_id)
         try:
-            undo = run_metric(kit.state(everything - {i, j}), metric_sql, cfg.replay, deadline)
-            inject = run_metric(kit.state({i, j}), metric_sql, cfg.replay, deadline)
+            undo = run_metric(kit.state(everything - both), metric_sql, cfg.replay, deadline)
+            inject = run_metric(kit.state(both), metric_sql, cfg.replay, deadline)
         except SandboxError as exc:
             res.pairs.append({"suspects": [a.suspect_id, b.suspect_id], "error": str(exc)})
             continue

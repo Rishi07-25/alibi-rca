@@ -234,3 +234,9 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 - **Live platform** (`live/`) with five faults and an editor, `alibi watch`, and evidence over HTTP (`HttpAdapter`, GET only).
 - **Two faults found with it and fixed:** a replay whose "healthy" side was broken could prove the wrong change, and jobs that
   stop with an error could not be replayed.
+- **Tested on the laptop:** 15 faults on the live platform, right cause 15 times. One repair did not hold, because an
+  uncommitted fix got into the next fault's commit. Fixed, together with three things it showed: a commit that touches several
+  files is undone as one, an older harmless change steps back behind the one that broke the metric, and a job stopped by a
+  broken settings file is traced to that file.
+- **Qwen3 8B on tools 4:** 11 of 12, against 3 of 12 without a model. On tools 3: 10 of 12, against 6 of 12.
+- 268 tests. The 105 simulated incidents gave the same results as before.

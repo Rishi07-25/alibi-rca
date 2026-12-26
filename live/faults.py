@@ -133,6 +133,16 @@ def repair_outside(p: Platform) -> list[str]:
     done = []
     if p.outside.renamed_event_hubs:
         p.outside.renamed_event_hubs = ()
+        p.partner_news.append(
+            {
+                "id": f"FEED-{40 + len(p.partner_news)}",
+                "date": utc(p.now + SOON),
+                "type": "contract",
+                "service": "partner_scans",
+                "description": "Scan feed 3.0 is withdrawn: event names are written as agreed again",
+                "affected": ["LKO"],
+            }
+        )
         done.append("the partner went back to the agreed event names")
     if not p.outside.loader_can_read:
         p.outside.loader_can_read = True

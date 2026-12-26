@@ -126,6 +126,7 @@ class Platform:
     alerts: list[Alert] = field(default_factory=list)
     last_inputs: dict[str, str] = field(default_factory=dict)
     last_good: datetime = field(init=False)
+    last_commit: datetime = datetime.min.replace(tzinfo=UTC)
     lock: threading.RLock = field(default_factory=threading.RLock)
 
     @property
@@ -156,17 +157,19 @@ class Platform:
 
     def commit(self, message: str, files: dict[str, str], author: str = "Asha Pillai", when: datetime | None = None) -> str:
         with self.lock:
+            moment = max(when or self.now, self.last_commit + timedelta(minutes=1))
             for path, text in files.items():
                 target = (self.repo / path).resolve()
                 if not target.is_relative_to(self.repo.resolve()):
                     raise ValueError(f"outside the repository: {path}")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(text, encoding="utf-8")
-            self.git("add", "-A")
-            self.git("commit", "-q", "-m", message, when=when, author=author)
+            self.git("add", "-A", "--", *(files or ["."]))
+            self.git("commit", "-q", "-m", message, when=moment, author=author)
+            self.last_commit = moment
             return self.git("rev-parse", "--short", "HEAD").strip()
 
-    def _commit_edits(self) -> None:
+    def commit_edits(self) -> None:
         """Whatever a person changed in the working copy goes live with the next run, and into the history."""
         changed = [line[3:].strip('"') for line in self.git("status", "--porcelain").splitlines()]
         if changed:
@@ -180,7 +183,7 @@ class Platform:
         return (self.repo / path).read_text(encoding="utf-8")
 
     def settings(self) -> dict[str, Any]:
-        return dict((yaml.safe_load(self.read("config/pipeline.yaml")) or {}).get("settings") or {})
+        return _settings(self.read("config/pipeline.yaml"))
 
     def start(self) -> None:
         """A fresh repository and fifteen days of healthy history."""
@@ -265,7 +268,8 @@ class Platform:
     def tick(self) -> dict[str, float]:
         """Run the next hour. Returns the on-time rate of each hub, for hubs that got one."""
         with self.lock:
-            self._commit_edits()
+            self.commit_edits()
+            live = {path: self.git("show", f"HEAD:{path}") for path in (*STEPS, "config/pipeline.yaml")}
             self.now += timedelta(hours=1)
             hour = self.now
             scans, promises = self.feed(hour)
@@ -275,7 +279,7 @@ class Platform:
                     text = f"HTTP 429 Too Many Requests hub={self.outside.throttled_hub}, retry {i % 3 + 1} of 3"
                     self.log(hour - timedelta(minutes=50) + timedelta(minutes=i), "ERROR", "partner_scans", text)
             if self.outside.loader_can_read:
-                result, failed = self._pipeline(self.last_inputs)
+                result, failed = self._pipeline(self.last_inputs, live)
             else:
                 refused = f"403 Access Denied: table partner_scans, principal {LOADER_IDENTITY} lacks tables.getData"
                 result = {hub: {"rate": None, "landed": 0, "margin": None} for hub in HUBS}
@@ -295,8 +299,8 @@ class Platform:
         for service, rows in self.logs.items():
             self.logs[service] = [r for r in rows if r["timestamp"] >= utc(old)]
 
-    def _pipeline(self, tables: dict[str, str]) -> tuple[dict[str, dict[str, Any]], tuple[str, str] | None]:
-        """The three SQL steps from the repository's working copy. A step that fails stops the ones after it."""
+    def _pipeline(self, tables: dict[str, str], live: dict[str, str]) -> tuple[dict[str, dict[str, Any]], tuple[str, str] | None]:
+        """The three SQL steps as committed when the hour began. A step that fails stops the ones after it."""
         con = duckdb.connect(":memory:", config={"threads": 1, "memory_limit": "512MB"})
         failed = None
         try:
@@ -306,13 +310,17 @@ class Platform:
                     path.write_text(text, encoding="utf-8")
                     types = "types={'scanned_at': 'VARCHAR'}, " if name == "partner_scans" else ""
                     con.execute(f"CREATE TABLE {name} AS SELECT * FROM read_csv(?, {types}header=true)", [str(path)])
+            problem = _yaml_problem(live["config/pipeline.yaml"])
+            if problem:
+                failed = ("scan_loader", f"config/pipeline.yaml: {problem}")
             con.execute("CREATE TABLE settings (key VARCHAR, value VARCHAR)")
-            con.executemany("INSERT INTO settings VALUES (?, ?)", [[k, str(v)] for k, v in self.settings().items()])
+            for key, value in _settings(live["config/pipeline.yaml"]).items():
+                con.execute("INSERT INTO settings VALUES (?, ?)", [key, str(value)])
             con.execute("SET enable_external_access = false")
             con.execute("SET lock_configuration = true")
-            for step in STEPS:
+            for step in () if failed else STEPS:
                 try:
-                    con.execute(self.read(step))
+                    con.execute(live[step])
                 except (duckdb.Error, OSError) as exc:
                     failed = (JOBS[step], " ".join(str(exc).split("\n")[0].split())[:300])
                     break
@@ -437,7 +445,7 @@ class Platform:
                     files[f"replay/{saved}"] = without
                     changes.append({"action": "revert_sql", "change_id": sha, "target": path, "before": saved, "after": path})
                 elif path == "config/pipeline.yaml":
-                    old, new = (yaml.safe_load(self.git("show", f"{r}:{path}"))["settings"] for r in (f"{sha}^", sha))
+                    old, new = (_settings(self.git("show", f"{r}:{path}")) for r in (f"{sha}^", sha))
                     current = self.settings()
                     changes += [
                         {
@@ -460,6 +468,24 @@ class Platform:
         }
         files["replay/manifest.yaml"] = yaml.safe_dump(manifest, sort_keys=False)
         return files if changes else {}
+
+
+def _settings(text: str) -> dict[str, Any]:
+    """The settings in the file, or none when a person's edit broke it."""
+    try:
+        found = yaml.safe_load(text)["settings"]
+        return dict(found) if isinstance(found, dict) else {}
+    except (yaml.YAMLError, TypeError, KeyError):
+        return {}
+
+
+def _yaml_problem(text: str) -> str | None:
+    try:
+        return None if isinstance(yaml.safe_load(text)["settings"], dict) else "no settings found"
+    except yaml.YAMLError as exc:
+        return f"invalid YAML, {' '.join(str(exc).split())}"[:200]
+    except (TypeError, KeyError):
+        return "no settings found"
 
 
 def _one(con: duckdb.DuckDBPyConnection, sql: str, hub: str) -> float | None:

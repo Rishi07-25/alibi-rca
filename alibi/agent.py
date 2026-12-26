@@ -43,6 +43,7 @@ from alibi.report.package import Recommendation, ReviewRequest
 from alibi.timeutil import iso
 from alibi.trace import Trace
 
+OUTLIVED_POINTS = 2  # healthy measurements that show that an earlier change did no harm by itself
 MISSING_IMPACT = {
     "changes": "No change history: commits, config, schema and deploys before onset cannot be examined, so any root cause would be a guess.",
     "lineage": "No lineage: cannot tell which components are upstream of the symptom; lineage checks are unavailable.",
@@ -221,7 +222,8 @@ class Run:
                     checks={k: c.result for k, c in s.checks.items()},
                     score=s.score,
                 )
-        explained_bursts(self.suspects)
+        sig = self.bundle.signal
+        explained_bursts(self.suspects, self.det.signal_node if sig and sig.kind == "job_failure" else None)
         self.timeline = build_timeline(self.bundle, lo, hi, self._metric_entries())
         self.trace.step(
             "investigate",
@@ -474,11 +476,25 @@ class Run:
         if self.confidence.level == "UNKNOWN":
             self.leader = None
         elif len(candidates) > 1 and candidates[1].score == candidates[0].score:
-            self.tied = candidates[1]
+            first, second = candidates[:2]
+            if self._outlived(first, second):
+                self.leader, self.confidence = second, level_for(second, self.replay, thr)
+                return
+            if self._outlived(second, first):
+                return
+            self.tied = second
             self.confidence = Confidence(
                 "SUSPECTED",  # two suspects that fit equally well can't both be well supported
                 f"tied on evidence with {self.tied.id}, which is not ruled out; {self.confidence.rule}",
             )
+
+    def _outlived(self, earlier: Suspect, later: Suspect) -> bool:
+        """The metric was still healthy after ``earlier`` and broke only after ``later``, so the later one fits better."""
+        assert self.det and self.index
+        if self.det.series is None or not earlier.ts or not later.ts or earlier.ts >= later.ts:
+            return False
+        between = [p for p in self.index.series(self.det.series) if earlier.ts < p.ts <= later.ts]
+        return len(between) >= OUTLIVED_POINTS and not self.index.analyse(self.det.series, earlier.ts, later.ts, None).anomalous
 
     def _is_only_the_failure(self, s: Suspect) -> bool:
         """The failing job's own error is the symptom. It is a cause only when it states a reason."""

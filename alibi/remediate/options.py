@@ -96,8 +96,8 @@ def gather(run: Run, s: Suspect) -> Facts:
     if change and change.diff:
         f.undo_patch = reverse_diff(change.diff)
     kit = run.replay.kit
-    index = kit.artifact_for(s.id) if kit else None
-    artifact = kit.artifacts[index] if kit and index is not None else None
+    own = kit.artifacts_for(s.id) if kit else set()
+    artifact = kit.artifacts[min(own)] if kit and own else None
     if artifact and artifact.kind == "table":
         f.adapter, f.adapter_note = infer_adapter(artifact.target, artifact.before, artifact.after)
     if change and change.before is not None and change.after is not None:

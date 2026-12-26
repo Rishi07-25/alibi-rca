@@ -8,14 +8,24 @@ This states what Alibi used and what was used to build it. Where something is no
 
 | item | value |
 |---|---|
-| Language models | **None** for every score in `docs/RESULTS.md` and every output in `outputs/` (`--no-llm`). |
+| Language models | **None** for the scores on the 105 simulated incidents and every output in `outputs/` (`--no-llm`). The model runs are listed separately below. |
 | Tokens and model calls | 0 in every reported run (`usage.tokens_in`, `usage.tokens_out`, `usage.llm_calls` in each `package.json`). |
 | Tool calls (Level 2 runs, 2026-12-25) | 408 in 105 runs: dev 74 in 19, held-out set 1 57 in 15, set 2 57 in 15, set 3 56 in 15, set 4 61 in 15, set 5 103 in 26 (`usage.tool_calls`). |
 | Sandbox runs, replay and fix rehearsal | 553 in 105 runs: dev 94, held-out sets 70, 70, 105, 99 and 115 (`usage.sandbox_runs`). |
 | Wall time and compute | at most 2.7 s per run on a 4-core Linux container with three other runs going; no GPU. A Level 1 run took at most 1.26 s on a MacBook. Each package now also records `usage.cpu_seconds` and `usage.peak_memory_mb` (the running example: 1.2 s CPU, about 115 MB peak). |
 | External services | None. Reduced mode makes no network access. |
 
-### Model runs so far: Google Gemini, free tier
+### Model runs for Level 2: Qwen3 8B on a team member's laptop
+
+| item | value |
+|---|---|
+| Model | Qwen3 8B (Alibaba, Apache 2.0 licence), run by Ollama on a MacBook. Config: `config/local.yaml` and `config/local.Modelfile`, temperature 0, thinking off. |
+| Where it is used | One step: when the checks name no cause, it picks one of the numbered evidence lines. Code checks the pick, and the level stays at SUSPECTED or below. The recommendation never uses a model. |
+| Final run (2026-12-26, prompt `leads.v3`, commit 43e0f4a) | 48 hand-written incidents: 21 model calls, all valid, 11,792 input and 2,236 output tokens, 4 to 10 s each, $0. Results are in `docs/RESULTS.md`. |
+| Earlier runs the same day | The same sets with the earlier prompts `leads.v1` (tools 3) and `leads.v2` (tools 1 to 3), about 600 to 700 tokens per question. |
+| Data sent out | None. The model runs on the laptop. |
+
+### Model runs for Level 1: Google Gemini, free tier
 
 All of these were made for Level 1. The recommendation stage never uses a model, by design.
 

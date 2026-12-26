@@ -219,7 +219,9 @@ They are masked at the gateway, before anything else sees them, with stable plac
 same person everywhere. A test scans all outputs of a bundle full of planted secrets for any raw value.
 
 **15. What did you not build?**
-Level 2: remediation and approval. The package has `recommendation: null` and `review_state:
-awaiting_human_review`, so it can be added later.
+- Anything that applies a change. That is left out on purpose: a person does it, after approving.
+- Direct connections to paid monitoring services. Alibi reads their exports, from a folder or over HTTP.
+- Replay for cloud, access and infrastructure faults.
 
-We also have not run it with a real language model yet. Those code paths are tested only with a fake provider.
+With a language model we have only small samples: 8 simulated incidents with Gemini, and the 48 hand-written ones with a
+local Qwen3 8B.

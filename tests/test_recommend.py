@@ -169,7 +169,7 @@ def test_side_effects_are_caught(monkeypatch: pytest.MonkeyPatch) -> None:
     kit = _Kit()
     kit.artifacts = [Artifact.__new__(Artifact)]
     kit.metric_sql = ""
-    monkeypatch.setattr(_Kit, "artifact_for", lambda self, sid: 0)
+    monkeypatch.setattr(_Kit, "artifacts_for", lambda self, sid: {0})
     monkeypatch.setattr(_Kit, "state", lambda self, use: None)
     runs = iter([broken, healthy, fixed])
     monkeypatch.setattr(rehearse, "run_snapshot", lambda *a: next(runs))

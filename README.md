@@ -148,6 +148,7 @@ docker run --rm -v "$PWD/out:/out" alibi
 |---|---|---|
 | `config/alibi.yaml` (default) | none: **reduced mode** (`--no-llm`) | nothing |
 | `config/gemini.yaml` | Google Gemini `gemini-3.6-flash` through Google's OpenAI-compatible endpoint | `LLM_API_KEY` and `LLM_BASE_URL` in `.env` |
+| `config/local.yaml` | Qwen3 8B on your own computer through Ollama. No key, no network, no cost. | Ollama and a model called `alibi-qwen3` (commands in the file) |
 | your copy with `provider: anthropic` | a Claude model | `ANTHROPIC_API_KEY` in `.env` |
 
 Copy `.env.example` to `.env` and fill in a key; `.env` is git-ignored and no key is in this repository. In reduced
@@ -159,6 +160,7 @@ step falls back to the code-only output and the package counts it under `usage.l
 
 ```
 .venv/bin/alibi investigate path/to/bundle --out out/x --config config/gemini.yaml   # with Gemini
+.venv/bin/alibi investigate path/to/bundle --out out/x --config config/local.yaml    # with the local model
 .venv/bin/alibi investigate path/to/bundle --out out/x --no-replay       # comparison mode
 .venv/bin/alibi evaluate --set heldout --no-llm                          # held-out set 1
 .venv/bin/alibi --help                                                   # every command
@@ -286,22 +288,24 @@ of every incident are in [outputs/](outputs/INDEX.md).
 **Other companies, other tools.** We also wrote 48 incidents by hand, in the export formats of the tools listed under
 [input format](#input-format), about other systems and with no replay material. Each set was frozen before its first run.
 
-| set, no model | first run | after we fixed what it showed |
-|---|---|---|
-| tools 1 | 5/12 (the version before we started: 1/12) | 12/12 |
-| tools 2 | 6/12 | 12/12 |
-| tools 3, where half the incidents have to be understood, not matched | 6/12 | not tuned: see [results](docs/RESULTS.md) |
-| tools 4, where every cause has to be understood, or can't be found | 0/12 | 3/12: it now says UNKNOWN when an error gives no reason |
+| set | first run, no model | current code, no model | current code with Qwen3 8B on a laptop |
+|---|---|---|---|
+| tools 1 | 5/12 (the version before we started: 1/12) | 12/12 | 12/12 |
+| tools 2 | 6/12 | 12/12 | 12/12 |
+| tools 3, where half the incidents have to be understood, not matched | 6/12 | 6/12 | 10/12, third version of the prompt |
+| tools 4, where every cause has to be understood, or can't be found | 0/12 | 3/12 | **11/12**, first run with a model |
 
-In all of these runs Alibi was never wrong at high confidence. When it did not know, it said so.
+The model runs on the laptop itself, is asked only when the checks name no cause, and its answer never gets above
+SUSPECTED. We wrote both the incidents and the prompt, so read 11/12 as a good sign and not as an accuracy;
+[docs/RESULTS.md](docs/RESULTS.md) says how fair each number is. In all of these runs Alibi was never wrong at high confidence.
 
 ## Limits
 
 - **Only tested on incidents that we made.** 105 come from our simulator and 48 are written by hand. We have not seen
   the incidents the judges may use, and the organisers set no fixed input format.
 - **Without replay material, a new kind of incident is about even odds,** and less when the cause is only in the meaning
-  of a text. The first runs on the tool sets say so: 17 of 36, and 0 of 12.
-- **Little model-backed testing so far.** All scores above are from reduced mode, and the model runs were made for Level 1. With Gemini (`gemini-3.6-flash`,
+  of a text. The first runs on the tool sets, without a model, say so: 17 of 36, and 0 of 12.
+- **Little model-backed testing so far.** All scores on the simulated incidents are from reduced mode. The local model has run only on the 48 hand-written ones. With Gemini (`gemini-3.6-flash`,
   free tier) we have run the running example, one dev incident and 8 of the 15 incidents in held-out set 2 (6 clean
   and correct, 2 hit by model timeouts or overload; a small sample, not an accuracy estimate); see [docs/RESULTS.md](docs/RESULTS.md). The Anthropic provider has not been run with a real key.
 - **Replay needs replay material.** That means SQL, input data and a manifest. Without it, Alibi stops at SUPPORTED
