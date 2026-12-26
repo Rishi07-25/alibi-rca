@@ -28,18 +28,18 @@ def _run(tmp_path: Path, cause: str, log: str = LOG, raw: str | None = None) -> 
     root.mkdir()
     (root / "app.log").write_text(log)
     (root / "signal.json").write_text(
-        json.dumps({"alert": "ledger late", "service": "ledger", "timestamp": "2026-03-03T06:00:00Z"})
+        json.dumps({"alert": "ledger late", "service": "ledger-sync", "timestamp": "2026-03-03T06:00:00Z"})
     )
     seen: list[str] = []
 
     def points(system: str, user: str) -> str:
         seen.append(user)
         number = next((int(x.split(".")[0]) for x in user.splitlines() if cause and cause in x and x[0].isdigit()), 0)
-        return raw or json.dumps({"cause": number, "effect": 0, "why": WHY})
+        return raw or json.dumps({"cause": number, "why": WHY})
 
     cfg = load_config()
     cfg = cfg.model_copy(update={"llm": cfg.llm.model_copy(update={"use": "when_needed"})})
-    pkg = investigate(root, tmp_path / "o", Options(config=cfg, provider=FakeProvider(scripts={"leads.v2": points})))
+    pkg = investigate(root, tmp_path / "o", Options(config=cfg, provider=FakeProvider(scripts={"leads.v3": points})))
     trace = [json.loads(x) for x in (tmp_path / "o" / "trace.jsonl").read_text().splitlines()]
     return pkg, trace, seen[0] if seen else ""
 
@@ -62,14 +62,16 @@ def test_an_empty_answer_keeps_unknown(tmp_path: Path) -> None:
 
 
 def test_a_line_number_that_does_not_exist_is_no_cause(tmp_path: Path) -> None:
-    pkg, trace, _ = _run(tmp_path, "", raw=json.dumps({"cause": 999, "effect": 1, "why": WHY}))
+    pkg, trace, _ = _run(tmp_path, "", raw=json.dumps({"cause": 999, "why": WHY}))
     assert pkg.root_cause is None and "no line that explains" in _dropped(trace)
 
 
-def test_a_line_from_after_the_failure_is_no_cause(tmp_path: Path) -> None:
-    pkg, trace, prompt = _run(tmp_path, "canteen")
-    assert "canteen" in prompt
-    assert pkg.root_cause is None and "after the failure" in _dropped(trace)
+def test_the_failure_and_what_came_after_it_cannot_be_picked(tmp_path: Path) -> None:
+    pkg, _, prompt = _run(tmp_path, "no route to host")
+    failure, before = prompt.split("What happened before it:")
+    assert "no route to host" in failure and "no route to host" not in before
+    assert "cluster blue" in before and "canteen" not in prompt
+    assert pkg.root_cause is None
 
 
 def test_a_line_that_instructs_the_agent_cannot_become_the_cause(tmp_path: Path) -> None:

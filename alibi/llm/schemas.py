@@ -81,10 +81,9 @@ class LeadCandidate(_Out):
 class LeadOut(_Out):
     """Line numbers, not quotes: the model can only point at evidence it was shown."""
 
-    failure: str = Field(default="", max_length=600)
+    needs: str = Field(default="", max_length=600)
     candidates: list[LeadCandidate] = Field(default_factory=list, max_length=45)
     cause: int = Field(default=0, ge=0)
-    effect: int = Field(default=0, ge=0)
     why: str = Field(default="", max_length=600)
 
 

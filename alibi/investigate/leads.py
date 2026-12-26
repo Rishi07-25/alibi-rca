@@ -1,8 +1,9 @@
 """The model as a last resort: it points at a line of evidence that code could not connect, and code checks the choice.
 
-It is asked only when the checks end without a named cause, or with nothing but the error itself. It gets numbered lines
-of evidence and answers with numbers, so it cannot cite anything that is not there. The line it picks has to come before
-the failure and becomes a suspect like any other, with the same checks. The confidence rules never put it above SUSPECTED.
+It is asked only when the checks end without a named cause, or with nothing but an error. It reads the failure, and
+numbered lines about what came before. It answers with a number, so it can't cite anything that is not there, and it
+can't name the failure as its own cause. The line it picks becomes a suspect like any other, with the same checks. The
+confidence rules never put it above SUSPECTED.
 """
 
 from __future__ import annotations
@@ -19,9 +20,10 @@ from alibi.timeutil import LEADING_TS, iso, parse_ts, template
 if TYPE_CHECKING:
     from alibi.agent import Run
 
-PROMPT = "leads.v2"
+PROMPT = "leads.v3"
 MAX_LINES = 45  # small enough for a model that runs on a laptop
 MAX_LINE = 260
+MAX_ERRORS = 5
 CLOCK_SLACK = timedelta(minutes=15)
 NOT_LOADED = ("unknown", "maintenance")  # files whose lines no reader turned into records
 
@@ -33,27 +35,28 @@ class Line:
     source: str
     text: str
     weight: int  # 0 is shown first when there are too many lines
+    is_error: bool = False
 
 
 def follow_lead(run: Run) -> bool:
     """Ask the model once. True when it named a line that holds up as a cause."""
     assert run.llm and run.det and run.gw and run.bundle
     onset = run.det.onset or (run.bundle.signal.observed_at if run.bundle.signal else None)
-    lines = _lines(run, onset)
+    errors, lines = _split(run, _lines(run, onset), onset)
     if not lines:
         return False
     out = run.llm.ask(
         PROMPT,
         LeadOut,
         "investigate",
-        symptom=run.det.symptom or run.det.reason,
+        failure="\n".join([run.det.symptom or run.det.reason, *(f"{x.source}: {x.text}" for x in errors[:MAX_ERRORS])]),
         onset=iso(onset) or "unknown",
         lines="\n".join(f"{i}. {iso(x.ts) or 'no time'} {x.source}: {x.text}" for i, x in enumerate(lines, start=1)),
     )
     if out is None:
         return False
     cause = lines[out.cause - 1] if 0 < out.cause <= len(lines) else None
-    effect = lines[out.effect - 1] if 0 < out.effect <= len(lines) else None
+    effect = errors[0] if errors else None
     problem = "the model found no line that explains the failure" if cause is None else _add(run, cause, effect, out.why, onset)
     run.trace.step(
         "investigate",
@@ -67,8 +70,6 @@ def follow_lead(run: Run) -> bool:
 def _add(run: Run, cause: Line, effect: Line | None, why: str, onset: datetime | None) -> str | None:
     """Turn the chosen line into a suspect, or say why it cannot be one."""
     assert run.gw and run.bundle and run.det
-    if effect and cause.evidence_id == effect.evidence_id:
-        effect = None
     if any(f.evidence_id == cause.evidence_id for f in run.gw.flags):
         return "the cause line tried to instruct the agent"
     ids = [cause.evidence_id, *([effect.evidence_id] if effect else [])]
@@ -104,6 +105,21 @@ def _add(run: Run, cause: Line, effect: Line | None, why: str, onset: datetime |
     return None
 
 
+def _split(run: Run, lines: list[Line], onset: datetime | None) -> tuple[list[Line], list[Line]]:
+    """The errors that only say that something failed, and what came before. A line from after the start is neither."""
+    assert run.bundle and run.playbooks
+    sig = run.bundle.signal
+    own = norm(sig.component) if sig else ""
+    errors, before = [], []
+    for x in lines:
+        late = onset is not None and x.ts is not None and x.ts >= onset - CLOCK_SLACK
+        if x.is_error and (norm(x.source) == own or late or not run.playbooks.states_reason(x.text)):
+            errors.append(x)
+        elif onset is None or x.ts is None or x.ts <= onset + CLOCK_SLACK:
+            before.append(x)
+    return errors, before
+
+
 def _lines(run: Run, onset: datetime | None) -> list[Line]:
     """What the model gets to read: little, varied and in time order."""
     assert run.bundle and run.gw
@@ -120,12 +136,12 @@ def _lines(run: Run, onset: datetime | None) -> list[Line]:
         if loud or len(group) <= 2:
             again = f" (repeated {len(group)} times)" if len(group) > 1 else ""
             text = f"{first.level} {_cut(first.message)}{again}"
-            rows.append(Line(first.ts, first.evidence_id, first.component or "log", text, 1 if loud else 2))
+            rows.append(Line(first.ts, first.evidence_id, first.component or "log", text, 1 if loud else 2, is_error=loud))
     seen_runs: set[tuple[str, str]] = set()
     for r in run.bundle.runs:
         if r.error and (r.job, template(r.error)) not in seen_runs and not any(r.evidence_id == x.evidence_id for x in rows):
             seen_runs.add((r.job, template(r.error)))
-            rows.append(Line(r.started_at, r.evidence_id, r.job, f"run {r.status}: {_cut(r.error)}", 1))
+            rows.append(Line(r.started_at, r.evidence_id, r.job, f"run {r.status}: {_cut(r.error)}", 1, is_error=True))
     rows += _unread_lines(run)
     rows.sort(key=lambda x: x.weight)
     late = onset + timedelta(hours=1) if onset else None

@@ -75,6 +75,10 @@ class PlaybookSet:
             return self.fallback, f"best match scored {best_score:g} (< 2); using the generic fallback"
         return best, best_why
 
+    def states_reason(self, error: str) -> bool:
+        """Whether an error says why something failed, such as a full disk, and not only that it did."""
+        return any(p.search(error) for b in self.books for p in b.patterns)
+
     def digests(self) -> dict[str, str]:
         return {b.id: b.digest for b in self.books}
 

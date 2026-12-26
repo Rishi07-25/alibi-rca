@@ -3,7 +3,7 @@ name: Infrastructure or configuration changes
 description: Resource limits, scaling, runtime configuration or parameters changed.
 change_kinds: [config, infra]
 signal_patterns:
-  - '\b(oom|out of memory|killed|exit 137|evicted|cpu|memory|quota|scal|replica|node pool|disk)\b'
+  - '\b(oom|out of memory|killed|exit 137|evicted|cpu|memory|quota|scal|replica|node pool|disk|no space left)\b'
   - '\b(config|setting|parameter|threshold|window|timeout|limit)\b'
 evidence_first:
   - {search: 'oom|killed|137|evicted|memory', why: resource exhaustion}

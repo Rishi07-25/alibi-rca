@@ -26,7 +26,7 @@ from alibi.diagnose.citations import Claim, check_claims
 from alibi.diagnose.confidence import Confidence, level_for
 from alibi.gateway import LocalDirAdapter, ReadOnlyGateway, SourceAdapter
 from alibi.investigate.leads import follow_lead
-from alibi.investigate.lineage import Lineage
+from alibi.investigate.lineage import Lineage, norm
 from alibi.investigate.questions import answer
 from alibi.investigate.suspects import SYMPTOM_SOURCES, Suspect, explained_bursts, extract_suspects, run_checks
 from alibi.investigate.timeline import TimelineEntry, build_timeline, describe, window
@@ -465,6 +465,10 @@ class Run:
         candidates = [s for s in self.ranked() if not any(s.checks[k].result == "against" for k in hard)]
         replayed_out = {r.suspect_id for r in self.replay.per_suspect if self.replay.faithful and r.undo_recovery < 0.2}
         candidates = [s for s in candidates if s.id not in replayed_out]
+        if candidates and self._is_only_the_failure(candidates[0]):
+            self.leader = None
+            self.confidence = Confidence("UNKNOWN", "the errors of the failing job say that it failed, not why")
+            return
         self.leader = candidates[0] if candidates else None
         self.confidence = level_for(self.leader, self.replay, thr)
         if self.confidence.level == "UNKNOWN":
@@ -475,6 +479,14 @@ class Run:
                 "SUSPECTED",  # two suspects that fit equally well can't both be well supported
                 f"tied on evidence with {self.tied.id}, which is not ruled out; {self.confidence.rule}",
             )
+
+    def _is_only_the_failure(self, s: Suspect) -> bool:
+        """The failing job's own error is the symptom. It is a cause only when it states a reason."""
+        assert self.det and self.playbooks
+        sig = self.bundle.signal if self.bundle else None
+        own = s.source in SYMPTOM_SOURCES and sig is not None and norm(s.component) == norm(sig.component)
+        linked = "model" in s.checks and s.checks["model"].result == "for"
+        return own and not linked and not self.playbooks.states_reason(s.summary)
 
     def _heuristic_diagnosis(self) -> DiagnosisOut:
         assert self.det and self.bundle
