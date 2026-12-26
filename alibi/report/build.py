@@ -29,7 +29,7 @@ from alibi.timeutil import iso
 MODE_NOTES = {
     "full": "Full Alibi: LLM hypotheses and prose, code checks, replay.",
     "model_when_needed": "Checks, replay and confidence are code. A language model is asked only when they end without a named "
-    "cause, and its quotes are checked against the evidence.",
+    "cause, and it can only point at lines of the evidence.",
     "no_replay": "Alibi without replay (comparison mode): replay was deliberately not run.",
     "reduced_no_llm": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. "
     "Detection, checks, replay and confidence rules are unchanged.",
@@ -44,7 +44,8 @@ def _when_needed_note(run: Run) -> str:
         return ""
     if run.llm is None or not run.llm.calls + run.llm.failures:
         return " It was not needed for this incident."
-    return f" It was asked for this incident, and {run.model_leads} of its leads held up."
+    held = "its answer passed the checks" if run.model_lead else "it gave no answer that passed the checks"
+    return f" It was asked for this incident, and {held}."
 
 
 def build_package(run: Run) -> Package:
@@ -88,8 +89,8 @@ def build_package(run: Run) -> Package:
     domain = _domain(run)
     pkg = Package(
         incident={
-            "id": f"{bundle.name if bundle else run.bundle_dir.name}",
-            "bundle": run.bundle_dir.name,
+            "id": f"{bundle.name if bundle else run.source.name}",
+            "bundle": run.source.name,
             "signal": {
                 "kind": sig.kind if sig else None,
                 "name": sig.name if sig else None,

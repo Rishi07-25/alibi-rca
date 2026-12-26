@@ -29,6 +29,7 @@ from alibi.bundle.records import (
 )
 from alibi.evidence import EvidenceItem
 from alibi.gateway import AccessDenied, ReadOnlyGateway
+from alibi.investigate.lineage import norm
 from alibi.timeutil import LEADING_TS, parse_ts
 
 TS_KEYS = ("ts", "timestamp", "time", "datetime", "observed_at", "fired_at", "at", "date", "event_time", "created_at")
@@ -124,6 +125,7 @@ def load_bundle(gateway: ReadOnlyGateway, name: str) -> Bundle:
     bundle = Bundle(name=name)
     signal_candidates: list[tuple[int, str, Any]] = []
     diffs: list[tuple[str, str]] = []
+    built: dict[str, list[str]] = {}  # the tables that each SQL file builds
     code_lineage: list[tuple[str, str, str]] = []  # read from SQL and workflow files, used only when none is given
     for relpath in gateway.list_files():
         try:
@@ -134,6 +136,9 @@ def load_bundle(gateway: ReadOnlyGateway, name: str) -> Bundle:
         try:
             kind, reason = _ingest(bundle, gateway, relpath, text, signal_candidates, diffs)
             code_lineage += _code_lineage(gateway, relpath, text)
+            if relpath.lower().endswith(".sql"):
+                stem = PurePosixPath(relpath).stem
+                built[relpath] = [t for s, t in formats.sql_edges(stem, text) if s == stem]
         except (ParseError, ValueError, TypeError, KeyError, AttributeError) as exc:
             kind, reason = "malformed", f"{type(exc).__name__}: {exc}"
             bundle.problems.append(f"{relpath}: malformed, skipped ({exc})")
@@ -146,6 +151,7 @@ def load_bundle(gateway: ReadOnlyGateway, name: str) -> Bundle:
         bundle.problems.append("no lineage file; lineage was read from the SQL and workflow code")
     if not bundle.runs:
         _runs_from_logs(bundle)
+    _name_after_tables(bundle, built)
     _choose_signal(bundle, gateway, signal_candidates)
     bundle.logs.sort(key=lambda r: r.ts or _EPOCH0)
     bundle.metrics.sort(key=lambda r: r.ts)
@@ -672,8 +678,8 @@ def _parse_gitlog(bundle: Bundle, relpath: str, text: str) -> int:
         author = next((ln[7:].strip() for ln in block if ln.startswith("Author:")), "")
         date_raw = next((ln.split(":", 1)[1].strip() for ln in block if ln.startswith(("CommitDate:", "Date:"))), None)
         ts, _ = _ts(bundle, relpath, _git_date(date_raw))
-        msg_lines = [ln.strip() for ln in block[1:] if ln.startswith("    ")]
         diff_at = next((j for j, ln in enumerate(block) if ln.startswith("diff --git")), None)
+        msg_lines = [ln.strip() for ln in block[1:diff_at] if ln.startswith("    ")]
         diff = "\n".join(block[diff_at:]) if diff_at is not None else ""
         files = re.findall(r"^\+\+\+ b/(\S+)", diff, re.M)
         files = files or [m.group(1).strip() for ln in block if (m := _GIT_STAT.match(ln))]
@@ -755,6 +761,21 @@ def _component_from_files(files: list[str]) -> str | None:
     if path.stem.lower() in _PLAIN_FILE_NAMES and len(path.parts) > 1:
         return path.parts[-2]
     return path.stem
+
+
+def _name_after_tables(bundle: Bundle, built: dict[str, list[str]]) -> None:
+    """A commit to 03_revenue.sql is about the table that the file builds, or the job that fills this table."""
+    nodes = {norm(n): n for edge in bundle.lineage for n in edge[:2]}
+    jobs = {norm(r.job) for r in bundle.runs}
+    for change in bundle.changes:
+        if not change.files or norm(change.component) in nodes:
+            continue
+        path = change.files[0]
+        tables = next((t for rel, t in built.items() if rel == path or rel.endswith(f"/{path}")), [])
+        table = next((norm(t) for t in tables if norm(t) in nodes), None)
+        if table:
+            fill = {norm(up) for up, down in (edge[:2] for edge in bundle.lineage) if norm(down) == table} & jobs
+            change.component = nodes[fill.pop() if len(fill) == 1 else table]
 
 
 def _parse_lineage(

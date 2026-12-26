@@ -51,10 +51,10 @@ def level_for(s: Suspect | None, replay: ReplayResult, threshold: float, pair: d
     control = s.checks.get("control")
     if control and control.result == "for":
         return Confidence("SUPPORTED", f"no complete replay; control comparison backs it: {control.detail}")
-    model = s.checks.get("model")
-    if model and model.result == "for":  # never higher: a model's word is a lead, not a test
+    timing, lineage, model = (s.checks.get(k) for k in ("timing", "lineage", "model"))
+    # A model's word is a lead, not a test, so it never gets higher than this.
+    if model and model.result == "for" and timing and timing.result == "for":
         return Confidence("SUSPECTED", f"not tested: {model.detail}")
-    timing, lineage = s.checks.get("timing"), s.checks.get("lineage")
     wording = s.checks.get("wording")
     if timing and timing.result == "for" and wording and wording.result == "for" and not s.against():
         if wording.decisive:

@@ -55,6 +55,8 @@ class ReplayState:
     config: dict[str, str]
     tables: dict[str, str]
     pipeline: tuple[str, ...] = field(default=())
+    same_error: str | None = None  # production's error: the value is then 0 when a step stops with it, and 1 when all run
+    config_table: str = "alibi_config"  # the table the pipeline's SQL reads its settings from
 
 
 def check_sql(sql: str) -> None:
@@ -69,6 +71,8 @@ def check_sql(sql: str) -> None:
 
 def run_metric(state: ReplayState, metric_query: str, cfg: ReplayConfig, deadline: float | None = None) -> float:
     """Build the pipeline from ``state`` in a fresh sandbox and return the single metric value."""
+    if state.same_error:
+        return run_snapshot(state, metric_query, cfg, deadline).value
     return run_queries(state, {"value": metric_query}, cfg, deadline)["value"]
 
 
@@ -93,12 +97,29 @@ class Snapshot:
 
 def run_snapshot(state: ReplayState, metric_query: str, cfg: ReplayConfig, deadline: float | None = None) -> Snapshot:
     """Build the pipeline and return the metric with the contents of each table the pipeline created."""
+    try:
+        return _snapshot(state, metric_query, cfg, deadline)
+    except SandboxError as exc:
+        if state.same_error and is_same_error(state.same_error, str(exc)):
+            return Snapshot(0.0, {})
+        raise
+
+
+_PREFIX = re.compile(r"^sql (?:failed|does not parse):")
+
+
+def is_same_error(production: str, sandbox: str) -> bool:
+    a, b = (re.sub(r"[^a-z0-9]+", "", _PREFIX.sub("", text.lower())) for text in (production, sandbox))
+    return min(len(a), len(b)) >= 15 and (a in b or b in a)
+
+
+def _snapshot(state: ReplayState, metric_query: str, cfg: ReplayConfig, deadline: float | None) -> Snapshot:
     with _pipeline(state, [metric_query], cfg, deadline) as con:
-        value = _number(_timed(con, metric_query, _limit(cfg, deadline), deadline), "value")
+        value = 1.0 if state.same_error else _number(_timed(con, metric_query, _limit(cfg, deadline), deadline), "value")
         names = [r[0] for r in con.execute("SELECT table_name FROM information_schema.tables ORDER BY 1").fetchall()]
         tables, skipped = {}, []
         for name in names:
-            if name in state.tables or name == "alibi_config":
+            if name in state.tables or name == state.config_table:
                 continue
             quoted = '"' + name.replace('"', '""') + '"'
             if con.execute(f"SELECT COUNT(*) FROM {quoted}").fetchone()[0] > cfg.max_compared_rows:
@@ -112,7 +133,7 @@ def run_snapshot(state: ReplayState, metric_query: str, cfg: ReplayConfig, deadl
 def _pipeline(
     state: ReplayState, queries: list[str], cfg: ReplayConfig, deadline: float | None
 ) -> Iterator[duckdb.DuckDBPyConnection]:
-    for name in state.tables:
+    for name in (*state.tables, state.config_table):
         if not _IDENT.match(name):
             raise SandboxError(f"invalid table name: {name!r}")
     missing = [n for n in state.pipeline if n not in state.sql]
@@ -127,9 +148,11 @@ def _pipeline(
                 path = Path(tmp) / f"{name}.csv"
                 path.write_text(csv_text, encoding="utf-8")
                 con.execute(f'CREATE TABLE "{name}" AS SELECT * FROM read_csv(?, header=true, sample_size=-1)', [str(path)])
-        con.execute("CREATE TABLE alibi_config (key VARCHAR, value VARCHAR)")
+        con.execute(f'CREATE TABLE "{state.config_table}" (key VARCHAR, value VARCHAR)')
         if state.config:
-            con.executemany("INSERT INTO alibi_config VALUES (?, ?)", [[k, str(v)] for k, v in sorted(state.config.items())])
+            con.executemany(
+                f'INSERT INTO "{state.config_table}" VALUES (?, ?)', [[k, str(v)] for k, v in sorted(state.config.items())]
+            )
         con.execute("SET enable_external_access = false")
         con.execute("SET lock_configuration = true")
         for name in state.pipeline:

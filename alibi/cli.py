@@ -1,4 +1,4 @@
-"""Command line: alibi investigate | review | generate | evaluate | demo | ui."""
+"""Command line: alibi investigate | watch | review | generate | evaluate | demo | ui."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import typer
 from alibi.agent import Options
 from alibi.api import investigate as run_investigation
 from alibi.config import REPO_ROOT, load_config
+from alibi.gateway import HttpAdapter, SourceAdapter
 from alibi.llm.provider import ProviderUnavailable, make_provider
 from alibi.report.console import summary
 from alibi.report.package import Package
@@ -37,15 +38,26 @@ def _options(config: Path | None, no_llm: bool, no_replay: bool) -> Options:
 
 @app.command()
 def investigate(
-    bundle: Path = typer.Argument(..., exists=True, file_okay=False, help="incident bundle directory"),
+    bundle: str = typer.Argument(..., help="incident bundle directory, or the http address of a read-only evidence source"),
     out: Path = typer.Option(..., "--out", help="output directory for package.json, report.html, trace.jsonl"),
     no_llm: bool = typer.Option(False, "--no-llm", help="reduced mode without a language model"),
     no_replay: bool = typer.Option(False, "--no-replay", help="skip replay (comparison mode)"),
     config: Path | None = typer.Option(None, "--config", help="agent config file (default config/alibi.yaml)"),
 ) -> None:
     """Investigate one incident bundle."""
-    pkg = run_investigation(bundle, out, _options(config, no_llm, no_replay))
+    pkg = run_investigation(_source(bundle), out, _options(config, no_llm, no_replay))
     _show(pkg, out)
+
+
+def _source(where: str) -> Path | SourceAdapter:
+    if not where.startswith(("http://", "https://")):
+        if not Path(where).is_dir():
+            raise typer.BadParameter(f"not a directory: {where}")
+        return Path(where)
+    try:
+        return HttpAdapter(where)
+    except (OSError, ValueError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
 
 
 def _show(pkg: Package, out: Path) -> None:
@@ -66,7 +78,7 @@ def review(
     note: str = typer.Option("", "--note", help="a note with an approval; needed when the risk is HIGH"),
     reject: str = typer.Option("", "--reject", help="reject it, with the reason"),
     ask: str = typer.Option("", "--ask", help="send it back with a question, and investigate again"),
-    bundle: Path | None = typer.Option(None, "--bundle", exists=True, file_okay=False, help="the evidence, needed with --ask"),
+    bundle: str | None = typer.Option(None, "--bundle", help="the evidence (directory or address), needed with --ask"),
     no_llm: bool = typer.Option(True, "--no-llm/--llm", help="for the new investigation after --ask"),
     config: Path | None = typer.Option(None, "--config"),
 ) -> None:
@@ -75,7 +87,8 @@ def review(
         if approve + bool(reject) + bool(ask) > 1:
             raise ReviewError("choose one of --approve, --reject and --ask")
         if ask:
-            source = bundle or REPO_ROOT / "examples" / "bundles" / str(load_package(package)["incident"]["bundle"])
+            example = REPO_ROOT / "examples" / "bundles" / str(load_package(package)["incident"]["bundle"])
+            source = _source(bundle) if bundle else example
             if not source.is_dir():
                 raise ReviewError("give the evidence folder with --bundle, so that it can be investigated again")
             pkg, new_dir = send_back(package, source, _options(config, no_llm, False), by, ask)
@@ -149,6 +162,39 @@ def demo(
         write_sets(REPO_ROOT / "examples", "examples")
     pkg = run_investigation(bundle, out, _options(None, no_llm, False))
     _show(pkg, out)
+
+
+@app.command()
+def watch(
+    source: str = typer.Option(..., "--source", help="address of the read-only evidence, for example http://host:port/evidence"),
+    out: Path = typer.Option(REPO_ROOT / "out" / "watch", "--out", help="where each run's outputs are written"),
+    port: int = typer.Option(8765, "--port", help="send alerts to http://127.0.0.1:PORT/alert"),
+    llm: bool = typer.Option(False, "--llm", help="use the configured language model (default: reduced mode)"),
+    config: Path | None = typer.Option(None, "--config"),
+    open_browser: bool = typer.Option(True, "--browser/--no-browser", help="show the investigations in a browser too"),
+) -> None:
+    """Wait for alerts. Each one starts an investigation of what the source shows, and ends at the human gate."""
+    import webbrowser
+
+    from alibi.ui.server import Dashboard
+    from alibi.ui.session import Session
+
+    def tell(what: str, about: Session | str) -> None:
+        if isinstance(about, str):
+            typer.echo(f"\nAlert received, investigating {about}" if what == "alert" else f"\nCould not investigate: {about}")
+        elif about.state == "done":
+            _show(Package.model_validate(about.package), about.out_dir)
+        else:
+            typer.echo(f"The investigation did not finish: {about.error}")
+
+    dash = Dashboard([], out, _options(config, not llm, False), port=port, source=source, on_event=tell)
+    typer.echo(f"Watching {source}, read-only. Alerts go to {dash.url}alert  (Ctrl+C to stop)")
+    if open_browser:
+        webbrowser.open(dash.url)
+    try:
+        dash.serve_forever()
+    except KeyboardInterrupt:
+        typer.echo("stopped")
 
 
 @app.command()

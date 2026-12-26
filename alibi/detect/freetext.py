@@ -67,6 +67,8 @@ def resolve_named_metric(sig: Signal, index: MetricIndex, store: EvidenceStore) 
     same = [k for k in keys if norm(k.component) == norm(sig.component)] or keys
     if not same:
         return sig
+    if sig.segment:
+        same = [k for k in same if norm(k.segment) == norm(sig.segment)] or same
     direction = _direction(_words(text))
     key = max(same, key=lambda k: (_abnormality(index, k, sig.observed_at, direction), k.label()))
     point = index.point_at(key, sig.observed_at)

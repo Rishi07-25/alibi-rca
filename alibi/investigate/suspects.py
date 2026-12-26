@@ -8,8 +8,8 @@ burst, a shift in a component's output data, or a run of job failures. Each susp
 * output        did its own component's output become abnormal after it, and not before?
 * control       for a change with a declared scope, did peers outside the scope stay healthy?
 * runs          did jobs on its component start failing after it?
-* model         only when nothing else named a cause: did a model link it, with quotes that code found in the evidence?
-* wording       without metrics or lineage: do the new errors name exactly what this change altered?
+* model         only when nothing else named a cause: did a model link its line of evidence to the failure?
+* wording       without a control group: do the new errors name exactly what this change altered?
 
 The number of error lines attached to a suspect is recorded as ``loudness`` and deliberately not scored.
 """
@@ -38,6 +38,7 @@ WEIGHTS = {
     "model": (2.0, 0.0),
 }
 EXPLAINED_PENALTY = 3.0
+SYMPTOM_SOURCES = ("error_burst", "run_failures")  # suspects that are the failure's own errors
 DERIVED_PENALTY = 1.0  # suspects inferred from symptoms are less specific than recorded changes
 
 
@@ -349,7 +350,7 @@ def run_checks(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, index
     s.checks["output"] = _output(s, det, graph, index, observed)
     s.checks["control"] = _control(s, bundle, det, index, observed)
     s.checks["runs"] = _runs(s, bundle, graph, observed)
-    if graph.empty or not bundle.metrics:  # the stronger checks need both, so read the errors themselves
+    if graph.empty or not bundle.metrics or s.checks["control"].result == "unknown":  # nothing stronger, so read the errors
         s.checks["wording"] = _wording(s, bundle, det, graph, observed)
     s.score = score(s)
 
@@ -361,6 +362,8 @@ def score(s: Suspect) -> float:
         total += plus if check.result == "for" else minus if check.result == "against" else 0.0
     if s.source in ("data_shift", "error_burst", "run_failures", "log_event"):
         total -= DERIVED_PENALTY
+    if any(check.decisive for check in s.checks.values()):  # a job that worked until the change and never after it
+        total += 1.0
     return total
 
 
@@ -416,6 +419,8 @@ def _output(s: Suspect, det: Detection, graph: Lineage, index: MetricIndex, obse
     keys = [k for n in _output_nodes(graph, s.node, index) for k in _series_for(index, graph, n, segment)]
     if not keys:
         return Check("unknown", f"no output metrics for {s.component}")
+    if not any(s.ts <= p.ts <= observed for key in keys for p in index.series(key)):
+        return Check("neutral", f"no output of {s.component} was measured between this change and the alert")
     start = s.ts - timedelta(hours=6)
     abnormal, normal, early = [], [], []
     for key in keys:
@@ -527,6 +532,7 @@ def _runs(s: Suspect, bundle: Bundle, graph: Lineage, observed: datetime | None)
 
 _WORD = re.compile(r"<[A-Z_]+_\d+>|[A-Za-z0-9][\w]*")
 _NUMBER = re.compile(r"(?<![\w.])(?:\d{4,6}|[45]\d\d|\d+\.\d+\.\d+)(?![\w.])")  # ports, HTTP errors, versions
+_QUOTED = re.compile(r"[\"'`](\w+)[\"'`]")  # what a parser quotes back, as in: no column named "x"
 _YEAR = re.compile(r"^(?:19|20)\d\d$")
 _CHANGED_LINE = re.compile(r"^[+-](?![+-]{2}).*$", re.M)
 
@@ -535,6 +541,7 @@ def _specific(text: str) -> dict[str, str]:
     """Words that identify one thing: names with an underscore, values with a unit, masked identities."""
     words = {w for w in _WORD.findall(text) if len(w) >= 4}
     named = {w for w in words if w.startswith("<") or "_" in w or (re.search(r"\d", w) and re.search(r"[A-Za-z]", w))}
+    named |= {w for w in _QUOTED.findall(text) if len(w) >= 3}
     named |= {w for w in _NUMBER.findall(text) if not _YEAR.match(w)}
     return {w.lower(): w for w in sorted(named)}
 
@@ -544,7 +551,7 @@ def explained_bursts(suspects: list[Suspect]) -> None:
     causes = [s for s in suspects if s.source in ("change", "event") and s.checks["timing"].result == "for"]
     broken = {norm(c.about) for s in causes if (c := s.checks.get("wording")) and c.result == "for" and c.about}
     for s in suspects:
-        if s.source in ("error_burst", "run_failures") and norm(s.component) in broken:
+        if s.source in SYMPTOM_SOURCES and norm(s.component) in broken:
             s.score -= EXPLAINED_PENALTY
 
 
@@ -556,9 +563,10 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
     if s.source not in ("change", "event") or s.ts is None or observed is None:
         return Check("unknown", "")
     change = next((c for c in bundle.changes if c.id == s.id), None)
-    text = s.summary
+    text, edited = s.summary, ""
     if change:
-        text += f" {change.before or ''} {change.after or ''} " + " ".join(_CHANGED_LINE.findall(change.diff[:20000]))
+        edited = " ".join(_CHANGED_LINE.findall(change.diff[:20000]))
+        text += f" {change.before or ''} {change.after or ''} {edited}"
     lines = bundle.logs + [LogLine(r.evidence_id, r.started_at, None, "ERROR", r.job, r.error) for r in bundle.runs if r.error]
     before = {template(ln.message) for ln in lines if ln.ts and ln.ts < s.ts}
     feeds = {n for n, _ in graph.upstream(det.signal_node)} if det.signal_node else set()
@@ -570,10 +578,11 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
     new = [ln for ln in new if not feeds or graph.resolve(ln.component) in feeds]
     parts = {norm(x) for x in (*graph.names, *(ln.component for ln in new), *(r.job for r in bundle.runs))}
     for ln in new:
-        named, touched = _specific(ln.message), _specific(text)
+        named, touched = _specific(ln.message), _specific(text) | {w.lower(): w for w in _WORD.findall(edited)}
         shared = [named[w] for w in sorted(named) if w in touched and (norm(w) not in parts or w.startswith("<"))]
         provider = (s.component, s.summary.split(":")[0]) if s.source == "event" else ()
-        shared += [p for p in provider if p and len(norm(p)) >= 5 and norm(p).replace("_", "") in _squash(ln.message)][:1]
+        provider = tuple(p for p in provider if p and len(norm(p)) >= 5 and norm(p) not in parts)
+        shared += [p for p in provider if norm(p).replace("_", "") in _squash(ln.message)][:1]
         if not shared:
             continue
         runs = [r for r in bundle.runs if r.started_at and r.started_at <= observed and norm(r.job) == norm(ln.component)]

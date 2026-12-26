@@ -6,6 +6,7 @@ import itertools
 import json
 import re
 import threading
+from collections.abc import Callable
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,8 +14,10 @@ from typing import Any
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from alibi.agent import Options
-from alibi.gateway.adapter import LocalDirAdapter
+from alibi.bundle.loader import load_bundle
+from alibi.gateway import HttpAdapter, LocalDirAdapter, SourceAdapter
 from alibi.gateway.gateway import ReadOnlyGateway
+from alibi.timeutil import iso
 from alibi.ui.session import SentBack, Session
 
 STATIC = Path(__file__).parent / "static"
@@ -50,10 +53,22 @@ class RequestError(Exception):
 
 
 class Dashboard:
-    def __init__(self, folders: list[Path], out: Path, opts: Options, port: int = 0, simulated_root: Path | None = None) -> None:
+    def __init__(
+        self,
+        folders: list[Path],
+        out: Path,
+        opts: Options,
+        port: int = 0,
+        simulated_root: Path | None = None,
+        source: str | None = None,
+        on_event: Callable[[str, Session | str], None] | None = None,
+    ) -> None:
         self.out = Path(out)
         self.opts = opts
-        self.bundles = _find_bundles([Path(f) for f in folders])
+        self.bundles: dict[str, Path | SourceAdapter] = dict(_find_bundles([Path(f) for f in folders]))
+        self.source = source  # where evidence is read when an alert comes in; only the command line can set it
+        self.on_event = on_event or (lambda what, about: None)
+        self._live_signals: dict[str, dict[str, Any]] = {}
         self.simulated_root = simulated_root
         self.sessions: dict[str, Session] = {}
         self._numbers = itertools.count(1)
@@ -81,9 +96,20 @@ class Dashboard:
     # --- what the page asks for --------------------------------------------------------------------------
     def overview(self) -> dict[str, Any]:
         model = self.opts.provider.model if self.opts.provider else None
-        return {"model": model, "bundles": [self._describe(name, path) for name, path in self.bundles.items()]}
+        live = {
+            s.bundle.name: s.id for s in list(self.sessions.values()) if not isinstance(s.bundle, Path) and s.sent_back is None
+        }
+        bundles = [self._describe(name, path) for name, path in list(self.bundles.items())]
+        return {"model": model, "watching": self.source is not None, "bundles": bundles, "live_runs": live}
 
-    def _describe(self, name: str, path: Path) -> dict[str, Any]:
+    def _describe(self, name: str, path: Path | SourceAdapter) -> dict[str, Any]:
+        if not isinstance(path, Path):
+            return {
+                "id": name,
+                "simulated": getattr(path, "simulated", False),
+                "live": True,
+                "signal": self._live_signals.get(name, {}),
+            }
         root = self.simulated_root
         simulated = root is not None and path.is_relative_to(root.resolve())
         return {"id": name, "simulated": simulated, "signal": _peek_signal(path)}
@@ -102,6 +128,8 @@ class Dashboard:
             text = " ".join(str(description).split())
             if not text:
                 raise RequestError(HTTPStatus.BAD_REQUEST, "write a short description first")
+            if not isinstance(self.bundles[bundle], Path):
+                raise RequestError(HTTPStatus.BAD_REQUEST, "a description needs evidence in a folder")
             if len(text) > MAX_DESCRIPTION:
                 raise RequestError(HTTPStatus.BAD_REQUEST, f"keep the description under {MAX_DESCRIPTION} characters")
         self._take_turn()
@@ -111,12 +139,43 @@ class Dashboard:
         if not self._busy.acquire(blocking=False):
             raise RequestError(HTTPStatus.CONFLICT, "an investigation is already running")
 
-    def _launch(self, bundle: Path, description: str | None, sent_back: SentBack | None = None) -> Session:
+    def alert(self) -> None:
+        """An alert says that now is the time to look. What to look at, and where, never comes from the alert."""
+        if self.source is None:
+            raise RequestError(HTTPStatus.NOT_FOUND, "this dashboard was started without --source")
+        threading.Thread(target=self._answer_alert, args=(self.source,), name="alibi-alert", daemon=True).start()
+
+    def _answer_alert(self, url: str) -> None:
+        self._busy.acquire()  # one investigation at a time; the next alert waits for its turn
+        try:
+            adapter = HttpAdapter(url)
+            if adapter.name in self.bundles:  # alert managers repeat themselves
+                self._busy.release()
+                return
+            signal = load_bundle(ReadOnlyGateway(adapter), adapter.name).signal
+            if signal:
+                shown = ("name", "metric", "component", "segment", "value", "message")
+                found = {k: getattr(signal, k) for k in shown if getattr(signal, k)}
+                self._live_signals[adapter.name] = found | {"observed_at": iso(signal.observed_at) or ""}
+        except (OSError, ValueError) as exc:
+            self._busy.release()
+            self.on_event("problem", str(exc))
+            return
+        self.bundles[adapter.name] = adapter
+        self.on_event("alert", adapter.name)
+        self._launch(adapter, None)
+
+    def _launch(self, bundle: Path | SourceAdapter, description: str | None, sent_back: SentBack | None = None) -> Session:
         """Start a run. The caller holds the turn, and the run gives it back when it ends."""
         run_id = f"run-{next(self._numbers)}"
         session = Session(run_id, bundle, self.out / run_id, self.opts, description, sent_back)
         self.sessions[run_id] = session
-        session.start(self._busy.release)
+
+        def finished() -> None:
+            self._busy.release()
+            self.on_event("done", session)
+
+        session.start(finished)
         return session
 
     def review(self, run_id: str, decision: str, reviewer: str, note: str) -> dict[str, Any]:
@@ -173,8 +232,8 @@ def _peek_signal(path: Path) -> dict[str, Any]:
     return {k: record[k] for k in keys if isinstance(record.get(k), str | int | float)}
 
 
-def _preview(path: Path) -> dict[str, Any]:
-    gateway = ReadOnlyGateway(LocalDirAdapter(path))
+def _preview(path: Path | SourceAdapter) -> dict[str, Any]:
+    gateway = ReadOnlyGateway(LocalDirAdapter(path) if isinstance(path, Path) else path)
     files = gateway.list_files()
     loudest: dict[str, Any] | None = None
     for name in (f for f in files if "log" in f.lower()):
@@ -249,6 +308,10 @@ def _handler(dash: Dashboard) -> type[BaseHTTPRequestHandler]:
             if path == "/api/runs":
                 session = dash.start(body.get("bundle"), body.get("description"))
                 self._json({"id": session.id}, HTTPStatus.CREATED)
+                return
+            if path == "/alert":
+                dash.alert()
+                self._json({"status": "accepted"}, HTTPStatus.ACCEPTED)
                 return
             match = RUN_PATH.match(path)
             if match is None or not path.startswith("/api/") or match[2] != "review":

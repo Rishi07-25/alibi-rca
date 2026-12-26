@@ -68,6 +68,9 @@ _LABELS = ("job", "job_name", "dag_id", "task_id", "workflow", "pipeline", "tabl
 _LABELS += ("deployment", "container", "container_name", "subscription_id", "topic_id", "function_name", "component", "instance")
 
 
+PLACE_LABELS = ("segment", "hub", "region", "site", "partition", "tenant")
+
+
 def component_from_labels(*sources: Record) -> str | None:
     for source in sources:
         found = _first(source, *_LABELS)
@@ -107,6 +110,7 @@ def _alertmanager(obj: Record) -> list[Item] | None:
                 "observed_at": a.get("startsAt"),
                 "component": component_from_labels(labels),
                 "severity": labels.get("severity"),
+                "segment": next((labels[k] for k in PLACE_LABELS if labels.get(k)), None),
             }
         )
         out.append(("signal" if not out else "alerts", rec | {"fired_at": a.get("startsAt")}, a))

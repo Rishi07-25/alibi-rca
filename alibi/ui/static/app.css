@@ -92,7 +92,7 @@ h1 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; letter-spacing: -.0
 .suspect header { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
 .suspect header strong { overflow-wrap: anywhere; }
 .suspect h3 { font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
-.suspect p { font-size: 14px; line-height: 1.4; }
+.suspect p { overflow-wrap: anywhere; font-size: 14px; line-height: 1.4; }
 .stamp { font-weight: 700; font-size: 14px; padding: 2px 9px; border-radius: 4px; background: var(--panel); color: var(--soft); flex: none; }
 .stamp.contributor { background: #fbe6db; color: #8a3707; }
 .stamp.rejected { background: #dcefe3; color: #135c34; }

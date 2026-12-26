@@ -1,7 +1,7 @@
 """Source adapters: where raw bytes come from. Adapters are read-only by construction.
 
-``LocalDirAdapter`` serves a bundle directory. A read-only HTTP tool endpoint can be added later as another
-adapter with the same two methods, without touching the agent.
+``LocalDirAdapter`` serves a bundle directory, and ``HttpAdapter`` in ``http_source.py`` a read-only address. Another
+tool can be added as an adapter with the same two methods, without touching the agent.
 """
 
 from __future__ import annotations

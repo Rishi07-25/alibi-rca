@@ -24,11 +24,11 @@ from alibi.detect.detector import Detection, detect
 from alibi.detect.stats import MetricIndex
 from alibi.diagnose.citations import Claim, check_claims
 from alibi.diagnose.confidence import Confidence, level_for
-from alibi.gateway import LocalDirAdapter, ReadOnlyGateway
-from alibi.investigate.leads import follow_leads
+from alibi.gateway import LocalDirAdapter, ReadOnlyGateway, SourceAdapter
+from alibi.investigate.leads import follow_lead
 from alibi.investigate.lineage import Lineage
 from alibi.investigate.questions import answer
-from alibi.investigate.suspects import Suspect, explained_bursts, extract_suspects, run_checks
+from alibi.investigate.suspects import SYMPTOM_SOURCES, Suspect, explained_bursts, extract_suspects, run_checks
 from alibi.investigate.timeline import TimelineEntry, build_timeline, describe, window
 from alibi.investigate.tools import TOOL_DESCRIPTIONS, ToolContext, call_tool
 from alibi.llm import heuristic
@@ -77,7 +77,7 @@ class Options:
 
 @dataclass
 class Run:
-    bundle_dir: Path
+    source: Path | SourceAdapter  # a bundle folder, or another read-only source
     opts: Options
     trace: Trace = field(default_factory=Trace)
     started: float = field(default_factory=time.monotonic)
@@ -104,7 +104,7 @@ class Run:
     stop_reason: str | None = None
     recommendation: Recommendation | None = None
     rehearsal_runs: int = 0
-    model_leads: int = 0  # leads from the model that passed every check, when it is asked as a last resort
+    model_lead: bool = False  # asked as a last resort, the model picked a line that passed every check
     review_request: ReviewRequest | None = None  # set when a person sent an earlier package back
 
     def __post_init__(self) -> None:
@@ -146,11 +146,13 @@ class Run:
     def _ask_model_if_needed(self) -> None:
         if self.llm is None or not self.opts.when_needed or self.det is None:
             return
-        if self.det.verdict != "incident" or (self.leader is not None and self.tied is None):
+        only_errors = self.leader is not None and self.leader.source in SYMPTOM_SOURCES
+        settled = self.leader is not None and self.tied is None and not only_errors
+        if self.det.verdict != "incident" or settled:
             self.trace.step("investigate", "model_not_needed", "the checks reached a result without it")
             return
-        self.model_leads = follow_leads(self)
-        if self.model_leads:
+        self.model_lead = follow_lead(self)
+        if self.model_lead:
             self._diagnose()
 
     def add_suspect(self, s: Suspect) -> None:
@@ -162,8 +164,8 @@ class Run:
 
     # --- LOAD ------------------------------------------------------------------------------------------
     def _load(self) -> None:
-        self.gw = ReadOnlyGateway(LocalDirAdapter(self.bundle_dir))
-        self.bundle = load_bundle(self.gw, self.bundle_dir.name)
+        self.gw = ReadOnlyGateway(LocalDirAdapter(self.source) if isinstance(self.source, Path) else self.source)
+        self.bundle = load_bundle(self.gw, self.source.name)
         self.playbooks = load_playbooks(self.opts.playbook_dir)
         present = self.bundle.present()
         self.trace.step(
@@ -365,8 +367,17 @@ class Run:
             return
         self.budget.check_time()
         observed = self.bundle.signal.value if self.bundle.signal else None
+        median = (self.det.baseline or {}).get("median") if self.det else None
         self.replay = run_replay(
-            self.gw, self.bundle.replay_files, self.suspects, self.graph, observed, self.opts.config, self._sandbox_deadline()
+            self.gw,
+            self.bundle.replay_files,
+            self.suspects,
+            self.graph,
+            observed,
+            self.opts.config,
+            self._sandbox_deadline(),
+            normal=median if isinstance(median, float) else None,
+            error=self._failing_job_error(),
         )
         self.trace.step(
             "replay",
@@ -381,6 +392,16 @@ class Run:
             ],
             pairs=self.replay.pairs,
         )
+
+    def _failing_job_error(self) -> str | None:
+        """What the job in the alert stopped with, so that a replay can look for exactly this error."""
+        assert self.bundle and self.det
+        sig = self.bundle.signal
+        if sig is None or sig.kind != "job_failure":
+            return None
+        broke = [r for r in self.bundle.runs if r.error and self.graph.resolve(r.job) == self.det.signal_node]
+        broke = [r for r in broke if r.started_at and (sig.observed_at is None or r.started_at <= sig.observed_at)]
+        return max(broke, key=lambda r: r.started_at).error if broke else None
 
     def _sandbox_deadline(self) -> float:
         """Keep a reserve so the steps after a sandbox run, and the report, still fit inside the time budget."""

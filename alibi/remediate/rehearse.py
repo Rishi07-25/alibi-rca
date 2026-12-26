@@ -113,6 +113,12 @@ class Stage:
             not_compared=skipped,
             runs=runs,
         )
+        if self.kit.same_error:
+            r.before = r.after = r.healthy = None  # there is no metric here, only whether the pipeline runs
+            runs_now = fixed.value > 0
+            r.status = "passed" if runs_now else "insufficient"
+            r.reason = "the pipeline runs to its end again" if runs_now else "the pipeline still stops with the same error"
+            return r
         need = self.cfg.confidence.replay_threshold
         moved = (
             f"the metric goes from {r.before:.4g} to {r.after:.4g} (healthy {r.healthy:.4g}), {recovery:.0%} of the damage undone"

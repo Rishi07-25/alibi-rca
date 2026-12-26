@@ -269,7 +269,7 @@ def build() -> None:
     )
     # 8. Rules: a mask on a column, shown by a dbt error.
     t = T("2026-12-10T04:00:00")
-    res = lambda bad, at: {
+    res = lambda bad, at: {  # noqa: E731
         "metadata": {"generated_at": Z(at)},
         "results": [
             {

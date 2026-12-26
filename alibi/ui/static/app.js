@@ -36,8 +36,8 @@ const STAGES = [
   { id: "diagnose", name: "Diagnose", idle: "Name the cause, or say unknown" },
   { id: "recommend", name: "Recommend", idle: "Rehearse a fix, then stop" },
 ];
-const CHECKS = { timing: "Timing", lineage: "Upstream", output: "Its output changed", control: "Peers stayed healthy", runs: "Job runs" };
-const CHECKS_UNKNOWN = { timing: "No time recorded", lineage: "Not in lineage", output: "No output data", control: "No peers to compare", runs: "No job runs" };
+const CHECKS = { timing: "Timing", lineage: "Upstream", output: "Its output changed", control: "Peers stayed healthy", runs: "Job runs", wording: "The new error names it", model: "A model linked it" };
+const CHECKS_UNKNOWN = { timing: "No time recorded", lineage: "Not in lineage", output: "No output data", control: "No peers to compare", runs: "No job runs", wording: "No error to compare", model: "" };
 const DECISIONS = { make_change: "Make a change", confirm_first: "Confirm the cause first", wait: "Wait for the provider", escalate: "Hand over to the owner", no_change: "Change nothing", investigate_more: "Collect more evidence" };
 const KINDS = { config: "Config change", schema: "Schema change", external: "Outside event", data: "Data shift" };
 const PAUSE = { suspect_opened: 380, verdict: 1100, replay_done: 1500, diagnosis: 700, option_rehearsed: 900, recommendation: 900, tool_call: 260 };
@@ -194,7 +194,7 @@ function showStep(step, seen) {
     $("suspects").append(el("article", { class: "suspect" }, el("header", {}, el("h3", {}, step.suspect), el("span", { class: "stamp" }, "Checking")), checks(step.checks)));
   }
   if (step.action === "option_rehearsed") seen.notes.recommend = step.result === "passed" ? "Fix rehearsed: it works" : "Trying the next fix";
-  if (step.action === "replay_done") seen.notes.replay = step.reason.replace("(s)", "s");
+  if (step.action === "replay_done") seen.notes.replay = step.reason.replace(/^1 suspect\(s\)/, "1 suspect").replace("(s)", "s");
   if (step.action === "skipped" && step.stage === "replay") seen.notes.replay = "No replay data";
   drawStages(stage, seen.notes);
   const what = sentence(human(step.action));
@@ -531,6 +531,31 @@ drawStages(null, {});
 api("/api/overview").then((data) => {
   app.bundles = data.bundles;
   $("tag-model").textContent = data.model ? `Model: ${data.model}` : "No-LLM mode";
-  if (app.bundles.length) select(app.bundles[0]);
+  if (data.watching) watch(data);
+  else if (app.bundles.length) select(app.bundles[0]);
   else showProblem("No incident bundles were found in the folder given with --bundles.");
 }).catch((error) => showProblem(`The dashboard could not load. ${error.message}`));
+
+// With --source, an alert starts an investigation by itself. This page finds out and follows it.
+async function watch(data) {
+  $("describe").hidden = true;
+  $("investigate").hidden = true;
+  if (!Object.keys(data.live_runs).length) {
+    $("kicker").textContent = "Watching";
+    $("title").textContent = "Waiting for an alert";
+    $("subtitle").textContent = "The next alert from the platform starts an investigation here. Nobody has to press anything.";
+  }
+  let shown = null;
+  for (;;) {
+    const latest = data.bundles.filter((b) => b.live && data.live_runs[b.id]).at(-1);
+    if (latest && latest.id !== shown && !app.busy) {
+      shown = latest.id;
+      app.bundles = data.bundles;
+      select(latest);
+      await investigate(null, data.live_runs[latest.id]);
+      $("investigate").hidden = false;
+    }
+    await wait(700);
+    data = await api("/api/overview").catch(() => data);
+  }
+}

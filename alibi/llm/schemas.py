@@ -73,16 +73,19 @@ class DiagnosisOut(_Out):
     needs_more_evidence: bool = False
 
 
-class Lead(_Out):
-    cause_id: str
-    cause_quote: str = Field(max_length=400)
-    effect_id: str
-    effect_quote: str = Field(max_length=400)
-    why: str = Field(max_length=400)
+class LeadCandidate(_Out):
+    line: int
+    effect: str = Field(default="", max_length=400)
 
 
-class LeadsOut(_Out):
-    leads: list[Lead] = Field(default_factory=list, max_length=4)
+class LeadOut(_Out):
+    """Line numbers, not quotes: the model can only point at evidence it was shown."""
+
+    failure: str = Field(default="", max_length=600)
+    candidates: list[LeadCandidate] = Field(default_factory=list, max_length=45)
+    cause: int = Field(default=0, ge=0)
+    effect: int = Field(default=0, ge=0)
+    why: str = Field(default="", max_length=600)
 
 
 class BaselineOut(_Out):

@@ -283,6 +283,8 @@ def _headline(decision: str, leader: Suspect, plan: Plan) -> str:
     if decision == "confirm_first":
         title = f"Confirm that {leader.id} is the cause. If it is: {_lower_first(title)}"
     r = plan.rehearsal
+    if r.status == "passed" and r.before is None:
+        return f"{title}. In rehearsal the pipeline ran to its end again; before, it stopped with production's error."
     if r.status == "passed":
         return (
             f"{title}. In rehearsal the metric went from {r.before:.4g} to {r.after:.4g}, and no row that was right became wrong."
@@ -301,7 +303,7 @@ def _lower_first(text: str) -> str:
 def _rehearsal_out(run: Run, plan: Plan) -> RehearsalOut:
     r = plan.rehearsal
     eid = None
-    if r.before is not None and run.gw:
+    if r.recovery is not None and run.gw:
         lines = [f"fix rehearsal: {'; '.join(c.action.title for c in plan.candidates)}", r.reason]
         lines += [
             f"{t.table}: {t.rows} rows, {t.rows_changed} changed, {t.rows_still_wrong} still differ from healthy, {t.rows_made_worse} made worse"
@@ -312,7 +314,7 @@ def _rehearsal_out(run: Run, plan: Plan) -> RehearsalOut:
     return RehearsalOut(
         status=r.status,  # type: ignore[arg-type]
         reason=r.reason,
-        assumes=assumes if r.before is not None else None,
+        assumes=assumes if r.recovery is not None else None,
         metric_before=r.before,
         metric_after=r.after,
         metric_healthy=r.healthy,

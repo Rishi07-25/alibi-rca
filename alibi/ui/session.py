@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from alibi.agent import Options, Run
+from alibi.gateway import SourceAdapter
 from alibi.report.build import write_outputs
 from alibi.review import record, reinvestigate
 from alibi.timeutil import iso
@@ -32,7 +33,7 @@ class SentBack:
 @dataclass
 class Session:
     id: str
-    bundle: Path
+    bundle: Path | SourceAdapter
     out_dir: Path
     opts: Options
     description: str | None = None
@@ -60,13 +61,14 @@ class Session:
                 self._investigate(self.bundle)
             else:
                 with tempfile.TemporaryDirectory(prefix="alibi-ui-") as tmp:
-                    self._investigate(self._described_copy(Path(tmp)))
+                    assert isinstance(self.bundle, Path)
+                    self._investigate(_described_copy(self.bundle, self.description, Path(tmp)))
             self.state = "done"
         except Exception as exc:  # the page must show a failure, not wait for ever
             self.error = f"{type(exc).__name__}: {exc}"
             self.state = "failed"
 
-    def _investigate(self, bundle: Path) -> None:
+    def _investigate(self, bundle: Path | SourceAdapter) -> None:
         if self.sent_back:
             back = self.sent_back
             self.run, self.out_dir = reinvestigate(back.out_dir, bundle, self.opts, back.by, back.question)
@@ -76,17 +78,6 @@ class Session:
         write_outputs(self.run, self.out_dir)
         self.package = json.loads((self.out_dir / "package.json").read_text(encoding="utf-8"))
         self.path = _path(self.run)
-
-    def _described_copy(self, tmp: Path) -> Path:
-        """The same evidence with the typed description as its only signal. The original bundle is not touched."""
-        copy = tmp / self.bundle.name
-
-        def skip(folder: str, names: list[str]) -> list[str]:
-            return [n for n in names if Path(folder) == self.bundle and Path(n).stem.lower() in ("signal", "trigger")]
-
-        shutil.copytree(self.bundle, copy, symlinks=True, ignore=skip)
-        (copy / "signal.txt").write_text(f"{self.description}\n", encoding="utf-8")
-        return copy
 
     def has(self, name: str) -> bool:
         return self.state == "done" and (self.out_dir / name).is_file()
@@ -104,6 +95,18 @@ class Session:
         with self.lock:
             self.review = record(self.out_dir, decision, reviewer, note)
         return self.review
+
+
+def _described_copy(bundle: Path, description: str, tmp: Path) -> Path:
+    """The same evidence with the typed description as its only signal. The original bundle is not touched."""
+    copy = tmp / bundle.name
+
+    def skip(folder: str, names: list[str]) -> list[str]:
+        return [n for n in names if Path(folder) == bundle and Path(n).stem.lower() in ("signal", "trigger")]
+
+    shutil.copytree(bundle, copy, symlinks=True, ignore=skip)
+    (copy / "signal.txt").write_text(f"{description}\n", encoding="utf-8")
+    return copy
 
 
 def _history(run: Run) -> dict[str, Any] | None:

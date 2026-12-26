@@ -9,7 +9,7 @@ inject(S) = healthy with S at ``after``.   recreation = (inject - healthy) / (br
 from __future__ import annotations
 
 import itertools
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import PurePosixPath
 
 import yaml
@@ -18,7 +18,7 @@ from alibi.config import AlibiConfig
 from alibi.gateway import AccessDenied, ReadOnlyGateway
 from alibi.investigate.lineage import Lineage, norm
 from alibi.investigate.suspects import Suspect
-from alibi.replay.sandbox import OutOfTime, ReplayState, SandboxError, run_metric
+from alibi.replay.sandbox import OutOfTime, ReplayState, SandboxError, is_same_error, run_metric
 
 HARD_CHECKS = ("timing", "lineage", "control")
 ACTIONS = {"revert_sql": "sql", "revert_config": "config", "restore_schema": None, "replace_partition": "table"}
@@ -56,9 +56,11 @@ class ReplayKit:
     manifest: dict
     artifacts: list[Artifact]
     metric_sql: str
+    same_error: str | None = None  # set when the symptom is a job that stops with this error, not a metric
 
     def state(self, use_after: set[int]) -> ReplayState:
-        return _state(self.gw, self.base, self.manifest, self.artifacts, use_after)
+        state = _state(self.gw, self.base, self.manifest, self.artifacts, use_after)
+        return replace(state, same_error=self.same_error)
 
     def artifact_for(self, suspect_id: str) -> int | None:
         return next((i for i, a in enumerate(self.artifacts) if a.suspect_id == suspect_id), None)
@@ -89,9 +91,11 @@ def run_replay(
     observed: float | None,
     cfg: AlibiConfig,
     deadline: float | None = None,
+    normal: float | None = None,
+    error: str | None = None,
 ) -> ReplayResult:
     try:
-        return _run_replay(gw, replay_files, suspects, graph, observed, cfg, deadline)
+        return _run_replay(gw, replay_files, suspects, graph, observed, cfg, deadline, normal, error)
     except OutOfTime as exc:
         return ReplayResult("failed", f"replay stopped: {exc}")
 
@@ -104,6 +108,8 @@ def _run_replay(
     observed: float | None,
     cfg: AlibiConfig,
     deadline: float | None,
+    normal: float | None,
+    error: str | None,
 ) -> ReplayResult:
     manifest_path = next(
         (f for f in replay_files if PurePosixPath(f).name in ("manifest.yaml", "manifest.yml", "manifest.json")), None
@@ -114,13 +120,14 @@ def _run_replay(
     try:
         manifest = yaml.safe_load(gw.read_text(manifest_path)) or {}
         arts, unmatched = _artifacts(gw, base, manifest, suspects, graph)
-        broken = _state(gw, base, manifest, arts, use_after=set(range(len(arts))))
-        healthy = _state(gw, base, manifest, arts, use_after=set())
         metric_sql = (
             _read(gw, base, str(manifest["metric_query"]))
             if str(manifest["metric_query"]).endswith(".sql")
             else str(manifest["metric_query"])
         )
+        kit = ReplayKit(gw, base, manifest, arts, metric_sql)
+        everything = set(range(len(arts)))
+        kit.state(everything), kit.state(set())  # refuses unusable material before anything runs
     except (KeyError, TypeError, ValueError, yaml.YAMLError, AccessDenied, FileNotFoundError, SandboxError) as exc:
         return ReplayResult("failed", f"replay material unusable: {type(exc).__name__}: {exc}")
     open_ids = {s.id for s in suspects if not any(s.checks.get(k) and s.checks[k].result == "against" for k in HARD_CHECKS)}
@@ -131,11 +138,17 @@ def _run_replay(
             unmatched=unmatched,
             not_replayable=sorted(open_ids),
         )
-    res = ReplayResult("complete", "", unmatched=unmatched, kit=ReplayKit(gw, base, manifest, arts, metric_sql))
+    res = ReplayResult("complete", "", unmatched=unmatched, kit=kit)
     res.not_replayable = [s.id for s in suspects if s.id not in {a.suspect_id for a in arts}]
     try:
-        res.broken_value = run_metric(broken, metric_sql, cfg.replay, deadline)
-        res.healthy_value = run_metric(healthy, metric_sql, cfg.replay, deadline)
+        try:
+            res.broken_value = run_metric(kit.state(everything), metric_sql, cfg.replay, deadline)
+        except SandboxError as exc:
+            if observed is not None or not error or not is_same_error(error, str(exc)):
+                raise
+            kit.same_error, res.broken_value = error, 0.0
+            res.detail = "the pipeline stops with the same error as in production (0), or runs to its end (1)"
+        res.healthy_value = run_metric(kit.state(set()), metric_sql, cfg.replay, deadline)
         res.runs = 2
     except SandboxError as exc:
         return ReplayResult("failed", f"pipeline did not run in the sandbox: {exc}", unmatched=unmatched)
@@ -161,14 +174,23 @@ def _run_replay(
     else:
         res.faithful = True
     thr = cfg.confidence.replay_threshold
+    if observed is not None and normal is not None and abs(normal - observed) > 1e-9:
+        # Undoing every listed change has to bring the metric back to normal. If it does not, the "healthy" side of the
+        # comparison is broken too, and a high score against it would prove nothing.
+        back = (res.healthy_value - res.broken_value) / (normal - observed)
+        if back < thr:
+            res.status, res.faithful = "unfaithful", False
+            res.detail = (
+                f"without any of the listed changes the replay gives {res.healthy_value:.4g}, and normal is {normal:.4g}, "
+                "so the cause is not among the changes that can be replayed"
+            )
+            return res
     matched = [i for i, a in enumerate(arts) if a.suspect_id]
     for i in matched:
         a = arts[i]
         try:
-            undo = run_metric(
-                _state(gw, base, manifest, arts, use_after=set(range(len(arts))) - {i}), metric_sql, cfg.replay, deadline
-            )
-            inject = run_metric(_state(gw, base, manifest, arts, use_after={i}), metric_sql, cfg.replay, deadline)
+            undo = run_metric(kit.state(everything - {i}), metric_sql, cfg.replay, deadline)
+            inject = run_metric(kit.state({i}), metric_sql, cfg.replay, deadline)
         except SandboxError as exc:
             res.status = "partial"
             res.detail += f"{a.suspect_id}: replay failed ({exc}). "
@@ -194,7 +216,7 @@ def _run_replay(
         )
     if not any(r.passes for r in res.per_suspect):
         try:
-            _pairs(gw, base, manifest, arts, matched, metric_sql, res, cfg, deadline)
+            _pairs(kit, matched, res, cfg, deadline)
         except OutOfTime as exc:
             res.status = "partial"
             res.detail += f"pair replay stopped: {exc}. "
@@ -202,17 +224,16 @@ def _run_replay(
     return res
 
 
-def _pairs(gw, base, manifest, arts, matched, metric_sql, res: ReplayResult, cfg: AlibiConfig, deadline: float | None) -> None:
+def _pairs(kit: ReplayKit, matched: list[int], res: ReplayResult, cfg: AlibiConfig, deadline: float | None) -> None:
+    arts, metric_sql, everything = kit.artifacts, kit.metric_sql, set(range(len(kit.artifacts)))
     thr = cfg.confidence.replay_threshold
     contributing = [r for r in res.per_suspect if r.undo_recovery > 0.05 or r.inject_recreation > 0.05]
     idx = {arts[i].suspect_id: i for i in matched}
     for a, b in list(itertools.combinations(sorted(contributing, key=lambda r: -r.undo_recovery), 2))[: cfg.replay.max_pairs]:
         i, j = idx[a.suspect_id], idx[b.suspect_id]
         try:
-            undo = run_metric(
-                _state(gw, base, manifest, arts, use_after=set(range(len(arts))) - {i, j}), metric_sql, cfg.replay, deadline
-            )
-            inject = run_metric(_state(gw, base, manifest, arts, use_after={i, j}), metric_sql, cfg.replay, deadline)
+            undo = run_metric(kit.state(everything - {i, j}), metric_sql, cfg.replay, deadline)
+            inject = run_metric(kit.state({i, j}), metric_sql, cfg.replay, deadline)
         except SandboxError as exc:
             res.pairs.append({"suspects": [a.suspect_id, b.suspect_id], "error": str(exc)})
             continue
@@ -284,7 +305,8 @@ def _state(gw: ReadOnlyGateway, base: str, manifest: dict, arts: list[Artifact],
             config[a.target] = version
         else:
             tables[a.target] = version
-    return ReplayState(sql=sql, config=config, tables=tables, pipeline=tuple(pipeline))
+    name = str(manifest.get("config_table") or "alibi_config")
+    return ReplayState(sql=sql, config=config, tables=tables, pipeline=tuple(pipeline), config_table=name)
 
 
 def _read(gw: ReadOnlyGateway, base: str, rel: str) -> str:

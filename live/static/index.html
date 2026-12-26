@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcel platform</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="top">
+  <strong>Parcel platform</strong>
+  <span id="clock" class="clock"></span>
+  <span class="tag">Simulated data</span>
+</header>
+<main>
+  <section class="status" id="status" aria-live="polite">
+    <h1 id="headline">Starting</h1>
+    <p id="detail"></p>
+    <a id="alibi" class="primary" target="_blank" rel="noopener" hidden>See what Alibi found</a>
+  </section>
+  <section aria-label="Parcels delivered on time, per hub">
+    <div id="hubs" class="hubs"></div>
+    <p class="note" id="chart-note"></p>
+  </section>
+  <div class="columns">
+    <section>
+      <h2>Break something</h2>
+      <p class="note">Each button makes a real change. Alibi isn't told which one you pressed.</p>
+      <ul id="faults" class="faults"></ul>
+      <p id="reply" class="reply" role="status"></p>
+      <div class="actions">
+        <button id="restore" type="button" class="quiet">Put everything back</button>
+        <label class="switch"><input id="noise" type="checkbox"> Harmless errors, to distract</label>
+      </div>
+      <details id="editor">
+        <summary>Or edit the pipeline yourself</summary>
+        <div class="tabs" id="tabs" role="group" aria-label="File"></div>
+        <textarea id="text" rows="13" spellcheck="false" aria-label="File contents"></textarea>
+        <button id="save" type="button" class="quiet">Save, and use it in the next run</button>
+      </details>
+    </section>
+    <section>
+      <h2>Latest commits</h2>
+      <ol id="commits" class="commits"></ol>
+      <h2>Latest errors in the logs</h2>
+      <pre id="errors"></pre>
+      <h2>What outside tools did here</h2>
+      <dl class="counts">
+        <div><dt>evidence requests answered</dt><dd id="reads">0</dd></div>
+        <div><dt>attempts to change evidence</dt><dd id="writes">0</dd></div>
+      </dl>
+      <p class="note">The evidence address only answers reads. Repository: <code id="repo"></code></p>
+    </section>
+  </div>
+</main>
+<script src="page.js"></script>
+</body>
+</html>

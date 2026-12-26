@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from alibi.agent import Options, Run
+from alibi.gateway import SourceAdapter
 from alibi.report.build import write_outputs
 from alibi.report.package import Package, ReviewRequest
 from alibi.timeutil import iso
@@ -91,7 +92,7 @@ def status(out_dir: Path) -> tuple[str, str]:
     return review["decision"], text[review["decision"]]
 
 
-def reinvestigate(out_dir: Path, bundle: Path, opts: Options, by: str, question: str) -> tuple[Run, Path]:
+def reinvestigate(out_dir: Path, bundle: Path | SourceAdapter, opts: Options, by: str, question: str) -> tuple[Run, Path]:
     """Investigate again after a person sent the package back, looking twice as far into the past.
 
     The question chooses what gets an explicit answer. It cannot change the confidence rules, the budget or the tools.
@@ -102,7 +103,7 @@ def reinvestigate(out_dir: Path, bundle: Path, opts: Options, by: str, question:
     cause = previous["root_cause"]["suspect_id"] if previous["root_cause"] else "no named cause"
     wider = opts.config.investigate.lookback_hours * 2 ** (revision - 1)
     config = opts.config.model_copy(update={"investigate": opts.config.investigate.model_copy(update={"lookback_hours": wider})})
-    run = Run(Path(bundle), replace(opts, config=config))
+    run = Run(bundle, replace(opts, config=config))
     run.review_request = ReviewRequest(
         revision=revision,
         previous_package_sha256=package_digest(out_dir),
@@ -117,7 +118,7 @@ def reinvestigate(out_dir: Path, bundle: Path, opts: Options, by: str, question:
     return run, first / f"revision-{revision}"
 
 
-def send_back(out_dir: Path, bundle: Path, opts: Options, by: str, question: str) -> tuple[Package, Path]:
+def send_back(out_dir: Path, bundle: Path | SourceAdapter, opts: Options, by: str, question: str) -> tuple[Package, Path]:
     """Record the request, run the new investigation and write it next to the first one."""
     record(out_dir, "request_more_investigation", by, question)
     run, new_dir = reinvestigate(out_dir, bundle, opts, by, question)

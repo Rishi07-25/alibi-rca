@@ -25,10 +25,11 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["alibi*", "simulator*", "evaluation*"]
+include = ["alibi*", "simulator*", "evaluation*", "live*"]
 
 [tool.setuptools.package-data]
 "alibi.ui" = ["static/*"]
+"live" = ["static/*"]
 "alibi.report" = ["templates/*"]
 
 [tool.ruff]
