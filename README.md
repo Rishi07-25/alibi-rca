@@ -283,7 +283,7 @@ fully right in 25 of 26. On the two Level 1 sets, Alibi named the cause in 12/15
 [docs/RESULTS.md](docs/RESULTS.md) has every set, every miss and what was not measured. The package, report and trace
 of every incident are in [outputs/](outputs/INDEX.md).
 
-**Other companies, other tools.** We also wrote 36 incidents by hand, in the export formats of the tools listed under
+**Other companies, other tools.** We also wrote 48 incidents by hand, in the export formats of the tools listed under
 [input format](#input-format), about other systems and with no replay material. Each set was frozen before its first run.
 
 | set, no model | first run | after we fixed what it showed |
@@ -291,15 +291,16 @@ of every incident are in [outputs/](outputs/INDEX.md).
 | tools 1 | 5/12 (the version before we started: 1/12) | 12/12 |
 | tools 2 | 6/12 | 12/12 |
 | tools 3, where half the incidents have to be understood, not matched | 6/12 | not tuned: see [results](docs/RESULTS.md) |
+| tools 4, where every cause has to be understood, or can't be found | 0/12 | 3/12: it now says UNKNOWN when an error gives no reason |
 
 In all of these runs Alibi was never wrong at high confidence. When it did not know, it said so.
 
 ## Limits
 
-- **Only tested on incidents that we made.** 105 come from our simulator and 36 are written by hand. We have not seen
+- **Only tested on incidents that we made.** 105 come from our simulator and 48 are written by hand. We have not seen
   the incidents the judges may use, and the organisers set no fixed input format.
-- **Without replay material, a new kind of incident is about even odds.** That is what the first runs on the tool sets
-  say: 17 of 36.
+- **Without replay material, a new kind of incident is about even odds,** and less when the cause is only in the meaning
+  of a text. The first runs on the tool sets say so: 17 of 36, and 0 of 12.
 - **Little model-backed testing so far.** All scores above are from reduced mode, and the model runs were made for Level 1. With Gemini (`gemini-3.6-flash`,
   free tier) we have run the running example, one dev incident and 8 of the 15 incidents in held-out set 2 (6 clean
   and correct, 2 hit by model timeouts or overload; a small sample, not an accuracy estimate); see [docs/RESULTS.md](docs/RESULTS.md). The Anthropic provider has not been run with a real key.

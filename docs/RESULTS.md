@@ -1,6 +1,6 @@
 # Results
 
-**Read this first.** Every incident here was made by us: 105 come from this project's own simulator (`simulator/`), and 36
+**Read this first.** Every incident here was made by us: 105 come from this project's own simulator (`simulator/`), and 48
 were written by hand in the export formats of common tools. None is a real production incident. Every score in the tables below is from **reduced mode** (`--no-llm`): no language model was
 used. The only held-out runs with a model are a small free-tier sample (8 of the 15 incidents of held-out set 2), reported
 separately in [Held-out set 2 with Gemini](#held-out-set-2-with-gemini-free-tier-small-sample). There is no plain-LLM
@@ -10,9 +10,9 @@ score on a held-out set.
 from [the two Level 1 sets](#both-held-out-sets-side-by-side-alibi--full-version-reduced-mode) on is the record as it
 was submitted for Level 1, and is unchanged.
 
-## Other systems, other tools: 36 hand-written incidents
+## Other systems, other tools: 48 hand-written incidents
 
-Our simulator knows one company and one file format. The judges' incidents will look different, so we wrote three sets of
+Our simulator knows one company and one file format. The judges' incidents will look different, so we wrote four sets of
 twelve about other systems, in the formats that real tools export (Alertmanager, Prometheus, Google Cloud Monitoring and
 Logging, BigQuery, Airflow, dbt, Kubernetes, Terraform, OpenLineage, GitHub, status pages, tickets). None has replay
 material, so nothing here can be PROVEN. Bundles, answers and a checksum were committed before the first run.
@@ -23,9 +23,15 @@ A cause counts only if the named root cause itself is the true change or fault, 
 | tools 1 (12) | 1/12 | 5/12 | 12/12 | 0 |
 | tools 2 (12) | not run | 6/12 | 12/12 | 0 |
 | tools 3 (12) | not run | 6/12 | not tuned | 0 |
+| tools 4 (12) | not run | 0/12 | 3/12 | 0 |
 
-**The first-run column is the fair one: 17 of 36.** The next column shows that the misses could be fixed, and nothing more.
-In every miss but two Alibi said UNKNOWN. In those two it named something else as SUSPECTED, which means "confirm first".
+**The first-run column is the fair one: 17 of 36 on the first three sets, and 0 of 12 on the fourth.** The next column shows
+that some misses could be fixed, and nothing more. In the first three sets Alibi said UNKNOWN in most misses, and in a few
+named something else as SUSPECTED, which means "confirm first".
+
+**Tools 4 was written to be out of reach for rules.** In eight incidents only the meaning of a chat message or a notice
+explains the failure, and in four there is no cause to find. On the first run Alibi named the failing job's own error as the
+SUSPECTED cause every time. That is not a cause, so now it says UNKNOWN when an error doesn't say why.
 
 **What the first runs taught us.** The old version could not read these files. After the readers were in, the misses were
 about joining facts: a new error that quotes the exact name a commit changed, a job that worked until a grant was removed,

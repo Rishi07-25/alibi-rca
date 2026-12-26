@@ -43,7 +43,7 @@ remediation answer key (`evaluation/remediation.py`) and the frozen sets may not
 .venv/bin/alibi review <out> --by NAME [--approve | --reject WHY | --ask QUESTION --bundle <bundle>]
 .venv/bin/alibi watch --source <url>    # wait for alerts, investigate each one (POST /alert)
 .venv/bin/python -m live                # the live platform to break, http://127.0.0.1:8800
-.venv/bin/python -m evaluation.tool_formats.run --set v1|v2|v3 [--config config/local.yaml --out DIR]
+.venv/bin/python -m evaluation.tool_formats.run --set v1|v2|v3|v4 [--config config/local.yaml --out DIR]
 .venv/bin/alibi ui [--bundles <dir>] [--port 8765] [--llm] [--no-browser]   # local dashboard
 python -m alibi.report.schema           # republish schemas/package.schema.json after changing the package model
 ```
@@ -67,6 +67,6 @@ playbooks/              one YAML per failure class + generic.yaml; `remediation:
 prompts/                versioned prompt files
 simulator/              parcel-platform generator and fault injector (never imported by the agent)
 live/                   the platform a person can break: Git repo, hourly SQL runs, alerts, faults, page (never imported by the agent)
-evaluation/tool_formats three frozen sets of 12 hand-written incidents in tool formats
+evaluation/tool_formats four frozen sets of 12 hand-written incidents in tool formats
 evaluation/             scoring and comparison runner; generated data under evaluation/data (git-ignored)
 ```
