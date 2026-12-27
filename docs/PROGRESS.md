@@ -242,3 +242,9 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 - 272 tests. The 105 simulated incidents gave the same results as before.
 - **Found while preparing the video:** a small wobble at one other hub made the comparison between hubs undecided, so a partner
   change ended as UNKNOWN. A peer now counts as broken only if it moved at least a tenth as far as the affected hub.
+
+## 2026-12-27: final video
+
+- The Level 2 video now also shows the live platform and the local model: 3:30, filmed on the team's laptop.
+- The model scene showed that Alibi took the writer of a chat line for a component ("the owner of ..."). Fixed, with a test. 272
+  tests.

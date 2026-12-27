@@ -1,0 +1,137 @@
+{
+ "set_sha256": "87a2769a09a7599923f6e3a98f98886c1fd8484cf52029de39789ffe705809a7",
+ "rows": [
+  {
+   "incident": "tf_bigquery_type",
+   "class": "Schema and data contract",
+   "right": false,
+   "verdict": "insufficient_data",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tf_config_throughput",
+   "class": "Infrastructure and configuration",
+   "right": false,
+   "verdict": "insufficient_data",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tf_dbt_join",
+   "class": "Data transformation and SQL",
+   "right": false,
+   "verdict": "incident",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tf_expired_certificate",
+   "class": "Authentication and connectivity",
+   "right": false,
+   "verdict": "insufficient_data",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tf_firewall_deleted",
+   "class": "Authentication and connectivity",
+   "right": false,
+   "verdict": "insufficient_data",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tf_flaky_retry",
+   "class": "False alarm",
+   "right": false,
+   "verdict": "incident",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tf_k8s_memory_limit",
+   "class": "Infrastructure and configuration",
+   "right": false,
+   "verdict": "incident",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tf_moved_path",
+   "class": "Data pipeline",
+   "right": false,
+   "verdict": "incident",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tf_not_enough_evidence",
+   "class": "Missing evidence",
+   "right": true,
+   "verdict": "insufficient_data",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tf_quota_concurrency",
+   "class": "API and external dependency",
+   "right": false,
+   "verdict": "false_alarm",
+   "root_cause": null,
+   "level": "NOT_APPLICABLE",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tf_sql_timezone",
+   "class": "Data transformation and SQL",
+   "right": false,
+   "verdict": "insufficient_data",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tf_vendor_outage",
+   "class": "API and external dependency",
+   "right": false,
+   "verdict": "incident",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  }
+ ]
+}

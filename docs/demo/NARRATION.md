@@ -2,15 +2,19 @@
 
 ## Level 2 terminal demo (the main video)
 
-[alibi_level2_demo.mp4](alibi_level2_demo.mp4), 2:21, with captions in the picture and as
+[alibi_level2_demo.mp4](alibi_level2_demo.mp4), 3:30, with captions in the picture and as
 [alibi_level2_demo.srt](alibi_level2_demo.srt).
 
-It is a real recording of the Terminal on the team's laptop on 26 December 2026, on simulated data and in no-LLM mode.
+It is a real recording on the team's laptop on 26 and 27 December 2026, on test data that we made. Only the scene marked
+"local model" uses a language model.
 A script typed the commands so the screen matches the words; every command really ran, and no output was edited. Long
 outputs are shown in two steps, so that each part is on screen while it is explained. In the approval step, the typing is
 played at double speed. The report shown for about eight seconds at 1:08 is the one that run wrote; it was filmed
 separately in a browser. The voice, captions and label were added afterwards; the voice is synthetic (macOS
 text-to-speech).
+
+The live platform was filmed in a browser in one take. A script pressed the button with real mouse events and applied the
+patch with `git apply`. Waiting times longer than 3 seconds would be played faster and marked so; none was needed.
 
 | time | on screen | said |
 |---|---|---|
@@ -23,14 +27,20 @@ text-to-speech).
 | 1:16 | `trace.jsonl`, one line per step | Every tool call and decision is on record. And the last decision is always the same. The agent stops, and waits for a person. |
 | 1:25 | `alibi review --ask`, run live | I'm the reviewer, and I'm not convinced. The partner has the most errors, so I send it back with a question. Alibi investigates again, looks twice as far back, and answers with a measurement. The partner explains six percent of the damage at most. |
 | 1:41 | `alibi review --approve`, run live | Now I approve. Read the first line. Alibi applied nothing. The team gets the patch and the steps, and releases it the normal way. |
-| 1:50 | Missing evidence, run live: UNKNOWN | When the evidence is missing, Alibi says so. Here there is no change history, so the answer is unknown. It proposes no change, and lists what to collect. |
-| 2:01 | The results table from the README | On fifty-six new simulated incidents, the first run found the right cause in fifty, and made a fully right recommendation in fifty. Blaming the loudest error finds twenty-eight. Four times, Alibi was wrong and confident, and our results show each one. Don't guess who did it. Check the alibis. |
+| 1:50 | The live platform, healthy | You can also break it yourself. This is a small parcel platform on the same laptop. The code repository and the SQL jobs are real, and the parcels are simulated. One hour passes every four seconds. |
+| 2:04 | One button pressed, then the alert | I press one button, and a commit flips one sign in the on-time rule. Nobody tells Alibi. The numbers fall, the alert fires, and Alibi starts by itself. |
+| 2:19 | Alibi's own page: root cause, proven | It reads the evidence, tests the changes, and names the commit. Undo it, and the whole drop goes away. The noisy partner errors didn't fool it. The cause is proven. |
+| 2:31 | The platform again: back to normal | A person applies the patch. And the next hour is healthy again. |
+| 2:36 | One hand-written incident, run live with Qwen3 8B on the laptop | Sometimes no number points to the cause. This job can't find its file, and rules alone say unknown. So a small language model on this laptop reads the team chat. It points to the moved spreadsheets. That is a lead and not proof, so it stays at suspected. On our twelve hardest cases, the model took Alibi from three right to eleven. |
+| 2:58 | Missing evidence, run live: UNKNOWN | When the evidence is missing, Alibi says so. Here there is no change history, so the answer is unknown. It proposes no change, and lists what to collect. |
+| 3:09 | The results table from the README | On fifty-six new simulated incidents, the first run found the right cause in fifty, and made a fully right recommendation in fifty. Blaming the loudest error finds twenty-eight. Four times, Alibi was wrong and confident, and our results show each one. Don't guess who did it. Check the alibis. |
 
 | said | source |
 |---|---|
 | 97% to 24%; 24% to 93% | baseline median 0.9665, signal value 0.2431 and rehearsal result 0.9266, `examples/outputs/running_example/package.json` |
 | 94% and 99%; 1% and at most 6% | replay results in the same package |
 | twice as far back | the first run looks back 72 hours, a case that is sent back 144 hours |
+| three right to eleven | tool set 4 without a model on the current code, and with the local model, [RESULTS.md](../RESULTS.md). We wrote the incidents and the prompt. |
 | 50, 50, 28 and 4 of 56 | first runs on held-out sets 3 to 5, [RESULTS.md](../RESULTS.md), no-LLM mode |
 
 ## Level 1 terminal demo

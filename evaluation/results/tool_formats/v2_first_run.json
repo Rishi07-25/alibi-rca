@@ -1,0 +1,137 @@
+{
+ "set_sha256": "447403ef7ebb01ea5fcf9249201c437a2cb934238393725fb9928789726e4c8f",
+ "rows": [
+  {
+   "incident": "tg_ack_deadline",
+   "class": "Infrastructure and configuration",
+   "right": false,
+   "verdict": "incident",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tg_avro_contract",
+   "class": "Schema and data contract",
+   "right": true,
+   "verdict": "incident",
+   "root_cause": "burst:scan_ingestor:1",
+   "level": "SUSPECTED",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tg_bad_release",
+   "class": "Application code",
+   "right": false,
+   "verdict": "insufficient_data",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tg_change_too_late",
+   "class": "Missing evidence",
+   "right": true,
+   "verdict": "incident",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tg_disk_full",
+   "class": "Infrastructure",
+   "right": false,
+   "verdict": "insufficient_data",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tg_late_partner_file",
+   "class": "Data source",
+   "right": true,
+   "verdict": "incident",
+   "root_cause": "log:sftp_watcher:1",
+   "level": "SUSPECTED",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tg_library_upgrade",
+   "class": "Application code",
+   "right": false,
+   "verdict": "insufficient_data",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tg_planned_work",
+   "class": "False alarm",
+   "right": true,
+   "verdict": "false_alarm",
+   "root_cause": null,
+   "level": "NOT_APPLICABLE",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tg_quiet_sunday",
+   "class": "False alarm",
+   "right": true,
+   "verdict": "false_alarm",
+   "root_cause": null,
+   "level": "NOT_APPLICABLE",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tg_regional_config",
+   "class": "Infrastructure and configuration",
+   "right": true,
+   "verdict": "incident",
+   "root_cause": "feature_flags_audit-1",
+   "level": "SUPPORTED",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tg_revoked_grant",
+   "class": "Authentication and permissions",
+   "right": false,
+   "verdict": "insufficient_data",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  },
+  {
+   "incident": "tg_rotated_secret",
+   "class": "Authentication and permissions",
+   "right": false,
+   "verdict": "incident",
+   "root_cause": null,
+   "level": "UNKNOWN",
+   "high_confidence_wrong": false,
+   "seconds": null,
+   "tokens": null
+  }
+ ]
+}

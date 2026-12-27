@@ -15,7 +15,7 @@ Where each required item is in this repository. Everything is simulated data fro
 | Generated outputs | `examples/outputs/` (samples); `outputs/` (all 105 dev and held-out incidents, reduced mode, index in [outputs/INDEX.md](outputs/INDEX.md)); `outputs/llm/heldout_v2_free_tier_2026-12-23/` and `outputs/llm/heldout_v2_free_tier_2026-12-24/` (Gemini sample from Level 1, 8 of 15 held-out incidents, with every attempt, in the Level 1 package format) |
 | Results | [docs/RESULTS.md](docs/RESULTS.md) |
 | Live demo | [docs/DEMO.md](docs/DEMO.md): a five-minute script, with what each step shows, and a three-minute one where a judge breaks the live platform |
-| Demo video | [docs/demo/alibi_level2_demo.mp4](docs/demo/alibi_level2_demo.mp4): both levels, live in the terminal, 2:21. Narration and sources in [docs/demo/NARRATION.md](docs/demo/NARRATION.md). The two Level 1 videos are beside it. |
+| Demo video | [docs/demo/alibi_level2_demo.mp4](docs/demo/alibi_level2_demo.mp4): both levels, the live platform and the local model, 3:30. Narration and sources in [docs/demo/NARRATION.md](docs/demo/NARRATION.md). The two Level 1 videos are beside it. |
 | Presentation | Submitted as a separate link; made with Claude (see the usage declaration). Claims checked in [docs/DECK_CHECK.md](docs/DECK_CHECK.md), live demo script above |
 
 120 packages in the repository, each with its trace and report (checked 2026-12-25).

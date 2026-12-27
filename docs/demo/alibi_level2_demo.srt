@@ -131,37 +131,113 @@ Alibi applied nothing.
 The team gets the patch and the steps, and releases it the normal way.
 
 34
-00:01:50,480 --> 00:01:53,567
-When the evidence is missing, Alibi says so.
+00:01:50,880 --> 00:01:53,008
+You can also break it yourself.
 
 35
-00:01:53,567 --> 00:01:57,245
-Here there is no change history, so the answer is unknown.
+00:01:53,008 --> 00:01:56,460
+This is a small parcel platform on the same laptop.
 
 36
-00:01:57,245 --> 00:02:01,247
-It proposes no change, and lists what to collect.
+00:01:56,460 --> 00:02:01,726
+The code repository and the SQL jobs are real, and the parcels are simulated.
 
 37
-00:02:01,400 --> 00:02:06,853
-On 56 new simulated incidents, the first run found the right cause in 50,
+00:02:01,726 --> 00:02:04,742
+One hour passes every 4 seconds.
 
 38
-00:02:06,853 --> 00:02:09,802
-and made a fully right recommendation in 50.
+00:02:04,900 --> 00:02:09,206
+I press one button, and a commit flips one sign in the on-time rule.
 
 39
-00:02:09,802 --> 00:02:12,401
-Blaming the loudest error finds 28.
+00:02:09,206 --> 00:02:10,933
+Nobody tells Alibi.
 
 40
-00:02:12,401 --> 00:02:17,568
-4 times, Alibi was wrong and confident, and our results show each one.
+00:02:10,933 --> 00:02:16,359
+The numbers fall, the alert fires, and Alibi starts by itself.
 
 41
-00:02:17,568 --> 00:02:19,015
-Don't guess who did it.
+00:02:19,050 --> 00:02:23,321
+It reads the evidence, tests the changes, and names the commit.
 
 42
-00:02:19,015 --> 00:02:20,893
+00:02:23,321 --> 00:02:25,970
+Undo it, and the whole drop goes away.
+
+43
+00:02:25,970 --> 00:02:28,495
+The noisy partner errors didn't fool it.
+
+44
+00:02:28,495 --> 00:02:30,424
+The cause is proven.
+
+45
+00:02:31,390 --> 00:02:33,152
+A person applies the patch.
+
+46
+00:02:33,152 --> 00:02:35,646
+And the next hour is healthy again.
+
+47
+00:02:36,470 --> 00:02:39,196
+Sometimes no number points to the cause.
+
+48
+00:02:39,196 --> 00:02:43,374
+This job can't find its file, and rules alone say unknown.
+
+49
+00:02:43,374 --> 00:02:47,158
+So a small language model on this laptop reads the team chat.
+
+50
+00:02:47,158 --> 00:02:49,399
+It points to the moved spreadsheets.
+
+51
+00:02:49,399 --> 00:02:53,144
+That is a lead and not proof, so it stays at suspected.
+
+52
+00:02:53,144 --> 00:02:58,504
+On our 12 hardest cases, the model took Alibi from 3 right to 11.
+
+53
+00:02:58,754 --> 00:03:01,841
+When the evidence is missing, Alibi says so.
+
+54
+00:03:01,841 --> 00:03:05,520
+Here there is no change history, so the answer is unknown.
+
+55
+00:03:05,520 --> 00:03:09,521
+It proposes no change, and lists what to collect.
+
+56
+00:03:09,674 --> 00:03:15,127
+On 56 new simulated incidents, the first run found the right cause in 50,
+
+57
+00:03:15,127 --> 00:03:18,076
+and made a fully right recommendation in 50.
+
+58
+00:03:18,076 --> 00:03:20,676
+Blaming the loudest error finds 28.
+
+59
+00:03:20,676 --> 00:03:25,842
+4 times, Alibi was wrong and confident, and our results show each one.
+
+60
+00:03:25,842 --> 00:03:27,289
+Don't guess who did it.
+
+61
+00:03:27,289 --> 00:03:29,167
 Check the alibis.

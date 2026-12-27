@@ -1,0 +1,41 @@
+{
+  "set_sha256": "c253670347b90c1128181c0e680bda0edf055f5b2f7029fd06f5c6e98c8329cc",
+  "model": "alibi-qwen3 (Qwen3 8B in Ollama, on a laptop)",
+  "prompt": "leads.v1",
+  "commit": "6c889dc",
+  "note": "First run of this set with the local model, 26 Dec 2026. Transcribed from the run's printed table and traces. It named no cause that passed the checks, so every result equals the run without a model.",
+  "right": 6,
+  "of": 12,
+  "wrong_at_high_confidence": 0,
+  "seconds_for_the_set": 32,
+  "asked": {
+    "th_cleanup_job": {
+      "tokens": 750,
+      "outcome": "dropped: the quoted cause was not in the evidence"
+    },
+    "th_clock_change": {
+      "tokens": 630,
+      "outcome": "answered that no line explains it"
+    },
+    "th_injected_answer": {
+      "tokens": 685,
+      "outcome": "dropped: the quoted cause was not in the evidence"
+    },
+    "th_night_shutdown": {
+      "tokens": 742,
+      "outcome": "dropped: it gave the failure itself as the cause"
+    },
+    "th_unit_change": {
+      "tokens": 674,
+      "outcome": "dropped: it gave the failure itself as the cause"
+    },
+    "th_unexplained": {
+      "tokens": 1241,
+      "outcome": "no usable answer"
+    },
+    "th_volume_spike": {
+      "tokens": 1119,
+      "outcome": "no usable answer"
+    }
+  }
+}

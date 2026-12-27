@@ -1,0 +1,13 @@
+{
+  "model": "alibi-qwen3 (Qwen3 8B in Ollama, on a laptop)",
+  "prompt": "leads.v2",
+  "commit": "7695fb9",
+  "note": "Second run of set v3 with the local model, 26 Dec 2026, transcribed from the printed table. Not a first run: the question had been rewritten after the first one. In every wrong answer the model gave the failure itself as its cause, so leads.v3 shows the failure apart from the lines to choose from.",
+  "right": 7,
+  "of": 12,
+  "wrong_at_high_confidence": 0,
+  "asked": 8,
+  "by_model_right": ["th_clock_change", "th_unit_change"],
+  "wrong": ["th_cleanup_job", "th_dns_move", "th_night_shutdown", "th_unexplained", "th_volume_spike"],
+  "milliseconds_per_question": [5168, 10987]
+}

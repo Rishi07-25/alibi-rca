@@ -23,11 +23,12 @@ approves, rejects or sends the case back with a question.
 
 ## Demo video
 
-[![Watch the two-minute terminal demo](docs/demo/level2_poster.jpg)](docs/demo/alibi_level2_demo.mp4)
+[![Watch the demo](docs/demo/level2_poster.jpg)](docs/demo/alibi_level2_demo.mp4)
 
-[Watch the two-minute demo](docs/demo/alibi_level2_demo.mp4) ([narration and sources](docs/demo/NARRATION.md)). It is
-a real recording of the terminal on our laptop, on simulated data and with no language model. It covers both levels:
-the cause, the rehearsed fix, a case sent back with a question, and the approval. To run the same steps yourself, use
+[Watch the demo, three and a half minutes](docs/demo/alibi_level2_demo.mp4) ([narration and sources](docs/demo/NARRATION.md)).
+It is a real recording on our laptop, on test data that we made. It covers both levels: the cause, the rehearsed fix, a case
+sent back with a question, and the approval. Then we break the live platform, and a small local model reads what the rules
+can't. No language model runs in the other scenes. To run the same steps yourself, use
 [docs/DEMO.md](docs/DEMO.md). The videos from Level 1 are in [docs/demo/](docs/demo/).
 
 ## Quick start in the terminal
