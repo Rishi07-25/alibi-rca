@@ -1,0 +1,10 @@
+{
+ "seg": [
+  [
+   "m1",
+   2.59
+  ]
+ ],
+ "end": 24.77,
+ "note": "seconds from screencapture launch; first frame may lag launch by a fraction of a second"
+}

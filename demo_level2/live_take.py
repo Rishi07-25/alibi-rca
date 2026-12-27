@@ -141,6 +141,10 @@ try:
         )
     )  # fmt: skip
     tab = Tab(9333)
+    time.sleep(2)  # the window manager (Stage Manager) may move or narrow the window: film where it really is
+    sx, sy, ow, oh, iw, ih = tab.js("[screenX,screenY,outerWidth,outerHeight,innerWidth,innerHeight]")
+    X, Y, W, H = sx, sy + oh - ih, iw, ih
+    (HERE / "live_geometry.json").write_text(json.dumps({"x": X, "y": Y, "w": W, "h": H}))
     inner = tab.js("[innerWidth,innerHeight]")
     fit = inner[0] / WIDTH
     zoom = f"document.documentElement.style.zoom={fit}"
