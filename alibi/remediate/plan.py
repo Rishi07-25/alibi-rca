@@ -390,7 +390,7 @@ def _impact(run: Run, plan: Plan | None) -> Impact:
         evidence += c.facts.failed_evidence
     readers = [c.component for c in components if c.role == "reads the result"]
     if plan:
-        summary = f"The change is made in {plan.main.action.component or 'one component'}"
+        summary = f"The change is made in {plan.main.action.component or 'what that line describes'}"
         redo = len([c for c in components if c.role == "recalculated"])
         summary += f"; {redo} component(s) after it have to be recalculated" if redo else ""
         summary += f"; {', '.join(readers)} read the corrected numbers" if readers else ""

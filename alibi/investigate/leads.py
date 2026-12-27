@@ -73,7 +73,7 @@ def _add(run: Run, cause: Line, effect: Line | None, why: str, onset: datetime |
     if any(f.evidence_id == cause.evidence_id for f in run.gw.flags):
         return "the cause line tried to instruct the agent"
     ids = [cause.evidence_id, *([effect.evidence_id] if effect else [])]
-    check = Check("for", f"a model linked this line to the failure by its meaning: {why}"[:400], ids)
+    check = Check("for", f"a model linked this line to the failure by its meaning: {why.strip().rstrip('.')}"[:400], ids)
     suspect = next((s for s in run.suspects if cause.evidence_id in s.evidence), None)
     if suspect is None:
         if cause.ts is None:

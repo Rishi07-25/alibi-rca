@@ -56,6 +56,13 @@ def test_a_line_that_holds_up_becomes_the_cause_but_only_as_suspected(tmp_path: 
     assert pkg.mode == "model_when_needed" and "its answer passed the checks" in pkg.mode_note
 
 
+def test_the_writer_of_a_line_is_not_taken_for_a_component(tmp_path: Path) -> None:
+    pkg, _, _ = _run(tmp_path, "cluster blue", log=LOG.replace("INFO router", "INFO priya"))
+    action = pkg.recommendation.actions[0]
+    assert action.component is None and "priya" not in action.title
+    assert "priya" not in json.dumps(pkg.model_dump(mode="json")["recommendation"]["impact"])
+
+
 def test_an_empty_answer_keeps_unknown(tmp_path: Path) -> None:
     pkg, trace, _ = _run(tmp_path, "")
     assert pkg.root_cause is None and "no line that explains" in _dropped(trace)

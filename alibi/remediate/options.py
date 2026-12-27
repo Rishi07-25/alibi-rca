@@ -145,7 +145,7 @@ def _action(option: RemediationOption, f: Facts, change_type: str, title: str, s
         title=title,
         why=option.why,
         fixes=s.id,
-        component=s.component,
+        component=_component(s),
         repository_path=extra.pop("repository_path", None),
         steps=steps,
         made_by="someone outside the team" if option.outside else "our team",
@@ -160,7 +160,12 @@ def _kind(f: Facts) -> str:
 
 
 def _place(f: Facts) -> str:
-    return f.suspect.component or "the affected component"
+    return _component(f.suspect) or "what that line describes"
+
+
+def _component(s: Suspect) -> str | None:
+    """Where the fix goes. A line that a model picked names its writer or its file, which is not a component."""
+    return None if s.source == "model_lead" and s.node is None else s.component
 
 
 def _revert_change(option: RemediationOption, f: Facts, onset: str | None) -> Candidate:
