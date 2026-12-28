@@ -7,6 +7,8 @@ from dataclasses import dataclass, field
 
 from alibi.config import BudgetConfig
 
+HARD_CEILING_SECONDS = 900.0  # rule 8: held here too, for a config built without validation
+
 
 class BudgetExceeded(Exception):
     def __init__(self, limit: str) -> None:
@@ -26,7 +28,8 @@ class Budget:
 
     @property
     def wall_limit(self) -> float:
-        return min(self.config.wall_clock_seconds, self.config.hard_ceiling_seconds)
+        # The ceiling goes first: min() then keeps it when a configured value is not a number.
+        return min(HARD_CEILING_SECONDS, self.config.hard_ceiling_seconds, self.config.wall_clock_seconds)
 
     def elapsed(self) -> float:
         return time.monotonic() - self.started
