@@ -1,0 +1,138 @@
+05/21/2026 01:37:01 AM INFO SparkContext - Running Spark version 3.5.2-amzn-1
+05/21/2026 01:37:01 AM INFO SparkContext - Submitted application: claims_severity_features
+05/21/2026 01:37:01 AM INFO YarnClient - executors requested: 24 (r6g.2xlarge)
+05/21/2026 01:37:01 AM WARN SparkConf - spark.eventLog.enabled=true, spark.eventLog.dir=hdfs:///var/log/spark/apps (removed with the cluster)
+05/21/2026 01:37:51 AM INFO YarnSchedulerBackend - 24 executors registered
+05/21/2026 01:37:51 AM INFO DAGScheduler - Submitting stage 0 (scan claims), 2400 tasks
+05/21/2026 01:39:42 AM INFO Progress - stage 0: 120/2400 tasks, running 96, failed 0, median task 85.7 s, max 124.8 s
+05/21/2026 01:41:32 AM INFO Progress - stage 0: 240/2400 tasks, running 96, failed 0, median task 86.4 s, max 125.3 s
+05/21/2026 01:43:22 AM INFO Progress - stage 0: 360/2400 tasks, running 96, failed 0, median task 89.6 s, max 144.1 s
+05/21/2026 01:44:18 AM WARN HeartbeatReceiver - Removing executor 1 with no recent heartbeats: 131355 ms exceeds timeout 120000 ms
+05/21/2026 01:44:19 AM ERROR YarnScheduler - Lost executor 1 on ip-10-8-7-70.ec2.internal: Executor heartbeat timed out
+05/21/2026 01:45:06 AM INFO YarnSchedulerBackend - executor replaced, 24 registered
+05/21/2026 01:45:09 AM INFO Progress - stage 0: 480/2400 tasks, running 96, failed 0, median task 90.4 s, max 138.2 s
+05/21/2026 01:47:07 AM INFO Progress - stage 0: 600/2400 tasks, running 96, failed 0, median task 89.8 s, max 143.9 s
+05/21/2026 01:48:58 AM INFO Progress - stage 0: 720/2400 tasks, running 96, failed 0, median task 91.4 s, max 133.8 s
+05/21/2026 01:50:41 AM INFO Progress - stage 0: 840/2400 tasks, running 96, failed 0, median task 90.2 s, max 142.4 s
+05/21/2026 01:52:34 AM INFO Progress - stage 0: 960/2400 tasks, running 96, failed 0, median task 89.7 s, max 127.0 s
+05/21/2026 01:54:17 AM INFO Progress - stage 0: 1080/2400 tasks, running 96, failed 0, median task 89.1 s, max 134.2 s
+05/21/2026 01:56:08 AM INFO Progress - stage 0: 1200/2400 tasks, running 96, failed 0, median task 88.9 s, max 148.8 s
+05/21/2026 01:56:40 AM WARN HeartbeatReceiver - Removing executor 3 with no recent heartbeats: 128311 ms exceeds timeout 120000 ms
+05/21/2026 01:56:41 AM ERROR YarnScheduler - Lost executor 3 on ip-10-8-5-88.ec2.internal: Executor heartbeat timed out
+05/21/2026 01:57:28 AM INFO YarnSchedulerBackend - executor replaced, 24 registered
+05/21/2026 01:58:00 AM INFO Progress - stage 0: 1320/2400 tasks, running 96, failed 0, median task 87.0 s, max 128.3 s
+05/21/2026 01:59:51 AM INFO Progress - stage 0: 1440/2400 tasks, running 96, failed 0, median task 89.1 s, max 147.3 s
+05/21/2026 02:01:37 AM INFO Progress - stage 0: 1560/2400 tasks, running 96, failed 0, median task 90.0 s, max 125.1 s
+05/21/2026 02:03:44 AM INFO Progress - stage 0: 1680/2400 tasks, running 96, failed 0, median task 87.0 s, max 137.5 s
+05/21/2026 02:05:16 AM INFO Progress - stage 0: 1800/2400 tasks, running 96, failed 0, median task 88.0 s, max 124.1 s
+05/21/2026 02:07:06 AM INFO Progress - stage 0: 1920/2400 tasks, running 96, failed 0, median task 90.7 s, max 146.5 s
+05/21/2026 02:09:13 AM INFO Progress - stage 0: 2040/2400 tasks, running 96, failed 0, median task 86.8 s, max 134.4 s
+05/21/2026 02:10:02 AM WARN HeartbeatReceiver - Removing executor 15 with no recent heartbeats: 135201 ms exceeds timeout 120000 ms
+05/21/2026 02:10:03 AM ERROR YarnScheduler - Lost executor 15 on ip-10-8-4-239.ec2.internal: Executor heartbeat timed out
+05/21/2026 02:10:50 AM INFO YarnSchedulerBackend - executor replaced, 24 registered
+05/21/2026 02:10:51 AM INFO Progress - stage 0: 2160/2400 tasks, running 96, failed 0, median task 91.7 s, max 127.5 s
+05/21/2026 02:12:34 AM INFO Progress - stage 0: 2280/2400 tasks, running 96, failed 0, median task 86.3 s, max 126.2 s
+05/21/2026 02:14:39 AM INFO Progress - stage 0: 2400/2400 tasks, running 0, failed 0, median task 91.6 s, max 133.2 s
+05/21/2026 02:14:39 AM INFO DAGScheduler - stage 0 (scan claims) finished in 36.8 min
+05/21/2026 02:14:39 AM INFO DAGScheduler - Submitting stage 1 (scan adjuster notes), 480 tasks
+05/21/2026 02:15:22 AM INFO Progress - stage 1: 24/480 tasks, running 96, failed 0, median task 167.1 s, max 263.5 s
+05/21/2026 02:16:05 AM INFO Progress - stage 1: 48/480 tasks, running 96, failed 0, median task 165.2 s, max 270.5 s
+05/21/2026 02:16:47 AM INFO Progress - stage 1: 72/480 tasks, running 96, failed 0, median task 172.8 s, max 273.9 s
+05/21/2026 02:17:31 AM INFO Progress - stage 1: 96/480 tasks, running 96, failed 0, median task 168.6 s, max 284.2 s
+05/21/2026 02:18:14 AM INFO Progress - stage 1: 120/480 tasks, running 96, failed 0, median task 166.2 s, max 262.9 s
+05/21/2026 02:18:57 AM INFO Progress - stage 1: 144/480 tasks, running 96, failed 0, median task 167.5 s, max 243.4 s
+05/21/2026 02:19:37 AM INFO Progress - stage 1: 168/480 tasks, running 96, failed 0, median task 173.4 s, max 275.4 s
+05/21/2026 02:20:20 AM INFO Progress - stage 1: 192/480 tasks, running 96, failed 0, median task 175.4 s, max 247.5 s
+05/21/2026 02:21:01 AM INFO Progress - stage 1: 216/480 tasks, running 96, failed 0, median task 165.1 s, max 259.2 s
+05/21/2026 02:21:43 AM INFO Progress - stage 1: 240/480 tasks, running 96, failed 0, median task 172.8 s, max 252.5 s
+05/21/2026 02:22:32 AM INFO Progress - stage 1: 264/480 tasks, running 96, failed 0, median task 176.5 s, max 241.2 s
+05/21/2026 02:23:16 AM INFO Progress - stage 1: 288/480 tasks, running 96, failed 0, median task 174.0 s, max 284.3 s
+05/21/2026 02:23:56 AM INFO Progress - stage 1: 312/480 tasks, running 96, failed 0, median task 167.4 s, max 244.5 s
+05/21/2026 02:24:36 AM INFO Progress - stage 1: 336/480 tasks, running 96, failed 0, median task 177.8 s, max 272.2 s
+05/21/2026 02:25:23 AM INFO Progress - stage 1: 360/480 tasks, running 96, failed 0, median task 172.1 s, max 251.1 s
+05/21/2026 02:26:01 AM INFO Progress - stage 1: 384/480 tasks, running 96, failed 0, median task 173.0 s, max 264.1 s
+05/21/2026 02:26:42 AM INFO Progress - stage 1: 408/480 tasks, running 72, failed 0, median task 173.3 s, max 274.6 s
+05/21/2026 02:27:26 AM INFO Progress - stage 1: 432/480 tasks, running 48, failed 0, median task 177.0 s, max 247.1 s
+05/21/2026 02:28:05 AM INFO Progress - stage 1: 456/480 tasks, running 24, failed 0, median task 172.9 s, max 282.9 s
+05/21/2026 02:28:55 AM INFO Progress - stage 1: 480/480 tasks, running 0, failed 0, median task 169.8 s, max 267.2 s
+05/21/2026 02:28:55 AM INFO DAGScheduler - stage 1 (scan adjuster notes) finished in 14.3 min
+05/21/2026 02:28:55 AM INFO DAGScheduler - Submitting stage 2 (join claims x providers), 800 tasks
+05/21/2026 02:30:20 AM INFO Progress - stage 2: 40/800 tasks, running 96, failed 0, median task 204.7 s, max 344.6 s
+05/21/2026 02:31:46 AM INFO Progress - stage 2: 80/800 tasks, running 96, failed 0, median task 205.5 s, max 292.5 s
+05/21/2026 02:33:11 AM INFO Progress - stage 2: 120/800 tasks, running 96, failed 0, median task 201.1 s, max 293.0 s
+05/21/2026 02:34:36 AM INFO Progress - stage 2: 160/800 tasks, running 96, failed 0, median task 206.2 s, max 310.9 s
+05/21/2026 02:36:05 AM INFO Progress - stage 2: 200/800 tasks, running 96, failed 0, median task 207.3 s, max 333.2 s
+05/21/2026 02:37:28 AM INFO Progress - stage 2: 240/800 tasks, running 96, failed 0, median task 202.0 s, max 301.9 s
+05/21/2026 02:38:51 AM INFO Progress - stage 2: 280/800 tasks, running 96, failed 0, median task 197.6 s, max 299.7 s
+05/21/2026 02:40:24 AM INFO Progress - stage 2: 320/800 tasks, running 96, failed 0, median task 198.1 s, max 304.1 s
+05/21/2026 02:41:43 AM INFO Progress - stage 2: 360/800 tasks, running 96, failed 0, median task 211.7 s, max 332.3 s
+05/21/2026 02:43:04 AM INFO Progress - stage 2: 400/800 tasks, running 96, failed 0, median task 202.4 s, max 342.3 s
+05/21/2026 02:44:41 AM INFO Progress - stage 2: 440/800 tasks, running 96, failed 0, median task 208.5 s, max 300.3 s
+05/21/2026 02:46:08 AM INFO Progress - stage 2: 480/800 tasks, running 96, failed 0, median task 203.9 s, max 347.5 s
+05/21/2026 02:47:26 AM INFO Progress - stage 2: 520/800 tasks, running 96, failed 0, median task 210.3 s, max 330.5 s
+05/21/2026 02:48:55 AM INFO Progress - stage 2: 560/800 tasks, running 96, failed 0, median task 197.4 s, max 340.7 s
+05/21/2026 02:50:11 AM INFO Progress - stage 2: 600/800 tasks, running 96, failed 0, median task 209.8 s, max 317.0 s
+05/21/2026 02:51:46 AM INFO Progress - stage 2: 640/800 tasks, running 96, failed 0, median task 197.3 s, max 296.6 s
+05/21/2026 02:53:11 AM INFO Progress - stage 2: 680/800 tasks, running 96, failed 0, median task 201.2 s, max 326.5 s
+05/21/2026 02:54:36 AM INFO Progress - stage 2: 720/800 tasks, running 80, failed 0, median task 201.3 s, max 337.6 s
+05/21/2026 02:55:57 AM INFO Progress - stage 2: 760/800 tasks, running 40, failed 0, median task 197.4 s, max 335.3 s
+05/21/2026 02:57:26 AM INFO Progress - stage 2: 800/800 tasks, running 0, failed 0, median task 213.1 s, max 327.6 s
+05/21/2026 02:57:26 AM INFO DAGScheduler - stage 2 (join claims x providers) finished in 28.5 min
+05/21/2026 02:57:26 AM INFO DAGScheduler - Submitting stage 3 (window by policy), 800 tasks
+05/21/2026 02:59:40 AM INFO Progress - stage 3: 40/800 tasks, running 96, failed 0, median task 337.1 s, max 493.2 s
+05/21/2026 03:01:55 AM INFO Progress - stage 3: 80/800 tasks, running 96, failed 0, median task 323.2 s, max 548.4 s
+05/21/2026 03:04:08 AM INFO Progress - stage 3: 120/800 tasks, running 96, failed 0, median task 321.1 s, max 482.4 s
+05/21/2026 03:06:27 AM INFO Progress - stage 3: 160/800 tasks, running 96, failed 0, median task 320.4 s, max 505.9 s
+05/21/2026 03:08:44 AM INFO Progress - stage 3: 200/800 tasks, running 96, failed 0, median task 320.3 s, max 474.9 s
+05/21/2026 03:10:56 AM INFO Progress - stage 3: 240/800 tasks, running 96, failed 0, median task 317.3 s, max 459.3 s
+05/21/2026 03:13:20 AM INFO Progress - stage 3: 280/800 tasks, running 96, failed 0, median task 313.6 s, max 546.5 s
+05/21/2026 03:15:33 AM INFO Progress - stage 3: 320/800 tasks, running 96, failed 0, median task 317.2 s, max 470.3 s
+05/21/2026 03:17:38 AM INFO Progress - stage 3: 360/800 tasks, running 96, failed 0, median task 325.0 s, max 545.3 s
+05/21/2026 03:19:52 AM INFO Progress - stage 3: 400/800 tasks, running 96, failed 0, median task 336.0 s, max 493.9 s
+05/21/2026 03:22:17 AM INFO Progress - stage 3: 440/800 tasks, running 96, failed 0, median task 321.1 s, max 478.5 s
+05/21/2026 03:24:19 AM INFO Progress - stage 3: 480/800 tasks, running 96, failed 0, median task 328.0 s, max 533.4 s
+05/21/2026 03:26:38 AM INFO Progress - stage 3: 520/800 tasks, running 96, failed 0, median task 319.4 s, max 523.0 s
+05/21/2026 03:28:56 AM INFO Progress - stage 3: 560/800 tasks, running 96, failed 0, median task 333.9 s, max 480.2 s
+05/21/2026 03:31:02 AM INFO Progress - stage 3: 600/800 tasks, running 96, failed 0, median task 332.0 s, max 509.6 s
+05/21/2026 03:33:46 AM INFO Progress - stage 3: 640/800 tasks, running 96, failed 0, median task 314.3 s, max 459.1 s
+05/21/2026 03:35:50 AM INFO Progress - stage 3: 680/800 tasks, running 96, failed 0, median task 314.8 s, max 542.3 s
+05/21/2026 03:38:12 AM INFO Progress - stage 3: 720/800 tasks, running 80, failed 0, median task 337.5 s, max 511.3 s
+05/21/2026 03:40:21 AM INFO Progress - stage 3: 760/800 tasks, running 40, failed 0, median task 335.8 s, max 549.4 s
+05/21/2026 03:42:31 AM INFO Progress - stage 3: 800/800 tasks, running 0, failed 0, median task 330.6 s, max 534.7 s
+05/21/2026 03:42:31 AM INFO DAGScheduler - stage 3 (window by policy) finished in 45.1 min
+05/21/2026 03:42:31 AM INFO DAGScheduler - Submitting stage 4 (text features), 960 tasks
+05/21/2026 03:44:27 AM INFO Progress - stage 4: 48/960 tasks, running 96, failed 0, median task 233.6 s, max 358.0 s
+05/21/2026 03:46:23 AM INFO Progress - stage 4: 96/960 tasks, running 96, failed 0, median task 231.7 s, max 341.1 s
+05/21/2026 03:48:19 AM INFO Progress - stage 4: 144/960 tasks, running 96, failed 0, median task 227.5 s, max 370.1 s
+05/21/2026 03:50:12 AM INFO Progress - stage 4: 192/960 tasks, running 96, failed 0, median task 239.5 s, max 385.6 s
+05/21/2026 03:52:12 AM INFO Progress - stage 4: 240/960 tasks, running 96, failed 0, median task 233.2 s, max 374.4 s
+05/21/2026 03:54:10 AM INFO Progress - stage 4: 288/960 tasks, running 96, failed 0, median task 232.3 s, max 326.6 s
+05/21/2026 03:56:02 AM INFO Progress - stage 4: 336/960 tasks, running 96, failed 0, median task 240.7 s, max 337.9 s
+05/21/2026 03:58:03 AM INFO Progress - stage 4: 384/960 tasks, running 96, failed 0, median task 234.3 s, max 336.3 s
+05/21/2026 03:59:47 AM INFO Progress - stage 4: 432/960 tasks, running 96, failed 0, median task 224.5 s, max 363.7 s
+05/21/2026 04:01:53 AM INFO Progress - stage 4: 480/960 tasks, running 96, failed 0, median task 236.2 s, max 384.4 s
+05/21/2026 04:03:50 AM INFO Progress - stage 4: 528/960 tasks, running 96, failed 0, median task 224.0 s, max 354.2 s
+05/21/2026 04:05:40 AM INFO Progress - stage 4: 576/960 tasks, running 96, failed 0, median task 225.6 s, max 346.0 s
+05/21/2026 04:07:40 AM INFO Progress - stage 4: 624/960 tasks, running 96, failed 0, median task 237.8 s, max 327.9 s
+05/21/2026 04:09:33 AM INFO Progress - stage 4: 672/960 tasks, running 96, failed 0, median task 228.3 s, max 355.4 s
+05/21/2026 04:11:39 AM INFO Progress - stage 4: 720/960 tasks, running 96, failed 0, median task 223.8 s, max 347.1 s
+05/21/2026 04:13:33 AM INFO Progress - stage 4: 768/960 tasks, running 96, failed 0, median task 230.1 s, max 365.9 s
+05/21/2026 04:15:35 AM INFO Progress - stage 4: 816/960 tasks, running 96, failed 0, median task 223.5 s, max 352.3 s
+05/21/2026 04:17:33 AM INFO Progress - stage 4: 864/960 tasks, running 96, failed 0, median task 225.0 s, max 368.3 s
+05/21/2026 04:19:02 AM INFO Progress - stage 4: 912/960 tasks, running 48, failed 0, median task 232.8 s, max 377.8 s
+05/21/2026 04:21:09 AM INFO Progress - stage 4: 960/960 tasks, running 0, failed 0, median task 232.7 s, max 373.7 s
+05/21/2026 04:21:09 AM INFO DAGScheduler - stage 4 (text features) finished in 38.6 min
+05/21/2026 04:21:09 AM INFO DAGScheduler - Submitting stage 5 (write features), 400 tasks
+05/21/2026 04:22:31 AM INFO Progress - stage 5: 20/400 tasks, running 96, failed 0, median task 398.4 s, max 628.7 s
+05/21/2026 04:23:53 AM INFO Progress - stage 5: 40/400 tasks, running 96, failed 0, median task 400.7 s, max 664.0 s
+05/21/2026 04:25:19 AM INFO Progress - stage 5: 60/400 tasks, running 96, failed 0, median task 385.3 s, max 619.2 s
+05/21/2026 04:26:42 AM INFO Progress - stage 5: 80/400 tasks, running 96, failed 0, median task 383.1 s, max 663.4 s
+05/21/2026 04:28:06 AM INFO Progress - stage 5: 100/400 tasks, running 96, failed 0, median task 407.3 s, max 647.7 s
+05/21/2026 04:29:24 AM INFO Progress - stage 5: 120/400 tasks, running 96, failed 0, median task 410.2 s, max 611.8 s
+05/21/2026 04:30:51 AM INFO Progress - stage 5: 140/400 tasks, running 96, failed 0, median task 389.4 s, max 625.5 s
+05/21/2026 04:32:07 AM INFO Progress - stage 5: 160/400 tasks, running 96, failed 0, median task 409.4 s, max 647.9 s
+05/21/2026 04:33:30 AM INFO Progress - stage 5: 180/400 tasks, running 96, failed 0, median task 397.9 s, max 598.4 s
+05/21/2026 04:34:58 AM INFO Progress - stage 5: 200/400 tasks, running 96, failed 0, median task 382.9 s, max 625.7 s
+05/21/2026 04:36:20 AM INFO Progress - stage 5: 220/400 tasks, running 96, failed 0, median task 398.2 s, max 608.3 s
+05/21/2026 04:37:01 AM ERROR StepRunner - step exceeded ActionOnTimeout 10800 s, sending SIGTERM
+05/21/2026 04:37:03 AM INFO ShutdownHookManager - Shutdown hook called

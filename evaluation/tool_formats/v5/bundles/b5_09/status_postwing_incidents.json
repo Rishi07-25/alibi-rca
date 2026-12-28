@@ -1,0 +1,113 @@
+{
+  "page": {
+    "id": "p8wq2n5vty1c",
+    "name": "Postwing",
+    "url": "https://status.postwing.example",
+    "time_zone": "Etc/UTC",
+    "updated_at": "2026-08-13T18:12:40Z"
+  },
+  "incidents": [
+    {
+      "id": "k3v9xq2w7m1d",
+      "name": "Reporting endpoints unavailable for accounts on US-2",
+      "status": "identified",
+      "impact": "major",
+      "created_at": "2026-08-13T16:14:09Z",
+      "started_at": "2026-08-13T15:38:00Z",
+      "resolved_at": null,
+      "shortlink": "https://stspg.example/k3v9xq2w",
+      "page_id": "p8wq2n5vty1c",
+      "components": [
+        {
+          "name": "Reporting API (US-2)"
+        }
+      ],
+      "incident_updates": [
+        {
+          "status": "identified",
+          "body": "The storage cluster behind /v3/reports on US-2 lost two nodes and is rebuilding. Requests to message events and campaign reports fail or time out. Sending is not affected.",
+          "created_at": "2026-08-13T18:12:40Z"
+        },
+        {
+          "status": "investigating",
+          "body": "We are looking into failed requests to the reporting endpoints on US-2.",
+          "created_at": "2026-08-13T16:14:09Z"
+        }
+      ]
+    },
+    {
+      "id": "b71hzt0c4rfp",
+      "name": "SMS delivery receipts delayed in Canada",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-08-13T14:31:20Z",
+      "started_at": "2026-08-13T14:05:00Z",
+      "resolved_at": "2026-08-13T15:22:51Z",
+      "shortlink": "https://stspg.example/b71hzt0c",
+      "page_id": "p8wq2n5vty1c",
+      "components": [
+        {
+          "name": "SMS (CA)"
+        }
+      ],
+      "incident_updates": [
+        {
+          "status": "resolved",
+          "body": "The carrier fixed its queue. All receipts are delivered.",
+          "created_at": "2026-08-13T15:22:51Z"
+        },
+        {
+          "status": "investigating",
+          "body": "Delivery receipts from one carrier arrive late.",
+          "created_at": "2026-08-13T14:31:20Z"
+        }
+      ]
+    },
+    {
+      "id": "w92jd6m8q0ls",
+      "name": "Scheduled maintenance of the EU-1 web console",
+      "status": "completed",
+      "impact": "maintenance",
+      "created_at": "2026-08-05T09:00:00Z",
+      "started_at": "2026-08-12T04:00:00Z",
+      "resolved_at": "2026-08-12T04:47:00Z",
+      "shortlink": "https://stspg.example/w92jd6m8",
+      "page_id": "p8wq2n5vty1c",
+      "components": [
+        {
+          "name": "Web console (EU-1)"
+        }
+      ],
+      "incident_updates": [
+        {
+          "status": "completed",
+          "body": "Finished.",
+          "created_at": "2026-08-12T04:47:00Z"
+        }
+      ]
+    },
+    {
+      "id": "f05yn3ka8e2u",
+      "name": "Webhooks delayed up to 12 minutes",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-08-02T09:20:14Z",
+      "started_at": "2026-08-02T08:52:00Z",
+      "resolved_at": "2026-08-02T10:05:33Z",
+      "shortlink": "https://stspg.example/f05yn3ka",
+      "page_id": "p8wq2n5vty1c",
+      "components": [
+        {
+          "name": "Webhooks (US-2)"
+        }
+      ],
+      "incident_updates": [
+        {
+          "status": "resolved",
+          "body": "Backlog cleared.",
+          "created_at": "2026-08-02T10:05:33Z"
+        }
+      ]
+    }
+  ]
+}

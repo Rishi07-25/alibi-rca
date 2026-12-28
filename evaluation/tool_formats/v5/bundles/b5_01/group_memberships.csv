@@ -1,0 +1,10 @@
+group,member,member_type,role
+data-platform@lumenfare.example,dmitri.olsen@lumenfare.example,USER,OWNER
+data-platform@lumenfare.example,ines.carvalho@lumenfare.example,USER,MEMBER
+data-platform@lumenfare.example,yusuf.demir@lumenfare.example,USER,MEMBER
+dw-transformers@lumenfare.example,sa-transform@lumenfare-dw-prod.iam.gserviceaccount.com,SERVICE_ACCOUNT,MEMBER
+dw-transformers@lumenfare.example,sa-dq-checks@lumenfare-dw-prod.iam.gserviceaccount.com,SERVICE_ACCOUNT,MEMBER
+revenue-analysts@lumenfare.example,p.lindqvist@lumenfare.example,USER,MEMBER
+revenue-analysts@lumenfare.example,m.okafor@lumenfare.example,USER,MEMBER
+bi-contractors@lumenfare.example,ext.k.rao@lumenfare.example,USER,MEMBER
+growth-interns@lumenfare.example,j.petit@lumenfare.example,USER,MEMBER

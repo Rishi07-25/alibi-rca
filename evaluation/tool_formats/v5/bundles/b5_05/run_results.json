@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v6.json",
+    "dbt_version": "1.9.6",
+    "generated_at": "2026-06-22T03:14:48.207311Z",
+    "invocation_id": "6c1b0c1e-5f52-4f6c-8f3a-0a7df2f1b6b0"
+  },
+  "results": [
+    {
+      "unique_id": "model.voltaro.stg_telemetry",
+      "status": "success",
+      "execution_time": 41.2,
+      "message": "SUCCESS",
+      "failures": null,
+      "adapter_response": {
+        "rows_affected": 11520
+      }
+    },
+    {
+      "unique_id": "model.voltaro.int_telemetry_minute",
+      "status": "success",
+      "execution_time": 63.9,
+      "message": "SUCCESS",
+      "failures": null,
+      "adapter_response": {
+        "rows_affected": 11520
+      }
+    },
+    {
+      "unique_id": "model.voltaro.dim_plant",
+      "status": "success",
+      "execution_time": 1.2,
+      "message": "SUCCESS",
+      "failures": null,
+      "adapter_response": {
+        "rows_affected": 8
+      }
+    },
+    {
+      "unique_id": "model.voltaro.mart_plant_daily",
+      "status": "success",
+      "execution_time": 8.8,
+      "message": "SUCCESS",
+      "failures": null,
+      "adapter_response": {
+        "rows_affected": 8
+      }
+    },
+    {
+      "unique_id": "test.voltaro.not_null_mart_plant_daily_plant_name.1a",
+      "status": "pass",
+      "execution_time": 0.6,
+      "message": "PASS",
+      "failures": 0,
+      "adapter_response": {}
+    },
+    {
+      "unique_id": "test.voltaro.unique_mart_plant_daily_date_plant.2b",
+      "status": "pass",
+      "execution_time": 0.7,
+      "message": "PASS",
+      "failures": 0,
+      "adapter_response": {}
+    },
+    {
+      "unique_id": "test.voltaro.not_null_stg_telemetry_tmod.3c",
+      "status": "pass",
+      "execution_time": 2.1,
+      "message": "PASS",
+      "failures": 0,
+      "adapter_response": {}
+    },
+    {
+      "unique_id": "test.voltaro.accepted_values_stg_telemetry_state__RUN__STOP__FAULT.4d",
+      "status": "pass",
+      "execution_time": 1.9,
+      "message": "PASS",
+      "failures": 0,
+      "adapter_response": {}
+    },
+    {
+      "unique_id": "test.voltaro.freshness_telemetry.5e",
+      "status": "pass",
+      "execution_time": 0.9,
+      "message": "PASS",
+      "failures": 0,
+      "adapter_response": {}
+    }
+  ],
+  "elapsed_time": 124.77,
+  "args": {
+    "which": "build",
+    "target": "prod"
+  }
+}

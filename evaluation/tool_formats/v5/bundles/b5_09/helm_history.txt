@@ -1,0 +1,12 @@
+$ helm -n connectors history source-postwing
+REVISION  UPDATED                   STATUS      CHART                   APP VERSION  DESCRIPTION
+11        Tue Jun  9 10:12:31 2026  superseded  source-connector-1.8.0  2.3.6        Upgrade complete
+12        Mon Jul  6 13:40:02 2026  superseded  source-connector-1.8.0  2.4.1        Upgrade complete
+13        Thu Aug 13 08:20:17 2026  deployed    source-connector-1.8.1  2.5.0        Upgrade complete
+
+$ helm -n connectors get notes source-postwing --revision 13
+source-postwing 2.5.0
+  * message_events: page size 1000 -> 2500
+  * backoff on 5xx: up to 7 tries (was 5)
+  * drops deprecated field click_map
+(times above are America/Denver)

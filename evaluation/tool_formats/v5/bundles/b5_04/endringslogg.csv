@@ -1,0 +1,8 @@
+nr;utfort;utfort av;system;beskrivelse
+E-1189;29.10.2026 13:20;k.haugen;Metabase;Upgrade 0.50 -> 0.51
+E-1193;03.11.2026 09:15;i.berntsen;Airflow;New DAG for AIS positions, runs every 10 min
+E-1197;09.11.2026 21:30;k.haugen;fsk-dw01;PostgreSQL 16.3 -> 16.4, restart, 4 min downtime
+E-1198;10.11.2026 10:06;i.berntsen;Kafka Connect;Old ticketing stream switched off: connector billett-stream deleted, tickets now come with the nightly file
+E-1201;12.11.2026 14:40;k.haugen;Metabase;New dashboard Belegg per avgang, refresh every 5 min
+E-1204;16.11.2026 11:00;k.haugen;network;Switch replaced in rack 3 (backup path)
+E-1206;17.11.2026 01:00;a.solberg;fsk-dw01;Adding sone_id to hist.billettsalg and filling it for 2024-2026, month by month

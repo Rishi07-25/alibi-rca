@@ -1,0 +1,11 @@
+{
+  "incident": "b5_01",
+  "verdict": "incident",
+  "cause": [
+    "1c7f3ae9d2b4b",
+    "group:dw-transformers@lumenfare.example"
+  ],
+  "class": "credentials_permissions",
+  "explanation": "The 403 names only dataset raw_sabline, and the audit log shows the dataViewer binding of group dw-transformers (which contains sa-transform) removed from exactly that dataset the evening before, after the last good daily run. The new key is fine because the same service account ran loyalty_points_hourly at 06:05, 07:05 and 08:05 with it.",
+  "tempting_wrong_answer": "Blaming the sa-transform key rotation at 05:38-05:52 UTC, 25 minutes before the failure."
+}

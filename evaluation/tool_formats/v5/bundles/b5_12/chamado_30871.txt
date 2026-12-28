@@ -1,0 +1,12 @@
+Chamado 30871 - Vendas diárias abaixo do caixa
+Aberto por: Helena Prado (Controladoria)     20/07/2026 08:35     Prioridade: alta
+
+Daily sales in the BI are lower than what the stores deposit, in all stores as far as I looked, about 8 to 14 %.
+Until Tuesday the 14th it was right to the cent. The panel shows no error.
+Buying uses these numbers for the replenishment orders, stock in the fresh food section is already short.
+
+Comentários
+20/07 08:50  Caio Furtado:    the job ran every night, exit code 0.
+20/07 09:04  Marcos Teles:    PDV software 4.7 went to stores 03, 05, 08, 11 and 13 on the night of the 14th to the 15th. Maybe the new version sends less?
+20/07 09:10  Renata Lisboa:   store 09 also has trouble with its link since last week.
+20/07 09:31  Helena Prado:    I checked Pinheiros and Lapa against the cash count, both are short in the BI.

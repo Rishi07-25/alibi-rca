@@ -1,0 +1,6 @@
+Number,Planned start (AEDT),Closed (AEDT),Assigned to,Configuration item,Short description
+CHG0048150,24/02/2026 18:00,24/02/2026 18:40,Storage,netapp-dc2,Shelf replacement
+CHG0048213,03/03/2026 10:15,03/03/2026 10:32,Platform Security,vault / cert-manager,ClusterIssuer corp-ingress: Vault path moved from pki_r1 to pki_r2. Existing certificates stay as they are. R1 is retired on 30/06/2026
+CHG0048266,06/03/2026 09:00,06/03/2026 09:20,Data Platform,spark-jobs image,3.5.4-bwu.41: log format
+CHG0048377,17/03/2026 12:15,17/03/2026 12:41,Data Platform,trino,"Upgrade 468 to 470, coordinator and 12 workers restarted"
+CHG0048391,17/03/2026 13:30,17/03/2026 13:52,Network,fw-dmz-01,"Remove 14 unused rules (old web proxy), DMZ only"

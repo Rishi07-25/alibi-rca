@@ -1,0 +1,11 @@
+{
+  "incident": "b5_10",
+  "verdict": "incident",
+  "cause": [
+    "abx_20260914_02_reenvio",
+    "cfb09120-8c2e-4bed-ad8b-cf8beaf00c4a"
+  ],
+  "class": "duplicate_data",
+  "explanation": "The excess for Azteca Blue on 14 September equals exactly the amount of file ABX_20260914_02.csv, and the loader took a second file ABX_20260914_02_reenvio.csv with the same etag, rows and amount at 11:45 on the 15th, after the 09:30 reconciliation still matched. CloudTrail shows r.montes of ops-soporte uploading that copy by hand at 11:42, and the merge key uses the file name, so a renamed copy is inserted again.",
+  "tempting_wrong_answer": "Blaming loader release 1.15.0 of the evening before, or the exchange rate service error that morning."
+}

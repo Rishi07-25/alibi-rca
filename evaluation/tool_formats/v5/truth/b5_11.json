@@ -1,0 +1,11 @@
+{
+  "incident": "b5_11",
+  "verdict": "incident",
+  "cause": [
+    "3600000",
+    "#4127"
+  ],
+  "class": "configuration",
+  "explanation": "Since the 12:00 UTC run on 9 June the loader finds its committed offsets out of range and restarts from the earliest one, so it only gets about one hour of each six-hour window, and the topic size falls from 1.9 TB to about 14 GB at 11:10 UTC. The Atlantis apply at 11:05 UTC cut retention.ms of telemetry.session_events from 604800000 (7 days) to 3600000 (1 hour).",
+  "tempting_wrong_answer": "Blaming the reboot of broker kafka-2, which produced the visible LEADER_NOT_AVAILABLE errors in the noon run, or loader 3.9.1."
+}

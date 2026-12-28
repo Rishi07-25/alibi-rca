@@ -1,0 +1,51 @@
+$ docker run --rm registry.brightwater.example/data/spark-jobs:3.5.4-bwu.41 keytool -list -v -keystore /opt/bwu/tls/truststore.jks -storepass ****
+Keystore type: JKS
+Keystore provider: SUN
+
+Your keystore contains 3 entries
+
+Alias name: bwu-issuing-r1
+Creation date: Mar 4, 2025
+Entry type: trustedCertEntry
+
+Owner: CN=BWU Issuing CA R1, O=Brightwater Utilities
+Issuer: CN=BWU Root CA R1, O=Brightwater Utilities
+Serial number: d8f4e6f2edddaa0f
+Valid from: Tue Jul 05 10:00:00 AEST 2016 until: Sun Jul 05 10:00:00 AEST 2026
+Certificate fingerprints:
+	 SHA1: BA:6F:E1:D6:68:66:8D:F1:23:6A:8B:FB:03:C4:1E:BC:0B:32:CA:7A
+Signature algorithm name: SHA256withRSA
+Version: 3
+
+*******************************************
+
+Alias name: bwu-root-r1
+Creation date: Mar 4, 2025
+Entry type: trustedCertEntry
+
+Owner: CN=BWU Root CA R1, O=Brightwater Utilities
+Issuer: CN=BWU Root CA R1, O=Brightwater Utilities
+Serial number: 49bab4fe72d1278f
+Valid from: Fri Jul 01 10:00:00 AEST 2016 until: Tue Jul 01 10:00:00 AEST 2036
+Certificate fingerprints:
+	 SHA1: C0:5B:BF:7B:CB:33:D0:EB:49:38:4D:73:A3:40:F4:49:2D:46:8F:9F
+Signature algorithm name: SHA256withRSA
+Version: 3
+
+*******************************************
+
+Alias name: sap-dmz-root
+Creation date: Mar 4, 2025
+Entry type: trustedCertEntry
+
+Owner: CN=SAP DMZ Root, O=Brightwater Utilities
+Issuer: CN=SAP DMZ Root, O=Brightwater Utilities
+Serial number: baed4c294738738d
+Valid from: Mon Feb 04 11:00:00 AEDT 2019 until: Sun Feb 04 11:00:00 AEDT 2029
+Certificate fingerprints:
+	 SHA1: AA:3A:83:39:AD:C4:E5:6A:51:26:FB:39:02:18:FC:52:DE:08:AF:D1
+Signature algorithm name: SHA256withRSA
+Version: 3
+
+*******************************************
+

@@ -1,0 +1,11 @@
+{
+  "incident": "b5_03",
+  "verdict": "incident",
+  "cause": [
+    "dep-20931",
+    "100482"
+  ],
+  "class": "schema_contract_change",
+  "explanation": "The failing cast shows delivery_slot arriving as an object {end,start} instead of an interval string, and schema version 14 (registered 17:14 UTC with the order-service 8.3.0 deploy at 13:13 EDT) made exactly that change, just before the first failed run at 14:00 EDT. The commit to stg_orders.sql ran cleanly from 10:00 to 13:00 EDT and did not touch the slot columns.",
+  "tempting_wrong_answer": "Blaming the same-day commit to stg_orders.sql (gift_note, 09:12), because that is the model that fails."
+}

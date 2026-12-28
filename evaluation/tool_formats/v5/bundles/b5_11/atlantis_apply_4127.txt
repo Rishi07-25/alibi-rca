@@ -1,0 +1,69 @@
+Ran Apply for dir: `streaming/prod` workspace: `default`
+Pull request: skarn/infra#4127  "topics: move to module kafka-topics 3.0 (sizes and times as plain numbers)"
+Author: eetu.r   Approved by: jonna.l
+Started: 2026-06-09 14:05:12 EEST
+
+module.topics.kafka_topic.this["telemetry.session_events"]: Refreshing state... [id=telemetry.session_events]
+module.topics.kafka_topic.this["telemetry.debug_traces"]: Refreshing state... [id=telemetry.debug_traces]
+module.topics.kafka_topic.this["shop.purchases"]: Refreshing state... [id=shop.purchases]
+kafka_acl.session_loader_read: Refreshing state... [id=User:session-loader|*|Read|Allow|Topic|telemetry.session_events|Literal]
+grafana_folder.streaming: Refreshing state... [id=1:streaming]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # grafana_folder.streaming will be updated in-place
+  ~ resource "grafana_folder" "streaming" {
+        id    = "1:streaming"
+      ~ title = "Streaming" -> "Streaming (prod)"
+        # (2 unchanged attributes hidden)
+    }
+
+  # kafka_acl.purchases_audit_read will be created
+  + resource "kafka_acl" "purchases_audit_read" {
+      + acl_host            = "*"
+      + acl_operation       = "Read"
+      + acl_permission_type = "Allow"
+      + acl_principal       = "User:purchases-audit"
+      + id                  = (known after apply)
+      + resource_name       = "shop.purchases"
+      + resource_type       = "Topic"
+    }
+
+  # module.topics.kafka_topic.this["telemetry.debug_traces"] will be updated in-place
+  ~ resource "kafka_topic" "this" {
+      ~ config             = {
+          ~ "retention.ms"     = "259200000" -> "86400000"
+            # (2 unchanged elements hidden)
+        }
+        id                 = "telemetry.debug_traces"
+        name               = "telemetry.debug_traces"
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.topics.kafka_topic.this["telemetry.session_events"] will be updated in-place
+  ~ resource "kafka_topic" "this" {
+      ~ config             = {
+          ~ "retention.ms"     = "604800000" -> "3600000"
+            # (3 unchanged elements hidden)
+        }
+        id                 = "telemetry.session_events"
+        name               = "telemetry.session_events"
+        # (2 unchanged attributes hidden)
+    }
+
+Plan: 1 to add, 3 to change, 0 to destroy.
+kafka_acl.purchases_audit_read: Creating...
+grafana_folder.streaming: Modifying... [id=1:streaming]
+module.topics.kafka_topic.this["telemetry.debug_traces"]: Modifying... [id=telemetry.debug_traces]
+module.topics.kafka_topic.this["telemetry.session_events"]: Modifying... [id=telemetry.session_events]
+grafana_folder.streaming: Modifications complete after 1s [id=1:streaming]
+kafka_acl.purchases_audit_read: Creation complete after 1s [id=User:purchases-audit|*|Read|Allow|Topic|shop.purchases|Literal]
+module.topics.kafka_topic.this["telemetry.debug_traces"]: Modifications complete after 2s [id=telemetry.debug_traces]
+module.topics.kafka_topic.this["telemetry.session_events"]: Modifications complete after 2s [id=telemetry.session_events]
+
+Apply complete! Resources: 1 added, 3 changed, 0 destroyed.
+Finished: 2026-06-09 14:05:41 EEST

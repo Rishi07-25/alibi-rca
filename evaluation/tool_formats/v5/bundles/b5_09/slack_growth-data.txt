@@ -1,0 +1,16 @@
+#growth-data
+
+Marisol Vega  [10:26 AM]
+email engagement numbers stopped at 9 this morning, the back-to-school send went out at 9:30 and I can't see opens
+
+Dev Anand  [10:31 AM]
+sync is red. I shipped the new connector version at 8:20, let me look
+
+Marisol Vega  [10:33 AM]
+their web app lets me log in and the send itself went fine
+
+Dev Anand  [11:24 AM]
+11 o'clock failed too. thinking of going back to 2.4.1
+
+Hollis Grant  [12:22 PM]
+same at noon. exporting everything for review before we touch it

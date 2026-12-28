@@ -1,0 +1,282 @@
+*** Reading remote log from s3://pantrylane-airflow-logs/dag_id=orders_hourly/run_id=scheduled__2026-10-07T17:00:00+00:00/task_id=dbt_build/attempt=1.log
+[2026-10-07T17:00:05.143+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: orders_hourly.dbt_build scheduled__2026-10-07T17:00:00+00:00 [queued]>
+[2026-10-07T17:00:05.235+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 3
+[2026-10-07T17:00:06.940+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt && dbt build --select tag:hourly --target prod']
+[2026-10-07T17:00:14.293+0000] {subprocess.py:93} INFO - 17:00:14  Running with dbt=1.9.4
+[2026-10-07T17:00:14.832+0000] {subprocess.py:93} INFO - 17:00:14  Registered adapter: snowflake=1.9.2
+[2026-10-07T17:00:16.811+0000] {subprocess.py:93} INFO - 17:00:16  Found 164 models, 511 data tests, 22 sources, 604 macros
+[2026-10-07T17:00:19.688+0000] {subprocess.py:93} INFO - 17:00:19  Concurrency: 8 threads (target='prod')
+[2026-10-07T17:00:20.346+0000] {subprocess.py:93} INFO - 17:00:20  1 of 12 START sql incremental model core.stg_customers ................. [RUN]
+[2026-10-07T17:00:30.768+0000] {subprocess.py:93} INFO - 17:00:30  1 of 12 OK created sql model core.stg_customers ................. [SUCCESS 4503 in 10.78s]
+[2026-10-07T17:00:31.340+0000] {subprocess.py:93} INFO - 17:00:31  PASS not_null_stg_customers ........................ [PASS in 0.60s]
+[2026-10-07T17:00:31.719+0000] {subprocess.py:93} INFO - 17:00:31  PASS accepted_values_stg_customers ........................ [PASS in 1.29s]
+[2026-10-07T17:00:31.723+0000] {subprocess.py:93} INFO - 17:00:31  PASS relationships_stg_customers ........................ [PASS in 1.12s]
+[2026-10-07T17:00:32.543+0000] {subprocess.py:93} INFO - 17:00:32  2 of 12 START sql incremental model core.stg_stores .................... [RUN]
+[2026-10-07T17:00:45.890+0000] {subprocess.py:93} INFO - 17:00:45  2 of 12 OK created sql model core.stg_stores .................... [SUCCESS 3689 in 13.06s]
+[2026-10-07T17:00:46.361+0000] {subprocess.py:93} INFO - 17:00:46  PASS accepted_values_stg_stores ........................ [PASS in 0.75s]
+[2026-10-07T17:00:46.726+0000] {subprocess.py:93} INFO - 17:00:46  PASS not_null_stg_stores ........................ [PASS in 0.44s]
+[2026-10-07T17:00:46.731+0000] {subprocess.py:93} INFO - 17:00:46  PASS relationships_stg_stores ........................ [PASS in 0.47s]
+[2026-10-07T17:00:47.268+0000] {subprocess.py:93} INFO - 17:00:47  3 of 12 START sql incremental model core.stg_order_items ............... [RUN]
+[2026-10-07T17:01:04.137+0000] {subprocess.py:93} INFO - 17:01:04  3 of 12 OK created sql model core.stg_order_items ............... [SUCCESS 7558 in 16.24s]
+[2026-10-07T17:01:05.647+0000] {subprocess.py:93} INFO - 17:01:05  PASS not_null_stg_order_items ........................ [PASS in 1.05s]
+[2026-10-07T17:01:05.853+0000] {subprocess.py:93} INFO - 17:01:05  PASS accepted_values_stg_order_items ........................ [PASS in 1.20s]
+[2026-10-07T17:01:05.858+0000] {subprocess.py:93} INFO - 17:01:05  PASS relationships_stg_order_items ........................ [PASS in 0.34s]
+[2026-10-07T17:01:06.288+0000] {subprocess.py:93} INFO - 17:01:06  4 of 12 START sql incremental model core.stg_orders .................... [RUN]
+[2026-10-07T17:01:09.875+0000] {subprocess.py:93} INFO - 17:01:09  4 of 12 OK created sql model core.stg_orders .................... [SUCCESS 3903 in 3.81s]
+[2026-10-07T17:01:10.716+0000] {subprocess.py:93} INFO - 17:01:10  PASS not_null_stg_orders ........................ [PASS in 1.37s]
+[2026-10-07T17:01:10.721+0000] {subprocess.py:93} INFO - 17:01:10  PASS unique_stg_orders ........................ [PASS in 0.95s]
+[2026-10-07T17:01:10.727+0000] {subprocess.py:93} INFO - 17:01:10  PASS relationships_stg_orders ........................ [PASS in 1.31s]
+[2026-10-07T17:01:11.966+0000] {subprocess.py:93} INFO - 17:01:11  5 of 12 START sql incremental model core.stg_payments .................. [RUN]
+[2026-10-07T17:01:17.932+0000] {subprocess.py:93} INFO - 17:01:17  5 of 12 OK created sql model core.stg_payments .................. [SUCCESS 2542 in 5.77s]
+[2026-10-07T17:01:18.527+0000] {subprocess.py:93} INFO - 17:01:18  WARN 14 accepted_values_stg_payments_method ................ [WARN 14 in 0.61s]
+[2026-10-07T17:01:18.533+0000] {subprocess.py:93} INFO - 17:01:18  PASS relationships_stg_payments ........................ [PASS in 0.43s]
+[2026-10-07T17:01:18.540+0000] {subprocess.py:93} INFO - 17:01:18  PASS unique_stg_payments ........................ [PASS in 1.25s]
+[2026-10-07T17:01:19.984+0000] {subprocess.py:93} INFO - 17:01:19  6 of 12 START sql incremental model core.stg_couriers .................. [RUN]
+[2026-10-07T17:01:28.050+0000] {subprocess.py:93} INFO - 17:01:28  6 of 12 OK created sql model core.stg_couriers .................. [SUCCESS 3828 in 8.46s]
+[2026-10-07T17:01:29.765+0000] {subprocess.py:93} INFO - 17:01:29  PASS not_null_stg_couriers ........................ [PASS in 1.09s]
+[2026-10-07T17:01:29.905+0000] {subprocess.py:93} INFO - 17:01:29  PASS unique_stg_couriers ........................ [PASS in 1.11s]
+[2026-10-07T17:01:29.907+0000] {subprocess.py:93} INFO - 17:01:29  PASS relationships_stg_couriers ........................ [PASS in 0.67s]
+[2026-10-07T17:01:30.710+0000] {subprocess.py:93} INFO - 17:01:30  7 of 12 START sql table model core.int_order_payments ............ [RUN]
+[2026-10-07T17:01:33.747+0000] {subprocess.py:93} INFO - 17:01:33  7 of 12 OK created sql model core.int_order_payments ............ [SUCCESS 710 in 3.41s]
+[2026-10-07T17:01:34.170+0000] {subprocess.py:93} INFO - 17:01:34  PASS relationships_int_order_payments ........................ [PASS in 0.88s]
+[2026-10-07T17:01:34.171+0000] {subprocess.py:93} INFO - 17:01:34  PASS not_null_int_order_payments ........................ [PASS in 0.70s]
+[2026-10-07T17:01:34.600+0000] {subprocess.py:93} INFO - 17:01:34  PASS accepted_values_int_order_payments ........................ [PASS in 1.05s]
+[2026-10-07T17:01:35.846+0000] {subprocess.py:93} INFO - 17:01:35  8 of 12 START sql table model core.int_slot_load ................. [RUN]
+[2026-10-07T17:01:55.890+0000] {subprocess.py:93} INFO - 17:01:55  8 of 12 OK created sql model core.int_slot_load ................. [SUCCESS 4508 in 19.85s]
+[2026-10-07T17:01:56.600+0000] {subprocess.py:93} INFO - 17:01:56  PASS relationships_int_slot_load ........................ [PASS in 0.36s]
+[2026-10-07T17:01:56.762+0000] {subprocess.py:93} INFO - 17:01:56  PASS accepted_values_int_slot_load ........................ [PASS in 0.99s]
+[2026-10-07T17:01:56.967+0000] {subprocess.py:93} INFO - 17:01:56  PASS unique_int_slot_load ........................ [PASS in 0.91s]
+[2026-10-07T17:01:57.554+0000] {subprocess.py:93} INFO - 17:01:57  9 of 12 START sql table model core.fct_orders .................... [RUN]
+[2026-10-07T17:02:13.237+0000] {subprocess.py:93} INFO - 17:02:13  9 of 12 OK created sql model core.fct_orders .................... [SUCCESS 7596 in 15.90s]
+[2026-10-07T17:02:14.094+0000] {subprocess.py:93} INFO - 17:02:14  PASS not_null_fct_orders ........................ [PASS in 0.41s]
+[2026-10-07T17:02:14.979+0000] {subprocess.py:93} INFO - 17:02:14  PASS unique_fct_orders ........................ [PASS in 1.30s]
+[2026-10-07T17:02:14.987+0000] {subprocess.py:93} INFO - 17:02:14  PASS relationships_fct_orders ........................ [PASS in 0.55s]
+[2026-10-07T17:02:15.288+0000] {subprocess.py:93} INFO - 17:02:15  10 of 12 START sql table model core.fct_slot_capacity ............. [RUN]
+[2026-10-07T17:02:27.892+0000] {subprocess.py:93} INFO - 17:02:27  10 of 12 OK created sql model core.fct_slot_capacity ............. [SUCCESS 5318 in 11.76s]
+[2026-10-07T17:02:28.620+0000] {subprocess.py:93} INFO - 17:02:28  PASS unique_fct_slot_capacity ........................ [PASS in 1.00s]
+[2026-10-07T17:02:28.628+0000] {subprocess.py:93} INFO - 17:02:28  PASS relationships_fct_slot_capacity ........................ [PASS in 0.46s]
+[2026-10-07T17:02:28.634+0000] {subprocess.py:93} INFO - 17:02:28  PASS accepted_values_fct_slot_capacity ........................ [PASS in 0.49s]
+[2026-10-07T17:02:29.546+0000] {subprocess.py:93} INFO - 17:02:29  11 of 12 START sql table model core.dim_customer .................. [RUN]
+[2026-10-07T17:02:36.630+0000] {subprocess.py:93} INFO - 17:02:36  11 of 12 OK created sql model core.dim_customer .................. [SUCCESS 4551 in 7.02s]
+[2026-10-07T17:02:37.186+0000] {subprocess.py:93} INFO - 17:02:37  PASS not_null_dim_customer ........................ [PASS in 1.33s]
+[2026-10-07T17:02:37.506+0000] {subprocess.py:93} INFO - 17:02:37  PASS relationships_dim_customer ........................ [PASS in 1.18s]
+[2026-10-07T17:02:37.967+0000] {subprocess.py:93} INFO - 17:02:37  PASS accepted_values_dim_customer ........................ [PASS in 1.05s]
+[2026-10-07T17:02:38.262+0000] {subprocess.py:93} INFO - 17:02:38  12 of 12 START sql table model core.rpt_picker_queue .............. [RUN]
+[2026-10-07T17:02:43.044+0000] {subprocess.py:93} INFO - 17:02:43  12 of 12 OK created sql model core.rpt_picker_queue .............. [SUCCESS 1681 in 5.81s]
+[2026-10-07T17:02:44.589+0000] {subprocess.py:93} INFO - 17:02:44  PASS unique_rpt_picker_queue ........................ [PASS in 1.10s]
+[2026-10-07T17:02:44.933+0000] {subprocess.py:93} INFO - 17:02:44  PASS relationships_rpt_picker_queue ........................ [PASS in 0.84s]
+[2026-10-07T17:02:44.935+0000] {subprocess.py:93} INFO - 17:02:44  PASS accepted_values_rpt_picker_queue ........................ [PASS in 1.26s]
+[2026-10-07T17:02:45.176+0000] {subprocess.py:93} INFO - 17:02:45  Completed successfully
+[2026-10-07T17:02:46.884+0000] {subprocess.py:97} INFO - Command exited with return code 0
+
+*** Reading remote log from s3://pantrylane-airflow-logs/dag_id=orders_hourly/run_id=scheduled__2026-10-07T18:00:00+00:00/task_id=dbt_build/attempt=1.log
+[2026-10-07T18:00:04.715+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: orders_hourly.dbt_build scheduled__2026-10-07T18:00:00+00:00 [queued]>
+[2026-10-07T18:00:04.717+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 3
+[2026-10-07T18:00:05.490+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt && dbt build --select tag:hourly --target prod']
+[2026-10-07T18:00:13.676+0000] {subprocess.py:93} INFO - 18:00:13  Running with dbt=1.9.4
+[2026-10-07T18:00:13.677+0000] {subprocess.py:93} INFO - 18:00:13  Registered adapter: snowflake=1.9.2
+[2026-10-07T18:00:15.670+0000] {subprocess.py:93} INFO - 18:00:15  Found 164 models, 511 data tests, 22 sources, 604 macros
+[2026-10-07T18:00:18.157+0000] {subprocess.py:93} INFO - 18:00:18  Concurrency: 8 threads (target='prod')
+[2026-10-07T18:00:19.623+0000] {subprocess.py:93} INFO - 18:00:19  1 of 12 START sql incremental model core.stg_customers ................. [RUN]
+[2026-10-07T18:00:35.514+0000] {subprocess.py:93} INFO - 18:00:35  1 of 12 OK created sql model core.stg_customers ................. [SUCCESS 6935 in 16.75s]
+[2026-10-07T18:00:36.913+0000] {subprocess.py:93} INFO - 18:00:36  PASS accepted_values_stg_customers ........................ [PASS in 1.27s]
+[2026-10-07T18:00:36.920+0000] {subprocess.py:93} INFO - 18:00:36  PASS unique_stg_customers ........................ [PASS in 1.36s]
+[2026-10-07T18:00:36.921+0000] {subprocess.py:93} INFO - 18:00:36  PASS relationships_stg_customers ........................ [PASS in 0.59s]
+[2026-10-07T18:00:37.086+0000] {subprocess.py:93} INFO - 18:00:37  2 of 12 START sql incremental model core.stg_stores .................... [RUN]
+[2026-10-07T18:00:58.028+0000] {subprocess.py:93} INFO - 18:00:58  2 of 12 OK created sql model core.stg_stores .................... [SUCCESS 6903 in 20.32s]
+[2026-10-07T18:00:59.110+0000] {subprocess.py:93} INFO - 18:00:59  PASS unique_stg_stores ........................ [PASS in 1.25s]
+[2026-10-07T18:00:59.560+0000] {subprocess.py:93} INFO - 18:00:59  PASS not_null_stg_stores ........................ [PASS in 0.31s]
+[2026-10-07T18:00:59.569+0000] {subprocess.py:93} INFO - 18:00:59  PASS relationships_stg_stores ........................ [PASS in 1.11s]
+[2026-10-07T18:01:00.782+0000] {subprocess.py:93} INFO - 18:01:00  3 of 12 START sql incremental model core.stg_order_items ............... [RUN]
+[2026-10-07T18:01:09.951+0000] {subprocess.py:93} INFO - 18:01:09  3 of 12 OK created sql model core.stg_order_items ............... [SUCCESS 6406 in 9.40s]
+[2026-10-07T18:01:10.926+0000] {subprocess.py:93} INFO - 18:01:10  PASS relationships_stg_order_items ........................ [PASS in 1.38s]
+[2026-10-07T18:01:10.935+0000] {subprocess.py:93} INFO - 18:01:10  PASS unique_stg_order_items ........................ [PASS in 0.97s]
+[2026-10-07T18:01:10.987+0000] {subprocess.py:93} INFO - 18:01:10  PASS accepted_values_stg_order_items ........................ [PASS in 0.79s]
+[2026-10-07T18:01:11.376+0000] {subprocess.py:93} INFO - 18:01:11  4 of 12 START sql incremental model core.stg_orders .................... [RUN]
+[2026-10-07T18:01:18.394+0000] {subprocess.py:93} INFO - 18:01:18  4 of 12 ERROR creating sql incremental model core.stg_orders ........... [ERROR in 6.60s]
+[2026-10-07T18:01:18.780+0000] {subprocess.py:93} INFO - 18:01:18  5 of 12 START sql incremental model core.stg_payments .................. [RUN]
+[2026-10-07T18:01:21.650+0000] {subprocess.py:93} INFO - 18:01:21  5 of 12 OK created sql model core.stg_payments .................. [SUCCESS 799 in 3.48s]
+[2026-10-07T18:01:22.053+0000] {subprocess.py:93} INFO - 18:01:22  PASS unique_stg_payments ........................ [PASS in 0.66s]
+[2026-10-07T18:01:22.950+0000] {subprocess.py:93} INFO - 18:01:22  PASS not_null_stg_payments ........................ [PASS in 1.02s]
+[2026-10-07T18:01:22.959+0000] {subprocess.py:93} INFO - 18:01:22  WARN 14 accepted_values_stg_payments_method ................ [WARN 14 in 0.61s]
+[2026-10-07T18:01:23.569+0000] {subprocess.py:93} INFO - 18:01:23  6 of 12 START sql incremental model core.stg_couriers .................. [RUN]
+[2026-10-07T18:01:32.522+0000] {subprocess.py:93} INFO - 18:01:32  6 of 12 OK created sql model core.stg_couriers .................. [SUCCESS 3482 in 9.26s]
+[2026-10-07T18:01:33.227+0000] {subprocess.py:93} INFO - 18:01:33  PASS accepted_values_stg_couriers ........................ [PASS in 1.30s]
+[2026-10-07T18:01:33.993+0000] {subprocess.py:93} INFO - 18:01:33  PASS not_null_stg_couriers ........................ [PASS in 0.65s]
+[2026-10-07T18:01:33.996+0000] {subprocess.py:93} INFO - 18:01:33  PASS relationships_stg_couriers ........................ [PASS in 1.18s]
+[2026-10-07T18:01:34.780+0000] {subprocess.py:93} INFO - 18:01:34  7 of 12 SKIP relation core.int_order_payments .................... [SKIP]
+[2026-10-07T18:01:34.781+0000] {subprocess.py:93} INFO - 18:01:34  8 of 12 SKIP relation core.int_slot_load ......................... [SKIP]
+[2026-10-07T18:01:34.783+0000] {subprocess.py:93} INFO - 18:01:34  9 of 12 SKIP relation core.fct_orders ............................ [SKIP]
+[2026-10-07T18:01:34.787+0000] {subprocess.py:93} INFO - 18:01:34  10 of 12 SKIP relation core.fct_slot_capacity ..................... [SKIP]
+[2026-10-07T18:01:34.915+0000] {subprocess.py:93} INFO - 18:01:34  11 of 12 START sql table model core.dim_customer .................. [RUN]
+[2026-10-07T18:01:47.201+0000] {subprocess.py:93} INFO - 18:01:47  11 of 12 OK created sql model core.dim_customer .................. [SUCCESS 6293 in 12.87s]
+[2026-10-07T18:01:48.667+0000] {subprocess.py:93} INFO - 18:01:48  PASS accepted_values_dim_customer ........................ [PASS in 1.06s]
+[2026-10-07T18:01:48.843+0000] {subprocess.py:93} INFO - 18:01:48  PASS relationships_dim_customer ........................ [PASS in 1.05s]
+[2026-10-07T18:01:48.879+0000] {subprocess.py:93} INFO - 18:01:48  PASS not_null_dim_customer ........................ [PASS in 1.01s]
+[2026-10-07T18:01:49.834+0000] {subprocess.py:93} INFO - 18:01:49  12 of 12 SKIP relation core.rpt_picker_queue ...................... [SKIP]
+[2026-10-07T18:01:49.839+0000] {subprocess.py:93} INFO - 18:01:49  Completed with 1 error, 0 partial successes, and 1 warnings:
+[2026-10-07T18:01:49.847+0000] {subprocess.py:93} INFO - 18:01:49    Database Error in model stg_orders (models/staging/stg_orders.sql)
+[2026-10-07T18:01:49.856+0000] {subprocess.py:93} INFO - 18:01:49    100035 (22007): Timestamp '{"end":"2026-10-08T18:00:00-04:00","start":"2026-10-08T16:00:00-04:00"}' is not recognized
+[2026-10-07T18:01:49.859+0000] {subprocess.py:93} INFO - 18:01:49    compiled code at target/run/pantrylane/models/staging/stg_orders.sql
+[2026-10-07T18:01:50.852+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-10-07T18:01:50.858+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+
+*** Reading remote log from s3://pantrylane-airflow-logs/dag_id=orders_hourly/run_id=scheduled__2026-10-07T18:00:00+00:00/task_id=dbt_build/attempt=2.log
+[2026-10-07T18:03:39.478+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: orders_hourly.dbt_build scheduled__2026-10-07T18:00:00+00:00 [queued]>
+[2026-10-07T18:03:39.520+0000] {taskinstance.py:2865} INFO - Starting attempt 2 of 3
+[2026-10-07T18:03:40.264+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt && dbt build --select tag:hourly --target prod']
+[2026-10-07T18:03:48.153+0000] {subprocess.py:93} INFO - 18:03:48  Running with dbt=1.9.4
+[2026-10-07T18:03:48.894+0000] {subprocess.py:93} INFO - 18:03:48  Registered adapter: snowflake=1.9.2
+[2026-10-07T18:03:50.077+0000] {subprocess.py:93} INFO - 18:03:50  Found 164 models, 511 data tests, 22 sources, 604 macros
+[2026-10-07T18:03:53.751+0000] {subprocess.py:93} INFO - 18:03:53  Concurrency: 8 threads (target='prod')
+[2026-10-07T18:03:54.281+0000] {subprocess.py:93} INFO - 18:03:54  1 of 12 START sql incremental model core.stg_customers ................. [RUN]
+[2026-10-07T18:04:06.080+0000] {subprocess.py:93} INFO - 18:04:06  1 of 12 OK created sql model core.stg_customers ................. [SUCCESS 1153 in 12.77s]
+[2026-10-07T18:04:07.469+0000] {subprocess.py:93} INFO - 18:04:07  PASS accepted_values_stg_customers ........................ [PASS in 0.88s]
+[2026-10-07T18:04:07.529+0000] {subprocess.py:93} INFO - 18:04:07  PASS relationships_stg_customers ........................ [PASS in 0.87s]
+[2026-10-07T18:04:07.530+0000] {subprocess.py:93} INFO - 18:04:07  PASS not_null_stg_customers ........................ [PASS in 0.47s]
+[2026-10-07T18:04:08.513+0000] {subprocess.py:93} INFO - 18:04:08  2 of 12 START sql incremental model core.stg_stores .................... [RUN]
+[2026-10-07T18:04:12.813+0000] {subprocess.py:93} INFO - 18:04:12  2 of 12 OK created sql model core.stg_stores .................... [SUCCESS 819 in 3.76s]
+[2026-10-07T18:04:13.294+0000] {subprocess.py:93} INFO - 18:04:13  PASS relationships_stg_stores ........................ [PASS in 1.33s]
+[2026-10-07T18:04:13.297+0000] {subprocess.py:93} INFO - 18:04:13  PASS not_null_stg_stores ........................ [PASS in 0.44s]
+[2026-10-07T18:04:13.299+0000] {subprocess.py:93} INFO - 18:04:13  PASS unique_stg_stores ........................ [PASS in 0.57s]
+[2026-10-07T18:04:14.041+0000] {subprocess.py:93} INFO - 18:04:14  3 of 12 START sql incremental model core.stg_order_items ............... [RUN]
+[2026-10-07T18:04:32.426+0000] {subprocess.py:93} INFO - 18:04:32  3 of 12 OK created sql model core.stg_order_items ............... [SUCCESS 1153 in 17.60s]
+[2026-10-07T18:04:33.163+0000] {subprocess.py:93} INFO - 18:04:33  PASS relationships_stg_order_items ........................ [PASS in 0.61s]
+[2026-10-07T18:04:33.691+0000] {subprocess.py:93} INFO - 18:04:33  PASS unique_stg_order_items ........................ [PASS in 0.57s]
+[2026-10-07T18:04:33.782+0000] {subprocess.py:93} INFO - 18:04:33  PASS not_null_stg_order_items ........................ [PASS in 0.78s]
+[2026-10-07T18:04:34.042+0000] {subprocess.py:93} INFO - 18:04:34  4 of 12 START sql incremental model core.stg_orders .................... [RUN]
+[2026-10-07T18:04:55.166+0000] {subprocess.py:93} INFO - 18:04:55  4 of 12 ERROR creating sql incremental model core.stg_orders ........... [ERROR in 21.43s]
+[2026-10-07T18:04:55.970+0000] {subprocess.py:93} INFO - 18:04:55  5 of 12 START sql incremental model core.stg_payments .................. [RUN]
+[2026-10-07T18:05:02.044+0000] {subprocess.py:93} INFO - 18:05:02  5 of 12 OK created sql model core.stg_payments .................. [SUCCESS 2034 in 7.43s]
+[2026-10-07T18:05:03.619+0000] {subprocess.py:93} INFO - 18:05:03  PASS unique_stg_payments ........................ [PASS in 0.95s]
+[2026-10-07T18:05:03.622+0000] {subprocess.py:93} INFO - 18:05:03  WARN 14 accepted_values_stg_payments_method ................ [WARN 14 in 0.61s]
+[2026-10-07T18:05:03.623+0000] {subprocess.py:93} INFO - 18:05:03  PASS not_null_stg_payments ........................ [PASS in 1.09s]
+[2026-10-07T18:05:04.853+0000] {subprocess.py:93} INFO - 18:05:04  6 of 12 START sql incremental model core.stg_couriers .................. [RUN]
+[2026-10-07T18:05:15.453+0000] {subprocess.py:93} INFO - 18:05:15  6 of 12 OK created sql model core.stg_couriers .................. [SUCCESS 4861 in 10.37s]
+[2026-10-07T18:05:16.397+0000] {subprocess.py:93} INFO - 18:05:16  PASS not_null_stg_couriers ........................ [PASS in 1.10s]
+[2026-10-07T18:05:16.638+0000] {subprocess.py:93} INFO - 18:05:16  PASS relationships_stg_couriers ........................ [PASS in 0.84s]
+[2026-10-07T18:05:16.640+0000] {subprocess.py:93} INFO - 18:05:16  PASS accepted_values_stg_couriers ........................ [PASS in 0.88s]
+[2026-10-07T18:05:17.749+0000] {subprocess.py:93} INFO - 18:05:17  7 of 12 SKIP relation core.int_order_payments .................... [SKIP]
+[2026-10-07T18:05:17.753+0000] {subprocess.py:93} INFO - 18:05:17  8 of 12 SKIP relation core.int_slot_load ......................... [SKIP]
+[2026-10-07T18:05:17.799+0000] {subprocess.py:93} INFO - 18:05:17  9 of 12 SKIP relation core.fct_orders ............................ [SKIP]
+[2026-10-07T18:05:17.800+0000] {subprocess.py:93} INFO - 18:05:17  10 of 12 SKIP relation core.fct_slot_capacity ..................... [SKIP]
+[2026-10-07T18:05:17.802+0000] {subprocess.py:93} INFO - 18:05:17  11 of 12 START sql table model core.dim_customer .................. [RUN]
+[2026-10-07T18:05:37.052+0000] {subprocess.py:93} INFO - 18:05:37  11 of 12 OK created sql model core.dim_customer .................. [SUCCESS 7752 in 20.37s]
+[2026-10-07T18:05:38.471+0000] {subprocess.py:93} INFO - 18:05:38  PASS unique_dim_customer ........................ [PASS in 0.89s]
+[2026-10-07T18:05:38.740+0000] {subprocess.py:93} INFO - 18:05:38  PASS accepted_values_dim_customer ........................ [PASS in 0.86s]
+[2026-10-07T18:05:38.749+0000] {subprocess.py:93} INFO - 18:05:38  PASS relationships_dim_customer ........................ [PASS in 0.78s]
+[2026-10-07T18:05:39.681+0000] {subprocess.py:93} INFO - 18:05:39  12 of 12 SKIP relation core.rpt_picker_queue ...................... [SKIP]
+[2026-10-07T18:05:39.746+0000] {subprocess.py:93} INFO - 18:05:39  Completed with 1 error, 0 partial successes, and 1 warnings:
+[2026-10-07T18:05:39.747+0000] {subprocess.py:93} INFO - 18:05:39    Database Error in model stg_orders (models/staging/stg_orders.sql)
+[2026-10-07T18:05:39.750+0000] {subprocess.py:93} INFO - 18:05:39    100035 (22007): Timestamp '{"end":"2026-10-08T18:00:00-04:00","start":"2026-10-08T16:00:00-04:00"}' is not recognized
+[2026-10-07T18:05:39.757+0000] {subprocess.py:93} INFO - 18:05:39    compiled code at target/run/pantrylane/models/staging/stg_orders.sql
+[2026-10-07T18:05:40.555+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-10-07T18:05:40.564+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+
+*** Reading remote log from s3://pantrylane-airflow-logs/dag_id=orders_hourly/run_id=scheduled__2026-10-07T18:00:00+00:00/task_id=dbt_build/attempt=3.log
+[2026-10-07T18:07:14.889+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: orders_hourly.dbt_build scheduled__2026-10-07T18:00:00+00:00 [queued]>
+[2026-10-07T18:07:14.933+0000] {taskinstance.py:2865} INFO - Starting attempt 3 of 3
+[2026-10-07T18:07:15.696+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt && dbt build --select tag:hourly --target prod']
+[2026-10-07T18:07:23.540+0000] {subprocess.py:93} INFO - 18:07:23  Running with dbt=1.9.4
+[2026-10-07T18:07:23.948+0000] {subprocess.py:93} INFO - 18:07:23  Registered adapter: snowflake=1.9.2
+[2026-10-07T18:07:25.627+0000] {subprocess.py:93} INFO - 18:07:25  Found 164 models, 511 data tests, 22 sources, 604 macros
+[2026-10-07T18:07:28.231+0000] {subprocess.py:93} INFO - 18:07:28  Concurrency: 8 threads (target='prod')
+[2026-10-07T18:07:29.666+0000] {subprocess.py:93} INFO - 18:07:29  1 of 12 START sql incremental model core.stg_customers ................. [RUN]
+[2026-10-07T18:07:39.348+0000] {subprocess.py:93} INFO - 18:07:39  1 of 12 OK created sql model core.stg_customers ................. [SUCCESS 4048 in 10.61s]
+[2026-10-07T18:07:40.370+0000] {subprocess.py:93} INFO - 18:07:40  PASS unique_stg_customers ........................ [PASS in 0.68s]
+[2026-10-07T18:07:40.379+0000] {subprocess.py:93} INFO - 18:07:40  PASS not_null_stg_customers ........................ [PASS in 0.71s]
+[2026-10-07T18:07:40.740+0000] {subprocess.py:93} INFO - 18:07:40  PASS relationships_stg_customers ........................ [PASS in 1.16s]
+[2026-10-07T18:07:41.149+0000] {subprocess.py:93} INFO - 18:07:41  2 of 12 START sql incremental model core.stg_stores .................... [RUN]
+[2026-10-07T18:07:58.621+0000] {subprocess.py:93} INFO - 18:07:58  2 of 12 OK created sql model core.stg_stores .................... [SUCCESS 3777 in 17.20s]
+[2026-10-07T18:07:59.544+0000] {subprocess.py:93} INFO - 18:07:59  PASS not_null_stg_stores ........................ [PASS in 1.29s]
+[2026-10-07T18:07:59.662+0000] {subprocess.py:93} INFO - 18:07:59  PASS relationships_stg_stores ........................ [PASS in 0.66s]
+[2026-10-07T18:07:59.987+0000] {subprocess.py:93} INFO - 18:07:59  PASS unique_stg_stores ........................ [PASS in 0.34s]
+[2026-10-07T18:08:00.658+0000] {subprocess.py:93} INFO - 18:08:00  3 of 12 START sql incremental model core.stg_order_items ............... [RUN]
+[2026-10-07T18:08:20.404+0000] {subprocess.py:93} INFO - 18:08:20  3 of 12 OK created sql model core.stg_order_items ............... [SUCCESS 2706 in 19.52s]
+[2026-10-07T18:08:21.405+0000] {subprocess.py:93} INFO - 18:08:21  PASS not_null_stg_order_items ........................ [PASS in 0.70s]
+[2026-10-07T18:08:21.408+0000] {subprocess.py:93} INFO - 18:08:21  PASS unique_stg_order_items ........................ [PASS in 1.13s]
+[2026-10-07T18:08:21.417+0000] {subprocess.py:93} INFO - 18:08:21  PASS relationships_stg_order_items ........................ [PASS in 0.75s]
+[2026-10-07T18:08:22.475+0000] {subprocess.py:93} INFO - 18:08:22  4 of 12 START sql incremental model core.stg_orders .................... [RUN]
+[2026-10-07T18:08:25.497+0000] {subprocess.py:93} INFO - 18:08:25  4 of 12 ERROR creating sql incremental model core.stg_orders ........... [ERROR in 3.56s]
+[2026-10-07T18:08:25.825+0000] {subprocess.py:93} INFO - 18:08:25  5 of 12 START sql incremental model core.stg_payments .................. [RUN]
+[2026-10-07T18:08:29.627+0000] {subprocess.py:93} INFO - 18:08:29  5 of 12 OK created sql model core.stg_payments .................. [SUCCESS 3054 in 3.41s]
+[2026-10-07T18:08:30.316+0000] {subprocess.py:93} INFO - 18:08:30  PASS unique_stg_payments ........................ [PASS in 1.11s]
+[2026-10-07T18:08:30.816+0000] {subprocess.py:93} INFO - 18:08:30  PASS not_null_stg_payments ........................ [PASS in 0.98s]
+[2026-10-07T18:08:30.822+0000] {subprocess.py:93} INFO - 18:08:30  WARN 14 accepted_values_stg_payments_method ................ [WARN 14 in 0.61s]
+[2026-10-07T18:08:31.742+0000] {subprocess.py:93} INFO - 18:08:31  6 of 12 START sql incremental model core.stg_couriers .................. [RUN]
+[2026-10-07T18:08:42.875+0000] {subprocess.py:93} INFO - 18:08:42  6 of 12 OK created sql model core.stg_couriers .................. [SUCCESS 3153 in 10.85s]
+[2026-10-07T18:08:43.132+0000] {subprocess.py:93} INFO - 18:08:43  PASS not_null_stg_couriers ........................ [PASS in 0.59s]
+[2026-10-07T18:08:43.883+0000] {subprocess.py:93} INFO - 18:08:43  PASS relationships_stg_couriers ........................ [PASS in 1.08s]
+[2026-10-07T18:08:43.887+0000] {subprocess.py:93} INFO - 18:08:43  PASS unique_stg_couriers ........................ [PASS in 1.24s]
+[2026-10-07T18:08:44.881+0000] {subprocess.py:93} INFO - 18:08:44  7 of 12 SKIP relation core.int_order_payments .................... [SKIP]
+[2026-10-07T18:08:44.889+0000] {subprocess.py:93} INFO - 18:08:44  8 of 12 SKIP relation core.int_slot_load ......................... [SKIP]
+[2026-10-07T18:08:44.893+0000] {subprocess.py:93} INFO - 18:08:44  9 of 12 SKIP relation core.fct_orders ............................ [SKIP]
+[2026-10-07T18:08:44.900+0000] {subprocess.py:93} INFO - 18:08:44  10 of 12 SKIP relation core.fct_slot_capacity ..................... [SKIP]
+[2026-10-07T18:08:44.901+0000] {subprocess.py:93} INFO - 18:08:44  11 of 12 START sql table model core.dim_customer .................. [RUN]
+[2026-10-07T18:08:48.198+0000] {subprocess.py:93} INFO - 18:08:48  11 of 12 OK created sql model core.dim_customer .................. [SUCCESS 1699 in 3.88s]
+[2026-10-07T18:08:49.672+0000] {subprocess.py:93} INFO - 18:08:49  PASS not_null_dim_customer ........................ [PASS in 0.56s]
+[2026-10-07T18:08:49.677+0000] {subprocess.py:93} INFO - 18:08:49  PASS unique_dim_customer ........................ [PASS in 1.17s]
+[2026-10-07T18:08:49.678+0000] {subprocess.py:93} INFO - 18:08:49  PASS relationships_dim_customer ........................ [PASS in 0.36s]
+[2026-10-07T18:08:50.769+0000] {subprocess.py:93} INFO - 18:08:50  12 of 12 SKIP relation core.rpt_picker_queue ...................... [SKIP]
+[2026-10-07T18:08:50.771+0000] {subprocess.py:93} INFO - 18:08:50  Completed with 1 error, 0 partial successes, and 1 warnings:
+[2026-10-07T18:08:50.778+0000] {subprocess.py:93} INFO - 18:08:50    Database Error in model stg_orders (models/staging/stg_orders.sql)
+[2026-10-07T18:08:50.785+0000] {subprocess.py:93} INFO - 18:08:50    100035 (22007): Timestamp '{"end":"2026-10-08T18:00:00-04:00","start":"2026-10-08T16:00:00-04:00"}' is not recognized
+[2026-10-07T18:08:50.959+0000] {subprocess.py:93} INFO - 18:08:50    compiled code at target/run/pantrylane/models/staging/stg_orders.sql
+[2026-10-07T18:08:51.884+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-10-07T18:08:51.894+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+
+*** Reading remote log from s3://pantrylane-airflow-logs/dag_id=orders_hourly/run_id=scheduled__2026-10-07T19:00:00+00:00/task_id=dbt_build/attempt=1.log
+[2026-10-07T19:00:05.032+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: orders_hourly.dbt_build scheduled__2026-10-07T19:00:00+00:00 [queued]>
+[2026-10-07T19:00:05.490+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 3
+[2026-10-07T19:00:06.123+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/dbt && dbt build --select tag:hourly --target prod']
+[2026-10-07T19:00:14.434+0000] {subprocess.py:93} INFO - 19:00:14  Running with dbt=1.9.4
+[2026-10-07T19:00:14.440+0000] {subprocess.py:93} INFO - 19:00:14  Registered adapter: snowflake=1.9.2
+[2026-10-07T19:00:16.296+0000] {subprocess.py:93} INFO - 19:00:16  Found 164 models, 511 data tests, 22 sources, 604 macros
+[2026-10-07T19:00:19.784+0000] {subprocess.py:93} INFO - 19:00:19  Concurrency: 8 threads (target='prod')
+[2026-10-07T19:00:20.484+0000] {subprocess.py:93} INFO - 19:00:20  1 of 12 START sql incremental model core.stg_customers ................. [RUN]
+[2026-10-07T19:00:38.349+0000] {subprocess.py:93} INFO - 19:00:38  1 of 12 OK created sql model core.stg_customers ................. [SUCCESS 5181 in 18.88s]
+[2026-10-07T19:00:39.480+0000] {subprocess.py:93} INFO - 19:00:39  PASS accepted_values_stg_customers ........................ [PASS in 0.56s]
+[2026-10-07T19:00:39.909+0000] {subprocess.py:93} INFO - 19:00:39  PASS relationships_stg_customers ........................ [PASS in 0.45s]
+[2026-10-07T19:00:39.912+0000] {subprocess.py:93} INFO - 19:00:39  PASS unique_stg_customers ........................ [PASS in 1.21s]
+[2026-10-07T19:00:40.868+0000] {subprocess.py:93} INFO - 19:00:40  2 of 12 START sql incremental model core.stg_stores .................... [RUN]
+[2026-10-07T19:01:00.238+0000] {subprocess.py:93} INFO - 19:01:00  2 of 12 OK created sql model core.stg_stores .................... [SUCCESS 2508 in 20.05s]
+[2026-10-07T19:01:01.779+0000] {subprocess.py:93} INFO - 19:01:01  PASS relationships_stg_stores ........................ [PASS in 0.39s]
+[2026-10-07T19:01:01.780+0000] {subprocess.py:93} INFO - 19:01:01  PASS not_null_stg_stores ........................ [PASS in 0.37s]
+[2026-10-07T19:01:01.789+0000] {subprocess.py:93} INFO - 19:01:01  PASS accepted_values_stg_stores ........................ [PASS in 1.13s]
+[2026-10-07T19:01:02.593+0000] {subprocess.py:93} INFO - 19:01:02  3 of 12 START sql incremental model core.stg_order_items ............... [RUN]
+[2026-10-07T19:01:13.448+0000] {subprocess.py:93} INFO - 19:01:13  3 of 12 OK created sql model core.stg_order_items ............... [SUCCESS 6938 in 10.16s]
+[2026-10-07T19:01:14.809+0000] {subprocess.py:93} INFO - 19:01:14  PASS accepted_values_stg_order_items ........................ [PASS in 0.76s]
+[2026-10-07T19:01:14.812+0000] {subprocess.py:93} INFO - 19:01:14  PASS relationships_stg_order_items ........................ [PASS in 0.43s]
+[2026-10-07T19:01:14.814+0000] {subprocess.py:93} INFO - 19:01:14  PASS not_null_stg_order_items ........................ [PASS in 0.94s]
+[2026-10-07T19:01:15.480+0000] {subprocess.py:93} INFO - 19:01:15  4 of 12 START sql incremental model core.stg_orders .................... [RUN]
+[2026-10-07T19:01:26.253+0000] {subprocess.py:93} INFO - 19:01:26  4 of 12 ERROR creating sql incremental model core.stg_orders ........... [ERROR in 11.05s]
+[2026-10-07T19:01:26.742+0000] {subprocess.py:93} INFO - 19:01:26  5 of 12 START sql incremental model core.stg_payments .................. [RUN]
+[2026-10-07T19:01:32.807+0000] {subprocess.py:93} INFO - 19:01:32  5 of 12 OK created sql model core.stg_payments .................. [SUCCESS 1397 in 6.36s]
+[2026-10-07T19:01:33.030+0000] {subprocess.py:93} INFO - 19:01:33  PASS not_null_stg_payments ........................ [PASS in 0.38s]
+[2026-10-07T19:01:33.165+0000] {subprocess.py:93} INFO - 19:01:33  PASS unique_stg_payments ........................ [PASS in 0.95s]
+[2026-10-07T19:01:33.228+0000] {subprocess.py:93} INFO - 19:01:33  PASS relationships_stg_payments ........................ [PASS in 1.30s]
+[2026-10-07T19:01:34.331+0000] {subprocess.py:93} INFO - 19:01:34  6 of 12 START sql incremental model core.stg_couriers .................. [RUN]
+[2026-10-07T19:01:37.289+0000] {subprocess.py:93} INFO - 19:01:37  6 of 12 OK created sql model core.stg_couriers .................. [SUCCESS 5686 in 3.43s]
+[2026-10-07T19:01:38.160+0000] {subprocess.py:93} INFO - 19:01:38  PASS not_null_stg_couriers ........................ [PASS in 0.41s]
+[2026-10-07T19:01:38.206+0000] {subprocess.py:93} INFO - 19:01:38  PASS relationships_stg_couriers ........................ [PASS in 1.31s]
+[2026-10-07T19:01:38.917+0000] {subprocess.py:93} INFO - 19:01:38  PASS accepted_values_stg_couriers ........................ [PASS in 0.50s]
+[2026-10-07T19:01:39.100+0000] {subprocess.py:93} INFO - 19:01:39  7 of 12 SKIP relation core.int_order_payments .................... [SKIP]
+[2026-10-07T19:01:39.836+0000] {subprocess.py:93} INFO - 19:01:39  8 of 12 SKIP relation core.int_slot_load ......................... [SKIP]
+[2026-10-07T19:01:39.843+0000] {subprocess.py:93} INFO - 19:01:39  9 of 12 SKIP relation core.fct_orders ............................ [SKIP]
+[2026-10-07T19:01:39.849+0000] {subprocess.py:93} INFO - 19:01:39  10 of 12 SKIP relation core.fct_slot_capacity ..................... [SKIP]
+[2026-10-07T19:01:39.852+0000] {subprocess.py:93} INFO - 19:01:39  11 of 12 START sql table model core.dim_customer .................. [RUN]
+[2026-10-07T19:01:47.739+0000] {subprocess.py:93} INFO - 19:01:47  11 of 12 OK created sql model core.dim_customer .................. [SUCCESS 2587 in 7.64s]
+[2026-10-07T19:01:48.394+0000] {subprocess.py:93} INFO - 19:01:48  PASS relationships_dim_customer ........................ [PASS in 0.44s]
+[2026-10-07T19:01:48.913+0000] {subprocess.py:93} INFO - 19:01:48  PASS accepted_values_dim_customer ........................ [PASS in 1.22s]
+[2026-10-07T19:01:48.941+0000] {subprocess.py:93} INFO - 19:01:48  PASS unique_dim_customer ........................ [PASS in 0.95s]
+[2026-10-07T19:01:49.036+0000] {subprocess.py:93} INFO - 19:01:49  12 of 12 SKIP relation core.rpt_picker_queue ...................... [SKIP]
+[2026-10-07T19:01:49.362+0000] {subprocess.py:93} INFO - 19:01:49  Completed with 1 error, 0 partial successes, and 0 warnings:
+[2026-10-07T19:01:49.369+0000] {subprocess.py:93} INFO - 19:01:49    Database Error in model stg_orders (models/staging/stg_orders.sql)
+[2026-10-07T19:01:49.879+0000] {subprocess.py:93} INFO - 19:01:49    100035 (22007): Timestamp '{"end":"2026-10-08T18:00:00-04:00","start":"2026-10-08T16:00:00-04:00"}' is not recognized
+[2026-10-07T19:01:49.886+0000] {subprocess.py:93} INFO - 19:01:49    compiled code at target/run/pantrylane/models/staging/stg_orders.sql
+[2026-10-07T19:01:50.456+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-10-07T19:01:50.465+0000] {taskinstance.py:3311} ERROR - Task failed with exception
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.

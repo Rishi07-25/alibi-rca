@@ -1,0 +1,67 @@
+$ kubectl -n data describe certificate trino-tls
+Name:         trino-tls
+Namespace:    data
+API Version:  cert-manager.io/v1
+Kind:         Certificate
+Metadata:
+  Creation Timestamp:  2024-10-08T01:55:12Z
+  Generation:          1
+Spec:
+  Dns Names:
+    trino.data.brightwater.example
+  Duration:  2160h0m0s
+  Issuer Ref:
+    Group:       cert-manager.io
+    Kind:        ClusterIssuer
+    Name:        corp-ingress
+  Renew Before:  360h0m0s
+  Secret Name:   trino-tls
+Status:
+  Conditions:
+    Last Transition Time:  2024-10-08T01:55:40Z
+    Message:               Certificate is up to date and has not expired
+    Reason:                Ready
+    Status:                True
+    Type:                  Ready
+  Not After:               2026-06-15T02:11:07Z
+  Not Before:              2026-03-17T02:10:37Z
+  Renewal Time:            2026-05-31T02:11:07Z
+  Revision:                8
+Events:
+  Type    Reason     Age    From                                       Message
+  ----    ------     ----   ----                                       -------
+  Normal  Issuing    3h36m  cert-manager-certificates-trigger          Renewing certificate as renewal was scheduled at 2026-03-17 02:11:05 +0000 UTC
+  Normal  Requested  3h36m  cert-manager-certificates-request-manager  Created new CertificateRequest resource "trino-tls-8"
+  Normal  Issuing    3h36m  cert-manager-certificates-issuing          The certificate has been successfully issued
+
+$ kubectl -n data get certificaterequest
+NAME          APPROVED   DENIED   READY   ISSUER         REQUESTER                                         AGE
+trino-tls-7   True                True    corp-ingress   system:serviceaccount:cert-manager:cert-manager   75d
+trino-tls-8   True                True    corp-ingress   system:serviceaccount:cert-manager:cert-manager   3h36m
+
+$ kubectl describe clusterissuer corp-ingress
+Name:         corp-ingress
+API Version:  cert-manager.io/v1
+Kind:         ClusterIssuer
+Metadata:
+  Creation Timestamp:  2024-10-02T23:10:05Z
+  Generation:          4
+Spec:
+  Vault:
+    Auth:
+      Kubernetes:
+        Mount Path:  /v1/auth/k8s-prod
+        Role:        cert-manager
+    Path:            pki_r2/sign/ingress
+    Server:          https://vault.brightwater.example:8200
+Status:
+  Conditions:
+    Last Transition Time:  2024-10-02T23:10:09Z
+    Message:               Vault verified
+    Reason:                VaultVerified
+    Status:                True
+    Type:                  Ready
+
+$ kubectl -n data get ingress
+NAME    CLASS   HOSTS                            ADDRESS       PORTS     AGE
+trino   nginx   trino.data.brightwater.example   10.60.0.15    80, 443   525d

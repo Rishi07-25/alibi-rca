@@ -32,9 +32,9 @@ def check_frozen(root: Path) -> str:
 
 def score(package: Package, truth: dict) -> dict[str, object]:
     rc = package.root_cause
-    said = f"{rc.suspect_id} {rc.summary}" if rc else ""
+    said = f"{rc.suspect_id} {rc.summary}".lower() if rc else ""
     if truth["verdict"] == "incident":
-        right = package.verdict == "incident" and any(token in said for token in truth["cause"])
+        right = package.verdict == "incident" and any(token.lower() in said for token in truth["cause"])
     elif truth["verdict"] == "false_alarm":
         right = package.verdict == "false_alarm"
     else:
@@ -57,7 +57,7 @@ def score(package: Package, truth: dict) -> dict[str, object]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", default="v2", help="v1, v2, v3 or v4")
+    ap.add_argument("--set", default="v2", help="v1 to v5")
     ap.add_argument("--config", type=Path, default=None, help="use the model from this config, e.g. config/local.yaml")
     ap.add_argument("--out", type=Path, default=None, help="keep the packages here")
     args = ap.parse_args()

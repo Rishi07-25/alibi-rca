@@ -1,0 +1,11 @@
+{
+  "incident": "b5_09",
+  "verdict": "incident",
+  "cause": [
+    "k3v9xq2w7m1d",
+    "reporting api (us-2)"
+  ],
+  "class": "third_party_outage",
+  "explanation": "The failures are 503 and 504 answers from the US-2 reporting endpoint only, starting between the 09:00 and 10:00 MDT syncs, which fits the vendor incident that began at 15:38 UTC (09:38 MDT) on exactly those endpoints. The upgraded connector 2.5.0 worked at 09:00 for the US account and keeps working for the EU account.",
+  "tempting_wrong_answer": "Blaming the connector upgrade to 2.5.0 at 08:20 with its larger page size."
+}

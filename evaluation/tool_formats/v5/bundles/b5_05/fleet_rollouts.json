@@ -1,0 +1,76 @@
+{
+  "exported_at": "2026-06-22T09:41:07+02:00",
+  "items": [
+    {
+      "id": "ro-58d90",
+      "artifact": "gateway-fw",
+      "from": "5.1.2",
+      "to": "5.1.3",
+      "created_by": "m.arrieta",
+      "status": "completed",
+      "notes": "TLS library update.",
+      "targets": [
+        {
+          "group": "all-plants",
+          "count": 8,
+          "applied_at": "2026-04-21T11:30:00+02:00"
+        }
+      ]
+    },
+    {
+      "id": "ro-6ab14",
+      "artifact": "scada-hmi",
+      "from": "2.18",
+      "to": "2.19",
+      "created_by": "m.arrieta",
+      "status": "completed",
+      "notes": "New alarm colours in control room.",
+      "targets": [
+        {
+          "group": "control-room",
+          "count": 3,
+          "applied_at": "2026-06-09T08:15:00+02:00"
+        }
+      ]
+    },
+    {
+      "id": "ro-7f21c",
+      "artifact": "gateway-fw",
+      "from": "5.1.3",
+      "to": "5.2.0",
+      "created_by": "i.zubiri",
+      "status": "paused_after_wave_1",
+      "notes": "New OS image from vendor. Faster Modbus polling, settings now come from the image locale (en_US) instead of the per-site file. Wave 2 planned for 24/06.",
+      "targets": [
+        {
+          "gateway": "gw-baz-01",
+          "applied_at": "2026-06-10T13:20:00+02:00"
+        },
+        {
+          "gateway": "gw-lor-01",
+          "applied_at": "2026-06-10T15:45:00+02:00"
+        },
+        {
+          "gateway": "gw-eje-01",
+          "applied_at": "2026-06-11T09:05:00+02:00"
+        }
+      ]
+    },
+    {
+      "id": "ro-80c3e",
+      "artifact": "weather-station-fw",
+      "from": "1.9",
+      "to": "1.10",
+      "created_by": "m.arrieta",
+      "status": "completed",
+      "notes": "Clock drift fix.",
+      "targets": [
+        {
+          "group": "trujillo-met",
+          "count": 1,
+          "applied_at": "2026-06-16T10:00:00+02:00"
+        }
+      ]
+    }
+  ]
+}

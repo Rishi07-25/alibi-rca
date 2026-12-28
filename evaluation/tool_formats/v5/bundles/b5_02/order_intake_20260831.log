@@ -1,0 +1,294 @@
+31/08/2026 00:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 00:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 00:00:37 INFO  order-intake[4.18.0] commit batch: 2 orders, 0 rejected, lag 7s
+31/08/2026 00:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 00:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 00:15:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 13s
+31/08/2026 00:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 00:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 00:30:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 4s
+31/08/2026 00:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 0 orders
+31/08/2026 00:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 00:45:37 INFO  order-intake[4.18.0] commit batch: 0 orders, 0 rejected, lag 7s
+31/08/2026 01:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 01:00:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 01:00:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 13s
+31/08/2026 01:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 0 orders
+31/08/2026 01:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 01:15:37 INFO  order-intake[4.18.0] commit batch: 0 orders, 0 rejected, lag 5s
+31/08/2026 01:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 0 orders
+31/08/2026 01:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 01:30:37 INFO  order-intake[4.18.0] commit batch: 0 orders, 0 rejected, lag 5s
+31/08/2026 01:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 0 orders
+31/08/2026 01:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 01:45:37 INFO  order-intake[4.18.0] commit batch: 0 orders, 0 rejected, lag 9s
+31/08/2026 02:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 02:00:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 02:00:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 8s
+31/08/2026 02:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 02:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 02:15:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 4s
+31/08/2026 02:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 02:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 02:30:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 10s
+31/08/2026 02:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 02:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 02:45:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 7s
+31/08/2026 03:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 03:00:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 03:00:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 9s
+31/08/2026 03:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 03:15:03 ERROR order-intake[4.18.0] edi-gateway sftp connect failed: Connection reset by peer (edi.hartleyboone.example:22)
+31/08/2026 03:15:33 WARN  order-intake[4.18.0] retry 1/3 edi-gateway
+31/08/2026 03:15:34 INFO  order-intake[4.18.0] edi-gateway connected
+31/08/2026 03:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 03:15:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 3s
+31/08/2026 03:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 03:30:03 ERROR order-intake[4.18.0] edi-gateway sftp connect failed: Connection reset by peer (edi.hartleyboone.example:22)
+31/08/2026 03:30:33 WARN  order-intake[4.18.0] retry 1/3 edi-gateway
+31/08/2026 03:30:34 INFO  order-intake[4.18.0] edi-gateway connected
+31/08/2026 03:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 03:30:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 5s
+31/08/2026 03:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 0 orders
+31/08/2026 03:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 03:45:37 INFO  order-intake[4.18.0] commit batch: 0 orders, 0 rejected, lag 13s
+31/08/2026 04:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 04:00:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 04:00:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 4s
+31/08/2026 04:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 0 orders
+31/08/2026 04:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 04:15:37 INFO  order-intake[4.18.0] commit batch: 0 orders, 0 rejected, lag 6s
+31/08/2026 04:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 0 orders
+31/08/2026 04:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 04:30:37 INFO  order-intake[4.18.0] commit batch: 0 orders, 0 rejected, lag 3s
+31/08/2026 04:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 0 orders
+31/08/2026 04:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 04:45:37 INFO  order-intake[4.18.0] commit batch: 0 orders, 0 rejected, lag 3s
+31/08/2026 05:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 2 orders
+31/08/2026 05:00:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 05:00:37 INFO  order-intake[4.18.0] commit batch: 2 orders, 0 rejected, lag 12s
+31/08/2026 05:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 2 orders
+31/08/2026 05:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 05:15:37 INFO  order-intake[4.18.0] commit batch: 2 orders, 0 rejected, lag 9s
+31/08/2026 05:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 2 orders
+31/08/2026 05:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 05:30:37 INFO  order-intake[4.18.0] commit batch: 2 orders, 0 rejected, lag 8s
+31/08/2026 05:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 2 orders
+31/08/2026 05:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 05:45:37 INFO  order-intake[4.18.0] commit batch: 2 orders, 0 rejected, lag 9s
+31/08/2026 06:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 3 orders
+31/08/2026 06:00:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 06:00:37 INFO  order-intake[4.18.0] commit batch: 3 orders, 0 rejected, lag 12s
+31/08/2026 06:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 2 orders
+31/08/2026 06:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 06:15:37 INFO  order-intake[4.18.0] commit batch: 2 orders, 0 rejected, lag 7s
+31/08/2026 06:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 2 orders
+31/08/2026 06:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 06:30:37 INFO  order-intake[4.18.0] commit batch: 2 orders, 0 rejected, lag 11s
+31/08/2026 06:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 2 orders
+31/08/2026 06:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 06:45:37 INFO  order-intake[4.18.0] commit batch: 2 orders, 0 rejected, lag 13s
+31/08/2026 07:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 5 orders
+31/08/2026 07:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 07:00:37 INFO  order-intake[4.18.0] commit batch: 6 orders, 0 rejected, lag 12s
+31/08/2026 07:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 5 orders
+31/08/2026 07:15:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 07:15:37 INFO  order-intake[4.18.0] commit batch: 6 orders, 0 rejected, lag 7s
+31/08/2026 07:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 5 orders
+31/08/2026 07:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 07:30:37 INFO  order-intake[4.18.0] commit batch: 5 orders, 0 rejected, lag 11s
+31/08/2026 07:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 07:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 07:45:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 13s
+31/08/2026 08:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 7 orders
+31/08/2026 08:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 08:00:37 INFO  order-intake[4.18.0] commit batch: 8 orders, 0 rejected, lag 5s
+31/08/2026 08:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 6 orders
+31/08/2026 08:15:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 08:15:37 INFO  order-intake[4.18.0] commit batch: 7 orders, 0 rejected, lag 12s
+31/08/2026 08:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 6 orders
+31/08/2026 08:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 08:30:37 INFO  order-intake[4.18.0] commit batch: 6 orders, 0 rejected, lag 7s
+31/08/2026 08:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 6 orders
+31/08/2026 08:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 08:45:37 INFO  order-intake[4.18.0] commit batch: 6 orders, 0 rejected, lag 11s
+31/08/2026 09:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 9 orders
+31/08/2026 09:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 09:00:37 INFO  order-intake[4.18.0] commit batch: 10 orders, 0 rejected, lag 5s
+31/08/2026 09:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 8 orders
+31/08/2026 09:15:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 09:15:37 INFO  order-intake[4.18.0] commit batch: 9 orders, 0 rejected, lag 12s
+31/08/2026 09:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 8 orders
+31/08/2026 09:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 09:30:37 INFO  order-intake[4.18.0] commit batch: 8 orders, 0 rejected, lag 6s
+31/08/2026 09:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 8 orders
+31/08/2026 09:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 09:45:37 INFO  order-intake[4.18.0] commit batch: 8 orders, 0 rejected, lag 7s
+31/08/2026 10:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 10 orders
+31/08/2026 10:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 10:00:37 INFO  order-intake[4.18.0] commit batch: 11 orders, 0 rejected, lag 6s
+31/08/2026 10:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 10 orders
+31/08/2026 10:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 10:15:37 INFO  order-intake[4.18.0] commit batch: 10 orders, 0 rejected, lag 4s
+31/08/2026 10:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 10 orders
+31/08/2026 10:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 10:30:37 INFO  order-intake[4.18.0] commit batch: 10 orders, 0 rejected, lag 11s
+31/08/2026 10:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 9 orders
+31/08/2026 10:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 10:45:37 INFO  order-intake[4.18.0] commit batch: 9 orders, 0 rejected, lag 7s
+31/08/2026 11:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 7 orders
+31/08/2026 11:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 11:00:37 INFO  order-intake[4.18.0] commit batch: 8 orders, 0 rejected, lag 10s
+31/08/2026 11:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 7 orders
+31/08/2026 11:15:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 11:15:37 INFO  order-intake[4.18.0] commit batch: 8 orders, 0 rejected, lag 7s
+31/08/2026 11:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 7 orders
+31/08/2026 11:30:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 11:30:37 INFO  order-intake[4.18.0] commit batch: 8 orders, 0 rejected, lag 8s
+31/08/2026 11:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 6 orders
+31/08/2026 11:45:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 11:45:37 INFO  order-intake[4.18.0] commit batch: 7 orders, 0 rejected, lag 5s
+31/08/2026 12:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 6 orders
+31/08/2026 12:00:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 12:00:37 INFO  order-intake[4.18.0] commit batch: 6 orders, 0 rejected, lag 13s
+31/08/2026 12:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 6 orders
+31/08/2026 12:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 12:15:37 INFO  order-intake[4.18.0] commit batch: 6 orders, 0 rejected, lag 8s
+31/08/2026 12:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 6 orders
+31/08/2026 12:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 12:30:37 INFO  order-intake[4.18.0] commit batch: 6 orders, 0 rejected, lag 5s
+31/08/2026 12:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 6 orders
+31/08/2026 12:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 12:45:37 INFO  order-intake[4.18.0] commit batch: 6 orders, 0 rejected, lag 3s
+31/08/2026 13:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 13:00:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 13:00:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 13s
+31/08/2026 13:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 13:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 13:15:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 7s
+31/08/2026 13:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 13:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 13:30:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 3s
+31/08/2026 13:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 13:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 13:45:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 7s
+31/08/2026 14:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 6 orders
+31/08/2026 14:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 14:00:37 INFO  order-intake[4.18.0] commit batch: 7 orders, 0 rejected, lag 7s
+31/08/2026 14:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 5 orders
+31/08/2026 14:15:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 14:15:37 INFO  order-intake[4.18.0] commit batch: 6 orders, 0 rejected, lag 8s
+31/08/2026 14:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 5 orders
+31/08/2026 14:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 14:30:37 INFO  order-intake[4.18.0] commit batch: 5 orders, 0 rejected, lag 8s
+31/08/2026 14:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 5 orders
+31/08/2026 14:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 14:45:37 INFO  order-intake[4.18.0] commit batch: 5 orders, 0 rejected, lag 11s
+31/08/2026 15:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 5 orders
+31/08/2026 15:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 15:00:37 INFO  order-intake[4.18.0] commit batch: 6 orders, 0 rejected, lag 11s
+31/08/2026 15:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 5 orders
+31/08/2026 15:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 15:15:37 INFO  order-intake[4.18.0] commit batch: 5 orders, 0 rejected, lag 11s
+31/08/2026 15:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 5 orders
+31/08/2026 15:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 15:30:37 INFO  order-intake[4.18.0] commit batch: 5 orders, 0 rejected, lag 12s
+31/08/2026 15:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 15:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 15:45:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 14s
+31/08/2026 16:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 6 orders
+31/08/2026 16:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 16:00:37 INFO  order-intake[4.18.0] commit batch: 7 orders, 0 rejected, lag 10s
+31/08/2026 16:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 6 orders
+31/08/2026 16:15:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 16:15:37 INFO  order-intake[4.18.0] commit batch: 7 orders, 0 rejected, lag 11s
+31/08/2026 16:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 5 orders
+31/08/2026 16:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 16:30:37 INFO  order-intake[4.18.0] commit batch: 5 orders, 0 rejected, lag 7s
+31/08/2026 16:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 5 orders
+31/08/2026 16:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 16:45:37 INFO  order-intake[4.18.0] commit batch: 5 orders, 0 rejected, lag 13s
+31/08/2026 17:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 17:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 17:00:37 INFO  order-intake[4.18.0] commit batch: 5 orders, 0 rejected, lag 3s
+31/08/2026 17:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 17:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 17:15:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 7s
+31/08/2026 17:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 17:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 17:30:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 13s
+31/08/2026 17:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 17:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 17:45:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 7s
+31/08/2026 18:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 18:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 18:00:37 INFO  order-intake[4.18.0] commit batch: 5 orders, 0 rejected, lag 12s
+31/08/2026 18:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 18:15:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 18:15:37 INFO  order-intake[4.18.0] commit batch: 5 orders, 0 rejected, lag 3s
+31/08/2026 18:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 18:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 18:30:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 10s
+31/08/2026 18:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 3 orders
+31/08/2026 18:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 18:45:37 INFO  order-intake[4.18.0] commit batch: 3 orders, 0 rejected, lag 10s
+31/08/2026 19:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 2 orders
+31/08/2026 19:00:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 19:00:37 INFO  order-intake[4.18.0] commit batch: 3 orders, 0 rejected, lag 8s
+31/08/2026 19:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 2 orders
+31/08/2026 19:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 19:15:37 INFO  order-intake[4.18.0] commit batch: 2 orders, 0 rejected, lag 4s
+31/08/2026 19:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 2 orders
+31/08/2026 19:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 19:30:37 INFO  order-intake[4.18.0] commit batch: 2 orders, 0 rejected, lag 13s
+31/08/2026 19:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 19:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 19:45:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 14s
+31/08/2026 20:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 3 orders
+31/08/2026 20:00:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 20:00:37 INFO  order-intake[4.18.0] commit batch: 3 orders, 0 rejected, lag 9s
+31/08/2026 20:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 3 orders
+31/08/2026 20:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 20:15:37 INFO  order-intake[4.18.0] commit batch: 3 orders, 0 rejected, lag 10s
+31/08/2026 20:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 3 orders
+31/08/2026 20:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 20:30:37 INFO  order-intake[4.18.0] commit batch: 3 orders, 0 rejected, lag 4s
+31/08/2026 20:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 3 orders
+31/08/2026 20:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 20:45:37 INFO  order-intake[4.18.0] commit batch: 3 orders, 0 rejected, lag 12s
+31/08/2026 21:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 4 orders
+31/08/2026 21:00:35 INFO  order-intake[4.18.0] edi-gateway: 2 files, 2 orders
+31/08/2026 21:00:37 INFO  order-intake[4.18.0] commit batch: 6 orders, 0 rejected, lag 3s
+31/08/2026 21:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 3 orders
+31/08/2026 21:15:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 21:15:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 8s
+31/08/2026 21:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 3 orders
+31/08/2026 21:30:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 21:30:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 9s
+31/08/2026 21:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 3 orders
+31/08/2026 21:45:35 INFO  order-intake[4.18.0] edi-gateway: 1 files, 1 orders
+31/08/2026 21:45:37 INFO  order-intake[4.18.0] commit batch: 4 orders, 0 rejected, lag 11s
+31/08/2026 22:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 2 orders
+31/08/2026 22:00:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 22:00:37 INFO  order-intake[4.18.0] commit batch: 2 orders, 0 rejected, lag 9s
+31/08/2026 22:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 22:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 22:15:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 5s
+31/08/2026 22:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 22:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 22:30:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 7s
+31/08/2026 22:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 22:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 22:45:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 14s
+31/08/2026 23:00:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 23:00:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 23:00:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 9s
+31/08/2026 23:15:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 23:15:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 23:15:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 3s
+31/08/2026 23:30:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 23:30:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 23:30:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 9s
+31/08/2026 23:45:02 INFO  order-intake[4.18.0] poll shopfront outbox: 1 orders
+31/08/2026 23:45:35 INFO  order-intake[4.18.0] edi-gateway: 0 files
+31/08/2026 23:45:37 INFO  order-intake[4.18.0] commit batch: 1 orders, 0 rejected, lag 11s

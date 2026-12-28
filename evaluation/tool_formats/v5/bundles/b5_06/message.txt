@@ -1,0 +1,11 @@
+From: Peter Barasa
+To: #data-help
+19 Feb 2026, 08:41 EAT
+
+Morning. The active loans tile on the exec dashboard says 30,028 today, yesterday it was 38,812. We did not lose
+23% of the book overnight, disbursements yesterday were normal. Core banking shows more than 38 thousand running loans.
+The board pack goes out on Friday at noon, can someone look please?
+
+    Brian Mutiso, 08:55: the build tonight had one red line, the credit bureau scores did not arrive (their SFTP, second day). maybe it is that
+    Achieng Odhiambo, 09:10: core extract for loans is complete, I compared stg_loans with the source count
+    Peter Barasa, 20 Feb 07:50: still wrong today

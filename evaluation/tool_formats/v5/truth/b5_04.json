@@ -1,0 +1,10 @@
+{
+  "incident": "b5_04",
+  "verdict": "incident",
+  "cause": [
+    "e-1198"
+  ],
+  "class": "capacity",
+  "explanation": "/pgwal is flat near 20 GB until 10.11 about 10:00 and then climbs in a straight line of almost 3 GB per hour; the slot list shows billett_stream inactive and holding back almost all of it, and change E-1198 deleted the connector that read that slot at 10:06 that day. The bulk update on 17.11 added only about 10 GB of the 500 GB.",
+  "tempting_wrong_answer": "Blaming the hist.billettsalg bulk UPDATE (E-1206), which is the statement running when the server panicked."
+}

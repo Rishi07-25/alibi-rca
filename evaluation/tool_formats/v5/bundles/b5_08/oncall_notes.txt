@@ -1,0 +1,10 @@
+Data on-call handover, Thu 05/21/2026 (ET)
+
+04:39 AM  Page for claims_severity_features. Timed out at 3 h. Looking back it was already slow on Tuesday and Wednesday, nobody noticed because it finished.
+05:20 AM  Started a rerun by hand, same settings. Will know around 8.
+07:10 AM  Wanted the Spark UI for the slow runs. Event log lives on HDFS and goes away with the cluster. Same for the YARN container logs, no copy in S3.
+07:25 AM  No node metrics either, CloudWatch agent is not installed on these clusters. Asked cloudops whether they have anything per host.
+08:10 AM  Rerun at stage 4 after 2 h 40, so slow as well. Killed it to free the quota.
+08:30 AM  AWS Health dashboard for our account: no open or recent events for EMR, EC2 or S3 in us-east-1.
+09:15 AM  cloudops: nothing per host. They can turn on instance metrics for tonight's run.
+09:40 AM  Handing over to Dana.

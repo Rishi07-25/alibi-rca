@@ -1,0 +1,61 @@
+{
+  "events": [
+    {
+      "id": 7719203341,
+      "date_happened": 1794780240,
+      "title": "[Warn on {host:fsk-dw01}] Disk usage high",
+      "text": "system.disk.in_use over 0.80 on device /dev/mapper/vg1-pgwal. Notified: @slack-dataplattform-varsler",
+      "alert_type": "warning",
+      "priority": "normal",
+      "source": "monitor alert",
+      "tags": [
+        "env:prod",
+        "host:fsk-dw01",
+        "team:dataplattform"
+      ]
+    },
+    {
+      "id": 7721880127,
+      "date_happened": 1794841440,
+      "title": "[Triggered on {host:fsk-dw01}] Disk usage high",
+      "text": "system.disk.in_use over 0.90 on device /dev/mapper/vg1-pgwal. Notified: @slack-dataplattform-varsler",
+      "alert_type": "error",
+      "priority": "normal",
+      "source": "monitor alert",
+      "tags": [
+        "env:prod",
+        "host:fsk-dw01",
+        "team:dataplattform"
+      ]
+    },
+    {
+      "id": 7722649018,
+      "date_happened": 1794886812,
+      "title": "[Triggered] PostgreSQL not reachable on fsk-dw01",
+      "text": "postgres.can_connect is CRITICAL for 2 checks. FATAL: the database system is in recovery mode. Notified: @pagerduty-dataplattform",
+      "alert_type": "error",
+      "priority": "high",
+      "source": "monitor alert",
+      "tags": [
+        "env:prod",
+        "host:fsk-dw01",
+        "team:dataplattform",
+        "service:ferje_dw"
+      ]
+    },
+    {
+      "id": 7722651190,
+      "date_happened": 1794887052,
+      "title": "[Triggered] Airflow task failures > 5 in 10 min",
+      "text": "airflow.ti_failures: 11. DAGs: ais_posisjoner, belegg_time, avganger_i_dag. Notified: @slack-dataplattform-varsler",
+      "alert_type": "error",
+      "priority": "normal",
+      "source": "monitor alert",
+      "tags": [
+        "env:prod",
+        "service:airflow",
+        "team:dataplattform"
+      ]
+    }
+  ]
+}
