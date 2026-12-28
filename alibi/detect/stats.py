@@ -64,6 +64,7 @@ def _robust(values: list[float]) -> tuple[float, float]:
 
 ONSET_SHARE = 0.1
 SPARSE = timedelta(hours=5)
+EXPORT_LAG = timedelta(hours=6)
 
 
 def _climbs(sizes: list[float]) -> bool:
@@ -87,6 +88,9 @@ class MetricIndex:
     def __init__(self, points: list[MetricPoint], cfg: DetectConfig) -> None:
         self.cfg = cfg
         self._series: dict[SeriesKey, list[MetricPoint]] = {}
+        self.add(points)
+
+    def add(self, points: list[MetricPoint]) -> None:
         for p in points:
             self._series.setdefault(SeriesKey(p.metric, p.component, p.segment), []).append(p)
         self._cadence: dict[SeriesKey, timedelta] = {}
@@ -118,6 +122,8 @@ class MetricIndex:
 
     def baseline(self, key: SeriesKey, ts: datetime, weekday: bool = False) -> Baseline | None:
         slot = self._by_slot.get(key, {}).get((ts.hour, ts.minute))
+        if self.cadence(key) >= timedelta(hours=20):  # one figure a day: the clock change must not split the history
+            slot = self._series[key]
         if not slot:
             slot = self._nearest_slot(key, ts)
         lo = ts - timedelta(days=self.cfg.history_days)
@@ -164,9 +170,11 @@ class MetricIndex:
     def latest(self, key: SeriesKey, ts: datetime) -> MetricPoint | None:
         """The value that was current at a time. For a daily figure that is the last row, even if it is a day old."""
         near = self.point_at(key, ts)
-        if near is not None or not self.is_sparse(key):
+        if near is not None:
             return near
-        past = [p for p in self._series[key] if p.ts <= ts and ts - p.ts <= 2.5 * self.cadence(key)]
+        # An hourly export is often taken a while before the report about it is finished.
+        reach = 2.5 * self.cadence(key) if self.is_sparse(key) else EXPORT_LAG
+        past = [p for p in self._series[key] if p.ts <= ts and ts - p.ts <= reach]
         return past[-1] if past else None
 
     def _usual_for_weekday(self, key: SeriesKey, p: MetricPoint, direction: str | None) -> bool:

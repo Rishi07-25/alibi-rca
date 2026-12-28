@@ -74,6 +74,34 @@ def moved_after(bundle: Bundle, index: MetricIndex, names: list[str], text: str,
     return None
 
 
+def main_part(index: MetricIndex, key: SeriesKey, at: datetime) -> tuple[str, float, str] | None:
+    """The part of a total that accounts for most of its move: (name, share, evidence ID)."""
+    parts = [k for k in index.find(key.metric, key.component) if k.segment]
+    if key.segment is not None or len(parts) < 2:
+        return None
+    point = index.latest(key, at)
+    usual = index.baseline(key, point.ts) if point else None
+    if point is None or usual is None or point.value == usual.median:
+        return None
+    best = None
+    for part in parts:
+        now = next((p for p in index.series(part) if p.ts == point.ts), None)
+        before = index.baseline(part, point.ts)
+        moved = (now.value if now else 0.0) - (before.median if before else 0.0)
+        share = moved / (point.value - usual.median)
+        if best is None or share > best[1]:
+            best = (part.segment or "", share, now.evidence_id if now else point.evidence_id)
+    return best if best and best[1] >= 0.5 else None
+
+
+def names_part(text: str, segment: str) -> str | None:
+    """A change that names the very site, service or feed that is off."""
+    for piece in segment.split(" / "):
+        if len(piece) >= 4 and any(c.isalpha() for c in piece) and re.search(rf"(?i)(?<!\w){re.escape(piece)}(?!\w)", text):
+            return piece
+    return None
+
+
 def _heads(job: str) -> list[str]:
     """fechamento-diario is also just called fechamento."""
     parts = norm(job).split("_")
@@ -106,6 +134,19 @@ def sql_effect(diff: str, direction: str | None) -> str | None:
             if rx.search(ln) and not any(_like(ln, o) for o in other):
                 return f"the change {verb} '{ln[:120]}', which can make the figure {'fall' if direction == 'drop' else 'rise'}"
     return None
+
+
+_SCHEDULE = re.compile(r"(?i)time_?zone|\btz\b|\bcron|schedule|daylight|\butc\b|\b[A-Z][a-z]+/[A-Z][a-z]+\b")
+
+
+def clock_effect(text: str, moved_hours: float | None) -> str | None:
+    """A daily time that jumped by a whole hour or more fits a change of time zone or schedule."""
+    if moved_hours is None or not _SCHEDULE.search(text):
+        return None
+    whole = round(moved_hours)
+    if whole == 0 or abs(whole) > 14 or abs(moved_hours - whole) > 0.25:
+        return None
+    return f"the change touches a schedule or time zone, and the time moved by {moved_hours:+.1f} h"
 
 
 def _like(a: str, b: str) -> bool:

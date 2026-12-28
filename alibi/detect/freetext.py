@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import re
 from dataclasses import replace
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from alibi.bundle.prose import plain, quoted_numbers
-from alibi.bundle.records import Bundle, LogLine, Signal
+from alibi.bundle.records import Bundle, LogLine, RunRecord, Signal, unsettled
+from alibi.detect.derived import derived_series
 from alibi.detect.stats import MetricIndex, SeriesKey
 from alibi.evidence import EvidenceStore
 from alibi.investigate.lineage import Lineage, norm
@@ -30,6 +31,8 @@ MIN_NAME_MATCH = 0.5  # share of a metric name's words that the text must contai
 def resolve_free_text(sig: Signal, bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceStore) -> Signal:
     words = _words(sig.message)
     direction = _direction(words)
+    if sig.observed_at is None:  # an undated report was written when the evidence was collected
+        sig = replace(sig, observed_at=_last_moment(bundle))
     component = _component(words, bundle, graph)
     how = "named in the text"
     key, observed_at = _quoted_value(sig, index), sig.observed_at
@@ -39,12 +42,16 @@ def resolve_free_text(sig: Signal, bundle: Bundle, index: MetricIndex, graph: Li
         key, observed_at = _series(sig, words, index, component, direction)
     job = _failed_job(words, bundle) if key is None else None
     if key is None and job is None:
+        job = _newly_broken_job(words, bundle, sig.observed_at)
+    index.add(derived_series(bundle.metrics))
+    if key is None and job is None:
         key, observed_at = _furthest_off(sig, index, direction), sig.observed_at
         how = "not named in the text, but the figure furthest from its usual value at that time"
     elif key is not None and observed_at is not None:
         other = _same_table_or_job(sig, bundle, index, key, observed_at, direction)
         if other is not None:
-            key, how = other, f"since {key.label()}, which the text names, is at its usual value"
+            how = f"since {key.label()}, which the text names, is at its usual value"
+            key, observed_at = other
     if key is not None and observed_at is not None:
         point = index.latest(key, observed_at)
         time_basis = "time given in the text" if sig.observed_at else "no time in the text, so the latest data point is assumed"
@@ -81,6 +88,8 @@ def resolve_named_metric(sig: Signal, index: MetricIndex, store: EvidenceStore) 
     direction = _direction(_words(text))
     keys = [k for k in index.series_keys() if "_" in k.metric and re.search(rf"(?<!\w){re.escape(k.metric)}(?!\w)", text)]
     keys = keys or _by_rare_word(text, index, sig.observed_at, direction)
+    quoted = _quoted_value(sig, index) if not keys else None
+    keys = keys or ([quoted] if quoted else [])
     same = [k for k in keys if norm(k.component) == norm(sig.component)] or keys
     if not same:
         return sig
@@ -206,7 +215,7 @@ def _abnormality(index: MetricIndex, key: SeriesKey, at: datetime, direction: st
 
 def _same_table_or_job(
     sig: Signal, bundle: Bundle, index: MetricIndex, key: SeriesKey, at: datetime, direction: str | None
-) -> SeriesKey | None:
+) -> tuple[SeriesKey, datetime] | None:
     """When the named figure looks normal, another one of the same table, or of the job runs, may be the broken one."""
     limit = index.cfg.robust_z_threshold
     if _abnormality(index, key, at, direction) >= limit:
@@ -215,7 +224,26 @@ def _same_table_or_job(
     near = [k for k in index.series_keys() if k.component == key.component or (k.metric, k.component) in runs]
     ranked = [(_abnormality(index, k, at, direction), k.label(), k) for k in near]
     best = max(ranked, key=lambda r: r[:2], default=None)
-    return best[2] if best and best[0] >= FAR_OFF * limit else None
+    if best and best[0] >= FAR_OFF * limit:
+        return best[2], at
+    return _earlier_that_day(index, near, at, direction)
+
+
+def _earlier_that_day(
+    index: MetricIndex, keys: list[SeriesKey], at: datetime, direction: str | None
+) -> tuple[SeriesKey, datetime] | None:
+    """Figures per hour can be back to normal by the time someone writes, and still be wrong for the hours before."""
+    limit, found = FAR_OFF * index.cfg.robust_z_threshold, []
+    for key in keys:
+        if index.is_sparse(key):
+            continue
+        recent = [p.ts for p in index.series(key) if at - timedelta(hours=24) <= p.ts <= at]
+        off = [(_abnormality(index, key, t, direction), t) for t in recent]
+        bad = [t for size, t in off if size >= limit]
+        if len(bad) >= 2:
+            found.append((max(off)[0], key.label(), key, bad[-1]))
+    best = max(found, key=lambda r: r[:2], default=None)
+    return (best[2], best[3]) if best else None
 
 
 def _failed_job(words: set[str], bundle: Bundle) -> tuple[str, datetime] | None:
@@ -226,6 +254,36 @@ def _failed_job(words: set[str], bundle: Bundle) -> tuple[str, datetime] | None:
         return None
     last = max(runs, key=lambda r: (len(norm(r.job).split("_")), r.started_at))
     return last.job, last.started_at
+
+
+def _last_moment(bundle: Bundle) -> datetime | None:
+    times = [ln.ts for ln in bundle.logs if ln.ts] + [p.ts for p in bundle.metrics]
+    times += [r.started_at for r in bundle.runs if r.started_at]
+    return max(times, default=None)
+
+
+def _newly_broken_job(words: set[str], bundle: Bundle, at: datetime | None) -> tuple[str, datetime] | None:
+    """The job that used to work and has failed in every recent run. One that the text hints at goes first."""
+    if at is None:
+        return None
+    by_job: dict[str, list[RunRecord]] = {}
+    for r in bundle.runs:
+        if r.started_at and r.started_at <= at and not unsettled(r.status):
+            by_job.setdefault(r.job, []).append(r)
+    found = []
+    for job, runs in by_job.items():
+        runs.sort(key=lambda r: r.started_at)  # type: ignore[arg-type,return-value]
+        bad = [_failed(r) for r in runs]
+        streak = next((i for i, b in enumerate(reversed(bad)) if not b), len(bad))
+        before = bad[: len(bad) - streak]
+        if streak >= 2 and len(before) >= 5 and sum(before) <= 0.2 * len(before):
+            found.append((len(set(norm(job).split("_")) & words), streak, job, runs[-1].started_at))
+    best = max(found, default=None)
+    return (best[2], best[3]) if best else None
+
+
+def _failed(r: RunRecord) -> bool:
+    return any(w in r.status.lower() for w in ("fail", "error", "timeout", "timed_out", "killed", "abort", "cancel"))
 
 
 def _record(store: EvidenceStore, sig: Signal, text: str) -> None:

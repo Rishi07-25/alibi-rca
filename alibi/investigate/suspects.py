@@ -42,6 +42,7 @@ WEIGHTS = {
     "effect": (1.0, 0.0),
 }
 NO_LINEAGE = "no lineage provided"
+UNMAPPED = (NO_LINEAGE, "the symptom's component is not in the lineage")
 EXPLAINED_PENALTY = 3.0
 SYMPTOM_SOURCES = ("error_burst", "run_failures")  # suspects that are the failure's own errors
 DERIVED_PENALTY = 1.0  # suspects inferred from symptoms are less specific than recorded changes
@@ -53,6 +54,7 @@ class Check:
     detail: str
     evidence: list[str] = field(default_factory=list)
     about: str | None = None  # the component whose errors this check read
+    coincidence: bool = False  # it only says that two things happened close together
     decisive: bool = False  # strong enough to count as a before-and-after comparison
 
 
@@ -355,7 +357,7 @@ def run_checks(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, index
     s.checks["output"] = _output(s, det, graph, index, observed)
     s.checks["control"] = _control(s, bundle, det, index, observed)
     s.checks["runs"] = _runs(s, bundle, graph, observed)
-    if graph.empty and s.source in ("change", "event"):
+    if s.source in ("change", "event") and s.checks["lineage"].detail in UNMAPPED:
         _without_lineage(s, bundle, det, index, observed)
     if graph.empty or not bundle.metrics or s.checks["control"].result == "unknown":  # nothing stronger, so read the errors
         s.checks["wording"] = _wording(s, bundle, det, graph, observed)
@@ -371,17 +373,29 @@ def _without_lineage(s: Suspect, bundle: Bundle, det: Detection, index: MetricIn
         s.checks["lineage"] = Check("for", f"no lineage was given, but {pair[0]} and {pair[1]} share their name", s.evidence[:1])
     if s.ts is None or observed is None or s.checks["timing"].result != "for":
         return
+    if s.checks["lineage"].result == "unknown" and det.series:
+        part = (det.series.segment, 1.0, "") if det.series.segment else links.main_part(index, det.series, observed)
+        hit = links.names_part(f"{s.summary} {s.component or ''}", part[0]) if part else None
+        if part and hit:
+            detail = f"no lineage was given, but it names {hit}, where {part[1]:.0%} of the move is"
+            s.checks["lineage"] = Check("for", detail, [*s.evidence[:1], *([part[2]] if part[2] else [])])
+    z = float(str((det.baseline or {}).get("robust_z") or 0.0)) if det.series else 0.0
+    direction = "drop" if z < 0 else "rise" if z > 0 else None
+    effect = links.sql_effect(change.diff, direction) if change else None
+    effect = effect or links.clock_effect(s.summary, _hours_moved(det))
     moved = links.moved_after(bundle, index, names, s.summary, s.ts, observed)
     if moved:
         label, onset, ids, last, first = moved
         text = f"{label} left its usual range at the first run after this change ({last.value:g}, then {first.value:g} at {iso(onset)})"
         s.checks["output"] = Check("for", text, [last.evidence_id, *ids])
-    elif s.checks["output"].result == "unknown" and det.series and det.onset:
+    elif s.checks["output"].result in ("unknown", "neutral") and det.series and det.onset:
         lag = (det.onset - s.ts).total_seconds() / 3600
         steps = lag / max(index.cadence(det.series).total_seconds() / 3600, 1 / 60)
         sparse, label = index.is_sparse(det.series), det.series.label()
-        if lag >= -0.25 and steps <= (1 if sparse else 2):
-            s.checks["output"] = Check("for", f"{label} began to move within {max(lag, 0):.1f} h of it", s.evidence[:1])
+        # A daily figure that turned the day after may owe that to anything of two days, so it needs a second reason.
+        if lag >= -0.25 and steps <= (1 if sparse and not effect else 2):
+            text = f"{label} began to move within {max(lag, 0):.1f} h of it"
+            s.checks["output"] = Check("for", text, s.evidence[:1], coincidence=True)
         elif lag > 6 and not sparse:
             s.checks["output"] = Check("against", f"{label} stayed normal for {lag:.0f} h after it", s.evidence[:1])
     elif s.checks["output"].result == "unknown" and bundle.signal and bundle.signal.kind == "job_failure":
@@ -389,11 +403,21 @@ def _without_lineage(s: Suspect, bundle: Bundle, det: Detection, index: MetricIn
         if len(fine) >= 2 and det.onset and fine[-1].started_at <= det.onset:
             text = f"{fine[0].job} still succeeded {len(fine)} times after this change before it began to fail"
             s.checks["output"] = Check("against", text, [fine[0].evidence_id, fine[-1].evidence_id])
-    value = (det.deviation or 0.0) if det.series else 0.0
-    direction = "drop" if value < 0 else "rise" if value > 0 else None
-    effect = links.sql_effect(change.diff, direction) if change else None
     if effect:
-        s.checks["effect"] = Check("for", effect, [change.diff_evidence_id or change.evidence_id])
+        s.checks["effect"] = Check("for", effect, [change.diff_evidence_id or change.evidence_id] if change else s.evidence[:1])
+
+
+def only_close_in_time(s: Suspect) -> bool:
+    """Nothing ties this suspect to the failure except that it came just before it."""
+    return set(s.supports()) == {"timing", "output"} and s.checks["output"].coincidence
+
+
+def _hours_moved(det: Detection) -> float | None:
+    """How far a time of day moved, when the figure of the symptom is one."""
+    usual = (det.baseline or {}).get("median")
+    if det.series is None or det.deviation is None or not isinstance(usual, float) or not 0 < usual < 24:
+        return None
+    return det.deviation * usual
 
 
 def score(s: Suspect) -> float:
@@ -425,7 +449,7 @@ def _lineage(s: Suspect, det: Detection, graph: Lineage) -> Check:
     if graph.empty:
         return Check("unknown", NO_LINEAGE)
     if not det.signal_node or det.signal_node not in graph.names:
-        return Check("unknown", "the symptom's component is not in the lineage")
+        return Check("unknown", UNMAPPED[1])
     if s.node is None:
         return Check("unknown", f"component {s.component!r} is not in the lineage")
     dist = dict(graph.upstream(det.signal_node))
@@ -658,6 +682,14 @@ def _still_working(s: Suspect, bundle: Bundle, det: Detection, observed: datetim
     return set(_specific(" ".join(f"{ln.message} {ln.context}" for ln in lines)[:2_000_000]))
 
 
+_REFUSED = re.compile(r"(?i)\b(?:response|status|code|http)\D{0,12}[45]\d\d\b|timed? ?out|refused|denied|unreachable")
+
+
+def _is_trouble(ln: LogLine) -> bool:
+    """Tools that will try again log a refused request as a warning."""
+    return ln.level in ("ERROR", "CRITICAL") or (ln.level == "WARN" and _REFUSED.search(ln.message) is not None)
+
+
 def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observed: datetime | None) -> Check:
     if s.source not in ("change", "event") or s.ts is None or observed is None:
         return Check("unknown", "")
@@ -675,11 +707,7 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
     }
     before = {template(ln.message) for ln in lines if ln.ts and ln.ts < s.ts and ln.evidence_id not in in_outage}
     feeds = {n for n, _ in graph.upstream(det.signal_node)} if det.signal_node else set()
-    new = [
-        ln
-        for ln in lines
-        if ln.ts and s.ts <= ln.ts <= observed and ln.level in ("ERROR", "CRITICAL") and template(ln.message) not in before
-    ]
+    new = [ln for ln in lines if ln.ts and s.ts <= ln.ts <= observed and _is_trouble(ln) and template(ln.message) not in before]
     new = [ln for ln in new if not feeds or graph.resolve(ln.component) in feeds]
     pointed = quoted_lines(bundle) if graph.empty else []  # the lines with the very figure that was reported
     new += [ln for ln in pointed if ln.ts and s.ts <= ln.ts <= observed and ln not in new]

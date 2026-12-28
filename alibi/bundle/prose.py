@@ -28,7 +28,30 @@ def report_strength(text: str) -> int:
         return 0
     trouble = len({m.group(1).lower() for m in _TROUBLE.finditer(text)})
     letter = len(set(_LETTER.findall(text)))
+    if _is_letter(text):  # whatever language it is written in
+        trouble, letter = max(trouble, 1), max(letter, 2)
     return trouble + 2 * letter if trouble and (letter or trouble >= 3) else 0
+
+
+def _is_letter(text: str) -> bool:
+    """A mail starts with lines such as "From: ...", in any language, and one of them holds an address or its placeholder."""
+    head = text.lstrip().splitlines()[:8]
+    fields = [ln for ln in head if re.match(r"^[^\W\d_][\w\- ]{0,14}:\s*\S", ln)]
+    return len(fields) >= 3 and any(re.search(r"\S+@\S+|<EMAIL_\d+>", ln) for ln in fields)
+
+
+_MESSAGE_START = re.compile(r"^(?:\[|-{2,}\s*|\*\*|(?:Date|Sent|Fecha|Data|Datum|Enviado|Gesendet|Envoy\S+):\s*|(?=\d))")
+
+
+def last_message(text: str, us_dates: bool = False) -> str | None:
+    """The time of the last message, for a text that holds several. By then everything that was said was known."""
+    times = []
+    for line in text.splitlines():
+        m = _MESSAGE_START.match(line)
+        found = find_time(line[m.end() : m.end() + 48], us_dates) if m else None
+        if found and found[2] <= 5 and ":" in line[m.end() + found[2] : m.end() + found[3]]:
+            times.append((found[0].replace(tzinfo=None), line[m.end() + found[2] : m.end() + found[3]]))
+    return max(times)[1] if len(times) >= 2 else None
 
 
 def reported_at(text: str, us_dates: bool = False) -> str | None:

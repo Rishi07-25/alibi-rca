@@ -118,4 +118,4 @@ _DIGITS = re.compile(r"\d+")
 
 def template(message: str) -> str:
     """A log message with its numbers blanked, so repeats of the same message compare equal."""
-    return _DIGITS.sub("#", message)[:120]
+    return _DIGITS.sub("#", message)[:240]

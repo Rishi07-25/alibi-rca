@@ -12,6 +12,8 @@ import ast
 import re
 from typing import Any
 
+from alibi.bundle import exports
+
 Record = dict[str, Any]
 Item = tuple[str, Record, Any]
 
@@ -33,6 +35,11 @@ def recognise(obj: Any, records: list[tuple[Record, int | None]]) -> tuple[str, 
     firing = [rec for rec, _ in records if _is_firing_alert(rec)]
     if firing and len(firing) == len(records):
         return "Alertmanager alerts", [(kind, rec, orig, None) for kind, rec, orig in _alert_list(firing)]
+    if records and all(exports.is_admin_action(rec) for rec, _ in records):
+        return "admin audit trail", exports.admin_actions(records)
+    talk = exports.chat([rec for rec, _ in records])
+    if talk is not None:
+        return "chat export", [("signal", talk, records[0][0], None)]
     for name, matches, convert in _PER_RECORD:
         hits = [(rec, line) for rec, line in records if matches(rec)]
         if hits and len(hits) * 2 >= len(records):
@@ -104,7 +111,8 @@ def _alertmanager(obj: Record) -> list[Item] | None:
     if not alerts or not any("labels" in a and ("startsAt" in a or "annotations" in a) for a in alerts):
         return None
     out: list[Item] = []
-    for a in sorted(alerts, key=lambda a: str(a.get("startsAt") or "9")):
+    # The most severe alert of a group is the one to investigate; among equals, the first.
+    for a in sorted(alerts, key=lambda a: (_severity(a), str(a.get("startsAt") or "9"))):
         labels, notes = _d(a.get("labels")), _d(a.get("annotations"))
         rec = _compact(
             {
@@ -118,6 +126,11 @@ def _alertmanager(obj: Record) -> list[Item] | None:
         )
         out.append(("signal" if not out else "alerts", rec | {"fired_at": a.get("startsAt")}, a))
     return out
+
+
+def _severity(alert: Record) -> int:
+    word = str(_d(alert.get("labels")).get("severity") or "").lower()
+    return next((i for i, w in enumerate(("critical", "page", "high", "error", "warn", "info")) if w in word), 3)
 
 
 def _is_firing_alert(r: Record) -> bool:
@@ -584,6 +597,8 @@ _WHOLE_FILE = (
     ("status page", _status_page),
     ("Terraform plan", _infra_plan),
     ("issue tracker ticket", _ticket),
+    ("build server", exports.build_server),
+    ("service desk incident", exports.service_desk),
 )
 _PER_RECORD = (
     ("Cloud Logging export", _is_log_entry, _log_entry),
@@ -594,6 +609,7 @@ _PER_RECORD = (
     ("CloudTrail events", _is_cloud_api_call, _cloud_api_call),
     ("schema registry versions", _is_schema_version, _schema_version),
     ("Datadog events", _is_monitor_event, _monitor_event),
+    ("log search result", exports.is_search_result, exports.search_result),
 )
 
 

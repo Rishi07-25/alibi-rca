@@ -17,9 +17,13 @@ _PLACES += ("Europe/Paris", "Europe/Athens", "Australia/Sydney", "Asia/Tokyo", "
 _PLACES += ("Africa/Johannesburg", "Africa/Lagos", "Pacific/Auckland", "Asia/Jakarta", "Asia/Manila", "Australia/Perth")
 _PLACES += ("America/Halifax", "America/Anchorage", "Asia/Karachi", "Europe/Moscow")
 _MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), start=1)}
+# The first three letters of the months in other languages, where they differ from English and mean only one month.
+_MONTHS |= {"ene": 1, "gen": 1, "fev": 2, "fév": 2, "mrt": 3, "mär": 3, "abr": 4, "avr": 4, "mai": 5, "mei": 5, "mag": 5}
+_MONTHS |= {"maj": 5, "giu": 6, "lug": 7, "ago": 8, "aoû": 8, "set": 9, "out": 10, "okt": 10, "ott": 10, "dic": 12}
+_MONTHS |= {"dez": 12, "déc": 12, "des": 12}
 
 _CLOCK = r"(?P<h>\d{1,2})[:.h](?P<mi>\d{2})(?::(?P<s>\d{2})(?:[.,]\d+)?)?\s?(?P<ap>[AaPp]\.?[Mm]\.?)?"
-_MON = r"(?P<mon>[A-Za-z][a-z]{2})[a-z]{0,6}\.?"
+_MON = r"(?P<mon>[^\W\d_]{3})[^\W\d_]{0,7}\.?"
 _ZONE = r"(?:\s*\(?(?P<z>Z|UTC[+-]\d{1,2}(?::?\d{2})?|[+-]\d{2}:?\d{2}|[A-Z]{3,5})\b\)?)?"
 _SHAPES = (
     rf"(?P<y>\d{{4}})[-/.](?P<m>\d{{1,2}})[-/.](?P<d>\d{{1,2}})(?:[T,]?\s*{_CLOCK})?",
@@ -27,7 +31,7 @@ _SHAPES = (
     rf"(?P<y2>\d{{2}})/(?P<m>\d{{2}})/(?P<d>\d{{2}})\s+{_CLOCK}",
     rf"{_MON}\s+(?P<d>\d{{1,2}}),?\s+{_CLOCK}\s+(?P<y>\d{{4}})",
     rf"{_MON}\s+(?P<d>\d{{1,2}}),?\s+(?P<y>\d{{4}})(?:,?\s+(?:at\s+)?{_CLOCK})?",
-    rf"(?P<d>\d{{1,2}})[\s\-]{_MON}[\s\-,]+(?P<y>\d{{4}})(?:,?\s+(?:at\s+)?{_CLOCK})?",
+    rf"(?P<d>\d{{1,2}})\.?[\s\-](?:de\s)?{_MON}[\s\-,]+(?:de\s)?(?P<y>\d{{4}})(?:,?\s+(?:at\s+)?{_CLOCK})?",
 )
 _FIND = tuple(re.compile(rf"(?<![\w./:-]){shape}{_ZONE}(?![\w/])") for shape in _SHAPES)
 _NUMERIC_DATE = re.compile(r"(?<![\d./-])(\d{1,2})[/.\-](\d{1,2})[/.\-]\d{4}(?!\d)")
@@ -74,6 +78,23 @@ def stated_zone(text: str) -> tzinfo | None:
     now = datetime(2026, 7, 1)
     offsets = {z.utcoffset(now.replace(tzinfo=z)) for z in zones}
     return zones[0] if len(offsets) == 1 else None
+
+
+_PLACE = re.compile(r"\b(?:Africa|America|Asia|Atlantic|Australia|Europe|Indian|Pacific)/[A-Z][A-Za-z_]+(?:/[A-Z][A-Za-z_]+)?\b")
+_OFFSET = re.compile(r"\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?(?: \d{4})? ?([+-]\d{2}:?\d{2})\b")
+
+
+def house_zone(texts: list[str]) -> tuple[tzinfo | None, bool]:
+    """The one local time zone that a set of files uses, and whether a system names it.
+
+    A schedule or calendar that names a place is about the platform. A clock offset is weaker: it may only be the laptop
+    of whoever made the commit. Two different zones give none, because then a bare time could be either."""
+    named = {m for t in texts for m in _PLACE.findall(t[:2_000_000])}
+    zones = {z for z in (zone_named(n) for n in named) if z is not None}
+    if len(zones) == 1:
+        return zones.pop(), True
+    offsets = {m.replace(":", "") for t in texts for m in _OFFSET.findall(t[:2_000_000])} - {"+0000", "-0000"}
+    return (zone_named(offsets.pop()), False) if not zones and len(offsets) == 1 else (None, False)
 
 
 def month_first(text: str) -> bool:

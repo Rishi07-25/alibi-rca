@@ -88,7 +88,7 @@ def profile(records: list[Record], us_dates: bool = False) -> Profile:
             out.times.append(name)
         elif _share(texts, lambda t: t.lower().replace(" ", "_") in OUTCOMES) >= 0.9:
             out.outcomes.append(name)
-        elif _share(texts, lambda t: as_float(t) is not None and not _is_code(t)) >= 0.9:
+        elif _share(texts, lambda t: number(t) is not None and not _is_code(t)) >= 0.9:
             if not _is_counter(texts):
                 out.numbers.append(name)
         elif sum(len(t.split()) for t in texts) / len(texts) >= MIN_WORDS and distinct * 2 > len(texts):
@@ -102,6 +102,15 @@ def profile(records: list[Record], us_dates: bool = False) -> Profile:
         else:
             out.labels.append(name)
     return out
+
+
+_CLOCK = re.compile(r"([01]?\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?")
+
+
+def number(value: Any) -> float | None:
+    """A number, or a time of day as hours since midnight, such as when a file came in."""
+    m = _CLOCK.fullmatch(str(value).strip()) if value is not None else None
+    return int(m[1]) + int(m[2]) / 60 + int(m[3] or 0) / 3600 if m else as_float(value)
 
 
 def named_columns(kind: str, p: Profile) -> dict[str, str]:
@@ -131,6 +140,12 @@ def named_columns(kind: str, p: Profile) -> dict[str, str]:
         if p.people:
             out["author"] = p.people[0]
     return out
+
+
+def with_start(rec: Record, times: list[str]) -> Record:
+    """Work that is not finished has no end time yet, so it counts from its start."""
+    last = next((rec.get(t) for t in reversed(times) if rec.get(t) not in (None, "")), None)
+    return rec | {times[-1]: last} if last is not None and rec.get(times[-1]) in (None, "") else rec
 
 
 def fill(rec: Record, columns: dict[str, str]) -> Record:

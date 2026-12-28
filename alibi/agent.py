@@ -28,7 +28,14 @@ from alibi.gateway import LocalDirAdapter, ReadOnlyGateway, SourceAdapter
 from alibi.investigate.leads import follow_lead
 from alibi.investigate.lineage import Lineage, norm
 from alibi.investigate.questions import answer
-from alibi.investigate.suspects import SYMPTOM_SOURCES, Suspect, explained_bursts, extract_suspects, run_checks
+from alibi.investigate.suspects import (
+    SYMPTOM_SOURCES,
+    Suspect,
+    explained_bursts,
+    extract_suspects,
+    only_close_in_time,
+    run_checks,
+)
 from alibi.investigate.timeline import TimelineEntry, build_timeline, describe, window
 from alibi.investigate.tools import TOOL_DESCRIPTIONS, ToolContext, call_tool
 from alibi.llm import heuristic
@@ -490,8 +497,14 @@ class Run:
             return
         self.leader = candidates[0] if candidates else None
         self.confidence = level_for(self.leader, self.replay, thr)
+        equal = self._told_apart_by_nothing(candidates)
         if self.confidence.level == "UNKNOWN":
             self.leader = None
+        elif equal:
+            self.leader = None
+            names = ", ".join(equal[:4])
+            text = f"{len(equal)} changes came just before the failure and nothing tells them apart: {names}"
+            self.confidence = Confidence("UNKNOWN", text)
         elif len(candidates) > 1 and candidates[1].score == candidates[0].score:
             first, second = candidates[:2]
             if self._outlived(first, second):
@@ -504,6 +517,22 @@ class Run:
                 "SUSPECTED",  # two suspects that fit equally well can't both be well supported
                 f"tied on evidence with {self.tied.id}, which is not ruled out; {self.confidence.rule}",
             )
+
+    def _told_apart_by_nothing(self, candidates: list[Suspect]) -> list[str]:
+        """The changes that fit as well as the leader, when all that speaks for it is that it came just before."""
+        assert self.det and self.index
+        if not candidates or not only_close_in_time(candidates[0]) or self.det.series is None:
+            return []
+        first = candidates[0]
+        near = self.index.cadence(self.det.series) / 4  # a daily figure can't order two changes of the same evening
+        equal = [
+            s
+            for s in candidates
+            if s.score == first.score
+            or (s.source in ("change", "event") and s.ts and first.ts and abs(s.ts - first.ts) <= near and not s.against())
+        ]
+        equal = [s for s in equal if s is first or not self._outlived(s, first)]
+        return [s.id for s in equal] if len(equal) > 1 else []
 
     def _outlived(self, earlier: Suspect, later: Suspect) -> bool:
         """The metric was still healthy after ``earlier`` and broke only after ``later``, so the later one fits better."""

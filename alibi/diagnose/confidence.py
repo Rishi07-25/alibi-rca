@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from alibi.investigate.suspects import NO_LINEAGE, Suspect
+from alibi.investigate.suspects import UNMAPPED, Suspect
 from alibi.replay.runner import ReplayResult
 
 LEVELS = ("PROVEN", "SUPPORTED", "SUSPECTED", "UNKNOWN")
@@ -68,7 +68,7 @@ def level_for(s: Suspect | None, replay: ReplayResult, threshold: float, pair: d
             )
         return Confidence("SUSPECTED", "only timing and lineage match; not replayed and no control comparison")
     output = s.checks.get("output")
-    unmapped = lineage is not None and lineage.detail == NO_LINEAGE
+    unmapped = lineage is not None and lineage.detail in UNMAPPED
     if unmapped and timing and timing.result == "for" and output and output.result == "for" and not s.against():
-        return Confidence("SUSPECTED", f"not replayed and no lineage was given, but {output.detail}")
+        return Confidence("SUSPECTED", f"not replayed and no lineage links it, but {output.detail}")
     return Confidence("UNKNOWN", "evidence is missing: timing and lineage do not both support any suspect")

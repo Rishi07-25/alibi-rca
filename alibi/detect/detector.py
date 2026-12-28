@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 
-from alibi.bundle.records import Bundle, LogLine, RunRecord, Signal
+from alibi.bundle.records import Bundle, LogLine, MetricPoint, RunRecord, Signal
 from alibi.config import DetectConfig
 from alibi.detect.freetext import quoted_lines, resolve_free_text, resolve_named_metric
 from alibi.detect.stats import Baseline, MetricIndex, SeriesKey, is_anomalous
@@ -54,7 +54,7 @@ def detect(bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceSt
             sig = bundle.signal = replace(sig, kind="job_failure", component=job)
             node = _signal_node(sig, graph, bundle)
     if sig.kind == "metric":
-        det = _metric(sig, bundle, index, store, cfg)
+        det = _metric(sig, bundle, index, graph, store, cfg)
     elif sig.kind == "job_failure":
         det = _job_failure(sig, bundle, store)
     else:
@@ -93,7 +93,27 @@ def _signal_node(sig: Signal, graph: Lineage, bundle: Bundle) -> str | None:
     return norm(sig.component) or None
 
 
-def _metric(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStore, cfg: DetectConfig) -> Detection:
+def _is_day_row(bundle: Bundle, point: MetricPoint | None) -> bool:
+    if point is None:
+        return True
+    zone = bundle.time_styles.get(point.evidence_id.split("#", 1)[0], (None, False))[0] or UTC
+    return any((t.hour, t.minute) == (0, 0) for t in (point.ts, point.ts.astimezone(zone)))
+
+
+def _within_step(index: MetricIndex, key: SeriesKey, onset: datetime) -> datetime:
+    """An hour that is a third as bad as the next one broke after two thirds of it. Only matters for coarse figures."""
+    step = index.cadence(key)
+    points = [p for p in index.series(key) if onset <= p.ts <= onset + step]
+    usual = [index.baseline(key, p.ts) for p in points]
+    if step < timedelta(minutes=15) or len(points) < 2 or usual[0] is None or usual[1] is None:
+        return onset
+    first, second = (abs(p.value - b.median) for p, b in zip(points[:2], usual[:2], strict=True))  # type: ignore[union-attr]
+    return onset + step * (1 - first / second) if 0 < first < 0.9 * second else onset
+
+
+def _metric(
+    sig: Signal, bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceStore, cfg: DetectConfig
+) -> Detection:
     keys = index.find(sig.metric, sig.component, sig.segment)
     if not keys or sig.observed_at is None:
         missing = "metric history" if not keys else "signal timestamp"
@@ -111,7 +131,8 @@ def _metric(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStor
     value = sig.value
     point = index.latest(key, sig.observed_at)
     sparse = point is not None and index.is_sparse(key)
-    at = point.ts if sparse else sig.observed_at
+    old = point is not None and sig.observed_at - point.ts > timedelta(minutes=45)
+    at = point.ts if point is not None and (sparse or old) else sig.observed_at
     if value is None and point is not None:
         value = point.value
     if value is None:
@@ -139,10 +160,12 @@ def _metric(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStor
         span *= 2  # it was already abnormal when the window opened, so it began earlier
         finding = index.analyse(key, at - span, at, direction)
     onset = finding.onset or at
-    if sparse:  # the row of a day is complete at the end of that day
-        onset = min(onset + index.cadence(key), sig.observed_at)
+    if sparse:  # the row of a day is complete at the end of that day; a check at nine o'clock is true at nine o'clock
+        onset = min(onset + (index.cadence(key) if _is_day_row(bundle, point) else timedelta(0)), sig.observed_at)
         told = [ln.ts for ln in quoted_lines(bundle) if ln.ts and onset < ln.ts <= sig.observed_at]
         onset = max(told, default=onset)  # the last log line with the very figure that was reported says when it came in
+    elif graph.empty:
+        onset = min(_within_step(index, key, onset), sig.observed_at)
     if is_anomalous(z_hour, direction, thr):
         marked = _marked_days(bundle, index, key, at, value, hour_bl) if sparse else None
         if marked is not None:

@@ -183,6 +183,8 @@ class Bundle:
     files: list[FileNote] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
     assumed_utc_sources: list[str] = field(default_factory=list)
+    local_time_sources: dict[str, str] = field(default_factory=dict)  # files read in the zone that the other files name
+    used_local_time: set[str] = field(default_factory=set)
 
     def present(self) -> dict[str, bool]:
         return {
