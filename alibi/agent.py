@@ -780,7 +780,7 @@ class Run:
             more = f"{len(problems) - MAX_PROBLEMS_SHOWN} more; all are listed in the package's bundle notes"
             out.append({"item": "unread input", "impact": more})
         for path in self.gw.truncated if self.gw else []:
-            impact = f"{path} is over the size limit; only its first part was read"
+            impact = f"{path} is over the size limit; only its first and last lines were read"
             out.append({"item": "rest of a truncated file", "impact": impact})
         for note in self.det.notes if self.det else []:
             item = note.removeprefix("missing: ")
