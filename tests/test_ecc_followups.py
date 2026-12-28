@@ -47,3 +47,19 @@ def test_note_says_when_the_model_was_needed_but_not_asked(tmp_path: Path, monke
     run = _run(tmp_path)
     run.model_unasked = True
     assert "was needed" in _when_needed_note(run) and "not needed" not in _when_needed_note(run)
+
+
+def test_usage_includes_the_replay_worker(tmp_path: Path) -> None:
+    from alibi.replay import sandbox
+
+    run = _run(tmp_path)
+    before = sandbox.WORKER_USAGE["cpu_seconds"]
+    worker = sandbox._take_worker()
+    sandbox._note_usage(worker, (before + 1000.0, 5000.0))
+    try:
+        usage = run.compute_usage()
+        assert usage["cpu_seconds"] >= 1000 and usage["peak_memory_mb"] >= 5000
+    finally:
+        worker.kill()
+        sandbox.WORKER_USAGE["cpu_seconds"] = before
+        sandbox.WORKER_USAGE["peak_memory_mb"] = 0.0

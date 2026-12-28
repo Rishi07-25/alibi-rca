@@ -241,11 +241,42 @@ class _Worker:
                 raise OutOfTime("time budget exhausted during a replay statement")
             raise LimitReached(what)
         try:
-            reply = self.conn.recv()
+            ok, value, used = self.conn.recv()
         except (EOFError, OSError) as exc:
             raise LimitReached("the sandbox process stopped before finishing (out of memory, or it crashed)") from exc
         self.busy = False
-        return reply
+        _note_usage(self, used)
+        return ok, value
+
+
+# What the workers used, so that the package's usage figures include them (rule 10). A worker reports its own totals
+# with every reply; a worker that is killed takes its last statement's use with it, which is said in the package.
+_usage_lock = threading.Lock()
+_cpu_seen: dict[int, float] = {}
+WORKER_USAGE: dict[str, float] = {"cpu_seconds": 0.0, "peak_memory_mb": 0.0}
+
+
+def _note_usage(worker: _Worker, used: tuple[float, float] | None) -> None:
+    if not used:
+        return
+    cpu, peak_mb = used
+    with _usage_lock:
+        pid = worker.process.pid or 0
+        WORKER_USAGE["cpu_seconds"] += max(0.0, cpu - _cpu_seen.get(pid, 0.0))
+        _cpu_seen[pid] = cpu
+        WORKER_USAGE["peak_memory_mb"] = max(WORKER_USAGE["peak_memory_mb"], peak_mb)
+
+
+def _own_usage() -> tuple[float, float] | None:
+    try:
+        import resource
+        import sys
+
+        r = resource.getrusage(resource.RUSAGE_SELF)
+        peak = r.ru_maxrss / (1024 * 1024) if sys.platform == "darwin" else r.ru_maxrss / 1024
+        return r.ru_utime + r.ru_stime, peak
+    except (ImportError, OSError):
+        return None
 
 
 _idle: list[_Worker] = []
@@ -374,7 +405,7 @@ def _serve(conn: Connection) -> None:
     signal.signal(signal.SIGINT, signal.SIG_IGN)  # the parent decides when a worker stops
     _cap_memory()
     con: duckdb.DuckDBPyConnection | None = None
-    conn.send((True, None))  # ready
+    conn.send((True, None, _own_usage()))  # ready
     while True:
         try:
             limit, (kind, *args) = conn.recv()
@@ -400,6 +431,6 @@ def _serve(conn: Connection) -> None:
             ok, value = False, SandboxError(str(exc))
         except Exception as exc:
             ok, value = False, LimitReached(f"sandbox run failed: {type(exc).__name__}")
-        conn.send((ok, value))
+        conn.send((ok, value, _own_usage()))
         if hasattr(signal, "setitimer"):
             signal.setitimer(signal.ITIMER_REAL, 0)

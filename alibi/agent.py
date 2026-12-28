@@ -38,6 +38,7 @@ from alibi.llm.provider import Provider
 from alibi.llm.schemas import DiagnosisOut, HypothesesOut, ToolPlanOut
 from alibi.playbooks import PlaybookSet, load_playbooks
 from alibi.remediate.plan import recommend, summary_for_trace
+from alibi.replay import sandbox
 from alibi.replay.runner import ReplayResult, run_replay
 from alibi.report.package import Recommendation, ReviewRequest
 from alibi.timeutil import iso
@@ -84,6 +85,7 @@ class Run:
     trace: Trace = field(default_factory=Trace)
     started: float = field(default_factory=time.monotonic)
     cpu_started: float = field(default_factory=time.process_time)
+    worker_cpu_started: float = field(default_factory=lambda: sandbox.WORKER_USAGE["cpu_seconds"])
     gw: ReadOnlyGateway | None = None
     bundle: Bundle | None = None
     graph: Lineage = field(default_factory=Lineage)
@@ -692,14 +694,19 @@ class Run:
 
     def compute_usage(self) -> dict[str, object]:
         """CPU time of this run and the peak memory of the process (FAQ Q78). Measured, not estimated."""
-        out: dict[str, object] = {"cpu_seconds": round(time.process_time() - self.cpu_started, 3)}
+        # The replay sandbox runs in a worker process, so its CPU time and memory are added from what it reported.
+        worker_cpu = sandbox.WORKER_USAGE["cpu_seconds"] - self.worker_cpu_started
+        out: dict[str, object] = {"cpu_seconds": round(time.process_time() - self.cpu_started + worker_cpu, 3)}
         try:
             import resource
 
             peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
             # ru_maxrss is bytes on macOS and kilobytes on Linux.
-            out["peak_memory_mb"] = round(peak / (1024 * 1024) if sys.platform == "darwin" else peak / 1024, 1)
-            out["peak_memory_scope"] = "whole process (includes earlier runs in the same process)"
+            own = peak / (1024 * 1024) if sys.platform == "darwin" else peak / 1024
+            out["peak_memory_mb"] = round(max(own, sandbox.WORKER_USAGE["peak_memory_mb"]), 1)
+            out["peak_memory_scope"] = (
+                "the larger of the agent process and its replay worker (each includes earlier runs in the same process)"
+            )
         except (ImportError, OSError):
             out["peak_memory_mb"] = None
             out["peak_memory_scope"] = "not available on this platform"
