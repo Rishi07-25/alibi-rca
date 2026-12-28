@@ -5,15 +5,22 @@ from __future__ import annotations
 import ast
 import json
 import shutil
+import subprocess
+import sys
+import threading
+import urllib.request
 from pathlib import Path
 
 import pytest
+from test_http_source import Source, _bundle
 from typer.testing import CliRunner
 
 from alibi.agent import Options
+from alibi.api import investigate
 from alibi.cli import app
 from alibi.config import load_config
 from alibi.review import ReviewError, current, record, send_back, status
+from alibi.ui.server import Dashboard
 
 ROOT = Path(__file__).resolve().parents[1] / "alibi"
 
@@ -40,6 +47,80 @@ def test_agent_code_never_imports_the_gate() -> None:
     for path in ROOT.rglob("*.py"):
         if path.relative_to(ROOT).as_posix() not in allowed:
             assert not any(n.startswith("alibi.review") for n in _imports(path)), path
+
+
+def _imported_names(path: Path, package: list[str]) -> set[str]:
+    """Every module a file may load, including ``from alibi import review`` and relative imports, by full name."""
+    names = _imports(path)
+    for node in ast.walk(ast.parse(path.read_text())):
+        if isinstance(node, ast.ImportFrom):
+            base = package[: len(package) - node.level + 1] if node.level else []
+            module = ".".join([*base, *([node.module] if node.module else [])])
+            names |= {module} | {f"{module}.{a.name}" for a in node.names}
+    return names
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "import alibi.review",
+        "from alibi.review import record",
+        "from alibi import review",
+        "from alibi import review as gate",
+        "from .. import review",
+        "from ..review import record",
+    ],
+)
+def test_the_import_guard_sees_every_form(line: str, tmp_path: Path) -> None:
+    (tmp_path / "x.py").write_text(line)
+    assert any(n.startswith("alibi.review") for n in _imported_names(tmp_path / "x.py", ["alibi", "investigate"]))
+
+
+def test_agent_code_never_imports_the_gate_in_any_form() -> None:
+    allowed = {"cli.py", "ui/session.py", "ui/server.py", "review.py"}
+    for path in ROOT.rglob("*.py"):
+        relative = path.relative_to(ROOT)
+        if relative.as_posix() not in allowed:
+            names = _imported_names(path, ["alibi", *relative.parts[:-1]])
+            assert not any(n == "alibi.review" or n.startswith("alibi.review.") for n in names), path
+
+
+def test_loading_the_agent_does_not_load_the_gate() -> None:
+    """Also catches an import that goes through another module."""
+    code = "import sys, alibi.agent, alibi.api; sys.exit('alibi.review' in sys.modules)"
+    subprocess.run([sys.executable, "-c", code], cwd=ROOT.parent, check=True)
+
+
+def test_an_investigation_records_no_decision(bundles: Path, tmp_path: Path) -> None:
+    investigate(bundles / "running_example", tmp_path / "o", Options(config=load_config()))
+    assert (tmp_path / "o" / "package.json").exists() and not list(tmp_path.rglob("review.json"))
+    assert status(tmp_path / "o")[0] == "awaiting_review"
+
+
+def test_an_investigation_started_by_an_alert_records_no_decision(bundles: Path, tmp_path: Path) -> None:
+    files = _bundle(bundles / "running_example", "/evidence/a1")
+    source = Source(files | {"/evidence/": b'{"files": [], "snapshot": "a1"}'})
+    done = threading.Event()
+    dash = Dashboard(
+        [],
+        tmp_path / "runs",
+        Options(config=load_config()),
+        source=f"{source.url}/evidence",
+        on_event=lambda what, about: done.set() if what in ("done", "problem") else None,
+    )
+    threading.Thread(target=dash.serve_forever, daemon=True).start()
+    try:
+        urllib.request.urlopen(
+            urllib.request.Request(f"{dash.url}alert", b"{}", {"Content-Type": "application/json"}), timeout=10
+        ).close()
+        assert done.wait(30)
+    finally:
+        dash.stop()
+        source.server.shutdown()
+        source.server.server_close()
+    [session] = dash.sessions.values()
+    assert session.state == "done", session.error
+    assert not list(tmp_path.rglob("review.json")) and status(session.out_dir)[0] == "awaiting_review"
 
 
 def test_no_code_can_apply_a_change() -> None:
