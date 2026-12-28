@@ -29,7 +29,7 @@ masking  verdict    checks, tools  inject     fixed rules rehearse it    report.
 
 | stage | what it does |
 |---|---|
-| Load (`gateway/`, `bundle/`) | The only door to the evidence: list, read, search. Text is masked and scanned for instructions aimed at the agent. Files are recognised by content first, then name; exports of 14 common tools are read as they are. Times go to UTC, and the original is kept. |
+| Load (`gateway/`, `bundle/`) | The only door to the evidence: list, read, search. Text is masked and scanned for instructions aimed at the agent. Files are recognised by content first, then name; exports of more than 20 common tools are read as they are. Times go to UTC, and the original is kept. |
 | Detect (`detect/`) | Median and MAD for the same hour of day and the same weekday. Verdict: `incident`, `false_alarm` (weekly pattern, planned maintenance) or `insufficient_data`. Related alerts are grouped by lineage and time. |
 | Investigate (`investigate/`) | Lineage graph, one timeline, and suspects: recorded changes and events, output shifts, error bursts, failed runs. Checks: timing, lineage, output, healthy peers, job runs, and whether a new error names what the change altered. |
 | Replay (`replay/`) | First a fidelity check: the broken replay must match the observed value (or stop with production's error), and undoing every change must bring back normal. Then undo and inject for each suspect, and for pairs if none passes alone. |
@@ -94,8 +94,8 @@ The agent's output type allows one state, `awaiting_review`, and `applied` can o
 can start a process, open a network connection for a change, or write outside the output folder. A person uses
 `alibi review` or the dashboard:
 
-- **Approve** needs a name, and a reason when the risk is HIGH. It is tied to the package's SHA-256, so it lapses if
-  the package changes. Nothing is applied: the person gets the steps and the patch for the normal release process.
+- **Approve** needs a name, and a reason when the risk is HIGH. It is tied to the SHA-256 of the package, the report and
+  the patches, so it lapses if one of them changes, and a package that was replaced can't be approved. Nothing is applied: the person gets the steps and the patch for the normal release process.
 - **Reject** needs a reason, which is kept.
 - **Send back** takes a question. Alibi investigates again, looks twice as far back, and answers by code: what undoing
   that suspect would do, the evidence for and against it, and what changed since the last package. A question cannot
@@ -129,14 +129,15 @@ to evidence.
 
 ## 8. Results and limits
 
-On 56 new simulated incidents in three frozen sets, without a model, the first run got the cause right in 50, and
-the recommendation fully right in 50: action, target, exact file and value, effect, and no harm. Blaming the loudest
-error got the cause right in 28. Two sets showed faults that we then fixed. Details and misses are in
+On 56 new simulated incidents in three frozen sets, without a model, the first run named 43 of the 49 real causes, blamed
+nothing in the 7 without one, and got the recommendation fully right in 50: action, target, exact file and value, effect, and
+no harm. Blaming the loudest error named 28 of 49. Two sets showed faults that we then fixed. Details and misses are in
 `docs/RESULTS.md`.
 
-**Other systems.** On 48 hand-written incidents in the export formats of 14 tools, with no replay material, the first runs
-without a model got 17 of 36 right on three sets, and 0 of 12 on a set where every cause has to be understood. With Qwen3
-8B on a laptop the current code gets 11 of 12 on that set. Alibi was never wrong at high confidence on these sets.
+**Other systems.** On 48 incidents that we wrote in the formats of common tools, with no replay material, the first runs
+without a model got 17 of 48. On 36 more, written by a separate session that had not opened the code, they got **4 of 36** (5
+with Qwen3 8B on a laptop). So in a layout it has never met, Alibi mostly says that it does not know. It was never wrong at high
+confidence on any of these 84.
 
 **A platform to break.** `live/` runs a small pipeline that a person can break by hand, and its alert starts Alibi.
 

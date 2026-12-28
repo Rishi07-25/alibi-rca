@@ -121,7 +121,7 @@ It starts a new investigation that looks twice as far back and answers the quest
 suspect would repair, and what speaks for and against it. The question can't change the rules or the result.
 
 **Level 2: How good are the recommendations?**
-On 56 new simulated incidents, 50 were right in every check on the first run. Know the misses: `docs/RESULTS.md`.
+On 56 new simulated incidents, the recommendation was right in every check in 50 on the first run. Know the misses: `docs/RESULTS.md`.
 
 **1. Isn't "replay" just re-running your own simulator, so of course it works?**
 No. Replay runs the SQL and data **found in the bundle**, inside a sandbox, with no knowledge of the simulator. The
@@ -186,7 +186,8 @@ simulator can generate: hubs, components, partners, IDs and error strings. Held-
 fault types never seen in development.
 
 **10. How good is the diagnosis really?**
-On the 56 newest held-out incidents, the first run named the right cause in 50; the loudest-error baseline in 28.
+On the 56 newest simulated held-out incidents, the first run named 43 of the 49 real causes and blamed nothing in the other 7; the
+loudest-error baseline named 28 of 49 and dismissed nothing.
 On the first 15 held-out simulated incidents in reduced mode:
 - 12/15 correct, 2 wrong at high confidence.
 - Without replay: 13/15 correct, 0 wrong at high confidence.

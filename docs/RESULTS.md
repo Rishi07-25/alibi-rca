@@ -1,7 +1,7 @@
 # Results
 
-**Read this first.** Every incident here was made by us: 105 come from this project's own simulator (`simulator/`), and 48
-were written by hand in the export formats of common tools. None is a real production incident. The scores below are from **reduced mode** (`--no-llm`), with no
+**Read this first.** Every incident here was made for this project: 105 come from our own simulator (`simulator/`), and 84
+were written by hand in the export formats of common tools, 36 of them by a separate AI session that did not open Alibi's code. None is a real production incident. The scores below are from **reduced mode** (`--no-llm`), with no
 language model, except in two places that say so: a [model on a laptop](#with-a-language-model-on-a-laptop-asked-only-when-the-checks-name-no-cause)
 on the hand-written incidents, and a small free-tier sample (8 of the 15 incidents of held-out set 2) in [Held-out set 2 with Gemini](#held-out-set-2-with-gemini-free-tier-small-sample). There is no plain-LLM
 score on a held-out set.
@@ -10,7 +10,33 @@ score on a held-out set.
 from [the two Level 1 sets](#both-held-out-sets-side-by-side-alibi--full-version-reduced-mode) on is the record as it
 was submitted for Level 1, and is unchanged.
 
-## Other systems, other tools: 48 hand-written incidents
+## Three blind sets: 36 incidents by someone who had not seen the code
+
+These are the hardest and fairest numbers in this file. After the 48 incidents below, which we wrote ourselves, a separate
+Claude session wrote three more sets of 12 (`v5`, `v6`, `v7`), about other industries, in tools and layouts of its own choice,
+some in German, Portuguese or Norwegian. It was told not to open Alibi's code; what it had seen is noted in each
+`FROZEN.json`. Bundles, answers and a checksum were committed before the first run, and each set ran once.
+
+| set | commit of the first run | first run, no model | first run with Qwen3 8B | later, once its misses were known, no model | wrong at high confidence |
+|---|---|---|---|---|---|
+| tools 5 (12) | 5668412 | **1/12** | **2/12** | 10/12 | 0 |
+| tools 6 (12) | ed25630 | **2/12** | **2/12** | 9/12 | 0 |
+| tools 7 (12) | 0b6f62b | **1/12** | **1/12** | 2/12 | 0 |
+
+- **What this says.** In a folder whose layout it has never met, Alibi mostly does not name the cause. It ends in UNKNOWN, or
+  in a wrong SUSPECTED, which means "confirm first". It was never wrong at SUPPORTED or PROVEN in any of these runs.
+- **The fixes did not carry over.** We fixed the general reasons behind the misses of set 5, and set 6 still gave 2. We
+  fixed those, and set 7 gave 1. What did improve is the reading: on set 7 the new code sees that there is an incident in 8 of
+  12, where the version of 27 December mostly had "not enough data".
+- **What is missing in most misses** is a link that a person makes from meaning: a mail that announces a new status code, a
+  job that never started, a price list that was only valid until a date.
+- **The "later" column is not a score.** It shows that the reasons were understood, nothing more.
+- After set 7 we stopped adding layouts. Statements in a warehouse's query history, mailed notices and lists with expiry
+  dates came last.
+
+Files: `evaluation/tool_formats/v5` to `v7`, `evaluation/results/tool_formats/v5_first_run_*.json` to `v7_first_run_*.json`.
+
+## Other systems, other tools: 48 incidents we wrote by hand
 
 Our simulator knows one company and one file format. The judges' incidents will look different, so we wrote four sets of
 twelve about other systems, in the formats that real tools export (Alertmanager, Prometheus, Google Cloud Monitoring and
@@ -113,12 +139,30 @@ recommendation counts only if every check that applies holds:
 
 **First run on each frozen set.** These are the fair numbers: the version that ran had never seen the set.
 
-| set (all simulated, no model) | cause right | loudest error right | recommendation fully right | wrong at high confidence |
-|---|---|---|---|---|
-| 3: 15 incidents, 4 new fault types | 14/15 | 8/15 | 12/15 | 1/15 |
-| 4: 15 incidents, new combinations | 13/15 | 6/15 | 13/15 | 0/15 |
-| 5: 26 incidents, every fault type once, conditions drawn at random | 23/26 | 14/26 | 25/26 | 3/26 |
-| **together** | **50/56** | **28/56** | **50/56** | **4/56** |
+| set (all simulated, no model) | real cause named | rightly blamed nothing | loudest error: cause named | recommendation fully right | wrong at high confidence |
+|---|---|---|---|---|---|
+| 3: 15 incidents, 4 new fault types | 12/13 | 2/2 | 8/13 | 12/15 | 1/15 |
+| 4: 15 incidents, new combinations | 11/13 | 2/2 | 6/13 | 13/15 | 0/15 |
+| 5: 26 incidents, every fault type once, conditions drawn at random | 20/23 | 3/3 | 14/23 | 25/26 | 3/26 |
+| **together** | **43/49** | **7/7** | **28/49** | **50/56** | **4/56** |
+
+"Rightly blamed nothing" counts false alarms and incidents whose evidence was removed. Until 28 December this table added the
+two columns up and called 50/56 "cause right", which was wrong: in 7 of them there was no cause to name. Blaming the loudest
+error gets 0 of those 7.
+
+**With and without the replay**, first runs of all five frozen sets:
+
+| set | right with replay | right without | loudest error | expected level with / without | wrong at high confidence with / without / loudest |
+|---|---|---|---|---|---|
+| 1 (15) | 12 | **13** | 8 | 13/13, 6/13 | 2, **0**, 6 |
+| 2 (15) | **15** | 11 | 7 | 12/13, 5/13 | **0**, 1, 7 |
+| 3 (15) | **14** | 12 | 8 | 14/14, 3/14 | 1, **0**, 6 |
+| 4 (15) | **13** | 10 | 6 | 12/14, 2/14 | **0**, 1, 8 |
+| 5 (26) | **23** | 22 | 14 | 24/24, 12/24 | 3, **2**, 11 |
+| **together (86)** | **77** | 68 | 43 | 75/78, 28/78 | 6, 4, 38 |
+
+The replay finds more causes and says far more often how sure one may be. It also loses: on set 1 it cost one right answer, and
+because only it can say PROVEN, it has two more errors at high confidence.
 
 **What the misses showed, and what we changed after each set.**
 
@@ -387,5 +431,7 @@ answer key 2 and a service catalog, gave the same numbers (`docs/results/dev_202
   cost estimate is in `docs/USAGE_DECLARATION.md`.
 - Stability with a model. Reduced mode is deterministic, so 5/5 repeats agreeing there says little about how stable
   an LLM run would be.
-- Real incidents, or bundles in a format other than this simulator's. The organisers' own incidents are unknown.
-- Severity in business terms. The bundles carry no business-impact data.
+- Real incidents. The organisers' own incidents are unknown.
+- Whether the severity level matches what a business would say. The simulated bundles carry a service catalog, but nobody
+  outside the team has judged the levels.
+- Alibi against a plain language model on the same incidents. No such comparison was run, so none is claimed.

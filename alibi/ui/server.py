@@ -310,6 +310,8 @@ def _handler(dash: Dashboard) -> type[BaseHTTPRequestHandler]:
             body = self._body()
             path = urlsplit(self.path).path
             if path == "/api/runs":
+                if not isinstance(body.get("description") or "", str) or not isinstance(body.get("bundle") or "", str):
+                    raise RequestError(HTTPStatus.BAD_REQUEST, "bundle and description have to be text")
                 session = dash.start(body.get("bundle"), body.get("description"))
                 self._json({"id": session.id}, HTTPStatus.CREATED)
                 return

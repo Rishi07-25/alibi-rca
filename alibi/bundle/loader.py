@@ -822,9 +822,12 @@ def _all_text(rec: Record) -> str:
     return " ".join(dict.fromkeys(p for p in parts if not re.fullmatch(r"[0-9a-f\-]{16,}", p)))[:400]
 
 
+_SAYS_WHAT_HAPPENED = ("status", "impact", "summary", "description", "title", "message", "id", "event_id", "service", "vendor")
+
+
 def _event(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
     ts, raw = _ts(bundle, relpath, get(rec, "start", "started_at", "began_at", *TS_KEYS))
-    if ts is None and not get(rec, "status", "impact", "summary", "description", "title", "message"):
+    if ts is None and get(rec, *_SAYS_WHAT_HAPPENED) is None:
         return  # a settings file or a sample of messages, not something that happened
     end, _ = _ts(bundle, relpath, get(rec, "end", "resolved_at", "ended_at"))
     bundle.events.append(

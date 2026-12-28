@@ -26,7 +26,7 @@ Checked against the code on 2026-12-21; problem-statement rows added 2026-12-22;
 | JSON package, report and trace for every practice and evaluation incident | **True** | `outputs/<set>/<incident>/`, with `outputs/INDEX.md` (105 incidents). |
 | Usage declaration with model, version, tokens and tool calls | **True** | `docs/USAGE_DECLARATION.md`. Reported scores used no model and 0 tokens; tool-call totals are given per set. The Gemini runs so far (model, calls, tokens, time) are listed separately. |
 | Design document of at most 4 pages | **True** | `docs/DESIGN.pdf`, 3 pages. |
-| One-command setup and instructions for any bundle | **True** | `./scripts/setup.sh` or `docker build`; `alibi investigate <bundle> --out <dir>` (README). Docker was not built on this machine in this session. |
+| One-command setup and instructions for any bundle | **True** | `./scripts/setup.sh`; `alibi investigate <bundle> --out <dir>` (README). The Dockerfile has never been built, so don't claim Docker works. |
 
 ## Problem statement, Level 2 (Recommend, Escalate)
 
@@ -36,10 +36,12 @@ Checked against the code on 2026-12-21; problem-statement rows added 2026-12-22;
 | Every fix is tested before a person sees it | **True when there is replay material** | `remediate/rehearse.py`. Without it, the status is `not_possible` and the report says so. Say "rehearsed when the evidence includes the pipeline". |
 | A fix that damages other rows is refused | **True** | Row-by-row comparison of every table the pipeline builds, up to 200,000 rows a table. Test: `test_side_effects_are_caught`. |
 | No change is applied, and the agent stops at the human gate | **True** | Types allow only `awaiting_review` and `applied: false`. Tests: `test_human_gate.py`. |
-| Approve, reject or ask for more investigation | **True** | `alibi review` and the dashboard. An approval is tied to the package's SHA-256. |
+| Approve, reject or ask for more investigation | **True** | `alibi review` and the dashboard. An approval is tied to the SHA-256 of package, report and patches. The reviewer's name is typed, not checked: say "recorded", not "authenticated". |
 | A language model can't write or edit the fix | **True** | The recommendation stage has no model call. |
-| 50 of 56 | **True, first runs, simulated** | Sets 3, 4 and 5 (`docs/results/heldout_v*_first_run.md`). Say "simulated", "first run" and "no model". |
-| Reads the exports of real tools | **True, tested on files we wrote ourselves** | 48 hand-written incidents (`evaluation/tool_formats/`). Say "in the export formats of common tools", never "real incidents". |
+| 50 of 56 recommendations fully right | **True, first runs, simulated** | Sets 3, 4 and 5 (`docs/results/heldout_v*_first_run.md`). Say "simulated", "first run" and "no model". |
+| Causes: 43 of 49 named, 7 of 7 rightly blamed nothing | **True, same runs** | Don't say "right cause in 50 of 56", as the video does at 3:09: 7 of those had no cause to name. The loudest error names 28 of 49. |
+| Works on incidents from tools it has never seen | **Mostly not** | Three blind sets by a separate session: 4 of 36 without a model, 5 of 36 with the local one, 0 wrong at high confidence. Say this before a judge finds it. |
+| Reads the exports of real tools | **True, tested on files we wrote ourselves** | 84 hand-written incidents (`evaluation/tool_formats/`). Say "in the export formats of common tools", never "real incidents". |
 | 11 of 12 with a model on a laptop | **True, one run, small set** | `evaluation/results/tool_formats/v4_first_run_local_model.json`. We wrote the incidents and the prompt. Say "small test", and give the 3 of 12 without a model beside it. |
 | A person can break the live platform | **True** | `live/`. 15 of 15 planned faults and 6 of 6 free edits, after fixes. Say "our own demo platform", not an accuracy. |
 

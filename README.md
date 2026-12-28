@@ -103,6 +103,16 @@ head -20 out/demo/trace.jsonl          # every step the agent took
 .venv/bin/alibi evaluate --set heldout_v5 --no-llm
 ```
 
+## Ten minutes for a judge
+
+| minutes | do | look at |
+|---|---|---|
+| 0 to 3 | `./scripts/setup.sh`, then `.venv/bin/alibi demo` | the paragraph at the top: symptom, cause, proof, fix |
+| 3 to 5 | open `out/demo/report.html` | the replay chart, and the loud errors that were cleared by a measurement |
+| 5 to 6 | `.venv/bin/alibi review out/demo --by "Your name" --ask "Why not EVT-782?"` | a question gets a measured answer, and nothing is applied |
+| 6 to 7 | run `sample_missing_evidence` (step 5 above) | it says UNKNOWN and lists what to collect |
+| 7 to 10 | break the live platform, below | change any line you like; Alibi only gets the alert |
+
 ## Break it live
 
 A small parcel platform runs on your computer: a real Git repository with three SQL steps, one hour of parcels every few
@@ -202,7 +212,9 @@ A bundle is a folder, or the address of a read-only evidence source (`alibi inve
 recognised by content first and by name second: JSON, JSONL, CSV, YAML, plain logs, `git log` text and diffs, in many
 timestamp formats (timestamps without a zone are assumed UTC, and the report says so). These exports are read as the
 tools write them: Alertmanager and Prometheus, Google Cloud Monitoring, Logging and audit logs, BigQuery jobs, Airflow,
-dbt, Kubernetes events, Terraform plans, OpenLineage, GitHub commits, status pages and tickets. Nothing is required; a bundle holding only a signal still gives a report that says what is missing.
+dbt, Kubernetes events, Terraform plans, OpenLineage, GitHub commits, status pages and tickets; since 28 December also Splunk
+searches, Jenkins, Helm history, Slack exports, ServiceNow, Datadog events, Snowflake query history, change calendars,
+mailboxes and certificate lists. Nothing is required; a bundle holding only a signal still gives a report that says what is missing.
 
 - **Signal:** a structured alert (`signal.json`: metric, component, value, threshold, time), a job failure, or a
   free-text description (`signal.txt`). A description says where to look; values and times come from the data.
@@ -227,7 +239,8 @@ Each run writes:
   NOT APPLIED".
 
 `review.json` appears beside them only after a person decides with `alibi review` or in the dashboard. It holds the
-decision, the name, the reason, the time and the SHA-256 of the exact package that the person saw.
+decision, the name, the reason, the time and the SHA-256 of the exact package, report and patches that the person saw. If one
+of them changes, the approval lapses. A package that was sent back and replaced by a newer one can no longer be approved.
 
 ## Sample output (running example, reduced mode)
 
@@ -276,37 +289,50 @@ Three new sets, 56 incidents, each frozen before its first run. No language mode
 
 | first run on unseen incidents | right |
 |---|---|
-| Cause named correctly by Alibi | 50/56 |
-| Cause named correctly by "blame the loudest error" | 28/56 |
+| Real cause named, when there is one to find | 43/49 |
+| No cause blamed, when it is a false alarm or the evidence is missing | 7/7 |
+| The habit of blaming the loudest error, on the same two | 28/49 and 0/7 |
 | Recommendation right in every check: action, target, exact file and value, effect, no harm | 50/56 |
 | Alibi wrong at high confidence | 4/56 |
 
 Sets 3 and 4 each showed faults in Alibi, which we fixed before the next set. On the last set, the recommendation was
-fully right in 25 of 26. On the two Level 1 sets, Alibi named the cause in 12/15 and 15/15.
+fully right in 25 of 26. On the two Level 1 sets, Alibi was right in 12/15 and 15/15 (causes named: 10/12 and 12/12).
 [docs/RESULTS.md](docs/RESULTS.md) has every set, every miss and what was not measured. The package, report and trace
 of every incident are in [outputs/](outputs/INDEX.md).
 
-**Other companies, other tools.** We also wrote 48 incidents by hand, in the export formats of the tools listed under
-[input format](#input-format), about other systems and with no replay material. Each set was frozen before its first run.
+**What the replay adds.** Over the first runs of all five frozen simulated sets (86 incidents), Alibi was right in 77 with
+the replay and in 68 without it, and gave the expected confidence level in 75 of 78 against 28 of 78. The replay isn't free:
+on set 1 it cost one right answer, and in all it made 6 errors at high confidence against 4 without it. Blaming the loudest
+error was right in 43 and confidently wrong in 38.
 
-| set | first run, no model | current code, no model | current code with Qwen3 8B on a laptop |
-|---|---|---|---|
-| tools 1 | 5/12 (the version before we started: 1/12) | 12/12 | 12/12 |
-| tools 2 | 6/12 | 12/12 | 12/12 |
-| tools 3, where half the incidents have to be understood, not matched | 6/12 | 6/12 | 10/12, third version of the prompt |
-| tools 4, where every cause has to be understood, or can't be found | 0/12 | 3/12 | **11/12**, first run with a model |
+**Other companies, other tools: the honest weak spot.** 84 incidents are written by hand in the export formats of common
+tools, about other systems and with no replay material. Each set was frozen before its first run.
 
-The model runs on the laptop itself, is asked only when the checks name no cause, and its answer never gets above
-SUSPECTED. We wrote both the incidents and the prompt, so read 11/12 as a good sign and not as an accuracy;
-[docs/RESULTS.md](docs/RESULTS.md) says how fair each number is. In all of these runs Alibi was never wrong at high confidence.
+| set, 12 incidents each | written by | first run, no model | first run with Qwen3 8B on a laptop | current code, no model |
+|---|---|---|---|---|
+| tools 1 | us | 5 (the version before we started: 1) | not run | 12 |
+| tools 2 | us | 6 | not run | 12 |
+| tools 3, where half the incidents have to be understood, not matched | us | 6 | 6 | 6 |
+| tools 4, where every cause has to be understood, or can't be found | us | 0 | 11 | 3 |
+| **tools 5, blind** | a separate AI session that did not open Alibi's code | **1** | **2** | 10 |
+| **tools 6, blind** | the same way | **2** | **2** | 9 |
+| **tools 7, blind** | the same way | **1** | **1** | 2 |
+
+Read the bold rows. **On folders that Alibi has never seen, from tools and layouts we didn't write ourselves, it names the
+cause in 1 or 2 of 12.** In most of the others it says that it doesn't know. The last column only shows that the reasons can
+be fixed once they are known. In all of these runs Alibi was **never wrong at high confidence**. The model runs on the
+laptop itself, is asked only when the checks name no cause, and its answer never gets above SUSPECTED.
+[docs/RESULTS.md](docs/RESULTS.md) says how fair each number is.
 
 ## Limits
 
-- **Only tested on incidents that we made.** 105 come from our simulator and 48 are written by hand. We have not seen
+- **Only tested on incidents that we made.** 105 come from our simulator and 84 are written by hand. We have not seen
   the incidents the judges may use, and the organisers set no fixed input format.
-- **Without replay material, a new kind of incident is about even odds,** and less when the cause is only in the meaning
-  of a text. The first runs on the tool sets, without a model, say so: 17 of 36, and 0 of 12.
-- **Little model-backed testing so far.** All scores on the simulated incidents are from reduced mode. The local model has run only on the 48 hand-written ones. With Gemini (`gemini-3.6-flash`,
+- **Without replay material and in a layout it hasn't met, Alibi seldom names the cause.** On the three blind tool sets it
+  did in 4 of 36 (5 of 36 with the local model). It says so instead of guessing: UNKNOWN, or SUSPECTED with "confirm first".
+- **We did not compare it with a plain language model** on a held-out set, so we make no claim about that.
+- **The name on an approval is not checked.** `--by` records who said yes. A real installation would sign people in.
+- **Little model-backed testing so far.** All scores on the simulated incidents are from reduced mode. The local model has run only on the hand-written ones. With Gemini (`gemini-3.6-flash`,
   free tier) we have run the running example, one dev incident and 8 of the 15 incidents in held-out set 2 (6 clean
   and correct, 2 hit by model timeouts or overload; a small sample, not an accuracy estimate); see [docs/RESULTS.md](docs/RESULTS.md). The Anthropic provider has not been run with a real key.
 - **Replay needs replay material.** That means SQL, input data and a manifest. Without it, Alibi stops at SUPPORTED
