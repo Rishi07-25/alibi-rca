@@ -18,7 +18,7 @@ from pathlib import Path
 from alibi import __version__
 from alibi.budget import Budget, BudgetExceeded
 from alibi.bundle.loader import load_bundle
-from alibi.bundle.records import Bundle
+from alibi.bundle.records import Bundle, unsettled
 from alibi.config import PLAYBOOK_DIR, REPO_ROOT, AlibiConfig
 from alibi.detect.detector import Detection, detect
 from alibi.detect.stats import MetricIndex
@@ -44,6 +44,7 @@ from alibi.timeutil import iso
 from alibi.trace import Trace
 
 OUTLIVED_POINTS = 2  # healthy measurements that show that an earlier change did no harm by itself
+MAX_PROBLEMS_SHOWN = 20
 MISSING_IMPACT = {
     "changes": "No change history: commits, config, schema and deploys before onset cannot be examined, so any root cause would be a guess.",
     "lineage": "No lineage: cannot tell which components are upstream of the symptom; lineage checks are unavailable.",
@@ -152,7 +153,10 @@ class Run:
         if self.det.verdict != "incident" or settled:
             self.trace.step("investigate", "model_not_needed", "the checks reached a result without it")
             return
+        asked = self.llm.calls + self.llm.failures
         self.model_lead = follow_lead(self)
+        if self.llm.calls + self.llm.failures == asked:
+            self.trace.step("investigate", "model_not_asked", "no line of evidence could be put to the model")
         if self.model_lead:
             self._diagnose()
 
@@ -368,7 +372,7 @@ class Run:
             self.replay = ReplayResult("not_run", "not an incident; nothing to replay")
             return
         self.budget.check_time()
-        observed = self.bundle.signal.value if self.bundle.signal else None
+        observed = self._observed_value()
         median = (self.det.baseline or {}).get("median") if self.det else None
         self.replay = run_replay(
             self.gw,
@@ -394,6 +398,17 @@ class Run:
             ],
             pairs=self.replay.pairs,
         )
+
+    def _observed_value(self) -> float | None:
+        """The value production showed: the signal's own, or else the data point the detector judged."""
+        assert self.bundle
+        sig = self.bundle.signal
+        if sig is None or sig.value is not None:
+            return sig.value if sig else None
+        if not (self.det and self.det.series and self.index and sig.observed_at):
+            return None
+        point = self.index.point_at(self.det.series, sig.observed_at)
+        return point.value if point else None
 
     def _failing_job_error(self) -> str | None:
         """What the job in the alert stopped with, so that a replay can look for exactly this error."""
@@ -494,7 +509,10 @@ class Run:
         if self.det.series is None or not earlier.ts or not later.ts or earlier.ts >= later.ts:
             return False
         between = [p for p in self.index.series(self.det.series) if earlier.ts < p.ts <= later.ts]
-        return len(between) >= OUTLIVED_POINTS and not self.index.analyse(self.det.series, earlier.ts, later.ts, None).anomalous
+        if len(between) < OUTLIVED_POINTS:
+            return False
+        found = self.index.analyse(self.det.series, earlier.ts, later.ts, None)
+        return found.n_points >= OUTLIVED_POINTS and not found.anomalous
 
     def _is_only_the_failure(self, s: Suspect) -> bool:
         """The failing job's own error is the symptom. It is a cause only when it states a reason."""
@@ -733,14 +751,43 @@ class Run:
                 out.append({"item": k.replace("_", " "), "impact": impact})
         if self.bundle.replay_files and self.replay.status in ("failed", "unfaithful"):
             out.append({"item": "faithful replay", "impact": f"Replay could not be used: {self.replay.detail}"})
+        if self.replay.status == "partial":
+            out.append({"item": "complete replay", "impact": f"Some of the replay did not run: {self.replay.detail}"})
+        for p in self.replay.pairs:
+            if "error" in p:
+                out.append({"item": f"replay of {' + '.join(p['suspects'])}", "impact": f"the pair did not run: {p['error']}"})
         for sid in self.replay.not_replayable:
             s = next((x for x in self.suspects if x.id == sid), None)
             if s and s.status != "rejected" and self.replay.status not in ("not_available", "not_run"):
                 out.append({"item": f"replay material for {sid}", "impact": "this suspect could not be undone or injected"})
+        out += self._skipped()
         if self.diagnosis:
             out += [{"item": m.item, "impact": m.impact} for m in self.diagnosis.missing_evidence]
         if self.stop_reason:
             out.append({"item": "budget", "impact": f"investigation stopped early: {self.stop_reason}"})
+        return out
+
+    def _skipped(self) -> list[dict[str, str]]:
+        """Input that was not read or could not be used, so that the report does not look complete when it is not."""
+        assert self.bundle
+        problems = self.bundle.problems
+        out = [{"item": "unread input", "impact": problem} for problem in problems[:MAX_PROBLEMS_SHOWN]]
+        if len(problems) > MAX_PROBLEMS_SHOWN:
+            more = f"{len(problems) - MAX_PROBLEMS_SHOWN} more; all are listed in the package's bundle notes"
+            out.append({"item": "unread input", "impact": more})
+        for path in self.gw.truncated if self.gw else []:
+            impact = f"{path} is over the size limit; only its first part was read"
+            out.append({"item": "rest of a truncated file", "impact": impact})
+        for note in self.det.notes if self.det else []:
+            item = note.removeprefix("missing: ")
+            out.append({"item": item, "impact": "the signal could not be judged against it"})
+        open_runs = sum(unsettled(r.status) for r in self.bundle.runs)
+        if open_runs:
+            impact = (
+                f"{open_runs} of {len(self.bundle.runs)} runs are still running or have no readable status; "
+                "they are not counted as successes by the suspect checks"
+            )
+            out.append({"item": "outcome of unfinished runs", "impact": impact})
         return out
 
     def reproducibility(self) -> dict[str, object]:
