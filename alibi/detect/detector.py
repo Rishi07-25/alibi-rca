@@ -103,6 +103,10 @@ def _metric(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStor
             symptom=_symptom(sig),
             notes=[f"missing: {missing}"],
         )
+    if sig.metric is None and len(keys) > 1:  # picking one would compare the value with another measure's history
+        reason = f"the signal does not name a metric and {len(keys)} series could be the one it means"
+        bundle.problems.append(f"{sig.evidence_id}: {reason}")
+        return Detection("insufficient_data", reason, symptom=_symptom(sig), notes=["missing: the metric name of the signal"])
     key = next((k for k in keys if norm(k.segment) == norm(sig.segment)), keys[0])
     value = sig.value
     point = index.latest(key, sig.observed_at)
@@ -455,7 +459,7 @@ def _symptom(sig: Signal) -> str:
         seg = f" for {sig.segment}" if sig.segment else ""
         val = f" = {sig.value:.4g}" if sig.value is not None else ""
         thr = f" (threshold {sig.threshold:g})" if sig.threshold is not None else ""
-        return f"{sig.metric}{seg}{val}{thr} at {sig.observed_at_raw}"
+        return f"{sig.metric or 'unnamed metric'}{seg}{val}{thr} at {sig.observed_at_raw}"
     if sig.kind == "job_failure":
         return f"job {sig.component or sig.name} failed at {sig.observed_at_raw}: {sig.message}"[:300]
     return f"{sig.name}: {sig.message}"[:300]

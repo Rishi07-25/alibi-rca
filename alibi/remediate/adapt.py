@@ -119,7 +119,10 @@ def _convert_dates(text: str, old: list[datetime], unreadable: list[str]) -> tup
             fits[f"TRY_STRPTIME(TRIM({text}), '{fmt}')"] = parsed
     for divisor in (1, 1000):  # seconds, milliseconds
         if all(re.fullmatch(r"\d{9,13}", v) for v in unreadable):
-            parsed = [datetime.fromtimestamp(int(v) / divisor, UTC).replace(tzinfo=None) for v in unreadable]
+            try:
+                parsed = [datetime.fromtimestamp(int(v) / divisor, UTC).replace(tzinfo=None) for v in unreadable]
+            except (ValueError, OverflowError, OSError):  # not a time in this unit, such as milliseconds read as seconds
+                continue
             if all(lo <= d <= hi for d in parsed):
                 fits[f"MAKE_TIMESTAMP(TRY_CAST({text} AS BIGINT) * {1_000_000 // divisor})"] = parsed
     if not fits:

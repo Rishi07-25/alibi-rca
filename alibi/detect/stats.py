@@ -47,8 +47,13 @@ class Finding:
     last_z: float | None
     last_value: float | None
     baseline_median: float | None
-    n_points: int
+    n_points: int  # points that had a baseline to be compared with
     evidence_ids: tuple[str, ...]
+
+    @property
+    def no_data(self) -> bool:
+        """Nothing could be compared, so ``anomalous`` being False does not mean healthy."""
+        return self.n_points == 0
 
 
 def _robust(values: list[float]) -> tuple[float, float]:

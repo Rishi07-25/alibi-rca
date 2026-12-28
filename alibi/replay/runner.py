@@ -9,9 +9,11 @@ inject(S) = healthy with S at ``after``.   recreation = (inject - healthy) / (br
 from __future__ import annotations
 
 import itertools
+from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
 from pathlib import PurePosixPath
 
+import duckdb
 import yaml
 
 from alibi.config import AlibiConfig
@@ -21,7 +23,12 @@ from alibi.investigate.suspects import Suspect
 from alibi.replay.sandbox import OutOfTime, ReplayState, SandboxError, is_same_error, run_metric
 
 HARD_CHECKS = ("timing", "lineage", "control")
+SANDBOX_ERRORS = (SandboxError, duckdb.Error)  # loading a table raises DuckDB's own error
 ACTIONS = {"revert_sql": "sql", "revert_config": "config", "restore_schema": None, "replace_partition": "table"}
+
+
+class Unreadable(ValueError):
+    """Replay material that is not of the shape it has to be."""
 
 
 @dataclass
@@ -119,7 +126,7 @@ def _run_replay(
         return ReplayResult("not_available", "no replay manifest in the bundle")
     base = str(PurePosixPath(manifest_path).parent)
     try:
-        manifest = yaml.safe_load(gw.read_text(manifest_path)) or {}
+        manifest = _load_manifest(gw.read_text(manifest_path))
         arts, unmatched = _artifacts(gw, base, manifest, suspects, graph)
         metric_sql = (
             _read(gw, base, str(manifest["metric_query"]))
@@ -129,7 +136,12 @@ def _run_replay(
         kit = ReplayKit(gw, base, manifest, arts, metric_sql)
         everything = set(range(len(arts)))
         kit.state(everything), kit.state(set())  # refuses unusable material before anything runs
-    except (KeyError, TypeError, ValueError, yaml.YAMLError, AccessDenied, FileNotFoundError, SandboxError) as exc:
+        cut = sorted(set(gw.truncated) & set(replay_files))
+        if cut:
+            raise Unreadable(f"cut off at the size limit: {', '.join(cut)}")
+    except (Unreadable, RecursionError, yaml.YAMLError) as exc:
+        return ReplayResult("failed", f"replay material unreadable: {type(exc).__name__}: {exc}")
+    except (KeyError, TypeError, ValueError, AccessDenied, FileNotFoundError, SandboxError) as exc:
         return ReplayResult("failed", f"replay material unusable: {type(exc).__name__}: {exc}")
     open_ids = {s.id for s in suspects if not any(s.checks.get(k) and s.checks[k].result == "against" for k in HARD_CHECKS)}
     if not any(a.suspect_id in open_ids for a in arts):
@@ -144,14 +156,14 @@ def _run_replay(
     try:
         try:
             res.broken_value = run_metric(kit.state(everything), metric_sql, cfg.replay, deadline)
-        except SandboxError as exc:
+        except SANDBOX_ERRORS as exc:
             if observed is not None or not error or not is_same_error(error, str(exc)):
                 raise
             kit.same_error, res.broken_value = error, 0.0
             res.detail = "the pipeline stops with the same error as in production (0), or runs to its end (1)"
         res.healthy_value = run_metric(kit.state(set()), metric_sql, cfg.replay, deadline)
         res.runs = 2
-    except SandboxError as exc:
+    except SANDBOX_ERRORS as exc:
         return ReplayResult("failed", f"pipeline did not run in the sandbox: {exc}", unmatched=unmatched)
     res.observed_value = observed
     symptom = res.healthy_value - res.broken_value
@@ -172,8 +184,12 @@ def _run_replay(
                 f"({gap:.0%} of the symptom apart, tolerance {tol:.0%})"
             )
             return res
+    elif kit.same_error:
+        res.faithful = True  # reproducing production's own error is the comparison
     else:
-        res.faithful = True
+        res.status, res.faithful = "unfaithful", False
+        res.detail = "fidelity was not checked: there is no measured production value to compare the broken replay with"
+        return res
     thr = cfg.confidence.replay_threshold
     if observed is not None and normal is not None and abs(normal - observed) > 1e-9:
         # Undoing every listed change has to bring the metric back to normal. If it does not, the "healthy" side of the
@@ -186,19 +202,22 @@ def _run_replay(
                 "so the cause is not among the changes that can be replayed"
             )
             return res
-    for sid in dict.fromkeys(a.suspect_id for a in arts if a.suspect_id):
+    replayable = list(dict.fromkeys(a.suspect_id for a in arts if a.suspect_id))
+    for n, sid in enumerate(replayable):
         own = kit.artifacts_for(sid)
         a = arts[min(own)]
         try:
             undo = run_metric(kit.state(everything - own), metric_sql, cfg.replay, deadline)
             inject = run_metric(kit.state(own), metric_sql, cfg.replay, deadline)
-        except SandboxError as exc:
+        except SANDBOX_ERRORS as exc:
             res.status = "partial"
             res.detail += f"{sid}: replay failed ({exc}). "
+            res.not_replayable.append(sid)
             continue
         except OutOfTime as exc:
             res.status = "partial"
             res.detail += f"stopped before all suspects were replayed: {exc}. "
+            res.not_replayable += replayable[n:]
             return res
         res.runs += 2
         rec = (undo - res.broken_value) / (res.healthy_value - res.broken_value)
@@ -234,7 +253,7 @@ def _pairs(kit: ReplayKit, res: ReplayResult, cfg: AlibiConfig, deadline: float 
         try:
             undo = run_metric(kit.state(everything - both), metric_sql, cfg.replay, deadline)
             inject = run_metric(kit.state(both), metric_sql, cfg.replay, deadline)
-        except SandboxError as exc:
+        except SANDBOX_ERRORS as exc:
             res.pairs.append({"suspects": [a.suspect_id, b.suspect_id], "error": str(exc)})
             continue
         res.runs += 2
@@ -248,6 +267,38 @@ def _pairs(kit: ReplayKit, res: ReplayResult, cfg: AlibiConfig, deadline: float 
                 "passes": rec >= thr and rcr >= thr,
             }
         )
+
+
+def _load_manifest(text: str) -> dict:
+    """The manifest as a mapping of the expected shape. It is untrusted: nothing in it is expanded before this check."""
+    if any(isinstance(event, yaml.AliasEvent) for event in yaml.parse(text, Loader=yaml.SafeLoader)):
+        raise Unreadable("YAML aliases are not accepted")
+    manifest = yaml.safe_load(text) or {}
+    _shape(manifest, dict, "the manifest")
+    for key in ("tables", "config"):
+        section = manifest.get(key) or {}
+        _shape(section, dict, key)
+        _scalars(section.values(), key)
+    for key in ("changes", "pipeline"):
+        _shape(manifest.get(key) or [], list, key)
+    _scalars(manifest.get("pipeline") or [], "pipeline")
+    _scalars([manifest.get("metric_query"), manifest.get("config_table")], "metric_query and config_table")
+    for entry in manifest.get("changes") or []:
+        _shape(entry, dict, "each change")
+        _scalars([v for k, v in entry.items() if k != "match"], "a change")
+        match = entry.get("match")
+        _scalars(match.values() if isinstance(match, dict) else [match], "match")
+    return manifest
+
+
+def _shape(value: object, kind: type, what: str) -> None:
+    if not isinstance(value, kind):
+        raise Unreadable(f"{what} must be a {'mapping' if kind is dict else 'list'}")
+
+
+def _scalars(values: Iterable[object], what: str) -> None:
+    if any(isinstance(v, dict | list | set) for v in values):
+        raise Unreadable(f"{what} may hold only single values")
 
 
 def _artifacts(
@@ -284,10 +335,13 @@ def _match(entry: dict, by_id: dict[str, Suspect], suspects: list[Suspect], grap
         return str(cid)
     m = entry.get("match")
     if isinstance(m, dict):
-        node = graph.resolve(str(m.get("component", "")))
+        component = str(m.get("component") or "")
+        node, name = graph.resolve(component), norm(component)
         kind = norm(str(m.get("kind", "")))
         for s in suspects:
-            if s.node == node and (not kind or norm(s.kind) == kind):
+            # Without a lineage node, only the name can say that this is the same component.
+            same = s.node == node if node is not None else bool(name) and norm(s.component) == name
+            if same and (not kind or norm(s.kind) == kind):
                 return s.id
     return None
 

@@ -99,6 +99,11 @@ def _jsonl(text: str) -> list[tuple[Record, int | None]]:
     return out
 
 
+def skipped_lines(text: str, records: int) -> int:
+    """How many lines of a line-per-record file gave no record."""
+    return sum(1 for ln in text.splitlines() if ln.strip()) - records
+
+
 def _jsonl_or_none(text: str) -> list[tuple[Record, int | None]] | None:
     lines = [ln for ln in text.splitlines() if ln.strip()]
     if len(lines) < 2:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -37,11 +38,19 @@ MODE_NOTES = {
 }
 MAX_TIMELINE = 200
 MINOR_SHARE = 0.02  # a replayed suspect explaining at least this share of the symptom is reported as a contributor
+_BREAKS = re.compile(r"[\s\x00-\x1f\x7f-\x9f]+")
+
+
+def _one_line(text: str) -> str:
+    """Bundle-derived text in a headline or a patch note may not start a line of its own."""
+    return _BREAKS.sub(" ", text).strip()
 
 
 def _when_needed_note(run: Run) -> str:
     if run.opts.mode != "model_when_needed":
         return ""
+    if run.model_unasked:
+        return " It was needed for this incident, but no line of evidence could be put to it."
     if run.llm is None or not run.llm.calls + run.llm.failures:
         return " It was not needed for this incident."
     held = "its answer passed the checks" if run.model_lead else "it gave no answer that passed the checks"
@@ -194,7 +203,7 @@ def build_package(run: Run) -> Package:
             "assumed_utc_sources": bundle.assumed_utc_sources if bundle else [],
             "masked": gw.masker.stats() if gw else {},
         },
-        recommendation=run.recommendation,
+        recommendation=run.recommendation.model_copy(update={"headline": _one_line(run.recommendation.headline)}),
         review_request=run.review_request,
     )
     return pkg
@@ -415,7 +424,10 @@ def _write_patches(pkg: Package, out_dir: Path) -> list[str]:
         path = out_dir / name
         path.unlink(missing_ok=True)  # an earlier run may have proposed something else
         if text:
-            note = f"PROPOSED, NOT APPLIED. {rec.headline}\nNeeds a person's approval. Written by Alibi for {pkg.incident['id']}.\n\n"
+            note = (
+                f"PROPOSED, NOT APPLIED. {_one_line(rec.headline)}\n"
+                f"Needs a person's approval. Written by Alibi for {_one_line(str(pkg.incident['id']))}.\n\n"
+            )
             path.write_text(note + text, encoding="utf-8")
             names.append(name)
     return names
