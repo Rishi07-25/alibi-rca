@@ -1,0 +1,10 @@
+{
+  "incident": "b5_05",
+  "verdict": "incident",
+  "cause": [
+    "ro-7f21c"
+  ],
+  "class": "data_quality_unit_change",
+  "explanation": "Only Baza, Lorca and Ejea go above 1, and in the raw samples their tmod and tamb jump from Celsius-like to Fahrenheit-like values exactly when fw changes from 5.1.3 to 5.2.0, at the times listed in rollout ro-7f21c. Energy and irradiation are unchanged and the other five plants stay near 0.85.",
+  "tempting_wrong_answer": "Blaming the 11 June commit that changed the temperature coefficient in the PR formula, which moves every plant by less than 1 percent."
+}

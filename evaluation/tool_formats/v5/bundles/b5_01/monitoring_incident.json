@@ -1,0 +1,48 @@
+{
+  "version": "1.2",
+  "incident": {
+    "incident_id": "0.nqx81l2vd7rk",
+    "scoping_project_id": "lumenfare-dw-prod",
+    "scoping_project_number": 718204455190,
+    "url": "https://console.cloud.google.com/monitoring/alerting/incidents/0.nqx81l2vd7rk?project=lumenfare-dw-prod",
+    "started_at": 1790231830,
+    "ended_at": null,
+    "state": "open",
+    "severity": "Error",
+    "summary": "Failed task instances for lumenfare-composer-prod, ancillary_revenue_daily is above the threshold of 0.000 with a value of 1.000.",
+    "resource": {
+      "type": "cloud_composer_workflow",
+      "labels": {
+        "project_id": "lumenfare-dw-prod",
+        "location": "europe-west1",
+        "workflow_name": "ancillary_revenue_daily"
+      }
+    },
+    "resource_name": "lumenfare-dw-prod ancillary_revenue_daily",
+    "metric": {
+      "type": "composer.googleapis.com/workflow/task/run_count",
+      "displayName": "Task runs",
+      "labels": {
+        "state": "failed",
+        "task_name": "build_coupon_facts"
+      }
+    },
+    "policy_name": "Composer - failed task instances (prod)",
+    "condition_name": "state = failed",
+    "condition": {
+      "name": "projects/lumenfare-dw-prod/alertPolicies/5522918840017/conditions/5522918840993",
+      "displayName": "state = failed",
+      "conditionThreshold": {
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0,
+        "duration": "0s"
+      }
+    },
+    "documentation": {
+      "content": "Page: Data Platform on-call. The ancillary mart feeds the 08:00 UTC revenue mail.",
+      "mime_type": "text/markdown"
+    },
+    "threshold_value": "0",
+    "observed_value": "1.000"
+  }
+}

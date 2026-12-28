@@ -1,0 +1,36 @@
+{
+  "receiver": "growth-data",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "Sync failing",
+        "connection": "postwing_us",
+        "grafana_folder": "Ingestion",
+        "severity": "high"
+      },
+      "annotations": {
+        "summary": "postwing_us failed, 0 records in the last run",
+        "runbook_url": "https://wiki.trailmark.example/ingestion"
+      },
+      "startsAt": "2026-08-13T10:19:00-06:00",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "fingerprint": "9a11c07be2d0f4c3",
+      "values": {
+        "B": 0
+      }
+    }
+  ],
+  "groupLabels": {
+    "alertname": "Sync failing"
+  },
+  "commonLabels": {
+    "connection": "postwing_us"
+  },
+  "externalURL": "https://grafana.trailmark.example/",
+  "version": "1",
+  "orgId": 1,
+  "title": "[FIRING:1] Sync failing (postwing_us)",
+  "state": "alerting"
+}

@@ -1,0 +1,32 @@
+fsk-dw01:~$ date
+Tue Nov 17 04:10:22 CET 2026
+fsk-dw01:~$ df -h /pgwal /pgdata
+Filesystem              Size  Used Avail Use% Mounted on
+/dev/mapper/vg1-pgwal   500G  497G  3G  99% /pgwal
+/dev/mapper/vg1-pgdata  2.0T  1.4T  660G  68% /pgdata
+fsk-dw01:~$ psql -U postgres ferje_dw
+psql (16.4)
+Type "help" for help.
+
+ferje_dw=# select slot_name, plugin, slot_type, active, restart_lsn, pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn)) as behind from pg_replication_slots;
+   slot_name    |  plugin  | slot_type | active |  restart_lsn   | behind
+----------------+----------+-----------+--------+----------------+--------
+ standby1       |          | physical  | t      | 2F1/9E65E8D8   | 38 MB
+ billett_stream | pgoutput | logical   | f      | 27A/5CC8A3E5   | 477 GB
+(2 rows)
+
+ferje_dw=# select name, setting, unit from pg_settings where name in ('max_wal_size','wal_keep_size','max_slot_wal_keep_size','archive_mode');
+          name          | setting | unit
+------------------------+---------+------
+ archive_mode           | off     |
+ max_slot_wal_keep_size | -1      | MB
+ max_wal_size           | 16384   | MB
+ wal_keep_size          | 1024    | MB
+(4 rows)
+
+ferje_dw=# select pid, usename, state, left(query,60) as query, now()-xact_start as running from pg_stat_activity where state <> 'idle' and pid <> pg_backend_pid() order by 5 desc nulls last limit 3;
+ pid  |  usename  | state  |                            query                             |     running
+------+-----------+--------+--------------------------------------------------------------+-----------------
+ 7741 | a.solberg | active | UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.son | 00:00:14.114209
+ 8120 | etl       | active | INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v | 00:00:03.902117
+(2 rows)

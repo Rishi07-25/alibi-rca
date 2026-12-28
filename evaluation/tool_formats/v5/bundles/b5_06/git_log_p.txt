@@ -1,0 +1,94 @@
+commit f503ccbc3166d127bd903d5a08cacfef1e66304e
+Author: Achieng Odhiambo <achieng@tembomicro.example>
+Date:   Thu Feb 19 11:20:18 2026 +0300
+
+    rpt_collections_queue: show phone number of the group leader
+
+diff --git a/models/reporting/rpt_collections_queue.sql b/models/reporting/rpt_collections_queue.sql
+index 3f0a2b1..8d7c6e5 100644
+--- a/models/reporting/rpt_collections_queue.sql
++++ b/models/reporting/rpt_collections_queue.sql
+@@ -11,2 +11,3 @@ select
+     l.days_past_due,
++    g.leader_msisdn,
+     l.officer_id
+
+commit 2a5bd0271725f4e2595943c925107c1598dbbc8a
+Author: Brian Mutiso <brian.mutiso@tembomicro.example>
+Date:   Wed Feb 18 17:46:03 2026 +0300
+
+    rename principal_kes to principal_amount_kes everywhere
+
+diff --git a/models/marts/fct_active_loans.sql b/models/marts/fct_active_loans.sql
+index 6e1d0f2..b40c9a8 100644
+--- a/models/marts/fct_active_loans.sql
++++ b/models/marts/fct_active_loans.sql
+@@ -3,8 +3,8 @@ select
+     l.loan_id,
+     l.channel,
+     l.branch_id,
+     b.branch_name,
+-    l.principal_kes,
++    l.principal_amount_kes,
+     l.outstanding_kes,
+     l.disbursed_at
+ from {{ ref('int_loan_balances') }} l
+diff --git a/models/intermediate/int_loan_balances.sql b/models/intermediate/int_loan_balances.sql
+index 11c9b7d..52aa7e0 100644
+--- a/models/intermediate/int_loan_balances.sql
++++ b/models/intermediate/int_loan_balances.sql
+@@ -5,5 +5,5 @@ select
+     l.branch_id,          -- null for loans taken in the app
+     l.channel,
+-    l.principal           as principal_kes,
++    l.principal           as principal_amount_kes,
+     l.principal - coalesce(r.paid_principal, 0) as outstanding_kes
+ from {{ ref('stg_loans') }} l
+
+commit e5353879b5040ae76c5e4ea0fb3e50fe624e7415
+Author: Wanjiru Kamau <wanjiru.kamau@tembomicro.example>
+Date:   Wed Feb 18 15:08:37 2026 +0300
+
+    tidy fct_active_loans: leave out the branches closed in the Kisumu merger
+
+diff --git a/models/marts/fct_active_loans.sql b/models/marts/fct_active_loans.sql
+index f02d4c7..6e1d0f2 100644
+--- a/models/marts/fct_active_loans.sql
++++ b/models/marts/fct_active_loans.sql
+@@ -12,3 +12,4 @@ from {{ ref('int_loan_balances') }} l
+ left join {{ ref('stg_branches') }} b
+     on b.branch_id = l.branch_id
+ where l.outstanding_kes > 0
++  and b.status = 'open'
+
+commit 4358694eefb46b62c5bb4a5fcdb5bc2443c725f9
+Author: Brian Mutiso <brian.mutiso@tembomicro.example>
+Date:   Mon Feb 16 10:31:55 2026 +0300
+
+    bump dbt_utils to 1.3.0
+
+diff --git a/packages.yml b/packages.yml
+index 0a1b2c3..4d5e6f7 100644
+--- a/packages.yml
++++ b/packages.yml
+@@ -1,3 +1,3 @@
+ packages:
+   - package: dbt-labs/dbt_utils
+-    version: 1.2.0
++    version: 1.3.0
+
+commit 8e7545062d62c53da25884f153c7d8dc54df0c24
+Author: Achieng Odhiambo <achieng@tembomicro.example>
+Date:   Tue Feb 10 09:02:47 2026 +0300
+
+    stg_repayments: M-Pesa reversals count as negative payments
+
+diff --git a/models/staging/stg_repayments.sql b/models/staging/stg_repayments.sql
+index 9c8b7a6..5f4e3d2 100644
+--- a/models/staging/stg_repayments.sql
++++ b/models/staging/stg_repayments.sql
+@@ -8,2 +8,2 @@ select
+-    amount                                             as paid_principal
++    case when kind = 'reversal' then -amount else amount end as paid_principal
+ from {{ source('core', 'repayments') }}
+

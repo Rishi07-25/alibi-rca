@@ -1,0 +1,8 @@
+{
+  "incident": "b5_08",
+  "verdict": "unknown",
+  "cause": [],
+  "class": "unknown",
+  "explanation": "The job has taken more than three times as long since 19 May, evenly across every stage, with flat input sizes and the same executor losses as a good run, and no production change falls between the last good run and the first slow one. The event logs, container logs and node metrics that could show why were not kept, so the honest answer is unknown until the next run is instrumented.",
+  "tempting_wrong_answer": "Blaming the EMR 7.8 upgrade on 18 May, which was only in the staging account, or the executor heartbeat errors, which also occur in the good run."
+}

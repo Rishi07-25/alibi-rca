@@ -1,0 +1,120 @@
+{
+  "metadata": {
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v6.json",
+    "dbt_version": "1.8.7",
+    "generated_at": "2026-02-18T01:07:12.000Z",
+    "invocation_id": "a406f3d45485a997ff5b8461224de5d1",
+    "env": {
+      "GIT_SHA": "4358694ee"
+    }
+  },
+  "elapsed_time": 400.9,
+  "args": {
+    "which": "build",
+    "target": "prod"
+  },
+  "results": [
+    {
+      "unique_id": "model.tembo.stg_loans",
+      "status": "success",
+      "execution_time": 31.2,
+      "message": "CREATE TABLE (220,380 rows)",
+      "failures": null,
+      "adapter_response": {
+        "rows_affected": 220380
+      }
+    },
+    {
+      "unique_id": "model.tembo.stg_branches",
+      "status": "success",
+      "execution_time": 1.1,
+      "message": "CREATE TABLE (64 rows)",
+      "failures": null,
+      "adapter_response": {
+        "rows_affected": 64
+      }
+    },
+    {
+      "unique_id": "model.tembo.stg_repayments",
+      "status": "success",
+      "execution_time": 88.4,
+      "message": "CREATE TABLE (1,956,600 rows)",
+      "failures": null,
+      "adapter_response": {
+        "rows_affected": 1956600
+      }
+    },
+    {
+      "unique_id": "model.tembo.int_loan_balances",
+      "status": "success",
+      "execution_time": 52.0,
+      "message": "CREATE TABLE (220,380 rows)",
+      "failures": null,
+      "adapter_response": {
+        "rows_affected": 220380
+      }
+    },
+    {
+      "unique_id": "model.tembo.stg_crb_scores",
+      "status": "success",
+      "execution_time": 19.7,
+      "message": "CREATE TABLE (61,022 rows)",
+      "failures": null,
+      "adapter_response": {
+        "rows_affected": 61022
+      }
+    },
+    {
+      "unique_id": "model.tembo.fct_active_loans",
+      "status": "success",
+      "execution_time": 18.6,
+      "message": "CREATE TABLE (38,812 rows)",
+      "failures": null,
+      "adapter_response": {
+        "rows_affected": 38812
+      }
+    },
+    {
+      "unique_id": "test.tembo.unique_fct_active_loans_loan_id",
+      "status": "pass",
+      "execution_time": 1.2,
+      "message": "PASS",
+      "failures": 0,
+      "adapter_response": {}
+    },
+    {
+      "unique_id": "test.tembo.not_null_fct_active_loans_loan_id",
+      "status": "pass",
+      "execution_time": 0.9,
+      "message": "PASS",
+      "failures": 0,
+      "adapter_response": {}
+    },
+    {
+      "unique_id": "test.tembo.not_null_fct_active_loans_principal_kes",
+      "status": "pass",
+      "execution_time": 0.9,
+      "message": "PASS",
+      "failures": 0,
+      "adapter_response": {}
+    },
+    {
+      "unique_id": "test.tembo.accepted_values_fct_active_loans_channel",
+      "status": "pass",
+      "execution_time": 1.0,
+      "message": "PASS",
+      "failures": 0,
+      "adapter_response": {}
+    },
+    {
+      "unique_id": "model.tembo.rpt_portfolio_at_risk",
+      "status": "success",
+      "execution_time": 7.4,
+      "message": "CREATE TABLE (64 rows)",
+      "failures": null,
+      "adapter_response": {
+        "rows_affected": 64
+      }
+    }
+  ]
+}

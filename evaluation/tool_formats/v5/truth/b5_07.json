@@ -1,0 +1,11 @@
+{
+  "incident": "b5_07",
+  "verdict": "incident",
+  "cause": [
+    "chg0048213",
+    "pki_r2"
+  ],
+  "class": "certificate",
+  "explanation": "The served certificate was renewed at 13:11 AEDT on 17 March, between the last good run (13:05) and the first failed run (14:05), and now chains to BWU Root CA R2, which the Spark truststore does not contain. It came from R2 because CHG0048213 had moved the corp-ingress issuer to pki_r2 two weeks earlier, taking effect only at the next renewal.",
+  "tempting_wrong_answer": "Blaming the Trino 468 to 470 upgrade at lunch time, although the 13:05 run worked against 470."
+}

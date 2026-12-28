@@ -1,0 +1,490 @@
+2026-11-16 18:00:11.446 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:04:09.454 CET [1204] LOG:  checkpoint complete: wrote 70891 buffers (1.7%); 0 WAL file(s) added, 0 removed, 52 recycled; write=237.400 s, sync=0.056 s, total=238.775 s; sync files=239
+2026-11-16 18:05:13.846 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:07:58.565 CET [2127] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 889019 remain
+2026-11-16 18:08:02.479 CET [4559] etl@ferje_dw LOG:  duration: 172600.507 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-16 18:08:49.659 CET [5717] bi_ro@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 18:09:04.648 CET [1204] LOG:  checkpoint complete: wrote 81160 buffers (1.9%); 0 WAL file(s) added, 0 removed, 46 recycled; write=230.400 s, sync=0.031 s, total=231.669 s; sync files=288
+2026-11-16 18:10:13.614 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:14:21.627 CET [1204] LOG:  checkpoint complete: wrote 59662 buffers (1.4%); 0 WAL file(s) added, 0 removed, 39 recycled; write=247.400 s, sync=0.012 s, total=248.252 s; sync files=276
+2026-11-16 18:15:13.443 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:16:36.991 CET [5492] etl@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-16 18:18:57.881 CET [1204] LOG:  checkpoint complete: wrote 79811 buffers (1.9%); 0 WAL file(s) added, 0 removed, 34 recycled; write=223.400 s, sync=0.024 s, total=224.365 s; sync files=284
+2026-11-16 18:20:13.760 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:21:20.467 CET [3598] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 863302 remain
+2026-11-16 18:22:03.858 CET [7188] bi_ro@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-16 18:23:46.103 CET [1204] LOG:  checkpoint complete: wrote 56061 buffers (1.3%); 0 WAL file(s) added, 0 removed, 49 recycled; write=212.400 s, sync=0.041 s, total=213.442 s; sync files=135
+2026-11-16 18:25:15.000 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:28:26.533 CET [3075] etl@ferje_dw LOG:  duration: 95948.529 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-16 18:29:24.321 CET [1204] LOG:  checkpoint complete: wrote 48659 buffers (1.2%); 0 WAL file(s) added, 0 removed, 50 recycled; write=248.400 s, sync=0.077 s, total=249.910 s; sync files=227
+2026-11-16 18:30:18.937 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:32:29.276 CET [8212] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 18:33:50.327 CET [1204] LOG:  checkpoint complete: wrote 60704 buffers (1.4%); 0 WAL file(s) added, 0 removed, 24 recycled; write=211.400 s, sync=0.011 s, total=212.449 s; sync files=236
+2026-11-16 18:35:21.572 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:37:50.702 CET [3596] etl@ferje_dw LOG:  duration: 113903.649 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-16 18:39:39.530 CET [1204] LOG:  checkpoint complete: wrote 89387 buffers (2.1%); 0 WAL file(s) added, 0 removed, 23 recycled; write=257.400 s, sync=0.037 s, total=258.238 s; sync files=83
+2026-11-16 18:40:22.046 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:42:39.208 CET [6712] etl@ferje_dw LOG:  duration: 152245.409 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-16 18:44:03.082 CET [1204] LOG:  checkpoint complete: wrote 88996 buffers (2.1%); 0 WAL file(s) added, 0 removed, 53 recycled; write=220.400 s, sync=0.098 s, total=221.724 s; sync files=131
+2026-11-16 18:45:25.974 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:48:43.390 CET [3035] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 18:49:40.477 CET [1204] LOG:  checkpoint complete: wrote 52950 buffers (1.3%); 0 WAL file(s) added, 0 removed, 54 recycled; write=254.400 s, sync=0.032 s, total=255.190 s; sync files=88
+2026-11-16 18:50:28.342 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:51:28.712 CET [3483] etl@ferje_dw LOG:  duration: 146756.547 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-16 18:54:18.750 CET [6754] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 895770 remain
+2026-11-16 18:54:48.664 CET [1204] LOG:  checkpoint complete: wrote 61357 buffers (1.5%); 0 WAL file(s) added, 0 removed, 57 recycled; write=259.400 s, sync=0.010 s, total=260.950 s; sync files=166
+2026-11-16 18:55:29.683 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 18:58:41.302 CET [7365] etl@ferje_dw ERROR:  relation "tmp.ais_dedup" already exists
+2026-11-16 18:59:57.966 CET [1204] LOG:  checkpoint complete: wrote 63458 buffers (1.5%); 0 WAL file(s) added, 0 removed, 20 recycled; write=267.400 s, sync=0.078 s, total=268.561 s; sync files=153
+2026-11-16 19:00:31.366 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:04:14.206 CET [1204] LOG:  checkpoint complete: wrote 86781 buffers (2.1%); 0 WAL file(s) added, 0 removed, 50 recycled; write=222.400 s, sync=0.089 s, total=223.340 s; sync files=240
+2026-11-16 19:05:33.512 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:09:26.946 CET [4643] etl@ferje_dw LOG:  duration: 135812.733 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-16 19:09:40.110 CET [1204] LOG:  checkpoint complete: wrote 61537 buffers (1.5%); 0 WAL file(s) added, 0 removed, 51 recycled; write=246.400 s, sync=0.036 s, total=247.806 s; sync files=87
+2026-11-16 19:10:36.500 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:10:53.198 CET [3365] etl@ferje_dw LOG:  duration: 36989.359 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-16 19:14:31.292 CET [1204] LOG:  checkpoint complete: wrote 64709 buffers (1.5%); 0 WAL file(s) added, 0 removed, 25 recycled; write=234.400 s, sync=0.011 s, total=235.817 s; sync files=240
+2026-11-16 19:15:39.563 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:19:27.344 CET [1204] LOG:  checkpoint complete: wrote 76899 buffers (1.8%); 0 WAL file(s) added, 0 removed, 59 recycled; write=227.400 s, sync=0.056 s, total=228.905 s; sync files=83
+2026-11-16 19:19:46.945 CET [3149] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 838030 remain
+2026-11-16 19:20:39.606 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:23:36.896 CET [3665] etl@ferje_dw ERROR:  relation "tmp.ais_dedup" already exists
+2026-11-16 19:24:26.368 CET [1204] LOG:  checkpoint complete: wrote 75722 buffers (1.8%); 0 WAL file(s) added, 0 removed, 20 recycled; write=226.400 s, sync=0.090 s, total=227.265 s; sync files=107
+2026-11-16 19:25:41.978 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:27:11.025 CET [8526] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 19:27:48.715 CET [3351] etl@ferje_dw LOG:  duration: 114597.129 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-16 19:29:47.120 CET [5960] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 868329 remain
+2026-11-16 19:29:51.962 CET [1204] LOG:  checkpoint complete: wrote 52176 buffers (1.2%); 0 WAL file(s) added, 0 removed, 59 recycled; write=249.400 s, sync=0.017 s, total=250.695 s; sync files=291
+2026-11-16 19:30:41.634 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:34:20.633 CET [1204] LOG:  checkpoint complete: wrote 56627 buffers (1.4%); 0 WAL file(s) added, 0 removed, 38 recycled; write=218.400 s, sync=0.073 s, total=219.701 s; sync files=298
+2026-11-16 19:34:46.899 CET [6170] etl@ferje_dw LOG:  duration: 64248.908 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-16 19:35:41.664 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:37:10.843 CET [5427] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 861880 remain
+2026-11-16 19:39:23.063 CET [1204] LOG:  checkpoint complete: wrote 59758 buffers (1.4%); 0 WAL file(s) added, 0 removed, 26 recycled; write=221.400 s, sync=0.051 s, total=222.552 s; sync files=141
+2026-11-16 19:40:44.415 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:41:51.667 CET [4979] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 872832 remain
+2026-11-16 19:44:45.224 CET [1204] LOG:  checkpoint complete: wrote 82324 buffers (2.0%); 0 WAL file(s) added, 0 removed, 51 recycled; write=240.400 s, sync=0.037 s, total=241.771 s; sync files=223
+2026-11-16 19:45:46.493 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:47:43.988 CET [4523] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 802625 remain
+2026-11-16 19:48:38.356 CET [5839] etl@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-16 19:50:06.981 CET [1204] LOG:  checkpoint complete: wrote 65238 buffers (1.6%); 0 WAL file(s) added, 0 removed, 36 recycled; write=259.400 s, sync=0.035 s, total=260.890 s; sync files=226
+2026-11-16 19:50:47.451 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:54:03.450 CET [7454] etl@ferje_dw LOG:  duration: 130451.911 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-16 19:54:17.468 CET [1204] LOG:  checkpoint complete: wrote 61629 buffers (1.5%); 0 WAL file(s) added, 0 removed, 22 recycled; write=209.400 s, sync=0.097 s, total=210.739 s; sync files=107
+2026-11-16 19:55:47.923 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 19:57:24.251 CET [4516] etl@ferje_dw LOG:  duration: 102803.699 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-16 19:59:31.266 CET [1204] LOG:  checkpoint complete: wrote 65124 buffers (1.6%); 0 WAL file(s) added, 0 removed, 40 recycled; write=223.400 s, sync=0.028 s, total=224.181 s; sync files=207
+2026-11-16 20:00:47.768 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:04:17.292 CET [1204] LOG:  checkpoint complete: wrote 70553 buffers (1.7%); 0 WAL file(s) added, 0 removed, 41 recycled; write=209.400 s, sync=0.012 s, total=210.108 s; sync files=218
+2026-11-16 20:05:47.066 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:10:14.049 CET [1204] LOG:  checkpoint complete: wrote 64833 buffers (1.5%); 0 WAL file(s) added, 0 removed, 22 recycled; write=266.400 s, sync=0.051 s, total=267.949 s; sync files=127
+2026-11-16 20:10:49.677 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:12:54.751 CET [3769] bi_ro@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-16 20:14:01.529 CET [2474] etl@ferje_dw LOG:  duration: 122275.506 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-16 20:14:41.656 CET [1204] LOG:  checkpoint complete: wrote 45302 buffers (1.1%); 0 WAL file(s) added, 0 removed, 28 recycled; write=231.400 s, sync=0.099 s, total=232.539 s; sync files=103
+2026-11-16 20:15:49.350 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:19:45.094 CET [1204] LOG:  checkpoint complete: wrote 63911 buffers (1.5%); 0 WAL file(s) added, 0 removed, 59 recycled; write=235.400 s, sync=0.027 s, total=236.329 s; sync files=112
+2026-11-16 20:20:49.420 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:22:26.129 CET [4254] bi_ro@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-16 20:23:30.773 CET [8116] etl@ferje_dw LOG:  duration: 145441.915 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-16 20:25:16.664 CET [1204] LOG:  checkpoint complete: wrote 72756 buffers (1.7%); 0 WAL file(s) added, 0 removed, 21 recycled; write=266.400 s, sync=0.047 s, total=267.977 s; sync files=275
+2026-11-16 20:25:49.968 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:29:37.728 CET [1204] LOG:  checkpoint complete: wrote 58758 buffers (1.4%); 0 WAL file(s) added, 0 removed, 26 recycled; write=227.400 s, sync=0.052 s, total=228.929 s; sync files=139
+2026-11-16 20:30:51.765 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:34:25.683 CET [1204] LOG:  checkpoint complete: wrote 89369 buffers (2.1%); 0 WAL file(s) added, 0 removed, 22 recycled; write=213.400 s, sync=0.066 s, total=214.538 s; sync files=274
+2026-11-16 20:35:53.692 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:39:48.138 CET [1204] LOG:  checkpoint complete: wrote 62656 buffers (1.5%); 0 WAL file(s) added, 0 removed, 50 recycled; write=234.400 s, sync=0.098 s, total=235.426 s; sync files=222
+2026-11-16 20:40:55.981 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:44:36.482 CET [1204] LOG:  checkpoint complete: wrote 72075 buffers (1.7%); 0 WAL file(s) added, 0 removed, 57 recycled; write=220.400 s, sync=0.012 s, total=221.549 s; sync files=203
+2026-11-16 20:45:56.715 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:49:52.408 CET [1204] LOG:  checkpoint complete: wrote 88987 buffers (2.1%); 0 WAL file(s) added, 0 removed, 35 recycled; write=235.400 s, sync=0.031 s, total=236.672 s; sync files=267
+2026-11-16 20:50:58.290 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:53:09.858 CET [3503] bi_ro@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-16 20:54:30.075 CET [1204] LOG:  checkpoint complete: wrote 62419 buffers (1.5%); 0 WAL file(s) added, 0 removed, 47 recycled; write=211.400 s, sync=0.072 s, total=212.173 s; sync files=119
+2026-11-16 20:55:59.373 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 20:59:50.083 CET [1204] LOG:  checkpoint complete: wrote 89379 buffers (2.1%); 0 WAL file(s) added, 0 removed, 55 recycled; write=230.400 s, sync=0.031 s, total=231.473 s; sync files=91
+2026-11-16 21:00:59.109 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:05:02.662 CET [1204] LOG:  checkpoint complete: wrote 47909 buffers (1.1%); 0 WAL file(s) added, 0 removed, 54 recycled; write=242.400 s, sync=0.070 s, total=243.669 s; sync files=111
+2026-11-16 21:05:05.124 CET [3755] etl@ferje_dw LOG:  duration: 82987.604 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-16 21:06:00.047 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:08:34.830 CET [6058] etl@ferje_dw LOG:  duration: 38381.179 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-16 21:10:23.020 CET [1204] LOG:  checkpoint complete: wrote 56621 buffers (1.3%); 0 WAL file(s) added, 0 removed, 26 recycled; write=262.400 s, sync=0.059 s, total=263.790 s; sync files=299
+2026-11-16 21:11:02.764 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:15:03.807 CET [1204] LOG:  checkpoint complete: wrote 44691 buffers (1.1%); 0 WAL file(s) added, 0 removed, 44 recycled; write=240.400 s, sync=0.080 s, total=241.481 s; sync files=250
+2026-11-16 21:16:05.861 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:19:12.406 CET [4329] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 862870 remain
+2026-11-16 21:19:55.943 CET [1204] LOG:  checkpoint complete: wrote 73058 buffers (1.7%); 0 WAL file(s) added, 0 removed, 30 recycled; write=229.400 s, sync=0.041 s, total=230.241 s; sync files=125
+2026-11-16 21:21:08.759 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:21:51.264 CET [4492] etl@ferje_dw LOG:  duration: 58246.875 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-16 21:23:36.366 CET [7663] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 841151 remain
+2026-11-16 21:24:51.598 CET [1204] LOG:  checkpoint complete: wrote 69950 buffers (1.7%); 0 WAL file(s) added, 0 removed, 29 recycled; write=222.400 s, sync=0.099 s, total=223.445 s; sync files=258
+2026-11-16 21:26:08.426 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:27:36.074 CET [7791] etl@ferje_dw LOG:  duration: 41257.273 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-16 21:29:38.136 CET [6697] etl@ferje_dw ERROR:  relation "tmp.ais_dedup" already exists
+2026-11-16 21:30:15.938 CET [1204] LOG:  checkpoint complete: wrote 54836 buffers (1.3%); 0 WAL file(s) added, 0 removed, 51 recycled; write=246.400 s, sync=0.042 s, total=247.597 s; sync files=121
+2026-11-16 21:31:11.027 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:35:06.977 CET [1204] LOG:  checkpoint complete: wrote 68570 buffers (1.6%); 0 WAL file(s) added, 0 removed, 60 recycled; write=234.400 s, sync=0.049 s, total=235.805 s; sync files=208
+2026-11-16 21:36:13.701 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:36:59.404 CET [5898] etl@ferje_dw LOG:  duration: 48875.698 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-16 21:39:46.966 CET [1204] LOG:  checkpoint complete: wrote 50079 buffers (1.2%); 0 WAL file(s) added, 0 removed, 23 recycled; write=212.400 s, sync=0.086 s, total=213.959 s; sync files=120
+2026-11-16 21:41:13.231 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:43:56.655 CET [8545] etl@ferje_dw LOG:  duration: 114919.167 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-16 21:44:55.137 CET [8319] bi_ro@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 21:45:06.782 CET [1204] LOG:  checkpoint complete: wrote 80108 buffers (1.9%); 0 WAL file(s) added, 0 removed, 29 recycled; write=232.400 s, sync=0.051 s, total=233.768 s; sync files=225
+2026-11-16 21:46:13.644 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:49:55.205 CET [1204] LOG:  checkpoint complete: wrote 81799 buffers (2.0%); 0 WAL file(s) added, 0 removed, 58 recycled; write=221.400 s, sync=0.028 s, total=222.767 s; sync files=282
+2026-11-16 21:51:15.734 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:54:48.850 CET [8006] etl@ferje_dw LOG:  duration: 108124.873 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-16 21:54:53.871 CET [1204] LOG:  checkpoint complete: wrote 75578 buffers (1.8%); 0 WAL file(s) added, 0 removed, 60 recycled; write=217.400 s, sync=0.085 s, total=218.185 s; sync files=174
+2026-11-16 21:56:15.973 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 21:59:40.655 CET [7280] etl@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-16 22:00:08.481 CET [1204] LOG:  checkpoint complete: wrote 62402 buffers (1.5%); 0 WAL file(s) added, 0 removed, 50 recycled; write=232.400 s, sync=0.082 s, total=233.211 s; sync files=256
+2026-11-16 22:01:18.910 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 22:02:56.381 CET [2585] etl@ferje_dw LOG:  duration: 155096.947 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-16 22:05:41.312 CET [1204] LOG:  checkpoint complete: wrote 75867 buffers (1.8%); 0 WAL file(s) added, 0 removed, 38 recycled; write=262.400 s, sync=0.095 s, total=263.989 s; sync files=146
+2026-11-16 22:06:21.888 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 22:10:16.172 CET [1204] LOG:  checkpoint complete: wrote 81739 buffers (1.9%); 0 WAL file(s) added, 0 removed, 27 recycled; write=234.400 s, sync=0.064 s, total=235.721 s; sync files=244
+2026-11-16 22:11:24.100 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 22:14:41.603 CET [8755] etl@ferje_dw LOG:  duration: 129621.262 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-16 22:15:23.984 CET [1204] LOG:  checkpoint complete: wrote 73458 buffers (1.8%); 0 WAL file(s) added, 0 removed, 39 recycled; write=238.400 s, sync=0.082 s, total=239.965 s; sync files=159
+2026-11-16 22:16:27.435 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 22:18:09.042 CET [5464] etl@ferje_dw LOG:  duration: 122431.370 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-16 22:19:04.114 CET [5918] bi_ro@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 22:20:13.275 CET [1204] LOG:  checkpoint complete: wrote 46115 buffers (1.1%); 0 WAL file(s) added, 0 removed, 51 recycled; write=225.400 s, sync=0.010 s, total=226.756 s; sync files=249
+2026-11-16 22:21:28.140 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 22:23:46.052 CET [8952] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 22:25:03.498 CET [5766] etl@ferje_dw LOG:  duration: 169384.478 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-16 22:25:06.763 CET [1204] LOG:  checkpoint complete: wrote 82926 buffers (2.0%); 0 WAL file(s) added, 0 removed, 56 recycled; write=217.400 s, sync=0.070 s, total=218.560 s; sync files=286
+2026-11-16 22:26:31.713 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 22:28:58.006 CET [3980] etl@ferje_dw LOG:  duration: 153401.576 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-16 22:30:10.556 CET [7414] bi_ro@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 22:30:59.465 CET [1204] LOG:  checkpoint complete: wrote 69880 buffers (1.7%); 0 WAL file(s) added, 0 removed, 53 recycled; write=267.400 s, sync=0.023 s, total=268.979 s; sync files=256
+2026-11-16 22:31:32.317 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 22:34:23.220 CET [6163] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 22:35:40.367 CET [1204] LOG:  checkpoint complete: wrote 68847 buffers (1.6%); 0 WAL file(s) added, 0 removed, 52 recycled; write=247.400 s, sync=0.064 s, total=248.437 s; sync files=119
+2026-11-16 22:36:35.046 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 22:40:57.912 CET [1204] LOG:  checkpoint complete: wrote 57357 buffers (1.4%); 0 WAL file(s) added, 0 removed, 41 recycled; write=261.400 s, sync=0.051 s, total=262.742 s; sync files=221
+2026-11-16 22:41:36.140 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 22:45:38.103 CET [1204] LOG:  checkpoint complete: wrote 80344 buffers (1.9%); 0 WAL file(s) added, 0 removed, 23 recycled; write=241.400 s, sync=0.071 s, total=242.206 s; sync files=148
+2026-11-16 22:46:37.489 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 22:46:55.797 CET [4916] etl@ferje_dw LOG:  duration: 162397.591 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-16 22:50:43.356 CET [1204] LOG:  checkpoint complete: wrote 65830 buffers (1.6%); 0 WAL file(s) added, 0 removed, 51 recycled; write=245.400 s, sync=0.016 s, total=246.557 s; sync files=270
+2026-11-16 22:51:38.424 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 22:52:00.802 CET [7389] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 851489 remain
+2026-11-16 22:54:50.314 CET [5068] etl@ferje_dw LOG:  duration: 172915.405 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-16 22:56:05.358 CET [1204] LOG:  checkpoint complete: wrote 44720 buffers (1.1%); 0 WAL file(s) added, 0 removed, 23 recycled; write=266.400 s, sync=0.061 s, total=267.468 s; sync files=84
+2026-11-16 22:56:39.916 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:00:23.221 CET [1204] LOG:  checkpoint complete: wrote 58727 buffers (1.4%); 0 WAL file(s) added, 0 removed, 38 recycled; write=223.400 s, sync=0.034 s, total=224.435 s; sync files=90
+2026-11-16 23:00:36.558 CET [5587] etl@ferje_dw LOG:  duration: 179780.739 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-16 23:01:42.618 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:02:36.230 CET [2657] etl@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-16 23:06:07.261 CET [1204] LOG:  checkpoint complete: wrote 67656 buffers (1.6%); 0 WAL file(s) added, 0 removed, 53 recycled; write=264.400 s, sync=0.099 s, total=265.391 s; sync files=247
+2026-11-16 23:06:43.906 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:08:51.006 CET [5418] etl@ferje_dw LOG:  duration: 156495.718 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-16 23:10:37.662 CET [1204] LOG:  checkpoint complete: wrote 86763 buffers (2.1%); 0 WAL file(s) added, 0 removed, 36 recycled; write=233.400 s, sync=0.093 s, total=234.993 s; sync files=151
+2026-11-16 23:11:45.500 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:12:33.879 CET [7852] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 23:15:07.554 CET [2412] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 889533 remain
+2026-11-16 23:15:44.304 CET [1204] LOG:  checkpoint complete: wrote 48254 buffers (1.2%); 0 WAL file(s) added, 0 removed, 58 recycled; write=238.400 s, sync=0.066 s, total=239.592 s; sync files=267
+2026-11-16 23:16:46.840 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:20:18.552 CET [6578] etl@ferje_dw LOG:  duration: 75562.889 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-16 23:20:42.959 CET [1204] LOG:  checkpoint complete: wrote 78989 buffers (1.9%); 0 WAL file(s) added, 0 removed, 52 recycled; write=235.400 s, sync=0.032 s, total=236.514 s; sync files=119
+2026-11-16 23:21:47.258 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:23:26.838 CET [3041] bi_ro@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 23:25:57.359 CET [1204] LOG:  checkpoint complete: wrote 54028 buffers (1.3%); 0 WAL file(s) added, 0 removed, 38 recycled; write=249.400 s, sync=0.057 s, total=250.141 s; sync files=292
+2026-11-16 23:26:48.085 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:30:23.814 CET [5980] etl@ferje_dw LOG:  duration: 53570.716 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-16 23:31:14.054 CET [1204] LOG:  checkpoint complete: wrote 50513 buffers (1.2%); 0 WAL file(s) added, 0 removed, 32 recycled; write=265.400 s, sync=0.013 s, total=266.438 s; sync files=214
+2026-11-16 23:31:49.271 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:33:54.278 CET [5771] bi_ro@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 23:35:52.661 CET [1204] LOG:  checkpoint complete: wrote 89300 buffers (2.1%); 0 WAL file(s) added, 0 removed, 59 recycled; write=242.400 s, sync=0.090 s, total=243.348 s; sync files=164
+2026-11-16 23:36:51.947 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:40:35.120 CET [1204] LOG:  checkpoint complete: wrote 86755 buffers (2.1%); 0 WAL file(s) added, 0 removed, 39 recycled; write=223.400 s, sync=0.098 s, total=224.352 s; sync files=169
+2026-11-16 23:41:52.980 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:42:27.877 CET [4960] etl@ferje_dw LOG:  duration: 135627.532 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-16 23:46:20.867 CET [1204] LOG:  checkpoint complete: wrote 69390 buffers (1.7%); 0 WAL file(s) added, 0 removed, 22 recycled; write=267.400 s, sync=0.055 s, total=268.284 s; sync files=185
+2026-11-16 23:46:54.055 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:47:17.240 CET [5197] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-16 23:51:01.401 CET [1204] LOG:  checkpoint complete: wrote 70899 buffers (1.7%); 0 WAL file(s) added, 0 removed, 30 recycled; write=246.400 s, sync=0.069 s, total=247.337 s; sync files=167
+2026-11-16 23:51:54.978 CET [1204] LOG:  checkpoint starting: time
+2026-11-16 23:56:22.868 CET [1204] LOG:  checkpoint complete: wrote 49845 buffers (1.2%); 0 WAL file(s) added, 0 removed, 42 recycled; write=267.400 s, sync=0.055 s, total=268.671 s; sync files=288
+2026-11-16 23:56:57.214 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:00:23.973 CET [2859] etl@ferje_dw LOG:  duration: 74997.683 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-17 00:01:17.242 CET [1204] LOG:  checkpoint complete: wrote 83538 buffers (2.0%); 0 WAL file(s) added, 0 removed, 38 recycled; write=259.400 s, sync=0.013 s, total=260.518 s; sync files=111
+2026-11-17 00:02:00.891 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:02:28.265 CET [6098] etl@ferje_dw LOG:  duration: 74131.113 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-17 00:05:41.865 CET [3043] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-17 00:06:01.718 CET [1204] LOG:  checkpoint complete: wrote 78412 buffers (1.9%); 0 WAL file(s) added, 0 removed, 42 recycled; write=240.400 s, sync=0.078 s, total=241.820 s; sync files=165
+2026-11-17 00:07:03.956 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:10:52.409 CET [1204] LOG:  checkpoint complete: wrote 89848 buffers (2.1%); 0 WAL file(s) added, 0 removed, 57 recycled; write=228.400 s, sync=0.088 s, total=229.761 s; sync files=130
+2026-11-17 00:12:05.479 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:13:46.175 CET [3129] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 851371 remain
+2026-11-17 00:15:44.378 CET [6539] etl@ferje_dw LOG:  duration: 165637.776 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-17 00:15:45.910 CET [1204] LOG:  checkpoint complete: wrote 69831 buffers (1.7%); 0 WAL file(s) added, 0 removed, 58 recycled; write=219.400 s, sync=0.048 s, total=220.917 s; sync files=250
+2026-11-17 00:17:08.560 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:19:24.016 CET [6158] etl@ferje_dw LOG:  duration: 188131.429 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-17 00:20:41.345 CET [4532] bi_ro@ferje_dw ERROR:  relation "tmp.ais_dedup" already exists
+2026-11-17 00:21:22.974 CET [1204] LOG:  checkpoint complete: wrote 63197 buffers (1.5%); 0 WAL file(s) added, 0 removed, 59 recycled; write=253.400 s, sync=0.067 s, total=254.211 s; sync files=214
+2026-11-17 00:22:11.397 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:26:00.885 CET [1204] LOG:  checkpoint complete: wrote 50405 buffers (1.2%); 0 WAL file(s) added, 0 removed, 35 recycled; write=228.400 s, sync=0.076 s, total=229.851 s; sync files=96
+2026-11-17 00:27:13.874 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:27:46.039 CET [4109] etl@ferje_dw LOG:  duration: 164298.772 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-17 00:31:26.859 CET [1204] LOG:  checkpoint complete: wrote 76694 buffers (1.8%); 0 WAL file(s) added, 0 removed, 48 recycled; write=252.400 s, sync=0.077 s, total=253.765 s; sync files=277
+2026-11-17 00:32:15.346 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:33:18.654 CET [6982] etl@ferje_dw LOG:  duration: 61400.454 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-17 00:35:34.316 CET [8517] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-17 00:36:39.634 CET [1204] LOG:  checkpoint complete: wrote 67891 buffers (1.6%); 0 WAL file(s) added, 0 removed, 58 recycled; write=263.400 s, sync=0.066 s, total=264.351 s; sync files=101
+2026-11-17 00:37:15.054 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:37:30.914 CET [8424] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-17 00:40:07.430 CET [2133] etl@ferje_dw LOG:  duration: 43922.958 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-17 00:41:22.590 CET [1204] LOG:  checkpoint complete: wrote 57562 buffers (1.4%); 0 WAL file(s) added, 0 removed, 33 recycled; write=246.400 s, sync=0.049 s, total=247.601 s; sync files=110
+2026-11-17 00:42:18.330 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:46:27.400 CET [1204] LOG:  checkpoint complete: wrote 59695 buffers (1.4%); 0 WAL file(s) added, 0 removed, 38 recycled; write=248.400 s, sync=0.051 s, total=249.447 s; sync files=132
+2026-11-17 00:47:21.209 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:48:07.080 CET [5189] etl@ferje_dw LOG:  duration: 167825.342 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-17 00:51:22.154 CET [1204] LOG:  checkpoint complete: wrote 58277 buffers (1.4%); 0 WAL file(s) added, 0 removed, 29 recycled; write=240.400 s, sync=0.027 s, total=241.662 s; sync files=125
+2026-11-17 00:52:22.034 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 00:56:05.259 CET [1204] LOG:  checkpoint complete: wrote 45710 buffers (1.1%); 0 WAL file(s) added, 0 removed, 26 recycled; write=222.400 s, sync=0.053 s, total=223.353 s; sync files=285
+2026-11-17 00:57:25.853 CET [1204] LOG:  checkpoint starting: time
+2026-11-17 01:00:01.754 CET [6412] etl@ferje_dw LOG:  duration: 143293.694 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-17 01:00:04.251 CET [7741] a.solberg@ferje_dw LOG:  statement: ALTER TABLE hist.billettsalg ADD COLUMN sone_id int
+2026-11-17 01:00:26.290 CET [8125] bi_ro@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-17 01:00:27.844 CET [8190] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 817073 remain
+2026-11-17 01:01:38.447 CET [1204] LOG:  checkpoint complete: wrote 72048 buffers (1.7%); 0 WAL file(s) added, 0 removed, 41 recycled; write=252.400 s, sync=0.077 s, total=253.888 s; sync files=162
+2026-11-17 01:02:25.649 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:06:10.237 CET [1204] LOG:  checkpoint complete: wrote 57367 buffers (1.4%); 0 WAL file(s) added, 0 removed, 50 recycled; write=224.400 s, sync=0.088 s, total=225.384 s; sync files=243
+2026-11-17 01:06:28.622 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:08:10.942 CET [4256] etl@ferje_dw LOG:  duration: 168020.460 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-17 01:10:01.610 CET [5119] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-17 01:10:08.221 CET [7741] a.solberg@ferje_dw LOG:  duration: 593254.626 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202401
+2026-11-17 01:10:28.269 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:10:30.196 CET [1204] LOG:  checkpoint complete: wrote 64876 buffers (1.5%); 0 WAL file(s) added, 0 removed, 30 recycled; write=241.400 s, sync=0.015 s, total=242.816 s; sync files=184
+2026-11-17 01:11:04.385 CET [7268] etl@ferje_dw LOG:  duration: 120424.783 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-17 01:13:31.482 CET [8055] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 815581 remain
+2026-11-17 01:14:28.568 CET [1204] LOG:  checkpoint complete: wrote 54478 buffers (1.3%); 0 WAL file(s) added, 0 removed, 57 recycled; write=239.400 s, sync=0.095 s, total=240.106 s; sync files=120
+2026-11-17 01:14:29.369 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:14:32.404 CET [4732] etl@ferje_dw ERROR:  relation "tmp.ais_dedup" already exists
+2026-11-17 01:15:30.340 CET [5038] bi_ro@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-17 01:18:30.489 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:18:31.791 CET [1204] LOG:  checkpoint complete: wrote 70947 buffers (1.7%); 0 WAL file(s) added, 0 removed, 27 recycled; write=241.400 s, sync=0.049 s, total=242.523 s; sync files=190
+2026-11-17 01:20:08.787 CET [7741] a.solberg@ferje_dw LOG:  duration: 589044.797 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202402
+2026-11-17 01:22:14.208 CET [1204] LOG:  checkpoint complete: wrote 44313 buffers (1.1%); 0 WAL file(s) added, 0 removed, 37 recycled; write=223.400 s, sync=0.024 s, total=224.613 s; sync files=158
+2026-11-17 01:22:33.145 CET [6999] etl@ferje_dw LOG:  duration: 60831.679 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-17 01:22:33.146 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:26:08.835 CET [3580] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 899220 remain
+2026-11-17 01:26:30.599 CET [1204] LOG:  checkpoint complete: wrote 51364 buffers (1.2%); 0 WAL file(s) added, 0 removed, 31 recycled; write=236.400 s, sync=0.097 s, total=237.194 s; sync files=185
+2026-11-17 01:26:36.031 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:27:24.356 CET [7201] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 881604 remain
+2026-11-17 01:27:50.269 CET [3641] etl@ferje_dw LOG:  duration: 33366.299 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-17 01:30:08.283 CET [7741] a.solberg@ferje_dw LOG:  duration: 596513.328 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202403
+2026-11-17 01:30:24.131 CET [1204] LOG:  checkpoint complete: wrote 81675 buffers (1.9%); 0 WAL file(s) added, 0 removed, 29 recycled; write=227.400 s, sync=0.078 s, total=228.552 s; sync files=293
+2026-11-17 01:30:37.518 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:34:39.657 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:34:51.219 CET [1204] LOG:  checkpoint complete: wrote 55255 buffers (1.3%); 0 WAL file(s) added, 0 removed, 56 recycled; write=253.400 s, sync=0.066 s, total=254.773 s; sync files=130
+2026-11-17 01:38:37.260 CET [2289] etl@ferje_dw LOG:  duration: 155895.495 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-17 01:38:39.444 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:38:49.089 CET [1204] LOG:  checkpoint complete: wrote 44733 buffers (1.1%); 0 WAL file(s) added, 0 removed, 49 recycled; write=249.400 s, sync=0.083 s, total=250.742 s; sync files=141
+2026-11-17 01:39:41.145 CET [6340] etl@ferje_dw LOG:  duration: 155516.296 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-17 01:40:08.202 CET [7741] a.solberg@ferje_dw LOG:  duration: 589124.546 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202404
+2026-11-17 01:42:39.148 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:42:55.143 CET [1204] LOG:  checkpoint complete: wrote 49695 buffers (1.2%); 0 WAL file(s) added, 0 removed, 55 recycled; write=255.400 s, sync=0.061 s, total=256.178 s; sync files=234
+2026-11-17 01:46:42.584 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:46:59.498 CET [1204] LOG:  checkpoint complete: wrote 42338 buffers (1.0%); 0 WAL file(s) added, 0 removed, 27 recycled; write=259.400 s, sync=0.037 s, total=260.540 s; sync files=87
+2026-11-17 01:50:08.041 CET [7741] a.solberg@ferje_dw LOG:  duration: 596030.199 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202405
+2026-11-17 01:50:42.448 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:51:00.044 CET [1204] LOG:  checkpoint complete: wrote 79871 buffers (1.9%); 0 WAL file(s) added, 0 removed, 28 recycled; write=257.400 s, sync=0.059 s, total=258.371 s; sync files=251
+2026-11-17 01:51:27.667 CET [8055] etl@ferje_dw LOG:  duration: 104244.752 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-17 01:54:40.506 CET [1204] LOG:  checkpoint complete: wrote 70597 buffers (1.7%); 0 WAL file(s) added, 0 removed, 21 recycled; write=237.400 s, sync=0.053 s, total=238.120 s; sync files=153
+2026-11-17 01:54:43.392 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 01:54:50.163 CET [5837] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 885955 remain
+2026-11-17 01:56:28.709 CET [4738] etl@ferje_dw LOG:  duration: 51193.312 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-17 01:58:40.111 CET [1204] LOG:  checkpoint complete: wrote 58066 buffers (1.4%); 0 WAL file(s) added, 0 removed, 53 recycled; write=236.400 s, sync=0.021 s, total=237.699 s; sync files=205
+2026-11-17 01:58:46.955 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:00:08.381 CET [7741] a.solberg@ferje_dw LOG:  duration: 597993.970 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202406
+2026-11-17 02:02:24.814 CET [8484] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 837999 remain
+2026-11-17 02:02:46.803 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:02:49.814 CET [1204] LOG:  checkpoint complete: wrote 75433 buffers (1.8%); 0 WAL file(s) added, 0 removed, 36 recycled; write=242.400 s, sync=0.041 s, total=243.451 s; sync files=83
+2026-11-17 02:04:57.228 CET [4651] etl@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-17 02:06:47.456 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:06:53.268 CET [1204] LOG:  checkpoint complete: wrote 58099 buffers (1.4%); 0 WAL file(s) added, 0 removed, 58 recycled; write=246.400 s, sync=0.047 s, total=247.339 s; sync files=179
+2026-11-17 02:10:08.537 CET [7741] a.solberg@ferje_dw LOG:  duration: 593276.112 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202407
+2026-11-17 02:10:37.023 CET [1204] LOG:  checkpoint complete: wrote 72584 buffers (1.7%); 0 WAL file(s) added, 0 removed, 43 recycled; write=229.400 s, sync=0.083 s, total=230.837 s; sync files=177
+2026-11-17 02:10:48.730 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:11:32.530 CET [8005] etl@ferje_dw LOG:  duration: 33678.691 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-17 02:14:27.646 CET [4404] bi_ro@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-17 02:14:48.958 CET [1204] LOG:  checkpoint complete: wrote 54640 buffers (1.3%); 0 WAL file(s) added, 0 removed, 39 recycled; write=239.400 s, sync=0.057 s, total=240.609 s; sync files=94
+2026-11-17 02:14:51.812 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:17:07.068 CET [7389] etl@ferje_dw LOG:  duration: 98755.137 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-17 02:18:52.305 CET [1204] LOG:  checkpoint complete: wrote 69775 buffers (1.7%); 0 WAL file(s) added, 0 removed, 51 recycled; write=240.400 s, sync=0.031 s, total=241.307 s; sync files=292
+2026-11-17 02:18:52.306 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:20:08.554 CET [7741] a.solberg@ferje_dw LOG:  duration: 589245.566 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202408
+2026-11-17 02:21:28.123 CET [4966] bi_ro@ferje_dw ERROR:  relation "tmp.ais_dedup" already exists
+2026-11-17 02:22:50.617 CET [1204] LOG:  checkpoint complete: wrote 47144 buffers (1.1%); 0 WAL file(s) added, 0 removed, 28 recycled; write=237.400 s, sync=0.095 s, total=238.774 s; sync files=119
+2026-11-17 02:22:54.872 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:25:44.124 CET [5015] etl@ferje_dw LOG:  duration: 114237.483 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-17 02:26:54.857 CET [1204] LOG:  checkpoint complete: wrote 50389 buffers (1.2%); 0 WAL file(s) added, 0 removed, 47 recycled; write=239.400 s, sync=0.060 s, total=240.462 s; sync files=172
+2026-11-17 02:26:55.159 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:30:08.162 CET [7741] a.solberg@ferje_dw LOG:  duration: 589946.594 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202409
+2026-11-17 02:30:55.943 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:31:01.428 CET [7825] etl@ferje_dw LOG:  duration: 73682.320 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-17 02:31:05.410 CET [1204] LOG:  checkpoint complete: wrote 57302 buffers (1.4%); 0 WAL file(s) added, 0 removed, 42 recycled; write=249.400 s, sync=0.027 s, total=250.243 s; sync files=145
+2026-11-17 02:34:57.586 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:35:19.448 CET [1204] LOG:  checkpoint complete: wrote 42365 buffers (1.0%); 0 WAL file(s) added, 0 removed, 37 recycled; write=263.400 s, sync=0.041 s, total=264.110 s; sync files=105
+2026-11-17 02:37:58.179 CET [3708] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 828013 remain
+2026-11-17 02:38:54.238 CET [1204] LOG:  checkpoint complete: wrote 82810 buffers (2.0%); 0 WAL file(s) added, 0 removed, 48 recycled; write=236.400 s, sync=0.021 s, total=237.776 s; sync files=124
+2026-11-17 02:39:00.674 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:40:08.626 CET [7741] a.solberg@ferje_dw LOG:  duration: 589413.797 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202410
+2026-11-17 02:42:14.625 CET [4742] etl@ferje_dw LOG:  duration: 87861.233 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-17 02:42:53.347 CET [1204] LOG:  checkpoint complete: wrote 69847 buffers (1.7%); 0 WAL file(s) added, 0 removed, 59 recycled; write=232.400 s, sync=0.048 s, total=233.664 s; sync files=290
+2026-11-17 02:43:01.771 CET [5317] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 857041 remain
+2026-11-17 02:43:03.048 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:46:36.236 CET [3512] bi_ro@ferje_dw ERROR:  relation "tmp.ais_dedup" already exists
+2026-11-17 02:47:05.249 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:47:06.234 CET [1204] LOG:  checkpoint complete: wrote 45914 buffers (1.1%); 0 WAL file(s) added, 0 removed, 42 recycled; write=242.400 s, sync=0.010 s, total=243.953 s; sync files=222
+2026-11-17 02:48:41.731 CET [6880] etl@ferje_dw ERROR:  relation "tmp.ais_dedup" already exists
+2026-11-17 02:50:08.688 CET [7741] a.solberg@ferje_dw LOG:  duration: 594130.925 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202411
+2026-11-17 02:51:07.411 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:51:13.581 CET [1204] LOG:  checkpoint complete: wrote 77005 buffers (1.8%); 0 WAL file(s) added, 0 removed, 48 recycled; write=247.400 s, sync=0.017 s, total=248.726 s; sync files=269
+2026-11-17 02:52:02.018 CET [7318] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-17 02:54:37.089 CET [1204] LOG:  checkpoint complete: wrote 89629 buffers (2.1%); 0 WAL file(s) added, 0 removed, 35 recycled; write=209.400 s, sync=0.015 s, total=210.888 s; sync files=296
+2026-11-17 02:55:10.238 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 02:56:04.921 CET [2518] etl@ferje_dw LOG:  duration: 68463.501 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-17 02:58:57.681 CET [1204] LOG:  checkpoint complete: wrote 88117 buffers (2.1%); 0 WAL file(s) added, 0 removed, 36 recycled; write=226.400 s, sync=0.099 s, total=227.592 s; sync files=282
+2026-11-17 02:59:13.179 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:00:08.983 CET [7741] a.solberg@ferje_dw LOG:  duration: 597146.768 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202412
+2026-11-17 03:03:15.667 CET [1204] LOG:  checkpoint complete: wrote 69250 buffers (1.7%); 0 WAL file(s) added, 0 removed, 44 recycled; write=241.400 s, sync=0.086 s, total=242.311 s; sync files=103
+2026-11-17 03:03:15.668 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:07:06.649 CET [1204] LOG:  checkpoint complete: wrote 51606 buffers (1.2%); 0 WAL file(s) added, 0 removed, 21 recycled; write=230.400 s, sync=0.015 s, total=231.420 s; sync files=196
+2026-11-17 03:07:16.366 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:10:08.095 CET [7741] a.solberg@ferje_dw LOG:  duration: 595703.213 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202501
+2026-11-17 03:11:18.601 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:11:19.709 CET [7411] etl@ferje_dw LOG:  duration: 137559.601 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-17 03:11:26.592 CET [1204] LOG:  checkpoint complete: wrote 64602 buffers (1.5%); 0 WAL file(s) added, 0 removed, 30 recycled; write=249.400 s, sync=0.090 s, total=250.791 s; sync files=287
+2026-11-17 03:12:19.088 CET [7739] etl@ferje_dw LOG:  duration: 79837.658 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-17 03:14:55.588 CET [6451] bi_ro@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-17 03:15:13.674 CET [1204] LOG:  checkpoint complete: wrote 51395 buffers (1.2%); 0 WAL file(s) added, 0 removed, 56 recycled; write=234.400 s, sync=0.083 s, total=235.417 s; sync files=195
+2026-11-17 03:15:21.646 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:19:07.450 CET [1204] LOG:  checkpoint complete: wrote 85427 buffers (2.0%); 0 WAL file(s) added, 0 removed, 20 recycled; write=225.400 s, sync=0.075 s, total=226.672 s; sync files=99
+2026-11-17 03:19:18.942 CET [4409] etl@ferje_dw LOG:  duration: 115077.255 ms  statement: COPY stg.ais_posisjoner FROM STDIN (FORMAT csv)
+2026-11-17 03:19:22.000 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:20:08.789 CET [7741] a.solberg@ferje_dw LOG:  duration: 595111.302 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202502
+2026-11-17 03:23:23.035 CET [1204] LOG:  checkpoint complete: wrote 56857 buffers (1.4%); 0 WAL file(s) added, 0 removed, 30 recycled; write=240.400 s, sync=0.044 s, total=241.685 s; sync files=105
+2026-11-17 03:23:23.231 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:24:37.191 CET [6627] etl@ferje_dw LOG:  duration: 161551.165 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-17 03:27:19.412 CET [1204] LOG:  checkpoint complete: wrote 88064 buffers (2.1%); 0 WAL file(s) added, 0 removed, 26 recycled; write=235.400 s, sync=0.048 s, total=236.902 s; sync files=298
+2026-11-17 03:27:26.341 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:30:08.212 CET [7741] a.solberg@ferje_dw LOG:  duration: 590413.938 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202503
+2026-11-17 03:30:17.903 CET [4088] etl@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-17 03:31:09.038 CET [4463] etl@ferje_dw LOG:  duration: 90676.672 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-17 03:31:16.283 CET [1204] LOG:  checkpoint complete: wrote 55153 buffers (1.3%); 0 WAL file(s) added, 0 removed, 59 recycled; write=229.400 s, sync=0.076 s, total=230.149 s; sync files=264
+2026-11-17 03:31:26.006 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:31:42.644 CET [7507] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 862022 remain
+2026-11-17 03:35:29.876 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:35:54.968 CET [1204] LOG:  checkpoint complete: wrote 64658 buffers (1.5%); 0 WAL file(s) added, 0 removed, 33 recycled; write=267.400 s, sync=0.073 s, total=268.513 s; sync files=80
+2026-11-17 03:39:31.372 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:39:38.238 CET [1204] LOG:  checkpoint complete: wrote 50001 buffers (1.2%); 0 WAL file(s) added, 0 removed, 33 recycled; write=248.400 s, sync=0.062 s, total=249.322 s; sync files=136
+2026-11-17 03:40:08.764 CET [7741] a.solberg@ferje_dw LOG:  duration: 596733.491 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202504
+2026-11-17 03:42:20.932 CET [6470] bi_ro@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-17 03:43:22.424 CET [1204] LOG:  checkpoint complete: wrote 59104 buffers (1.4%); 0 WAL file(s) added, 0 removed, 51 recycled; write=230.400 s, sync=0.042 s, total=231.447 s; sync files=130
+2026-11-17 03:43:31.979 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:47:33.879 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:47:36.339 CET [7635] etl@ferje_dw LOG:  duration: 128683.569 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-17 03:47:42.139 CET [1204] LOG:  checkpoint complete: wrote 55949 buffers (1.3%); 0 WAL file(s) added, 0 removed, 42 recycled; write=250.400 s, sync=0.089 s, total=251.125 s; sync files=107
+2026-11-17 03:49:36.854 CET [6935] etl@ferje_dw LOG:  duration: 92327.504 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-17 03:50:08.589 CET [7741] a.solberg@ferje_dw LOG:  duration: 591742.311 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202505
+2026-11-17 03:51:30.184 CET [1204] LOG:  checkpoint complete: wrote 47868 buffers (1.1%); 0 WAL file(s) added, 0 removed, 32 recycled; write=236.400 s, sync=0.070 s, total=237.837 s; sync files=104
+2026-11-17 03:51:33.371 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:54:06.577 CET [5096] etl@ferje_dw ERROR:  relation "tmp.ais_dedup" already exists
+2026-11-17 03:55:06.652 CET [1204] LOG:  checkpoint complete: wrote 69280 buffers (1.7%); 0 WAL file(s) added, 0 removed, 33 recycled; write=212.400 s, sync=0.039 s, total=213.388 s; sync files=296
+2026-11-17 03:55:36.272 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 03:59:06.892 CET [1204] LOG:  checkpoint complete: wrote 56809 buffers (1.4%); 0 WAL file(s) added, 0 removed, 57 recycled; write=209.400 s, sync=0.099 s, total=210.538 s; sync files=136
+2026-11-17 03:59:37.488 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 04:00:08.554 CET [7741] a.solberg@ferje_dw LOG:  duration: 596708.208 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202506
+2026-11-17 04:00:39.106 CET [3394] etl@ferje_dw ERROR:  relation "tmp.ais_dedup" already exists
+2026-11-17 04:03:15.257 CET [1204] LOG:  checkpoint complete: wrote 53749 buffers (1.3%); 0 WAL file(s) added, 0 removed, 54 recycled; write=217.400 s, sync=0.023 s, total=218.511 s; sync files=168
+2026-11-17 04:03:38.046 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 04:03:43.355 CET [5317] etl@ferje_dw LOG:  duration: 98420.868 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-17 04:05:21.804 CET [5046] etl@ferje_dw LOG:  duration: 32940.652 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-17 04:06:46.334 CET [8292] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 876633 remain
+2026-11-17 04:07:11.707 CET [1204] LOG:  checkpoint complete: wrote 74573 buffers (1.8%); 0 WAL file(s) added, 0 removed, 51 recycled; write=212.400 s, sync=0.036 s, total=213.415 s; sync files=261
+2026-11-17 04:07:39.524 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 04:07:57.605 CET [5263] etl@ferje_dw ERROR:  canceling statement due to statement timeout
+2026-11-17 04:10:08.185 CET [7741] a.solberg@ferje_dw LOG:  duration: 591825.709 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202507
+2026-11-17 04:11:13.247 CET [1204] LOG:  checkpoint complete: wrote 53569 buffers (1.3%); 0 WAL file(s) added, 0 removed, 51 recycled; write=213.400 s, sync=0.040 s, total=214.171 s; sync files=291
+2026-11-17 04:11:39.622 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 04:13:27.431 CET [8517] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 835540 remain
+2026-11-17 04:14:52.482 CET [4930] etl@ferje_dw LOG:  duration: 130237.780 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-17 04:15:11.295 CET [1204] LOG:  checkpoint complete: wrote 65028 buffers (1.6%); 0 WAL file(s) added, 0 removed, 35 recycled; write=211.400 s, sync=0.066 s, total=212.217 s; sync files=140
+2026-11-17 04:15:39.713 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 04:17:33.311 CET [4005] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 852084 remain
+2026-11-17 04:19:39.506 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 04:20:05.653 CET [1204] LOG:  checkpoint complete: wrote 49352 buffers (1.2%); 0 WAL file(s) added, 0 removed, 21 recycled; write=265.400 s, sync=0.072 s, total=266.490 s; sync files=134
+2026-11-17 04:20:08.101 CET [7741] a.solberg@ferje_dw LOG:  duration: 590036.459 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202508
+2026-11-17 04:22:00.439 CET [7167] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 816596 remain
+2026-11-17 04:23:10.286 CET [8434] etl@ferje_dw LOG:  duration: 66340.515 ms  statement: INSERT INTO mart.belegg_time SELECT * FROM stg.belegg_time_v
+2026-11-17 04:23:42.060 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 04:23:45.486 CET [1204] LOG:  checkpoint complete: wrote 45933 buffers (1.1%); 0 WAL file(s) added, 0 removed, 39 recycled; write=245.400 s, sync=0.094 s, total=246.840 s; sync files=160
+2026-11-17 04:26:02.559 CET [6535] LOG:  automatic vacuum of table "ferje_dw.stg.ais_posisjoner": index scans: 1, pages: 0 removed, 836632 remain
+2026-11-17 04:27:41.075 CET [1204] LOG:  checkpoint complete: wrote 58183 buffers (1.4%); 0 WAL file(s) added, 0 removed, 24 recycled; write=238.400 s, sync=0.023 s, total=239.508 s; sync files=191
+2026-11-17 04:27:43.999 CET [7313] etl@ferje_dw LOG:  duration: 68487.517 ms  statement: SELECT rute, sum(biler) FROM mart.belegg_time GROUP BY 1
+2026-11-17 04:27:45.596 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 04:29:42.841 CET [4129] etl@ferje_dw LOG:  duration: 135897.235 ms  statement: REFRESH MATERIALIZED VIEW CONCURRENTLY mart.avganger_i_dag
+2026-11-17 04:30:08.808 CET [7741] a.solberg@ferje_dw LOG:  duration: 591609.105 ms  statement: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202509
+2026-11-17 04:31:45.779 CET [1204] LOG:  checkpoint starting: wal
+2026-11-17 04:31:46.476 CET [1204] LOG:  checkpoint complete: wrote 60955 buffers (1.5%); 0 WAL file(s) added, 0 removed, 28 recycled; write=240.400 s, sync=0.037 s, total=241.494 s; sync files=144
+2026-11-17 04:34:30.421 CET [8429] bi_ro@ferje_dw ERROR:  duplicate key value violates unique constraint "avvik_pkey"
+2026-11-17 04:35:20.114 CET [1204] LOG:  checkpoint complete: wrote 63557 buffers (1.5%); 0 WAL file(s) added, 0 removed, 35 recycled; write=214.400 s, sync=0.032 s, total=215.118 s; sync files=183
+2026-11-17 04:38:12.792 CET [7741] a.solberg@ferje_dw PANIC:  could not write to file "pg_wal/xlogtemp.7741": No space left on device
+2026-11-17 04:38:13.201 CET [1204] LOG:  server process (PID 7741) was terminated by signal 6: Aborted
+2026-11-17 04:38:13.262 CET [1204] DETAIL:  Failed process was running: UPDATE hist.billettsalg SET sone_id = s.sone_id FROM ref.soner s WHERE s.stopp_id = billettsalg.fra_stopp AND aar_mnd = 202510
+2026-11-17 04:38:13.767 CET [1204] LOG:  terminating any other active server processes
+2026-11-17 04:38:14.052 CET [5589] bi_ro@ferje_dw WARNING:  terminating connection because of crash of another server process
+2026-11-17 04:38:14.146 CET [7449] bi_ro@ferje_dw WARNING:  terminating connection because of crash of another server process
+2026-11-17 04:38:14.176 CET [5273] etl@ferje_dw WARNING:  terminating connection because of crash of another server process
+2026-11-17 04:38:14.447 CET [6935] bi_ro@ferje_dw WARNING:  terminating connection because of crash of another server process
+2026-11-17 04:38:16.715 CET [1204] LOG:  all server processes terminated; reinitializing
+2026-11-17 04:38:17.652 CET [9254] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:38:24.110 CET [9319] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:38:31.382 CET [9899] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:38:38.948 CET [9291] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:38:45.504 CET [9248] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:38:52.415 CET [9156] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:38:59.161 CET [9402] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:39:06.332 CET [9776] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:39:13.702 CET [9206] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:39:20.742 CET [9783] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:39:27.013 CET [9308] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:39:34.338 CET [9536] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:39:41.113 CET [9315] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:39:48.332 CET [9769] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:39:55.399 CET [9298] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:40:02.005 CET [9140] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:40:09.785 CET [9126] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:40:16.524 CET [9367] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:40:23.165 CET [9397] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:40:30.248 CET [9895] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:40:37.725 CET [9230] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:40:44.084 CET [9630] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:40:51.049 CET [9892] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:40:58.042 CET [9728] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:41:05.563 CET [9840] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:41:12.585 CET [9816] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:41:19.171 CET [9794] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:41:26.075 CET [9628] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:41:33.852 CET [9567] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:41:40.810 CET [9520] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:41:47.998 CET [9517] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:41:54.739 CET [9867] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:42:01.304 CET [9373] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:42:08.233 CET [9235] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:42:15.102 CET [9707] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:42:22.638 CET [9164] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:42:29.791 CET [9193] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:42:36.431 CET [9309] etl@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:42:43.341 CET [9271] bi_ro@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:42:50.373 CET [9270] datadog@ferje_dw FATAL:  the database system is in recovery mode
+2026-11-17 04:43:12.486 CET [1204] LOG:  redo done
+2026-11-17 04:43:13.996 CET [9921] FATAL:  could not write to file "pg_wal/xlogtemp.9921": No space left on device
+2026-11-17 04:43:14.848 CET [1204] LOG:  startup process (PID 9921) exited with exit code 1
+2026-11-17 04:43:14.849 CET [1204] LOG:  aborting startup due to startup process failure
+2026-11-17 04:43:15.230 CET [1204] LOG:  database system is shut down

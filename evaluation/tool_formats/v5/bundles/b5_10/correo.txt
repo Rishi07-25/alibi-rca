@@ -1,0 +1,16 @@
+De: Lucía Ibarra (Finanzas)
+Para: datos@meridianopagos.example
+Fecha: mar, 15 sep 2026 14:06 -0600
+Asunto: Liquidaciones del 14 no cuadran
+
+Hola,
+
+The settlement report for Monday 14 September shows 31,165,740.49 MXN for Azteca Blue. The bank paid 20,044,406.17.
+That is 11,121,334.32 too much on our side. This morning at 9:30, when I ran the first reconciliation, both numbers were equal.
+The other two acquirers are fine. We pay the merchants from this table at 18:00, so please check before then.
+
+Lucía
+
+--
+> 14:21  Tomás Arce: we released the loader yesterday at 17:11 and the exchange rate service gave an error this morning, one of those probably
+> 14:35  Rodrigo Montes: Azteca Blue support asked in the morning whether we had received everything for the 14th, we told them yes

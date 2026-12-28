@@ -1,0 +1,350 @@
+2026-09-07 00:00:00 CST INFO    cargador_liquidaciones nothing new
+2026-09-07 01:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 02:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 03:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 04:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 05:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 05:15:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-07 05:15:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/07/ABX_20260906_02.csv etag=255a502a15a818799db3aead523f9d28
+2026-09-07 05:15:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260906_02.csv rows_read=24720 inserted=24720 updated=0 amount_mxn=10291127.81
+2026-09-07 05:15:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/07/SRP_20260906_02.csv etag=3476613b8ee3fbb25f4d3dca116cc40c
+2026-09-07 05:15:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260906_02.csv rows_read=10845 inserted=10845 updated=0 amount_mxn=3888984.84
+2026-09-07 05:30:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-07 05:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/07/DGO_20260906_02.csv etag=bb74d527be262ff1b9cb53f3363bbdde
+2026-09-07 05:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260906_02.csv rows_read=4740 inserted=4740 updated=0 amount_mxn=1420518.23
+2026-09-07 06:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 07:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 08:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 09:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 10:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 11:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 12:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 13:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 14:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 15:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 16:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 16:30:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-07 16:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/07/ABX_20260907_01.csv etag=10346981b17a2ca3173b4ecc90e8af8f
+2026-09-07 16:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260907_01.csv rows_read=23252 inserted=23252 updated=0 amount_mxn=9634286.93
+2026-09-07 16:30:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/07/DGO_20260907_01.csv etag=7d9ef47d4746cebf6f86eaa3bf5f1187
+2026-09-07 16:30:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260907_01.csv rows_read=4389 inserted=4389 updated=0 amount_mxn=1303304.72
+2026-09-07 16:45:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-07 16:45:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/07/SRP_20260907_01.csv etag=fac2d5ac0aab11ca707053ebaabc7775
+2026-09-07 16:45:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260907_01.csv rows_read=9674 inserted=9674 updated=0 amount_mxn=3516958.12
+2026-09-07 17:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 18:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 19:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 20:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 21:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 22:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-07 23:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 00:00:00 CST INFO    cargador_liquidaciones nothing new
+2026-09-08 01:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 02:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 03:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 04:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 05:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 05:15:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-08 05:15:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/08/DGO_20260907_02.csv etag=048c56ed3ded78f6bf8d593208a12b78
+2026-09-08 05:15:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260907_02.csv rows_read=5229 inserted=5229 updated=0 amount_mxn=1564410.46
+2026-09-08 05:15:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/08/SRP_20260907_02.csv etag=bf997707ed95b1b52f8047f5c44fb852
+2026-09-08 05:15:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260907_02.csv rows_read=11994 inserted=11994 updated=0 amount_mxn=4400743.33
+2026-09-08 05:30:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-08 05:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/08/ABX_20260907_02.csv etag=9c06ca00cad33ba554f5fdb4ce82eccf
+2026-09-08 05:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260907_02.csv rows_read=25720 inserted=25720 updated=0 amount_mxn=10615093.21
+2026-09-08 06:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 07:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 08:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 09:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 10:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 11:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 12:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 13:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 14:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 15:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 16:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 16:30:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-08 16:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/08/ABX_20260908_01.csv etag=18a2d611ebbb96dd3d58131b2080fc63
+2026-09-08 16:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260908_01.csv rows_read=22717 inserted=22717 updated=0 amount_mxn=9419052.46
+2026-09-08 16:30:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/08/DGO_20260908_01.csv etag=ff80325371cb60aa54c13b45cff7247d
+2026-09-08 16:30:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260908_01.csv rows_read=4284 inserted=4284 updated=0 amount_mxn=1291481.59
+2026-09-08 16:45:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-08 16:45:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/08/SRP_20260908_01.csv etag=7603624c602a522fb6d7729dd01bbf1a
+2026-09-08 16:45:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260908_01.csv rows_read=9543 inserted=9543 updated=0 amount_mxn=3438504.31
+2026-09-08 16:45:50 CST WARNING cargador_liquidaciones staging copy took 36 s, expected under 30 s
+2026-09-08 17:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 18:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 19:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 20:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 21:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 22:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-08 23:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 00:00:00 CST INFO    cargador_liquidaciones nothing new
+2026-09-09 01:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 02:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 03:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 04:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 05:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 05:15:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-09 05:15:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/09/DGO_20260908_02.csv etag=69d3c8cc2c1821d17c84d88ce12584c6
+2026-09-09 05:15:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260908_02.csv rows_read=5086 inserted=5086 updated=0 amount_mxn=1511184.91
+2026-09-09 05:15:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/09/ABX_20260908_02.csv etag=5feb1eb42f2f6c4ae575257053b94f20
+2026-09-09 05:15:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260908_02.csv rows_read=25939 inserted=25939 updated=0 amount_mxn=10968754.84
+2026-09-09 05:30:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-09 05:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/09/SRP_20260908_02.csv etag=7c18b4b1c458f8df366ec245276f7f99
+2026-09-09 05:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260908_02.csv rows_read=11571 inserted=11571 updated=0 amount_mxn=4134120.91
+2026-09-09 06:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 07:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 08:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 09:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 10:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 11:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 12:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 13:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 14:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 15:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 16:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 16:30:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-09 16:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/09/SRP_20260909_01.csv etag=049992ac8f4fd2eada46fe718f9cbf10
+2026-09-09 16:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260909_01.csv rows_read=9676 inserted=9676 updated=0 amount_mxn=3523217.42
+2026-09-09 16:45:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-09 16:45:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/09/DGO_20260909_01.csv etag=ee765100fc168e5f2308fa88f34f28ad
+2026-09-09 16:45:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260909_01.csv rows_read=4371 inserted=4371 updated=0 amount_mxn=1334607.50
+2026-09-09 16:45:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/09/ABX_20260909_01.csv etag=3a0216842333a36e16e62ff241a95ddf
+2026-09-09 16:45:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260909_01.csv rows_read=22304 inserted=22304 updated=0 amount_mxn=9385620.88
+2026-09-09 17:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 18:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 19:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 20:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 21:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 22:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-09 23:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 00:00:00 CST INFO    cargador_liquidaciones nothing new
+2026-09-10 01:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 02:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 03:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 04:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 05:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 05:15:00 CST INFO    cargador_liquidaciones 3 new object(s) under incoming/
+2026-09-10 05:15:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/10/DGO_20260909_02.csv etag=a86b4a2c10eff36312ed53a6f43b47af
+2026-09-10 05:15:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260909_02.csv rows_read=5181 inserted=5181 updated=0 amount_mxn=1558492.66
+2026-09-10 05:15:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/10/ABX_20260909_02.csv etag=148e113629f3ab79deb69382204e1867
+2026-09-10 05:15:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260909_02.csv rows_read=25722 inserted=25722 updated=0 amount_mxn=10658377.26
+2026-09-10 05:15:22 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/10/SRP_20260909_02.csv etag=d3ace9a91ac77effa640837fc7bef9fb
+2026-09-10 05:15:28 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260909_02.csv rows_read=11122 inserted=11122 updated=0 amount_mxn=4054155.38
+2026-09-10 06:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 07:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 08:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 09:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 10:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 11:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 12:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 13:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 14:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 15:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 16:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 16:30:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-10 16:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/10/DGO_20260910_01.csv etag=ee25ae85a87c8d1121e47afc494ef5bc
+2026-09-10 16:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260910_01.csv rows_read=4431 inserted=4431 updated=0 amount_mxn=1299422.53
+2026-09-10 16:30:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/10/SRP_20260910_01.csv etag=735b63f2466d1a40b5dcbc2cc90dff17
+2026-09-10 16:30:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260910_01.csv rows_read=9550 inserted=9550 updated=0 amount_mxn=3445399.73
+2026-09-10 16:45:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-10 16:45:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/10/ABX_20260910_01.csv etag=e57bada2a3228465a95f661a97dcc591
+2026-09-10 16:45:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260910_01.csv rows_read=21054 inserted=21054 updated=0 amount_mxn=8675049.56
+2026-09-10 17:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 18:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 19:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 20:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 21:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 22:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-10 23:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 00:00:00 CST INFO    cargador_liquidaciones nothing new
+2026-09-11 01:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 02:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 03:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 04:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 05:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 05:15:00 CST INFO    cargador_liquidaciones 3 new object(s) under incoming/
+2026-09-11 05:15:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/11/DGO_20260910_02.csv etag=4d54f8d1fa2f43053e63665765186804
+2026-09-11 05:15:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260910_02.csv rows_read=5170 inserted=5170 updated=0 amount_mxn=1492586.43
+2026-09-11 05:15:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/11/ABX_20260910_02.csv etag=c68947206389f21ff6685b216b0dd069
+2026-09-11 05:15:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260910_02.csv rows_read=25085 inserted=25085 updated=0 amount_mxn=9980114.30
+2026-09-11 05:15:22 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/11/SRP_20260910_02.csv etag=1e61a53c2adc420625a2fd647fe1dd4d
+2026-09-11 05:15:28 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260910_02.csv rows_read=11335 inserted=11335 updated=0 amount_mxn=4077518.86
+2026-09-11 06:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 07:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 08:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 09:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 10:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 11:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 12:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 13:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 14:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 15:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 16:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 16:30:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-11 16:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/11/ABX_20260911_01.csv etag=3b4466f2b93d5e9132530493d1d1cdb9
+2026-09-11 16:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260911_01.csv rows_read=25502 inserted=25502 updated=0 amount_mxn=10497749.77
+2026-09-11 16:30:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/11/DGO_20260911_01.csv etag=f4473c94f4140c63f90d3f613ed0e2f9
+2026-09-11 16:30:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260911_01.csv rows_read=5340 inserted=5340 updated=0 amount_mxn=1616587.04
+2026-09-11 16:45:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-11 16:45:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/11/SRP_20260911_01.csv etag=c96e6b0abc85759f0a1f5d930e8273e7
+2026-09-11 16:45:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260911_01.csv rows_read=11179 inserted=11179 updated=0 amount_mxn=4085616.77
+2026-09-11 17:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 18:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 19:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 20:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 21:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 22:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-11 23:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 00:00:00 CST INFO    cargador_liquidaciones nothing new
+2026-09-12 01:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 02:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 03:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 04:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 05:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 05:15:00 CST INFO    cargador_liquidaciones 3 new object(s) under incoming/
+2026-09-12 05:15:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/12/DGO_20260911_02.csv etag=b8008eed3738e1f82296183032e7ef1b
+2026-09-12 05:15:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260911_02.csv rows_read=6161 inserted=6161 updated=0 amount_mxn=1793639.95
+2026-09-12 05:15:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/12/SRP_20260911_02.csv etag=1b573c51c1bde9e12c8080b362d8b530
+2026-09-12 05:15:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260911_02.csv rows_read=13224 inserted=13224 updated=0 amount_mxn=4868882.85
+2026-09-12 05:15:22 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/12/ABX_20260911_02.csv etag=5051473143f2b76b6419b3067e88ff4d
+2026-09-12 05:15:28 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260911_02.csv rows_read=31040 inserted=31040 updated=0 amount_mxn=12785455.61
+2026-09-12 06:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 07:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 08:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 09:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 10:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 11:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 12:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 13:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 14:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 15:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 16:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 16:30:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-12 16:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/12/SRP_20260912_01.csv etag=67cec2b0ed1ec34d49ce803923a9a7ef
+2026-09-12 16:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260912_01.csv rows_read=13221 inserted=13221 updated=0 amount_mxn=4848936.13
+2026-09-12 16:30:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/12/ABX_20260912_01.csv etag=c093413caa95995d5025b79caa66511c
+2026-09-12 16:30:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260912_01.csv rows_read=29442 inserted=29442 updated=0 amount_mxn=12005806.29
+2026-09-12 16:30:50 CST WARNING cargador_liquidaciones staging copy took 46 s, expected under 30 s
+2026-09-12 16:45:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-12 16:45:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/12/DGO_20260912_01.csv etag=18bb3514fff8e1f44e806af1a780eece
+2026-09-12 16:45:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260912_01.csv rows_read=5900 inserted=5900 updated=0 amount_mxn=1739538.14
+2026-09-12 17:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 18:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 19:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 20:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 21:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 22:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-12 23:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 00:00:00 CST INFO    cargador_liquidaciones nothing new
+2026-09-13 01:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 02:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 03:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 04:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 05:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 05:15:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-13 05:15:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/13/DGO_20260912_02.csv etag=ba555afca1b15444666c310f6186bd5c
+2026-09-13 05:15:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260912_02.csv rows_read=7028 inserted=7028 updated=0 amount_mxn=2078462.19
+2026-09-13 05:15:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/13/SRP_20260912_02.csv etag=2b096d17fcb691953b00ae2768595442
+2026-09-13 05:15:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260912_02.csv rows_read=15415 inserted=15415 updated=0 amount_mxn=5575060.09
+2026-09-13 05:30:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-13 05:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/13/ABX_20260912_02.csv etag=b77bac5e6768eb37a8242c132888d516
+2026-09-13 05:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260912_02.csv rows_read=34971 inserted=34971 updated=0 amount_mxn=14455346.30
+2026-09-13 06:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 07:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 08:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 09:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 10:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 11:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 12:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 13:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 14:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 15:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 16:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 16:30:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-13 16:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/13/SRP_20260913_01.csv etag=3ca6422c05757ab4e39f69d37bf5acd3
+2026-09-13 16:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260913_01.csv rows_read=8925 inserted=8925 updated=0 amount_mxn=3290832.20
+2026-09-13 16:30:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/13/DGO_20260913_01.csv etag=908b03c580ed278498afc5d12e07327b
+2026-09-13 16:30:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260913_01.csv rows_read=3893 inserted=3893 updated=0 amount_mxn=1168775.43
+2026-09-13 16:45:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-13 16:45:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/13/ABX_20260913_01.csv etag=44fc2d05dc1a9134691caeff53edb42e
+2026-09-13 16:45:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260913_01.csv rows_read=19701 inserted=19701 updated=0 amount_mxn=8113283.81
+2026-09-13 17:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 18:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 19:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 20:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 21:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 22:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-13 23:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 00:00:00 CST INFO    cargador_liquidaciones nothing new
+2026-09-14 01:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 02:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 03:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 04:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 05:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 05:15:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-14 05:15:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/14/SRP_20260913_02.csv etag=ecda552515a46874dff74c4de6434dca
+2026-09-14 05:15:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260913_02.csv rows_read=9873 inserted=9873 updated=0 amount_mxn=3608950.88
+2026-09-14 05:15:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/14/DGO_20260913_02.csv etag=1a9f4598c601993228faef8c91ff1856
+2026-09-14 05:15:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260913_02.csv rows_read=4799 inserted=4799 updated=0 amount_mxn=1409998.85
+2026-09-14 05:30:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-14 05:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/14/ABX_20260913_02.csv etag=d21b3d155d6cce78c86e252776f5dca2
+2026-09-14 05:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260913_02.csv rows_read=23956 inserted=23956 updated=0 amount_mxn=9726873.82
+2026-09-14 05:30:50 CST WARNING cargador_liquidaciones staging copy took 36 s, expected under 30 s
+2026-09-14 06:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 07:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 08:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 09:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 10:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 11:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 12:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 13:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 14:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 15:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 16:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 16:30:00 CST INFO    cargador_liquidaciones 2 new object(s) under incoming/
+2026-09-14 16:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/14/ABX_20260914_01.csv etag=6f2233aae4fc800a7af9ae690d7fcf19
+2026-09-14 16:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260914_01.csv rows_read=21952 inserted=21952 updated=0 amount_mxn=8923071.85
+2026-09-14 16:30:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/14/DGO_20260914_01.csv etag=b9a685a4123a7a44ff807f3479db07d7
+2026-09-14 16:30:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260914_01.csv rows_read=4360 inserted=4360 updated=0 amount_mxn=1326455.37
+2026-09-14 16:45:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-14 16:45:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/14/SRP_20260914_01.csv etag=d1543bcf66e499e6dce90f3bee46e6e0
+2026-09-14 16:45:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260914_01.csv rows_read=9416 inserted=9416 updated=0 amount_mxn=3517718.33
+2026-09-14 17:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 17:11:00 CST INFO    cargador_liquidaciones start version=1.15.0
+2026-09-14 18:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 19:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 20:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 21:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 22:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-14 23:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 00:00:00 CST INFO    cargador_liquidaciones nothing new
+2026-09-15 01:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 02:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 03:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 04:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 05:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 05:30:00 CST INFO    cargador_liquidaciones 3 new object(s) under incoming/
+2026-09-15 05:30:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/sierra_pay/2026/09/15/SRP_20260914_02.csv etag=628d77696b1ae795713a1178aa00f674
+2026-09-15 05:30:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=SRP_20260914_02.csv rows_read=11035 inserted=11035 updated=0 amount_mxn=4042013.09
+2026-09-15 05:30:13 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/del_golfo/2026/09/15/DGO_20260914_02.csv etag=74dafaf974aef92ebe2c0ca83f9350c6
+2026-09-15 05:30:19 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=DGO_20260914_02.csv rows_read=5238 inserted=5238 updated=0 amount_mxn=1582545.69
+2026-09-15 05:30:22 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/15/ABX_20260914_02.csv etag=62cff8dc0c22db1b5b7d9dac12715c06
+2026-09-15 05:30:28 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260914_02.csv rows_read=26872 inserted=26872 updated=0 amount_mxn=11121334.32
+2026-09-15 05:46:10 CST ERROR   cargador_liquidaciones tipo_cambio: GET https://api.tasas.example/fix returned 502, using rate of 2026-09-14
+2026-09-15 06:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 07:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 08:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 09:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 10:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 11:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 11:45:00 CST INFO    cargador_liquidaciones 1 new object(s) under incoming/
+2026-09-15 11:45:04 CST INFO    cargador_liquidaciones s3://meridiano-liquidaciones/incoming/azteca_blue/2026/09/15/ABX_20260914_02_reenvio.csv etag=62cff8dc0c22db1b5b7d9dac12715c06
+2026-09-15 11:45:10 CST INFO    cargador_liquidaciones merge into liquidaciones: source_file=ABX_20260914_02_reenvio.csv rows_read=26872 inserted=26872 updated=0 amount_mxn=11121334.32
+2026-09-15 11:45:50 CST WARNING cargador_liquidaciones staging copy took 39 s, expected under 30 s
+2026-09-15 12:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 13:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 14:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 15:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)
+2026-09-15 16:00:00 CST INFO    cargador_liquidaciones nothing new (4 polls)

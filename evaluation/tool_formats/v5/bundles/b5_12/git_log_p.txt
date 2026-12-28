@@ -1,0 +1,79 @@
+commit 3f6e031dbb2abdfa978ba3e6073d7825933af0dd
+Author: Renata Lisboa <renata.lisboa@boapraca.example>
+Date:   Thu Jul 16 10:47:20 2026 -0300
+
+    relatorio_semanal: add store 14 to the regional sheet
+
+diff --git a/relatorios/regioes.yml b/relatorios/regioes.yml
+index 1fa2b3c..77c0de1 100644
+--- a/relatorios/regioes.yml
++++ b/relatorios/regioes.yml
+@@ -6,2 +6,3 @@ grande_sp:
+   - 07
+   - 08
++  - 14
+
+commit 3f10890fd5d315fd0671f85b91966b9e078b3392
+Author: Caio Furtado <caio.furtado@boapraca.example>
+Date:   Wed Jul 15 15:22:08 2026 -0300
+
+    move fechamento off vm-etl01 (the VM is switched off at the end of the month)
+
+    Same schedule and same script as before.
+
+diff --git a/infra/vm-etl01/crontab b/infra/vm-etl01/crontab
+index 5d2c9e0..8a1f4b7 100644
+--- a/infra/vm-etl01/crontab
++++ b/infra/vm-etl01/crontab
+@@ -1,5 +1,4 @@
+ # vm-etl01  (timedatectl: America/Sao_Paulo)
+ MAILTO=dados@boapraca.example
+-30 1 * * *   etl  /opt/etl/bin/fechamento.sh
+ 0 5 * * 1    etl  /opt/etl/bin/relatorio_semanal.sh
+ */10 * * * * etl  /opt/etl/bin/healthcheck.sh
+diff --git a/k8s/fechamento-diario.yaml b/k8s/fechamento-diario.yaml
+new file mode 100644
+index 0000000..3be9a60
+--- /dev/null
++++ b/k8s/fechamento-diario.yaml
+@@ -0,0 +1,21 @@
++apiVersion: batch/v1
++kind: CronJob
++metadata:
++  name: fechamento-diario
++  namespace: dados
++spec:
++  schedule: "30 1 * * *"
++  concurrencyPolicy: Forbid
++  jobTemplate:
++    spec:
++      backoffLimit: 1
++      template:
++        spec:
++          restartPolicy: Never
++          containers:
++            - name: fechamento
++              image: registry.boapraca.example/etl:2026.07.2
++              command: ["/opt/etl/bin/fechamento.sh"]
++              envFrom:
++                - secretRef:
++                    name: dw-credentials
+
+commit b80751969da4ae65e1e712bc6fc78609fc0a2373
+Author: Renata Lisboa <renata.lisboa@boapraca.example>
+Date:   Tue Jun 30 09:15:44 2026 -0300
+
+    fechamento.sh: print the number of batches
+
+diff --git a/bin/fechamento.sh b/bin/fechamento.sh
+index 90ab12c..4e5f601 100755
+--- a/bin/fechamento.sh
++++ b/bin/fechamento.sh
+@@ -1,6 +1,7 @@
+ #!/bin/bash
+ set -euo pipefail
+ # closes the day before
+ DIA=$(date -u -d 'yesterday' +%F)
+ psql "$DW" -v dia="$DIA" -f /opt/etl/sql/fechamento.sql
++psql "$DW" -At -c "select count(*) from lotes where data = '$DIA'"
+ echo "fechamento $DIA ok"

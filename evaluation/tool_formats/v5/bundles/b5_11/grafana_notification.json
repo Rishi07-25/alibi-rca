@@ -1,0 +1,26 @@
+{
+  "status": "firing",
+  "receiver": "analytics-pager",
+  "title": "[FIRING:1] Session rows low (analytics)",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "Session rows low",
+        "table": "raw.session_events",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "rows of the last run are far below the same run of the last 7 days",
+        "description": "DAU, retention and the matchmaking balance model read this table."
+      },
+      "startsAt": "2026-06-09T12:20:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "values": {
+        "A": 6056799,
+        "B": 32336088
+      },
+      "fingerprint": "c0de51aa7710fe42"
+    }
+  ]
+}

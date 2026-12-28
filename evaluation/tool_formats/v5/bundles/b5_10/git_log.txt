@@ -1,0 +1,51 @@
+commit 6865fba6f10f3ad9ddb4fd48c30dd1e06f1f5f99
+Author: Tomás Arce <tomas.arce@meridianopagos.example>
+Date:   Mon Sep 14 16:58:40 2026 -0600
+
+    release 1.15.0: amounts in USD rounded half-even, as accounting asked
+
+diff --git a/cargador/merge.sql b/cargador/merge.sql
+index 7f0c1d2..a93be54 100644
+--- a/cargador/merge.sql
++++ b/cargador/merge.sql
+@@ -1,12 +1,12 @@
+ merge into liquidaciones t
+ using staging_archivo s
+    on t.source_file = s.source_file
+   and t.line_no     = s.line_no
+ when matched then update set
+   importe_mxn = s.importe_mxn,
+-  importe_usd = round(s.importe_mxn / :fix, 2)
++  importe_usd = round_half_even(s.importe_mxn / :fix, 2)
+ when not matched then insert
+   (source_file, line_no, fecha_operacion, adquirente, comercio_id, importe_mxn, importe_usd)
+ values
+   (s.source_file, s.line_no, s.fecha_operacion, s.adquirente, s.comercio_id, s.importe_mxn,
+-   round(s.importe_mxn / :fix, 2));
++   round_half_even(s.importe_mxn / :fix, 2));
+diff --git a/cargador/__init__.py b/cargador/__init__.py
+index 3a1f0b2..e6d2c47 100644
+--- a/cargador/__init__.py
++++ b/cargador/__init__.py
+@@ -1,1 +1,1 @@
+-__version__ = "1.14.2"
++__version__ = "1.15.0"
+
+commit 44609257f13936e49292cbd87c6d7fd6079ff095
+Author: Sofía Rangel <sofia.rangel@meridianopagos.example>
+Date:   Thu Aug 27 12:20:11 2026 -0600
+
+    unknown merchants go to liquidaciones_revision instead of stopping the load
+
+diff --git a/cargador/validar.py b/cargador/validar.py
+index c0d1e2f..19a8b7c 100644
+--- a/cargador/validar.py
++++ b/cargador/validar.py
+@@ -22,4 +22,5 @@ def separar(filas, comercios):
+     conocidas = [f for f in filas if f.comercio_id in comercios]
+     raras = [f for f in filas if f.comercio_id not in comercios]
+-    if raras:
+-        raise ComercioDesconocido(raras[0].comercio_id)
++    if raras:
++        log.warning("%d rows with unknown merchant, sent to liquidaciones_revision", len(raras))
++        guardar_revision(raras)

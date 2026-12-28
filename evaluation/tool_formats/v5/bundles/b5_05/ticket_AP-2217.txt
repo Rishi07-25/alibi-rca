@@ -1,0 +1,11 @@
+AP-2217   Performance ratio looks wrong in the portfolio report
+Reporter: Itziar Olano (Asset Performance)     Created: 22/06/2026 09:12     Priority: High
+
+The portfolio report I have to send to the lenders shows a corrected PR above 1 for some plants, which is
+physically not possible. Portfolio average for last week is about 0.97, normally we sit at 0.85.
+I can't say from when exactly, I only open the report on Mondays and last Monday I was on holiday.
+
+Comments
+22/06/2026 09:30  Oriol Camps:    pipeline is green, all tests passed tonight, no reruns this month.
+22/06/2026 09:38  Nerea Pons:     we did have a hot spell since the 9th, module temps are up everywhere. I also changed the coefficient on the 11th.
+22/06/2026 09:55  Itziar Olano:   energy against the meter invoices is fine, I checked Baza and Trujillo for the 17th.

@@ -1,0 +1,377 @@
+2026-06-08 00:00:02,444 INFO  [session-loader] version 3.9.0 run sess-2026060800
+2026-06-08 00:00:03,152 INFO  [ConsumerCoordinator] [groupId=session-loader] Setting committed offsets for 24 partitions of telemetry.session_events
+2026-06-08 00:00:27,280 INFO  [session-loader] partition 0: 946204 records, committed 9165119936
+2026-06-08 00:00:47,613 INFO  [session-loader] partition 1: 946204 records, committed 9109720109
+2026-06-08 00:01:07,843 INFO  [session-loader] partition 2: 946204 records, committed 9138101525
+2026-06-08 00:01:27,542 INFO  [session-loader] partition 3: 946204 records, committed 9193739627
+2026-06-08 00:01:47,255 INFO  [session-loader] partition 4: 946204 records, committed 9218302134
+2026-06-08 00:02:07,949 INFO  [session-loader] partition 5: 946204 records, committed 9270557286
+2026-06-08 00:02:27,571 INFO  [session-loader] partition 6: 946204 records, committed 9176043046
+2026-06-08 00:02:47,083 INFO  [session-loader] partition 7: 946204 records, committed 9133959840
+2026-06-08 00:03:07,570 INFO  [session-loader] partition 8: 946204 records, committed 9198272981
+2026-06-08 00:03:27,333 INFO  [session-loader] partition 9: 946204 records, committed 9202815674
+2026-06-08 00:03:47,963 INFO  [session-loader] partition 10: 946204 records, committed 9173716220
+2026-06-08 00:04:07,383 INFO  [session-loader] partition 11: 946204 records, committed 9153897425
+2026-06-08 00:04:27,743 INFO  [session-loader] partition 12: 946204 records, committed 9185962746
+2026-06-08 00:04:47,487 INFO  [session-loader] partition 13: 946204 records, committed 9255508123
+2026-06-08 00:05:07,087 INFO  [session-loader] partition 14: 946204 records, committed 9209078517
+2026-06-08 00:05:27,810 INFO  [session-loader] partition 15: 946204 records, committed 9187378231
+2026-06-08 00:05:47,276 INFO  [session-loader] partition 16: 946204 records, committed 9118583671
+2026-06-08 00:06:07,882 INFO  [session-loader] partition 17: 946204 records, committed 9245070806
+2026-06-08 00:06:28,710 INFO  [session-loader] partition 18: 946204 records, committed 9273298282
+2026-06-08 00:06:48,097 INFO  [session-loader] partition 19: 946204 records, committed 9184820021
+2026-06-08 00:07:08,997 INFO  [session-loader] partition 20: 946204 records, committed 9180959895
+2026-06-08 00:07:28,940 INFO  [session-loader] partition 21: 946204 records, committed 9187571795
+2026-06-08 00:07:48,385 INFO  [session-loader] partition 22: 946204 records, committed 9265947040
+2026-06-08 00:08:08,375 INFO  [session-loader] partition 23: 946205 records, committed 9293342139
+2026-06-08 00:08:10,686 INFO  [session-loader] loaded 22708897 rows into raw.session_events, state OK
+2026-06-08 06:00:02,566 INFO  [session-loader] version 3.9.0 run sess-2026060806
+2026-06-08 06:00:03,778 INFO  [ConsumerCoordinator] [groupId=session-loader] Setting committed offsets for 24 partitions of telemetry.session_events
+2026-06-08 06:00:22,664 INFO  [session-loader] partition 0: 683427 records, committed 9165803363
+2026-06-08 06:00:38,633 INFO  [session-loader] partition 1: 683427 records, committed 9110403536
+2026-06-08 06:00:54,100 INFO  [session-loader] partition 2: 683427 records, committed 9138784952
+2026-06-08 06:01:10,257 INFO  [session-loader] partition 3: 683427 records, committed 9194423054
+2026-06-08 06:01:26,484 INFO  [session-loader] partition 4: 683427 records, committed 9218985561
+2026-06-08 06:01:41,894 INFO  [session-loader] partition 5: 683427 records, committed 9271240713
+2026-06-08 06:01:57,108 INFO  [session-loader] partition 6: 683427 records, committed 9176726473
+2026-06-08 06:02:13,623 INFO  [session-loader] partition 7: 683427 records, committed 9134643267
+2026-06-08 06:02:29,919 INFO  [session-loader] partition 8: 683427 records, committed 9198956408
+2026-06-08 06:02:45,011 INFO  [session-loader] partition 9: 683427 records, committed 9203499101
+2026-06-08 06:03:00,682 INFO  [session-loader] partition 10: 683427 records, committed 9174399647
+2026-06-08 06:03:16,233 INFO  [session-loader] partition 11: 683427 records, committed 9154580852
+2026-06-08 06:03:32,045 INFO  [session-loader] partition 12: 683427 records, committed 9186646173
+2026-06-08 06:03:48,879 INFO  [session-loader] partition 13: 683427 records, committed 9256191550
+2026-06-08 06:04:04,659 INFO  [session-loader] partition 14: 683427 records, committed 9209761944
+2026-06-08 06:04:20,989 INFO  [session-loader] partition 15: 683427 records, committed 9188061658
+2026-06-08 06:04:35,944 INFO  [session-loader] partition 16: 683427 records, committed 9119267098
+2026-06-08 06:04:51,703 INFO  [session-loader] partition 17: 683427 records, committed 9245754233
+2026-06-08 06:05:07,152 INFO  [session-loader] partition 18: 683427 records, committed 9273981709
+2026-06-08 06:05:23,629 INFO  [session-loader] partition 19: 683427 records, committed 9185503448
+2026-06-08 06:05:39,543 INFO  [session-loader] partition 20: 683427 records, committed 9181643322
+2026-06-08 06:05:54,622 INFO  [session-loader] partition 21: 683427 records, committed 9188255222
+2026-06-08 06:06:10,482 INFO  [session-loader] partition 22: 683427 records, committed 9266630467
+2026-06-08 06:06:26,781 INFO  [session-loader] partition 23: 683442 records, committed 9294025566
+2026-06-08 06:06:28,355 INFO  [session-loader] loaded 16402263 rows into raw.session_events, state OK
+2026-06-08 12:00:02,269 INFO  [session-loader] version 3.9.0 run sess-2026060812
+2026-06-08 12:00:03,401 INFO  [ConsumerCoordinator] [groupId=session-loader] Setting committed offsets for 24 partitions of telemetry.session_events
+2026-06-08 12:00:31,780 INFO  [session-loader] partition 0: 1245469 records, committed 9167048832
+2026-06-08 12:00:56,108 INFO  [session-loader] partition 1: 1245469 records, committed 9111649005
+2026-06-08 12:01:21,860 INFO  [session-loader] partition 2: 1245469 records, committed 9140030421
+2026-06-08 12:01:46,790 INFO  [session-loader] partition 3: 1245469 records, committed 9195668523
+2026-06-08 12:02:11,948 INFO  [session-loader] partition 4: 1245469 records, committed 9220231030
+2026-06-08 12:02:36,402 INFO  [session-loader] partition 5: 1245469 records, committed 9272486182
+2026-06-08 12:03:01,965 INFO  [session-loader] partition 6: 1245469 records, committed 9177971942
+2026-06-08 12:03:26,292 INFO  [session-loader] partition 7: 1245469 records, committed 9135888736
+2026-06-08 12:03:50,871 INFO  [session-loader] partition 8: 1245469 records, committed 9200201877
+2026-06-08 12:04:15,018 INFO  [session-loader] partition 9: 1245469 records, committed 9204744570
+2026-06-08 12:04:40,658 INFO  [session-loader] partition 10: 1245469 records, committed 9175645116
+2026-06-08 12:05:05,263 INFO  [session-loader] partition 11: 1245469 records, committed 9155826321
+2026-06-08 12:05:30,682 INFO  [session-loader] partition 12: 1245469 records, committed 9187891642
+2026-06-08 12:05:55,343 INFO  [session-loader] partition 13: 1245469 records, committed 9257437019
+2026-06-08 12:06:20,531 INFO  [session-loader] partition 14: 1245469 records, committed 9211007413
+2026-06-08 12:06:45,437 INFO  [session-loader] partition 15: 1245469 records, committed 9189307127
+2026-06-08 12:07:09,744 INFO  [session-loader] partition 16: 1245469 records, committed 9120512567
+2026-06-08 12:07:34,962 INFO  [session-loader] partition 17: 1245469 records, committed 9246999702
+2026-06-08 12:07:59,655 INFO  [session-loader] partition 18: 1245469 records, committed 9275227178
+2026-06-08 12:08:24,222 INFO  [session-loader] partition 19: 1245469 records, committed 9186748917
+2026-06-08 12:08:49,425 INFO  [session-loader] partition 20: 1245469 records, committed 9182888791
+2026-06-08 12:09:14,578 INFO  [session-loader] partition 21: 1245469 records, committed 9189500691
+2026-06-08 12:09:39,896 INFO  [session-loader] partition 22: 1245469 records, committed 9267875936
+2026-06-08 12:10:04,740 INFO  [session-loader] partition 23: 1245481 records, committed 9295271035
+2026-06-08 12:10:06,726 INFO  [session-loader] loaded 29891268 rows into raw.session_events, state OK
+2026-06-08 18:00:02,647 INFO  [session-loader] version 3.9.1 run sess-2026060818
+2026-06-08 18:00:03,721 INFO  [ConsumerCoordinator] [groupId=session-loader] Setting committed offsets for 24 partitions of telemetry.session_events
+2026-06-08 18:00:41,667 INFO  [session-loader] partition 0: 1851797 records, committed 9168900629
+2026-06-08 18:01:16,689 INFO  [session-loader] partition 1: 1851797 records, committed 9113500802
+2026-06-08 18:01:50,333 INFO  [session-loader] partition 2: 1851797 records, committed 9141882218
+2026-06-08 18:02:25,623 INFO  [session-loader] partition 3: 1851797 records, committed 9197520320
+2026-06-08 18:03:00,158 INFO  [session-loader] partition 4: 1851797 records, committed 9222082827
+2026-06-08 18:03:34,176 INFO  [session-loader] partition 5: 1851797 records, committed 9274337979
+2026-06-08 18:04:09,209 INFO  [session-loader] partition 6: 1851797 records, committed 9179823739
+2026-06-08 18:04:44,226 INFO  [session-loader] partition 7: 1851797 records, committed 9137740533
+2026-06-08 18:05:18,296 INFO  [session-loader] partition 8: 1851797 records, committed 9202053674
+2026-06-08 18:05:53,457 INFO  [session-loader] partition 9: 1851797 records, committed 9206596367
+2026-06-08 18:06:28,182 INFO  [session-loader] partition 10: 1851797 records, committed 9177496913
+2026-06-08 18:07:02,942 INFO  [session-loader] partition 11: 1851797 records, committed 9157678118
+2026-06-08 18:07:37,010 INFO  [session-loader] partition 12: 1851797 records, committed 9189743439
+2026-06-08 18:08:12,485 INFO  [session-loader] partition 13: 1851797 records, committed 9259288816
+2026-06-08 18:08:46,855 INFO  [session-loader] partition 14: 1851797 records, committed 9212859210
+2026-06-08 18:09:21,206 INFO  [session-loader] partition 15: 1851797 records, committed 9191158924
+2026-06-08 18:09:56,570 INFO  [session-loader] partition 16: 1851797 records, committed 9122364364
+2026-06-08 18:10:30,785 INFO  [session-loader] partition 17: 1851797 records, committed 9248851499
+2026-06-08 18:11:05,020 INFO  [session-loader] partition 18: 1851797 records, committed 9277078975
+2026-06-08 18:11:40,894 INFO  [session-loader] partition 19: 1851797 records, committed 9188600714
+2026-06-08 18:12:14,568 INFO  [session-loader] partition 20: 1851797 records, committed 9184740588
+2026-06-08 18:12:49,012 INFO  [session-loader] partition 21: 1851797 records, committed 9191352488
+2026-06-08 18:13:24,853 INFO  [session-loader] partition 22: 1851797 records, committed 9269727733
+2026-06-08 18:13:58,813 INFO  [session-loader] partition 23: 1851817 records, committed 9297122832
+2026-06-08 18:14:00,853 INFO  [session-loader] loaded 44443148 rows into raw.session_events, state OK
+2026-06-09 00:00:02,776 INFO  [session-loader] version 3.9.1 run sess-2026060900
+2026-06-09 00:00:03,695 INFO  [ConsumerCoordinator] [groupId=session-loader] Setting committed offsets for 24 partitions of telemetry.session_events
+2026-06-09 00:00:24,025 INFO  [session-loader] partition 0: 799097 records, committed 9169699726
+2026-06-09 00:00:42,899 INFO  [session-loader] partition 1: 799097 records, committed 9114299899
+2026-06-09 00:01:00,054 INFO  [session-loader] partition 2: 799097 records, committed 9142681315
+2026-06-09 00:01:17,599 INFO  [session-loader] partition 3: 799097 records, committed 9198319417
+2026-06-09 00:01:35,134 INFO  [session-loader] partition 4: 799097 records, committed 9222881924
+2026-06-09 00:01:53,108 INFO  [session-loader] partition 5: 799097 records, committed 9275137076
+2026-06-09 00:02:10,921 INFO  [session-loader] partition 6: 799097 records, committed 9180622836
+2026-06-09 00:02:28,795 INFO  [session-loader] partition 7: 799097 records, committed 9138539630
+2026-06-09 00:02:46,405 INFO  [session-loader] partition 8: 799097 records, committed 9202852771
+2026-06-09 00:03:03,711 INFO  [session-loader] partition 9: 799097 records, committed 9207395464
+2026-06-09 00:03:21,226 INFO  [session-loader] partition 10: 799097 records, committed 9178296010
+2026-06-09 00:03:39,293 INFO  [session-loader] partition 11: 799097 records, committed 9158477215
+2026-06-09 00:03:56,500 INFO  [session-loader] partition 12: 799097 records, committed 9190542536
+2026-06-09 00:04:14,198 INFO  [session-loader] partition 13: 799097 records, committed 9260087913
+2026-06-09 00:04:32,255 INFO  [session-loader] partition 14: 799097 records, committed 9213658307
+2026-06-09 00:04:49,617 INFO  [session-loader] partition 15: 799097 records, committed 9191958021
+2026-06-09 00:05:07,314 INFO  [session-loader] partition 16: 799097 records, committed 9123163461
+2026-06-09 00:05:25,247 INFO  [session-loader] partition 17: 799097 records, committed 9249650596
+2026-06-09 00:05:42,557 INFO  [session-loader] partition 18: 799097 records, committed 9277878072
+2026-06-09 00:06:00,817 INFO  [session-loader] partition 19: 799097 records, committed 9189399811
+2026-06-09 00:06:18,466 INFO  [session-loader] partition 20: 799097 records, committed 9185539685
+2026-06-09 00:06:35,572 INFO  [session-loader] partition 21: 799097 records, committed 9192151585
+2026-06-09 00:06:53,725 INFO  [session-loader] partition 22: 799097 records, committed 9270526830
+2026-06-09 00:07:11,080 INFO  [session-loader] partition 23: 799097 records, committed 9297921929
+2026-06-09 00:07:13,521 INFO  [session-loader] loaded 19178328 rows into raw.session_events, state OK
+2026-06-09 06:00:02,905 INFO  [session-loader] version 3.9.1 run sess-2026060906
+2026-06-09 06:00:03,784 INFO  [ConsumerCoordinator] [groupId=session-loader] Setting committed offsets for 24 partitions of telemetry.session_events
+2026-06-09 06:00:22,006 INFO  [session-loader] partition 0: 684312 records, committed 9170384038
+2026-06-09 06:00:38,311 INFO  [session-loader] partition 1: 684312 records, committed 9114984211
+2026-06-09 06:00:54,259 INFO  [session-loader] partition 2: 684312 records, committed 9143365627
+2026-06-09 06:01:10,666 INFO  [session-loader] partition 3: 684312 records, committed 9199003729
+2026-06-09 06:01:26,446 INFO  [session-loader] partition 4: 684312 records, committed 9223566236
+2026-06-09 06:01:41,297 INFO  [session-loader] partition 5: 684312 records, committed 9275821388
+2026-06-09 06:01:57,000 INFO  [session-loader] partition 6: 684312 records, committed 9181307148
+2026-06-09 06:02:13,785 INFO  [session-loader] partition 7: 684312 records, committed 9139223942
+2026-06-09 06:02:29,405 INFO  [session-loader] partition 8: 684312 records, committed 9203537083
+2026-06-09 06:02:45,728 INFO  [session-loader] partition 9: 684312 records, committed 9208079776
+2026-06-09 06:03:01,189 INFO  [session-loader] partition 10: 684312 records, committed 9178980322
+2026-06-09 06:03:16,071 INFO  [session-loader] partition 11: 684312 records, committed 9159161527
+2026-06-09 06:03:32,576 INFO  [session-loader] partition 12: 684312 records, committed 9191226848
+2026-06-09 06:03:48,680 INFO  [session-loader] partition 13: 684312 records, committed 9260772225
+2026-06-09 06:04:04,813 INFO  [session-loader] partition 14: 684312 records, committed 9214342619
+2026-06-09 06:04:20,085 INFO  [session-loader] partition 15: 684312 records, committed 9192642333
+2026-06-09 06:04:36,134 INFO  [session-loader] partition 16: 684312 records, committed 9123847773
+2026-06-09 06:04:51,167 INFO  [session-loader] partition 17: 684312 records, committed 9250334908
+2026-06-09 06:05:07,540 INFO  [session-loader] partition 18: 684312 records, committed 9278562384
+2026-06-09 06:05:23,180 INFO  [session-loader] partition 19: 684312 records, committed 9190084123
+2026-06-09 06:05:39,323 INFO  [session-loader] partition 20: 684312 records, committed 9186223997
+2026-06-09 06:05:55,966 INFO  [session-loader] partition 21: 684312 records, committed 9192835897
+2026-06-09 06:06:11,254 INFO  [session-loader] partition 22: 684312 records, committed 9271211142
+2026-06-09 06:06:26,844 INFO  [session-loader] partition 23: 684313 records, committed 9298606241
+2026-06-09 06:06:28,801 INFO  [session-loader] loaded 16423489 rows into raw.session_events, state OK
+2026-06-09 12:00:02,787 INFO  [session-loader] version 3.9.1 run sess-2026060912
+2026-06-09 12:00:03,018 INFO  [ConsumerCoordinator] [groupId=session-loader] Setting committed offsets for 24 partitions of telemetry.session_events
+2026-06-09 12:00:05,978 WARN  [NetworkClient] [groupId=session-loader] Error while fetching metadata: {telemetry.session_events-20=LEADER_NOT_AVAILABLE}
+2026-06-09 12:00:05,979 WARN  [NetworkClient] [groupId=session-loader] Error while fetching metadata: {telemetry.session_events-18=LEADER_NOT_AVAILABLE}
+2026-06-09 12:00:05,980 WARN  [NetworkClient] [groupId=session-loader] Error while fetching metadata: {telemetry.session_events-22=LEADER_NOT_AVAILABLE}
+2026-06-09 12:00:05,981 WARN  [NetworkClient] [groupId=session-loader] Error while fetching metadata: {telemetry.session_events-16=LEADER_NOT_AVAILABLE}
+2026-06-09 12:00:05,982 WARN  [NetworkClient] [groupId=session-loader] Error while fetching metadata: {telemetry.session_events-11=LEADER_NOT_AVAILABLE}
+2026-06-09 12:00:05,983 WARN  [NetworkClient] [groupId=session-loader] Error while fetching metadata: {telemetry.session_events-19=LEADER_NOT_AVAILABLE}
+2026-06-09 12:00:05,984 WARN  [NetworkClient] [groupId=session-loader] Error while fetching metadata: {telemetry.session_events-12=LEADER_NOT_AVAILABLE}
+2026-06-09 12:00:05,985 WARN  [NetworkClient] [groupId=session-loader] Error while fetching metadata: {telemetry.session_events-8=LEADER_NOT_AVAILABLE}
+2026-06-09 12:00:05,986 WARN  [NetworkClient] [groupId=session-loader] Error while fetching metadata: {telemetry.session_events-10=LEADER_NOT_AVAILABLE}
+2026-06-09 12:00:06,425 ERROR [NetworkClient] Connection to node 2 (kafka-2.stream.skarn.example/10.20.0.12:9092) could not be established. Node may not be available.
+2026-06-09 12:00:50,969 INFO  [Metadata] [groupId=session-loader] partition leaders found for all 24 partitions
+2026-06-09 12:00:50,998 WARN  [Fetcher] [groupId=session-loader] Fetch position 9170384038 is out of range for partition telemetry.session_events-0, resetting offset to earliest 9171383651
+2026-06-09 12:00:50,999 WARN  [Fetcher] [groupId=session-loader] Fetch position 9114984211 is out of range for partition telemetry.session_events-1, resetting offset to earliest 9115983824
+2026-06-09 12:00:51,000 WARN  [Fetcher] [groupId=session-loader] Fetch position 9143365627 is out of range for partition telemetry.session_events-2, resetting offset to earliest 9144365240
+2026-06-09 12:00:51,001 WARN  [Fetcher] [groupId=session-loader] Fetch position 9199003729 is out of range for partition telemetry.session_events-3, resetting offset to earliest 9200003342
+2026-06-09 12:00:51,002 WARN  [Fetcher] [groupId=session-loader] Fetch position 9223566236 is out of range for partition telemetry.session_events-4, resetting offset to earliest 9224565849
+2026-06-09 12:00:51,003 WARN  [Fetcher] [groupId=session-loader] Fetch position 9275821388 is out of range for partition telemetry.session_events-5, resetting offset to earliest 9276821001
+2026-06-09 12:00:51,004 WARN  [Fetcher] [groupId=session-loader] Fetch position 9181307148 is out of range for partition telemetry.session_events-6, resetting offset to earliest 9182306761
+2026-06-09 12:00:51,005 WARN  [Fetcher] [groupId=session-loader] Fetch position 9139223942 is out of range for partition telemetry.session_events-7, resetting offset to earliest 9140223555
+2026-06-09 12:00:51,006 WARN  [Fetcher] [groupId=session-loader] Fetch position 9203537083 is out of range for partition telemetry.session_events-8, resetting offset to earliest 9204536696
+2026-06-09 12:00:51,007 WARN  [Fetcher] [groupId=session-loader] Fetch position 9208079776 is out of range for partition telemetry.session_events-9, resetting offset to earliest 9209079389
+2026-06-09 12:00:51,008 WARN  [Fetcher] [groupId=session-loader] Fetch position 9178980322 is out of range for partition telemetry.session_events-10, resetting offset to earliest 9179979935
+2026-06-09 12:00:51,009 WARN  [Fetcher] [groupId=session-loader] Fetch position 9159161527 is out of range for partition telemetry.session_events-11, resetting offset to earliest 9160161140
+2026-06-09 12:00:51,010 WARN  [Fetcher] [groupId=session-loader] Fetch position 9191226848 is out of range for partition telemetry.session_events-12, resetting offset to earliest 9192226461
+2026-06-09 12:00:51,011 WARN  [Fetcher] [groupId=session-loader] Fetch position 9260772225 is out of range for partition telemetry.session_events-13, resetting offset to earliest 9261771838
+2026-06-09 12:00:51,012 WARN  [Fetcher] [groupId=session-loader] Fetch position 9214342619 is out of range for partition telemetry.session_events-14, resetting offset to earliest 9215342232
+2026-06-09 12:00:51,013 WARN  [Fetcher] [groupId=session-loader] Fetch position 9192642333 is out of range for partition telemetry.session_events-15, resetting offset to earliest 9193641946
+2026-06-09 12:00:51,014 WARN  [Fetcher] [groupId=session-loader] Fetch position 9123847773 is out of range for partition telemetry.session_events-16, resetting offset to earliest 9124847386
+2026-06-09 12:00:51,015 WARN  [Fetcher] [groupId=session-loader] Fetch position 9250334908 is out of range for partition telemetry.session_events-17, resetting offset to earliest 9251334521
+2026-06-09 12:00:51,016 WARN  [Fetcher] [groupId=session-loader] Fetch position 9278562384 is out of range for partition telemetry.session_events-18, resetting offset to earliest 9279561997
+2026-06-09 12:00:51,017 WARN  [Fetcher] [groupId=session-loader] Fetch position 9190084123 is out of range for partition telemetry.session_events-19, resetting offset to earliest 9191083736
+2026-06-09 12:00:51,018 WARN  [Fetcher] [groupId=session-loader] Fetch position 9186223997 is out of range for partition telemetry.session_events-20, resetting offset to earliest 9187223610
+2026-06-09 12:00:51,019 WARN  [Fetcher] [groupId=session-loader] Fetch position 9192835897 is out of range for partition telemetry.session_events-21, resetting offset to earliest 9193835510
+2026-06-09 12:00:51,020 WARN  [Fetcher] [groupId=session-loader] Fetch position 9271211142 is out of range for partition telemetry.session_events-22, resetting offset to earliest 9272210755
+2026-06-09 12:00:51,021 WARN  [Fetcher] [groupId=session-loader] Fetch position 9298606241 is out of range for partition telemetry.session_events-23, resetting offset to earliest 9299605854
+2026-06-09 12:01:00,634 INFO  [session-loader] partition 0: 252366 records, committed 9171636017
+2026-06-09 12:01:09,927 INFO  [session-loader] partition 1: 252366 records, committed 9116236190
+2026-06-09 12:01:18,987 INFO  [session-loader] partition 2: 252366 records, committed 9144617606
+2026-06-09 12:01:27,234 INFO  [session-loader] partition 3: 252366 records, committed 9200255708
+2026-06-09 12:01:36,864 INFO  [session-loader] partition 4: 252366 records, committed 9224818215
+2026-06-09 12:01:45,883 INFO  [session-loader] partition 5: 252366 records, committed 9277073367
+2026-06-09 12:01:54,181 INFO  [session-loader] partition 6: 252366 records, committed 9182559127
+2026-06-09 12:02:02,565 INFO  [session-loader] partition 7: 252366 records, committed 9140475921
+2026-06-09 12:02:11,188 INFO  [session-loader] partition 8: 252366 records, committed 9204789062
+2026-06-09 12:02:20,007 INFO  [session-loader] partition 9: 252366 records, committed 9209331755
+2026-06-09 12:02:29,589 INFO  [session-loader] partition 10: 252366 records, committed 9180232301
+2026-06-09 12:02:38,058 INFO  [session-loader] partition 11: 252366 records, committed 9160413506
+2026-06-09 12:02:47,707 INFO  [session-loader] partition 12: 252366 records, committed 9192478827
+2026-06-09 12:02:56,925 INFO  [session-loader] partition 13: 252366 records, committed 9262024204
+2026-06-09 12:03:04,371 INFO  [session-loader] partition 14: 252366 records, committed 9215594598
+2026-06-09 12:03:13,844 INFO  [session-loader] partition 15: 252366 records, committed 9193894312
+2026-06-09 12:03:22,074 INFO  [session-loader] partition 16: 252366 records, committed 9125099752
+2026-06-09 12:03:31,672 INFO  [session-loader] partition 17: 252366 records, committed 9251586887
+2026-06-09 12:03:40,579 INFO  [session-loader] partition 18: 252366 records, committed 9279814363
+2026-06-09 12:03:49,610 INFO  [session-loader] partition 19: 252366 records, committed 9191336102
+2026-06-09 12:03:58,177 INFO  [session-loader] partition 20: 252366 records, committed 9187475976
+2026-06-09 12:04:06,598 INFO  [session-loader] partition 21: 252366 records, committed 9194087876
+2026-06-09 12:04:15,563 INFO  [session-loader] partition 22: 252366 records, committed 9272463121
+2026-06-09 12:04:24,281 INFO  [session-loader] partition 23: 252381 records, committed 9299858220
+2026-06-09 12:04:26,375 INFO  [session-loader] loaded 6056799 rows into raw.session_events, state OK
+2026-06-09 18:00:02,287 INFO  [session-loader] version 3.9.1 run sess-2026060918
+2026-06-09 18:00:03,292 INFO  [ConsumerCoordinator] [groupId=session-loader] Setting committed offsets for 24 partitions of telemetry.session_events
+2026-06-09 18:00:05,672 WARN  [Fetcher] [groupId=session-loader] Fetch position 9171636017 is out of range for partition telemetry.session_events-0, resetting offset to earliest 9173090140
+2026-06-09 18:00:05,982 WARN  [Fetcher] [groupId=session-loader] Fetch position 9116236190 is out of range for partition telemetry.session_events-1, resetting offset to earliest 9117690313
+2026-06-09 18:00:05,983 WARN  [Fetcher] [groupId=session-loader] Fetch position 9144617606 is out of range for partition telemetry.session_events-2, resetting offset to earliest 9146071729
+2026-06-09 18:00:05,984 WARN  [Fetcher] [groupId=session-loader] Fetch position 9200255708 is out of range for partition telemetry.session_events-3, resetting offset to earliest 9201709831
+2026-06-09 18:00:05,985 WARN  [Fetcher] [groupId=session-loader] Fetch position 9224818215 is out of range for partition telemetry.session_events-4, resetting offset to earliest 9226272338
+2026-06-09 18:00:05,986 WARN  [Fetcher] [groupId=session-loader] Fetch position 9277073367 is out of range for partition telemetry.session_events-5, resetting offset to earliest 9278527490
+2026-06-09 18:00:05,987 WARN  [Fetcher] [groupId=session-loader] Fetch position 9182559127 is out of range for partition telemetry.session_events-6, resetting offset to earliest 9184013250
+2026-06-09 18:00:05,988 WARN  [Fetcher] [groupId=session-loader] Fetch position 9140475921 is out of range for partition telemetry.session_events-7, resetting offset to earliest 9141930044
+2026-06-09 18:00:05,989 WARN  [Fetcher] [groupId=session-loader] Fetch position 9204789062 is out of range for partition telemetry.session_events-8, resetting offset to earliest 9206243185
+2026-06-09 18:00:05,990 WARN  [Fetcher] [groupId=session-loader] Fetch position 9209331755 is out of range for partition telemetry.session_events-9, resetting offset to earliest 9210785878
+2026-06-09 18:00:05,991 WARN  [Fetcher] [groupId=session-loader] Fetch position 9180232301 is out of range for partition telemetry.session_events-10, resetting offset to earliest 9181686424
+2026-06-09 18:00:05,992 WARN  [Fetcher] [groupId=session-loader] Fetch position 9160413506 is out of range for partition telemetry.session_events-11, resetting offset to earliest 9161867629
+2026-06-09 18:00:05,993 WARN  [Fetcher] [groupId=session-loader] Fetch position 9192478827 is out of range for partition telemetry.session_events-12, resetting offset to earliest 9193932950
+2026-06-09 18:00:05,994 WARN  [Fetcher] [groupId=session-loader] Fetch position 9262024204 is out of range for partition telemetry.session_events-13, resetting offset to earliest 9263478327
+2026-06-09 18:00:05,995 WARN  [Fetcher] [groupId=session-loader] Fetch position 9215594598 is out of range for partition telemetry.session_events-14, resetting offset to earliest 9217048721
+2026-06-09 18:00:05,996 WARN  [Fetcher] [groupId=session-loader] Fetch position 9193894312 is out of range for partition telemetry.session_events-15, resetting offset to earliest 9195348435
+2026-06-09 18:00:05,997 WARN  [Fetcher] [groupId=session-loader] Fetch position 9125099752 is out of range for partition telemetry.session_events-16, resetting offset to earliest 9126553875
+2026-06-09 18:00:05,998 WARN  [Fetcher] [groupId=session-loader] Fetch position 9251586887 is out of range for partition telemetry.session_events-17, resetting offset to earliest 9253041010
+2026-06-09 18:00:05,999 WARN  [Fetcher] [groupId=session-loader] Fetch position 9279814363 is out of range for partition telemetry.session_events-18, resetting offset to earliest 9281268486
+2026-06-09 18:00:06,000 WARN  [Fetcher] [groupId=session-loader] Fetch position 9191336102 is out of range for partition telemetry.session_events-19, resetting offset to earliest 9192790225
+2026-06-09 18:00:06,001 WARN  [Fetcher] [groupId=session-loader] Fetch position 9187475976 is out of range for partition telemetry.session_events-20, resetting offset to earliest 9188930099
+2026-06-09 18:00:06,002 WARN  [Fetcher] [groupId=session-loader] Fetch position 9194087876 is out of range for partition telemetry.session_events-21, resetting offset to earliest 9195541999
+2026-06-09 18:00:06,003 WARN  [Fetcher] [groupId=session-loader] Fetch position 9272463121 is out of range for partition telemetry.session_events-22, resetting offset to earliest 9273917244
+2026-06-09 18:00:06,004 WARN  [Fetcher] [groupId=session-loader] Fetch position 9299858220 is out of range for partition telemetry.session_events-23, resetting offset to earliest 9301312343
+2026-06-09 18:00:17,237 INFO  [session-loader] partition 0: 354744 records, committed 9173444884
+2026-06-09 18:00:28,728 INFO  [session-loader] partition 1: 354744 records, committed 9118045057
+2026-06-09 18:00:38,696 INFO  [session-loader] partition 2: 354744 records, committed 9146426473
+2026-06-09 18:00:49,901 INFO  [session-loader] partition 3: 354744 records, committed 9202064575
+2026-06-09 18:00:59,706 INFO  [session-loader] partition 4: 354744 records, committed 9226627082
+2026-06-09 18:01:10,230 INFO  [session-loader] partition 5: 354744 records, committed 9278882234
+2026-06-09 18:01:20,645 INFO  [session-loader] partition 6: 354744 records, committed 9184367994
+2026-06-09 18:01:31,293 INFO  [session-loader] partition 7: 354744 records, committed 9142284788
+2026-06-09 18:01:41,981 INFO  [session-loader] partition 8: 354744 records, committed 9206597929
+2026-06-09 18:01:52,299 INFO  [session-loader] partition 9: 354744 records, committed 9211140622
+2026-06-09 18:02:02,752 INFO  [session-loader] partition 10: 354744 records, committed 9182041168
+2026-06-09 18:02:13,279 INFO  [session-loader] partition 11: 354744 records, committed 9162222373
+2026-06-09 18:02:23,753 INFO  [session-loader] partition 12: 354744 records, committed 9194287694
+2026-06-09 18:02:34,031 INFO  [session-loader] partition 13: 354744 records, committed 9263833071
+2026-06-09 18:02:44,992 INFO  [session-loader] partition 14: 354744 records, committed 9217403465
+2026-06-09 18:02:55,092 INFO  [session-loader] partition 15: 354744 records, committed 9195703179
+2026-06-09 18:03:05,429 INFO  [session-loader] partition 16: 354744 records, committed 9126908619
+2026-06-09 18:03:16,433 INFO  [session-loader] partition 17: 354744 records, committed 9253395754
+2026-06-09 18:03:26,207 INFO  [session-loader] partition 18: 354744 records, committed 9281623230
+2026-06-09 18:03:37,719 INFO  [session-loader] partition 19: 354744 records, committed 9193144969
+2026-06-09 18:03:47,205 INFO  [session-loader] partition 20: 354744 records, committed 9189284843
+2026-06-09 18:03:58,906 INFO  [session-loader] partition 21: 354744 records, committed 9195896743
+2026-06-09 18:04:08,033 INFO  [session-loader] partition 22: 354744 records, committed 9274271988
+2026-06-09 18:04:19,866 INFO  [session-loader] partition 23: 354756 records, committed 9301667087
+2026-06-09 18:04:21,012 INFO  [session-loader] loaded 8513868 rows into raw.session_events, state OK
+2026-06-10 00:00:02,795 INFO  [session-loader] version 3.9.1 run sess-2026061000
+2026-06-10 00:00:03,297 INFO  [ConsumerCoordinator] [groupId=session-loader] Setting committed offsets for 24 partitions of telemetry.session_events
+2026-06-10 00:00:05,630 WARN  [Fetcher] [groupId=session-loader] Fetch position 9173444884 is out of range for partition telemetry.session_events-0, resetting offset to earliest 9174069902
+2026-06-10 00:00:05,631 WARN  [Fetcher] [groupId=session-loader] Fetch position 9118045057 is out of range for partition telemetry.session_events-1, resetting offset to earliest 9118670075
+2026-06-10 00:00:05,632 WARN  [Fetcher] [groupId=session-loader] Fetch position 9146426473 is out of range for partition telemetry.session_events-2, resetting offset to earliest 9147051491
+2026-06-10 00:00:05,633 WARN  [Fetcher] [groupId=session-loader] Fetch position 9202064575 is out of range for partition telemetry.session_events-3, resetting offset to earliest 9202689593
+2026-06-10 00:00:05,634 WARN  [Fetcher] [groupId=session-loader] Fetch position 9226627082 is out of range for partition telemetry.session_events-4, resetting offset to earliest 9227252100
+2026-06-10 00:00:05,769 WARN  [Fetcher] [groupId=session-loader] Fetch position 9278882234 is out of range for partition telemetry.session_events-5, resetting offset to earliest 9279507252
+2026-06-10 00:00:05,770 WARN  [Fetcher] [groupId=session-loader] Fetch position 9184367994 is out of range for partition telemetry.session_events-6, resetting offset to earliest 9184993012
+2026-06-10 00:00:05,771 WARN  [Fetcher] [groupId=session-loader] Fetch position 9142284788 is out of range for partition telemetry.session_events-7, resetting offset to earliest 9142909806
+2026-06-10 00:00:05,897 WARN  [Fetcher] [groupId=session-loader] Fetch position 9206597929 is out of range for partition telemetry.session_events-8, resetting offset to earliest 9207222947
+2026-06-10 00:00:05,898 WARN  [Fetcher] [groupId=session-loader] Fetch position 9211140622 is out of range for partition telemetry.session_events-9, resetting offset to earliest 9211765640
+2026-06-10 00:00:05,899 WARN  [Fetcher] [groupId=session-loader] Fetch position 9182041168 is out of range for partition telemetry.session_events-10, resetting offset to earliest 9182666186
+2026-06-10 00:00:05,900 WARN  [Fetcher] [groupId=session-loader] Fetch position 9162222373 is out of range for partition telemetry.session_events-11, resetting offset to earliest 9162847391
+2026-06-10 00:00:05,901 WARN  [Fetcher] [groupId=session-loader] Fetch position 9194287694 is out of range for partition telemetry.session_events-12, resetting offset to earliest 9194912712
+2026-06-10 00:00:05,902 WARN  [Fetcher] [groupId=session-loader] Fetch position 9263833071 is out of range for partition telemetry.session_events-13, resetting offset to earliest 9264458089
+2026-06-10 00:00:05,903 WARN  [Fetcher] [groupId=session-loader] Fetch position 9217403465 is out of range for partition telemetry.session_events-14, resetting offset to earliest 9218028483
+2026-06-10 00:00:05,904 WARN  [Fetcher] [groupId=session-loader] Fetch position 9195703179 is out of range for partition telemetry.session_events-15, resetting offset to earliest 9196328197
+2026-06-10 00:00:05,905 WARN  [Fetcher] [groupId=session-loader] Fetch position 9126908619 is out of range for partition telemetry.session_events-16, resetting offset to earliest 9127533637
+2026-06-10 00:00:05,906 WARN  [Fetcher] [groupId=session-loader] Fetch position 9253395754 is out of range for partition telemetry.session_events-17, resetting offset to earliest 9254020772
+2026-06-10 00:00:05,907 WARN  [Fetcher] [groupId=session-loader] Fetch position 9281623230 is out of range for partition telemetry.session_events-18, resetting offset to earliest 9282248248
+2026-06-10 00:00:05,908 WARN  [Fetcher] [groupId=session-loader] Fetch position 9193144969 is out of range for partition telemetry.session_events-19, resetting offset to earliest 9193769987
+2026-06-10 00:00:05,909 WARN  [Fetcher] [groupId=session-loader] Fetch position 9189284843 is out of range for partition telemetry.session_events-20, resetting offset to earliest 9189909861
+2026-06-10 00:00:05,910 WARN  [Fetcher] [groupId=session-loader] Fetch position 9195896743 is out of range for partition telemetry.session_events-21, resetting offset to earliest 9196521761
+2026-06-10 00:00:05,911 WARN  [Fetcher] [groupId=session-loader] Fetch position 9274271988 is out of range for partition telemetry.session_events-22, resetting offset to earliest 9274897006
+2026-06-10 00:00:05,912 WARN  [Fetcher] [groupId=session-loader] Fetch position 9301667087 is out of range for partition telemetry.session_events-23, resetting offset to earliest 9302292105
+2026-06-10 00:00:14,130 INFO  [session-loader] partition 0: 150921 records, committed 9174220823
+2026-06-10 00:00:21,283 INFO  [session-loader] partition 1: 150921 records, committed 9118820996
+2026-06-10 00:00:28,623 INFO  [session-loader] partition 2: 150921 records, committed 9147202412
+2026-06-10 00:00:35,985 INFO  [session-loader] partition 3: 150921 records, committed 9202840514
+2026-06-10 00:00:43,367 INFO  [session-loader] partition 4: 150921 records, committed 9227403021
+2026-06-10 00:00:50,006 INFO  [session-loader] partition 5: 150921 records, committed 9279658173
+2026-06-10 00:00:57,509 INFO  [session-loader] partition 6: 150921 records, committed 9185143933
+2026-06-10 00:01:04,242 INFO  [session-loader] partition 7: 150921 records, committed 9143060727
+2026-06-10 00:01:12,615 INFO  [session-loader] partition 8: 150921 records, committed 9207373868
+2026-06-10 00:01:19,180 INFO  [session-loader] partition 9: 150921 records, committed 9211916561
+2026-06-10 00:01:26,364 INFO  [session-loader] partition 10: 150921 records, committed 9182817107
+2026-06-10 00:01:33,657 INFO  [session-loader] partition 11: 150921 records, committed 9162998312
+2026-06-10 00:01:40,884 INFO  [session-loader] partition 12: 150921 records, committed 9195063633
+2026-06-10 00:01:48,965 INFO  [session-loader] partition 13: 150921 records, committed 9264609010
+2026-06-10 00:01:55,932 INFO  [session-loader] partition 14: 150921 records, committed 9218179404
+2026-06-10 00:02:02,569 INFO  [session-loader] partition 15: 150921 records, committed 9196479118
+2026-06-10 00:02:09,663 INFO  [session-loader] partition 16: 150921 records, committed 9127684558
+2026-06-10 00:02:17,559 INFO  [session-loader] partition 17: 150921 records, committed 9254171693
+2026-06-10 00:02:24,436 INFO  [session-loader] partition 18: 150921 records, committed 9282399169
+2026-06-10 00:02:31,564 INFO  [session-loader] partition 19: 150921 records, committed 9193920908
+2026-06-10 00:02:38,088 INFO  [session-loader] partition 20: 150921 records, committed 9190060782
+2026-06-10 00:02:45,072 INFO  [session-loader] partition 21: 150921 records, committed 9196672682
+2026-06-10 00:02:53,109 INFO  [session-loader] partition 22: 150921 records, committed 9275047927
+2026-06-10 00:03:00,205 INFO  [session-loader] partition 23: 150924 records, committed 9302443026
+2026-06-10 00:03:02,984 INFO  [session-loader] loaded 3622107 rows into raw.session_events, state OK
+2026-06-10 06:00:02,008 INFO  [session-loader] version 3.9.1 run sess-2026061006
+2026-06-10 06:00:03,251 INFO  [ConsumerCoordinator] [groupId=session-loader] Setting committed offsets for 24 partitions of telemetry.session_events
+2026-06-10 06:00:05,775 WARN  [Fetcher] [groupId=session-loader] Fetch position 9174220823 is out of range for partition telemetry.session_events-0, resetting offset to earliest 9174771265
+2026-06-10 06:00:05,958 WARN  [Fetcher] [groupId=session-loader] Fetch position 9118820996 is out of range for partition telemetry.session_events-1, resetting offset to earliest 9119371438
+2026-06-10 06:00:05,959 WARN  [Fetcher] [groupId=session-loader] Fetch position 9147202412 is out of range for partition telemetry.session_events-2, resetting offset to earliest 9147752854
+2026-06-10 06:00:05,960 WARN  [Fetcher] [groupId=session-loader] Fetch position 9202840514 is out of range for partition telemetry.session_events-3, resetting offset to earliest 9203390956
+2026-06-10 06:00:05,961 WARN  [Fetcher] [groupId=session-loader] Fetch position 9227403021 is out of range for partition telemetry.session_events-4, resetting offset to earliest 9227953463
+2026-06-10 06:00:05,962 WARN  [Fetcher] [groupId=session-loader] Fetch position 9279658173 is out of range for partition telemetry.session_events-5, resetting offset to earliest 9280208615
+2026-06-10 06:00:05,963 WARN  [Fetcher] [groupId=session-loader] Fetch position 9185143933 is out of range for partition telemetry.session_events-6, resetting offset to earliest 9185694375
+2026-06-10 06:00:05,964 WARN  [Fetcher] [groupId=session-loader] Fetch position 9143060727 is out of range for partition telemetry.session_events-7, resetting offset to earliest 9143611169
+2026-06-10 06:00:05,965 WARN  [Fetcher] [groupId=session-loader] Fetch position 9207373868 is out of range for partition telemetry.session_events-8, resetting offset to earliest 9207924310
+2026-06-10 06:00:05,966 WARN  [Fetcher] [groupId=session-loader] Fetch position 9211916561 is out of range for partition telemetry.session_events-9, resetting offset to earliest 9212467003
+2026-06-10 06:00:05,967 WARN  [Fetcher] [groupId=session-loader] Fetch position 9182817107 is out of range for partition telemetry.session_events-10, resetting offset to earliest 9183367549
+2026-06-10 06:00:05,968 WARN  [Fetcher] [groupId=session-loader] Fetch position 9162998312 is out of range for partition telemetry.session_events-11, resetting offset to earliest 9163548754
+2026-06-10 06:00:05,969 WARN  [Fetcher] [groupId=session-loader] Fetch position 9195063633 is out of range for partition telemetry.session_events-12, resetting offset to earliest 9195614075
+2026-06-10 06:00:05,987 WARN  [Fetcher] [groupId=session-loader] Fetch position 9264609010 is out of range for partition telemetry.session_events-13, resetting offset to earliest 9265159452
+2026-06-10 06:00:05,988 WARN  [Fetcher] [groupId=session-loader] Fetch position 9218179404 is out of range for partition telemetry.session_events-14, resetting offset to earliest 9218729846
+2026-06-10 06:00:05,989 WARN  [Fetcher] [groupId=session-loader] Fetch position 9196479118 is out of range for partition telemetry.session_events-15, resetting offset to earliest 9197029560
+2026-06-10 06:00:05,990 WARN  [Fetcher] [groupId=session-loader] Fetch position 9127684558 is out of range for partition telemetry.session_events-16, resetting offset to earliest 9128235000
+2026-06-10 06:00:05,991 WARN  [Fetcher] [groupId=session-loader] Fetch position 9254171693 is out of range for partition telemetry.session_events-17, resetting offset to earliest 9254722135
+2026-06-10 06:00:05,992 WARN  [Fetcher] [groupId=session-loader] Fetch position 9282399169 is out of range for partition telemetry.session_events-18, resetting offset to earliest 9282949611
+2026-06-10 06:00:05,993 WARN  [Fetcher] [groupId=session-loader] Fetch position 9193920908 is out of range for partition telemetry.session_events-19, resetting offset to earliest 9194471350
+2026-06-10 06:00:05,994 WARN  [Fetcher] [groupId=session-loader] Fetch position 9190060782 is out of range for partition telemetry.session_events-20, resetting offset to earliest 9190611224
+2026-06-10 06:00:05,995 WARN  [Fetcher] [groupId=session-loader] Fetch position 9196672682 is out of range for partition telemetry.session_events-21, resetting offset to earliest 9197223124
+2026-06-10 06:00:05,996 WARN  [Fetcher] [groupId=session-loader] Fetch position 9275047927 is out of range for partition telemetry.session_events-22, resetting offset to earliest 9275598369
+2026-06-10 06:00:05,997 WARN  [Fetcher] [groupId=session-loader] Fetch position 9302443026 is out of range for partition telemetry.session_events-23, resetting offset to earliest 9302993468
+2026-06-10 06:00:13,341 INFO  [session-loader] partition 0: 132422 records, committed 9174903687
+2026-06-10 06:00:20,512 INFO  [session-loader] partition 1: 132422 records, committed 9119503860
+2026-06-10 06:00:27,643 INFO  [session-loader] partition 2: 132422 records, committed 9147885276
+2026-06-10 06:00:34,574 INFO  [session-loader] partition 3: 132422 records, committed 9203523378
+2026-06-10 06:00:41,666 INFO  [session-loader] partition 4: 132422 records, committed 9228085885
+2026-06-10 06:00:48,624 INFO  [session-loader] partition 5: 132422 records, committed 9280341037
+2026-06-10 06:00:55,574 INFO  [session-loader] partition 6: 132422 records, committed 9185826797
+2026-06-10 06:01:02,622 INFO  [session-loader] partition 7: 132422 records, committed 9143743591
+2026-06-10 06:01:09,333 INFO  [session-loader] partition 8: 132422 records, committed 9208056732
+2026-06-10 06:01:16,090 INFO  [session-loader] partition 9: 132422 records, committed 9212599425
+2026-06-10 06:01:23,687 INFO  [session-loader] partition 10: 132422 records, committed 9183499971
+2026-06-10 06:01:30,836 INFO  [session-loader] partition 11: 132422 records, committed 9163681176
+2026-06-10 06:01:37,581 INFO  [session-loader] partition 12: 132422 records, committed 9195746497
+2026-06-10 06:01:43,174 INFO  [session-loader] partition 13: 132422 records, committed 9265291874
+2026-06-10 06:01:50,896 INFO  [session-loader] partition 14: 132422 records, committed 9218862268
+2026-06-10 06:01:57,207 INFO  [session-loader] partition 15: 132422 records, committed 9197161982
+2026-06-10 06:02:04,521 INFO  [session-loader] partition 16: 132422 records, committed 9128367422
+2026-06-10 06:02:11,545 INFO  [session-loader] partition 17: 132422 records, committed 9254854557
+2026-06-10 06:02:18,117 INFO  [session-loader] partition 18: 132422 records, committed 9283082033
+2026-06-10 06:02:25,062 INFO  [session-loader] partition 19: 132422 records, committed 9194603772
+2026-06-10 06:02:32,243 INFO  [session-loader] partition 20: 132422 records, committed 9190743646
+2026-06-10 06:02:39,631 INFO  [session-loader] partition 21: 132422 records, committed 9197355546
+2026-06-10 06:02:46,971 INFO  [session-loader] partition 22: 132422 records, committed 9275730791
+2026-06-10 06:02:53,137 INFO  [session-loader] partition 23: 132429 records, committed 9303125890
+2026-06-10 06:02:55,404 INFO  [session-loader] loaded 3178135 rows into raw.session_events, state OK

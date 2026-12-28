@@ -1,0 +1,530 @@
+26/03/17 00:05:03 INFO SparkContext: Running Spark version 3.5.4
+26/03/17 00:05:03 INFO SparkContext: Submitted application: meter_reads_hourly
+26/03/17 00:05:03 INFO SparkContext: Application ID spark-dee7be81471ae160b26f
+26/03/17 00:05:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/03/17 00:05:05 INFO SecurityManager: javax.net.ssl.trustStore=/opt/bwu/tls/truststore.jks
+26/03/17 00:05:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.2.202:58171) with ID 1, ResourceProfileId 0
+26/03/17 00:05:10 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.6.106:44519) with ID 2, ResourceProfileId 0
+26/03/17 00:05:11 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.1.193:44652) with ID 3, ResourceProfileId 0
+26/03/17 00:05:12 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.6.47:59121) with ID 4, ResourceProfileId 0
+26/03/17 00:05:13 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.4.74:41864) with ID 5, ResourceProfileId 0
+26/03/17 00:05:14 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.5.75:47182) with ID 6, ResourceProfileId 0
+26/03/17 00:05:17 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 00:05:23 INFO MeterReadsJob: dim_meter: 1184302 rows
+26/03/17 00:05:23 INFO DAGScheduler: Submitting 48 missing tasks from ResultStage 1
+26/03/17 00:05:25 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 100) in 14713 ms on 10.42.8.9 (executor 4) (1/48)
+26/03/17 00:05:28 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 101) in 13065 ms on 10.42.4.165 (executor 3) (2/48)
+26/03/17 00:05:32 INFO TaskSetManager: Finished task 2.0 in stage 1.0 (TID 102) in 15989 ms on 10.42.8.138 (executor 3) (3/48)
+26/03/17 00:05:37 INFO TaskSetManager: Finished task 3.0 in stage 1.0 (TID 103) in 17085 ms on 10.42.4.120 (executor 5) (4/48)
+26/03/17 00:05:40 INFO TaskSetManager: Finished task 4.0 in stage 1.0 (TID 104) in 15853 ms on 10.42.3.180 (executor 2) (5/48)
+26/03/17 00:05:43 INFO TaskSetManager: Finished task 5.0 in stage 1.0 (TID 105) in 15277 ms on 10.42.3.137 (executor 6) (6/48)
+26/03/17 00:05:45 INFO TaskSetManager: Finished task 6.0 in stage 1.0 (TID 106) in 14515 ms on 10.42.3.103 (executor 2) (7/48)
+26/03/17 00:05:47 INFO TaskSetManager: Finished task 7.0 in stage 1.0 (TID 107) in 16386 ms on 10.42.3.225 (executor 1) (8/48)
+26/03/17 00:05:49 INFO TaskSetManager: Finished task 8.0 in stage 1.0 (TID 108) in 13914 ms on 10.42.6.105 (executor 5) (9/48)
+26/03/17 00:05:51 INFO TaskSetManager: Finished task 9.0 in stage 1.0 (TID 109) in 14707 ms on 10.42.9.206 (executor 6) (10/48)
+26/03/17 00:05:55 INFO TaskSetManager: Finished task 10.0 in stage 1.0 (TID 110) in 14553 ms on 10.42.5.29 (executor 5) (11/48)
+26/03/17 00:05:59 INFO TaskSetManager: Finished task 11.0 in stage 1.0 (TID 111) in 12548 ms on 10.42.2.41 (executor 1) (12/48)
+26/03/17 00:06:01 INFO TaskSetManager: Finished task 12.0 in stage 1.0 (TID 112) in 12898 ms on 10.42.7.29 (executor 2) (13/48)
+26/03/17 00:06:03 INFO TaskSetManager: Finished task 13.0 in stage 1.0 (TID 113) in 12312 ms on 10.42.5.90 (executor 2) (14/48)
+26/03/17 00:06:08 INFO TaskSetManager: Finished task 14.0 in stage 1.0 (TID 114) in 17192 ms on 10.42.3.209 (executor 1) (15/48)
+26/03/17 00:06:12 INFO TaskSetManager: Finished task 15.0 in stage 1.0 (TID 115) in 11431 ms on 10.42.4.109 (executor 4) (16/48)
+26/03/17 00:06:14 INFO TaskSetManager: Finished task 16.0 in stage 1.0 (TID 116) in 15485 ms on 10.42.2.112 (executor 3) (17/48)
+26/03/17 00:06:16 INFO TaskSetManager: Finished task 17.0 in stage 1.0 (TID 117) in 12232 ms on 10.42.2.115 (executor 3) (18/48)
+26/03/17 00:06:19 INFO TaskSetManager: Finished task 18.0 in stage 1.0 (TID 118) in 12961 ms on 10.42.1.187 (executor 4) (19/48)
+26/03/17 00:06:21 INFO TaskSetManager: Finished task 19.0 in stage 1.0 (TID 119) in 15065 ms on 10.42.3.50 (executor 2) (20/48)
+26/03/17 00:06:23 INFO TaskSetManager: Finished task 20.0 in stage 1.0 (TID 120) in 13707 ms on 10.42.9.147 (executor 1) (21/48)
+26/03/17 00:06:27 INFO TaskSetManager: Finished task 21.0 in stage 1.0 (TID 121) in 15244 ms on 10.42.9.63 (executor 2) (22/48)
+26/03/17 00:06:30 INFO TaskSetManager: Finished task 22.0 in stage 1.0 (TID 122) in 14987 ms on 10.42.5.209 (executor 6) (23/48)
+26/03/17 00:06:33 INFO TaskSetManager: Finished task 23.0 in stage 1.0 (TID 123) in 17040 ms on 10.42.4.131 (executor 2) (24/48)
+26/03/17 00:06:37 INFO TaskSetManager: Finished task 24.0 in stage 1.0 (TID 124) in 12178 ms on 10.42.3.124 (executor 6) (25/48)
+26/03/17 00:06:39 INFO TaskSetManager: Finished task 25.0 in stage 1.0 (TID 125) in 13505 ms on 10.42.6.72 (executor 6) (26/48)
+26/03/17 00:06:42 INFO TaskSetManager: Finished task 26.0 in stage 1.0 (TID 126) in 15695 ms on 10.42.7.219 (executor 4) (27/48)
+26/03/17 00:06:46 INFO TaskSetManager: Finished task 27.0 in stage 1.0 (TID 127) in 15031 ms on 10.42.7.135 (executor 2) (28/48)
+26/03/17 00:06:50 INFO TaskSetManager: Finished task 28.0 in stage 1.0 (TID 128) in 11738 ms on 10.42.3.141 (executor 3) (29/48)
+26/03/17 00:06:53 INFO TaskSetManager: Finished task 29.0 in stage 1.0 (TID 129) in 11614 ms on 10.42.2.57 (executor 3) (30/48)
+26/03/17 00:06:58 INFO TaskSetManager: Finished task 30.0 in stage 1.0 (TID 130) in 17472 ms on 10.42.1.220 (executor 5) (31/48)
+26/03/17 00:07:01 INFO TaskSetManager: Finished task 31.0 in stage 1.0 (TID 131) in 11315 ms on 10.42.7.189 (executor 2) (32/48)
+26/03/17 00:07:04 INFO TaskSetManager: Finished task 32.0 in stage 1.0 (TID 132) in 14388 ms on 10.42.4.121 (executor 1) (33/48)
+26/03/17 00:07:06 INFO TaskSetManager: Finished task 33.0 in stage 1.0 (TID 133) in 16777 ms on 10.42.5.210 (executor 6) (34/48)
+26/03/17 00:07:09 INFO TaskSetManager: Finished task 34.0 in stage 1.0 (TID 134) in 14626 ms on 10.42.9.180 (executor 1) (35/48)
+26/03/17 00:07:11 INFO TaskSetManager: Finished task 35.0 in stage 1.0 (TID 135) in 11204 ms on 10.42.8.101 (executor 6) (36/48)
+26/03/17 00:07:15 INFO TaskSetManager: Finished task 36.0 in stage 1.0 (TID 136) in 11626 ms on 10.42.8.159 (executor 2) (37/48)
+26/03/17 00:07:19 INFO TaskSetManager: Finished task 37.0 in stage 1.0 (TID 137) in 12613 ms on 10.42.7.103 (executor 5) (38/48)
+26/03/17 00:07:21 INFO TaskSetManager: Finished task 38.0 in stage 1.0 (TID 138) in 13404 ms on 10.42.3.136 (executor 4) (39/48)
+26/03/17 00:07:23 INFO TaskSetManager: Finished task 39.0 in stage 1.0 (TID 139) in 13300 ms on 10.42.8.239 (executor 1) (40/48)
+26/03/17 00:07:25 INFO TaskSetManager: Finished task 40.0 in stage 1.0 (TID 140) in 17011 ms on 10.42.9.116 (executor 5) (41/48)
+26/03/17 00:07:27 INFO TaskSetManager: Finished task 41.0 in stage 1.0 (TID 141) in 16727 ms on 10.42.7.248 (executor 3) (42/48)
+26/03/17 00:07:29 INFO TaskSetManager: Finished task 42.0 in stage 1.0 (TID 142) in 16358 ms on 10.42.3.57 (executor 3) (43/48)
+26/03/17 00:07:33 INFO TaskSetManager: Finished task 43.0 in stage 1.0 (TID 143) in 12187 ms on 10.42.5.64 (executor 1) (44/48)
+26/03/17 00:07:37 INFO TaskSetManager: Finished task 44.0 in stage 1.0 (TID 144) in 14196 ms on 10.42.8.193 (executor 2) (45/48)
+26/03/17 00:07:41 INFO TaskSetManager: Finished task 45.0 in stage 1.0 (TID 145) in 14339 ms on 10.42.5.18 (executor 1) (46/48)
+26/03/17 00:07:46 INFO TaskSetManager: Finished task 46.0 in stage 1.0 (TID 146) in 13762 ms on 10.42.5.130 (executor 6) (47/48)
+26/03/17 00:07:50 INFO TaskSetManager: Finished task 47.0 in stage 1.0 (TID 147) in 16612 ms on 10.42.2.60 (executor 3) (48/48)
+26/03/17 00:07:50 INFO MeterReadsJob: writing curated/meter_reads
+26/03/17 00:07:50 INFO DAGScheduler: Submitting 48 missing tasks from ResultStage 2
+26/03/17 00:07:57 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 200) in 19624 ms on 10.42.5.199 (executor 3) (1/48)
+26/03/17 00:08:01 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 201) in 16924 ms on 10.42.9.130 (executor 4) (2/48)
+26/03/17 00:08:08 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 202) in 19176 ms on 10.42.2.101 (executor 1) (3/48)
+26/03/17 00:08:14 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 203) in 20622 ms on 10.42.5.121 (executor 5) (4/48)
+26/03/17 00:08:17 INFO TaskSetManager: Finished task 4.0 in stage 2.0 (TID 204) in 16010 ms on 10.42.9.80 (executor 1) (5/48)
+26/03/17 00:08:24 INFO TaskSetManager: Finished task 5.0 in stage 2.0 (TID 205) in 19775 ms on 10.42.1.22 (executor 3) (6/48)
+26/03/17 00:08:31 INFO TaskSetManager: Finished task 6.0 in stage 2.0 (TID 206) in 20174 ms on 10.42.8.191 (executor 2) (7/48)
+26/03/17 00:08:38 INFO TaskSetManager: Finished task 7.0 in stage 2.0 (TID 207) in 22598 ms on 10.42.5.127 (executor 2) (8/48)
+26/03/17 00:08:44 INFO TaskSetManager: Finished task 8.0 in stage 2.0 (TID 208) in 19826 ms on 10.42.6.81 (executor 5) (9/48)
+26/03/17 00:08:47 INFO TaskSetManager: Finished task 9.0 in stage 2.0 (TID 209) in 17159 ms on 10.42.8.234 (executor 6) (10/48)
+26/03/17 00:08:54 INFO TaskSetManager: Finished task 10.0 in stage 2.0 (TID 210) in 19899 ms on 10.42.2.217 (executor 4) (11/48)
+26/03/17 00:09:01 INFO TaskSetManager: Finished task 11.0 in stage 2.0 (TID 211) in 22231 ms on 10.42.6.243 (executor 1) (12/48)
+26/03/17 00:09:06 INFO TaskSetManager: Finished task 12.0 in stage 2.0 (TID 212) in 16811 ms on 10.42.5.65 (executor 1) (13/48)
+26/03/17 00:09:11 INFO TaskSetManager: Finished task 13.0 in stage 2.0 (TID 213) in 23455 ms on 10.42.1.215 (executor 1) (14/48)
+26/03/17 00:09:14 INFO TaskSetManager: Finished task 14.0 in stage 2.0 (TID 214) in 22072 ms on 10.42.6.246 (executor 6) (15/48)
+26/03/17 00:09:21 INFO TaskSetManager: Finished task 15.0 in stage 2.0 (TID 215) in 19432 ms on 10.42.4.84 (executor 2) (16/48)
+26/03/17 00:09:26 INFO TaskSetManager: Finished task 16.0 in stage 2.0 (TID 216) in 16273 ms on 10.42.1.69 (executor 3) (17/48)
+26/03/17 00:09:31 INFO TaskSetManager: Finished task 17.0 in stage 2.0 (TID 217) in 23203 ms on 10.42.2.117 (executor 3) (18/48)
+26/03/17 00:09:34 INFO TaskSetManager: Finished task 18.0 in stage 2.0 (TID 218) in 21804 ms on 10.42.6.198 (executor 5) (19/48)
+26/03/17 00:09:41 INFO TaskSetManager: Finished task 19.0 in stage 2.0 (TID 219) in 16850 ms on 10.42.4.188 (executor 5) (20/48)
+26/03/17 00:09:47 INFO TaskSetManager: Finished task 20.0 in stage 2.0 (TID 220) in 21940 ms on 10.42.8.196 (executor 5) (21/48)
+26/03/17 00:09:53 INFO TaskSetManager: Finished task 21.0 in stage 2.0 (TID 221) in 19854 ms on 10.42.8.127 (executor 6) (22/48)
+26/03/17 00:09:57 INFO TaskSetManager: Finished task 22.0 in stage 2.0 (TID 222) in 23425 ms on 10.42.6.132 (executor 6) (23/48)
+26/03/17 00:10:01 INFO TaskSetManager: Finished task 23.0 in stage 2.0 (TID 223) in 24602 ms on 10.42.7.202 (executor 6) (24/48)
+26/03/17 00:10:05 INFO TaskSetManager: Finished task 24.0 in stage 2.0 (TID 224) in 16079 ms on 10.42.3.63 (executor 6) (25/48)
+26/03/17 00:10:08 INFO TaskSetManager: Finished task 25.0 in stage 2.0 (TID 225) in 23177 ms on 10.42.8.228 (executor 1) (26/48)
+26/03/17 00:10:11 INFO TaskSetManager: Finished task 26.0 in stage 2.0 (TID 226) in 24070 ms on 10.42.7.32 (executor 2) (27/48)
+26/03/17 00:10:15 INFO TaskSetManager: Finished task 27.0 in stage 2.0 (TID 227) in 16526 ms on 10.42.6.243 (executor 1) (28/48)
+26/03/17 00:10:21 INFO TaskSetManager: Finished task 28.0 in stage 2.0 (TID 228) in 16032 ms on 10.42.1.130 (executor 6) (29/48)
+26/03/17 00:10:28 INFO TaskSetManager: Finished task 29.0 in stage 2.0 (TID 229) in 16016 ms on 10.42.5.95 (executor 3) (30/48)
+26/03/17 00:10:32 INFO TaskSetManager: Finished task 30.0 in stage 2.0 (TID 230) in 19387 ms on 10.42.5.63 (executor 4) (31/48)
+26/03/17 00:10:36 INFO TaskSetManager: Finished task 31.0 in stage 2.0 (TID 231) in 21030 ms on 10.42.7.21 (executor 5) (32/48)
+26/03/17 00:10:40 INFO TaskSetManager: Finished task 32.0 in stage 2.0 (TID 232) in 17182 ms on 10.42.9.129 (executor 5) (33/48)
+26/03/17 00:10:47 INFO TaskSetManager: Finished task 33.0 in stage 2.0 (TID 233) in 19245 ms on 10.42.5.135 (executor 1) (34/48)
+26/03/17 00:10:50 INFO TaskSetManager: Finished task 34.0 in stage 2.0 (TID 234) in 16311 ms on 10.42.9.147 (executor 4) (35/48)
+26/03/17 00:10:56 INFO TaskSetManager: Finished task 35.0 in stage 2.0 (TID 235) in 20346 ms on 10.42.8.80 (executor 4) (36/48)
+26/03/17 00:10:59 INFO TaskSetManager: Finished task 36.0 in stage 2.0 (TID 236) in 20848 ms on 10.42.7.121 (executor 4) (37/48)
+26/03/17 00:11:06 INFO TaskSetManager: Finished task 37.0 in stage 2.0 (TID 237) in 17698 ms on 10.42.7.235 (executor 4) (38/48)
+26/03/17 00:11:09 INFO TaskSetManager: Finished task 38.0 in stage 2.0 (TID 238) in 18099 ms on 10.42.9.205 (executor 6) (39/48)
+26/03/17 00:11:16 INFO TaskSetManager: Finished task 39.0 in stage 2.0 (TID 239) in 24125 ms on 10.42.7.168 (executor 1) (40/48)
+26/03/17 00:11:20 INFO TaskSetManager: Finished task 40.0 in stage 2.0 (TID 240) in 17136 ms on 10.42.5.229 (executor 3) (41/48)
+26/03/17 00:11:27 INFO TaskSetManager: Finished task 41.0 in stage 2.0 (TID 241) in 17361 ms on 10.42.8.12 (executor 3) (42/48)
+26/03/17 00:11:34 INFO TaskSetManager: Finished task 42.0 in stage 2.0 (TID 242) in 20690 ms on 10.42.9.118 (executor 4) (43/48)
+26/03/17 00:11:38 INFO TaskSetManager: Finished task 43.0 in stage 2.0 (TID 243) in 20496 ms on 10.42.6.80 (executor 2) (44/48)
+26/03/17 00:11:41 INFO TaskSetManager: Finished task 44.0 in stage 2.0 (TID 244) in 23274 ms on 10.42.1.189 (executor 2) (45/48)
+26/03/17 00:11:44 INFO TaskSetManager: Finished task 45.0 in stage 2.0 (TID 245) in 20289 ms on 10.42.1.59 (executor 3) (46/48)
+26/03/17 00:11:51 INFO TaskSetManager: Finished task 46.0 in stage 2.0 (TID 246) in 19191 ms on 10.42.5.184 (executor 4) (47/48)
+26/03/17 00:11:57 INFO TaskSetManager: Finished task 47.0 in stage 2.0 (TID 247) in 22309 ms on 10.42.7.130 (executor 5) (48/48)
+26/03/17 00:11:57 INFO MeterReadsJob: refresh partitions via trino: ok
+26/03/17 00:11:58 INFO SparkContext: Successfully stopped SparkContext
+
+26/03/17 01:05:03 INFO SparkContext: Running Spark version 3.5.4
+26/03/17 01:05:03 INFO SparkContext: Submitted application: meter_reads_hourly
+26/03/17 01:05:03 INFO SparkContext: Application ID spark-335770ac5d6a6c43a9b9
+26/03/17 01:05:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/03/17 01:05:05 INFO SecurityManager: javax.net.ssl.trustStore=/opt/bwu/tls/truststore.jks
+26/03/17 01:05:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.2.109:47029) with ID 1, ResourceProfileId 0
+26/03/17 01:05:10 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.2.10:58241) with ID 2, ResourceProfileId 0
+26/03/17 01:05:11 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.9.43:55698) with ID 3, ResourceProfileId 0
+26/03/17 01:05:12 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.9.129:47188) with ID 4, ResourceProfileId 0
+26/03/17 01:05:13 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.3.198:42976) with ID 5, ResourceProfileId 0
+26/03/17 01:05:14 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.7.13:34415) with ID 6, ResourceProfileId 0
+26/03/17 01:05:17 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 01:05:23 INFO MeterReadsJob: dim_meter: 1184302 rows
+26/03/17 01:05:23 INFO DAGScheduler: Submitting 48 missing tasks from ResultStage 1
+26/03/17 01:05:26 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 100) in 15008 ms on 10.42.7.202 (executor 3) (1/48)
+26/03/17 01:05:28 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 101) in 12579 ms on 10.42.9.54 (executor 6) (2/48)
+26/03/17 01:05:30 INFO TaskSetManager: Finished task 2.0 in stage 1.0 (TID 102) in 12979 ms on 10.42.7.87 (executor 3) (3/48)
+26/03/17 01:05:32 INFO TaskSetManager: Finished task 3.0 in stage 1.0 (TID 103) in 15635 ms on 10.42.8.52 (executor 6) (4/48)
+26/03/17 01:05:35 INFO TaskSetManager: Finished task 4.0 in stage 1.0 (TID 104) in 12129 ms on 10.42.7.191 (executor 3) (5/48)
+26/03/17 01:05:37 INFO TaskSetManager: Finished task 5.0 in stage 1.0 (TID 105) in 13997 ms on 10.42.5.31 (executor 4) (6/48)
+26/03/17 01:05:39 INFO TaskSetManager: Finished task 6.0 in stage 1.0 (TID 106) in 13465 ms on 10.42.2.65 (executor 4) (7/48)
+26/03/17 01:05:42 INFO TaskSetManager: Finished task 7.0 in stage 1.0 (TID 107) in 14842 ms on 10.42.2.56 (executor 1) (8/48)
+26/03/17 01:05:46 INFO TaskSetManager: Finished task 8.0 in stage 1.0 (TID 108) in 11298 ms on 10.42.5.30 (executor 2) (9/48)
+26/03/17 01:05:50 INFO TaskSetManager: Finished task 9.0 in stage 1.0 (TID 109) in 14445 ms on 10.42.5.236 (executor 5) (10/48)
+26/03/17 01:05:53 INFO TaskSetManager: Finished task 10.0 in stage 1.0 (TID 110) in 12658 ms on 10.42.4.194 (executor 6) (11/48)
+26/03/17 01:05:56 INFO TaskSetManager: Finished task 11.0 in stage 1.0 (TID 111) in 15196 ms on 10.42.5.128 (executor 6) (12/48)
+26/03/17 01:06:00 INFO TaskSetManager: Finished task 12.0 in stage 1.0 (TID 112) in 14062 ms on 10.42.5.222 (executor 6) (13/48)
+26/03/17 01:06:04 INFO TaskSetManager: Finished task 13.0 in stage 1.0 (TID 113) in 16409 ms on 10.42.4.87 (executor 3) (14/48)
+26/03/17 01:06:08 INFO TaskSetManager: Finished task 14.0 in stage 1.0 (TID 114) in 11880 ms on 10.42.9.57 (executor 1) (15/48)
+26/03/17 01:06:11 INFO TaskSetManager: Finished task 15.0 in stage 1.0 (TID 115) in 12502 ms on 10.42.6.29 (executor 1) (16/48)
+26/03/17 01:06:15 INFO TaskSetManager: Finished task 16.0 in stage 1.0 (TID 116) in 17381 ms on 10.42.2.141 (executor 2) (17/48)
+26/03/17 01:06:19 INFO TaskSetManager: Finished task 17.0 in stage 1.0 (TID 117) in 15468 ms on 10.42.8.145 (executor 6) (18/48)
+26/03/17 01:06:22 INFO TaskSetManager: Finished task 18.0 in stage 1.0 (TID 118) in 12710 ms on 10.42.4.60 (executor 1) (19/48)
+26/03/17 01:06:26 INFO TaskSetManager: Finished task 19.0 in stage 1.0 (TID 119) in 15207 ms on 10.42.2.12 (executor 3) (20/48)
+26/03/17 01:06:27 INFO TaskSetManager: Finished task 20.0 in stage 1.0 (TID 120) in 13273 ms on 10.42.9.172 (executor 4) (21/48)
+26/03/17 01:06:29 INFO TaskSetManager: Finished task 21.0 in stage 1.0 (TID 121) in 13990 ms on 10.42.6.19 (executor 2) (22/48)
+26/03/17 01:06:33 INFO TaskSetManager: Finished task 22.0 in stage 1.0 (TID 122) in 16636 ms on 10.42.2.121 (executor 4) (23/48)
+26/03/17 01:06:36 INFO TaskSetManager: Finished task 23.0 in stage 1.0 (TID 123) in 12077 ms on 10.42.1.85 (executor 3) (24/48)
+26/03/17 01:06:39 INFO TaskSetManager: Finished task 24.0 in stage 1.0 (TID 124) in 16106 ms on 10.42.6.52 (executor 3) (25/48)
+26/03/17 01:06:42 INFO TaskSetManager: Finished task 25.0 in stage 1.0 (TID 125) in 12551 ms on 10.42.3.105 (executor 6) (26/48)
+26/03/17 01:06:44 INFO TaskSetManager: Finished task 26.0 in stage 1.0 (TID 126) in 11919 ms on 10.42.6.36 (executor 5) (27/48)
+26/03/17 01:06:47 INFO TaskSetManager: Finished task 27.0 in stage 1.0 (TID 127) in 17237 ms on 10.42.6.209 (executor 4) (28/48)
+26/03/17 01:06:51 INFO TaskSetManager: Finished task 28.0 in stage 1.0 (TID 128) in 14445 ms on 10.42.6.157 (executor 3) (29/48)
+26/03/17 01:06:53 INFO TaskSetManager: Finished task 29.0 in stage 1.0 (TID 129) in 11558 ms on 10.42.7.198 (executor 2) (30/48)
+26/03/17 01:06:58 INFO TaskSetManager: Finished task 30.0 in stage 1.0 (TID 130) in 17389 ms on 10.42.9.154 (executor 3) (31/48)
+26/03/17 01:07:00 INFO TaskSetManager: Finished task 31.0 in stage 1.0 (TID 131) in 13700 ms on 10.42.7.190 (executor 1) (32/48)
+26/03/17 01:07:02 INFO TaskSetManager: Finished task 32.0 in stage 1.0 (TID 132) in 14990 ms on 10.42.4.52 (executor 4) (33/48)
+26/03/17 01:07:04 INFO TaskSetManager: Finished task 33.0 in stage 1.0 (TID 133) in 12483 ms on 10.42.2.195 (executor 4) (34/48)
+26/03/17 01:07:06 INFO TaskSetManager: Finished task 34.0 in stage 1.0 (TID 134) in 11665 ms on 10.42.7.174 (executor 1) (35/48)
+26/03/17 01:07:09 INFO TaskSetManager: Finished task 35.0 in stage 1.0 (TID 135) in 11720 ms on 10.42.1.87 (executor 4) (36/48)
+26/03/17 01:07:13 INFO TaskSetManager: Finished task 36.0 in stage 1.0 (TID 136) in 15442 ms on 10.42.8.54 (executor 5) (37/48)
+26/03/17 01:07:16 INFO TaskSetManager: Finished task 37.0 in stage 1.0 (TID 137) in 16573 ms on 10.42.7.128 (executor 1) (38/48)
+26/03/17 01:07:18 INFO TaskSetManager: Finished task 38.0 in stage 1.0 (TID 138) in 16598 ms on 10.42.3.207 (executor 4) (39/48)
+26/03/17 01:07:21 INFO TaskSetManager: Finished task 39.0 in stage 1.0 (TID 139) in 16242 ms on 10.42.5.243 (executor 2) (40/48)
+26/03/17 01:07:25 INFO TaskSetManager: Finished task 40.0 in stage 1.0 (TID 140) in 15942 ms on 10.42.2.118 (executor 4) (41/48)
+26/03/17 01:07:27 INFO TaskSetManager: Finished task 41.0 in stage 1.0 (TID 141) in 14044 ms on 10.42.7.246 (executor 6) (42/48)
+26/03/17 01:07:32 INFO TaskSetManager: Finished task 42.0 in stage 1.0 (TID 142) in 15659 ms on 10.42.2.48 (executor 1) (43/48)
+26/03/17 01:07:35 INFO TaskSetManager: Finished task 43.0 in stage 1.0 (TID 143) in 12885 ms on 10.42.5.199 (executor 4) (44/48)
+26/03/17 01:07:38 INFO TaskSetManager: Finished task 44.0 in stage 1.0 (TID 144) in 11742 ms on 10.42.5.68 (executor 1) (45/48)
+26/03/17 01:07:42 INFO TaskSetManager: Finished task 45.0 in stage 1.0 (TID 145) in 14897 ms on 10.42.2.230 (executor 2) (46/48)
+26/03/17 01:07:44 INFO TaskSetManager: Finished task 46.0 in stage 1.0 (TID 146) in 17016 ms on 10.42.5.207 (executor 4) (47/48)
+26/03/17 01:07:46 INFO TaskSetManager: Finished task 47.0 in stage 1.0 (TID 147) in 12096 ms on 10.42.8.243 (executor 5) (48/48)
+26/03/17 01:07:46 INFO MeterReadsJob: writing curated/meter_reads
+26/03/17 01:07:46 INFO DAGScheduler: Submitting 48 missing tasks from ResultStage 2
+26/03/17 01:07:53 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 200) in 23235 ms on 10.42.6.45 (executor 4) (1/48)
+26/03/17 01:07:58 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 201) in 17579 ms on 10.42.1.236 (executor 4) (2/48)
+26/03/17 01:08:02 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 202) in 23051 ms on 10.42.9.130 (executor 3) (3/48)
+26/03/17 01:08:06 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 203) in 19561 ms on 10.42.8.56 (executor 1) (4/48)
+26/03/17 01:08:11 INFO TaskSetManager: Finished task 4.0 in stage 2.0 (TID 204) in 20186 ms on 10.42.2.101 (executor 3) (5/48)
+26/03/17 01:08:15 INFO TaskSetManager: Finished task 5.0 in stage 2.0 (TID 205) in 23797 ms on 10.42.9.180 (executor 5) (6/48)
+26/03/17 01:08:20 INFO TaskSetManager: Finished task 6.0 in stage 2.0 (TID 206) in 23656 ms on 10.42.2.101 (executor 5) (7/48)
+26/03/17 01:08:23 INFO TaskSetManager: Finished task 7.0 in stage 2.0 (TID 207) in 20022 ms on 10.42.6.222 (executor 6) (8/48)
+26/03/17 01:08:29 INFO TaskSetManager: Finished task 8.0 in stage 2.0 (TID 208) in 24551 ms on 10.42.2.39 (executor 3) (9/48)
+26/03/17 01:08:35 INFO TaskSetManager: Finished task 9.0 in stage 2.0 (TID 209) in 21065 ms on 10.42.9.51 (executor 4) (10/48)
+26/03/17 01:08:39 INFO TaskSetManager: Finished task 10.0 in stage 2.0 (TID 210) in 23399 ms on 10.42.4.80 (executor 6) (11/48)
+26/03/17 01:08:46 INFO TaskSetManager: Finished task 11.0 in stage 2.0 (TID 211) in 21664 ms on 10.42.8.187 (executor 2) (12/48)
+26/03/17 01:08:52 INFO TaskSetManager: Finished task 12.0 in stage 2.0 (TID 212) in 21061 ms on 10.42.7.10 (executor 1) (13/48)
+26/03/17 01:08:56 INFO TaskSetManager: Finished task 13.0 in stage 2.0 (TID 213) in 19864 ms on 10.42.9.75 (executor 4) (14/48)
+26/03/17 01:09:02 INFO TaskSetManager: Finished task 14.0 in stage 2.0 (TID 214) in 16125 ms on 10.42.3.241 (executor 1) (15/48)
+26/03/17 01:09:05 INFO TaskSetManager: Finished task 15.0 in stage 2.0 (TID 215) in 20719 ms on 10.42.3.110 (executor 3) (16/48)
+26/03/17 01:09:12 INFO TaskSetManager: Finished task 16.0 in stage 2.0 (TID 216) in 19799 ms on 10.42.1.225 (executor 2) (17/48)
+26/03/17 01:09:17 INFO TaskSetManager: Finished task 17.0 in stage 2.0 (TID 217) in 24730 ms on 10.42.5.207 (executor 3) (18/48)
+26/03/17 01:09:20 INFO TaskSetManager: Finished task 18.0 in stage 2.0 (TID 218) in 23943 ms on 10.42.9.133 (executor 6) (19/48)
+26/03/17 01:09:26 INFO TaskSetManager: Finished task 19.0 in stage 2.0 (TID 219) in 24899 ms on 10.42.2.30 (executor 2) (20/48)
+26/03/17 01:09:33 INFO TaskSetManager: Finished task 20.0 in stage 2.0 (TID 220) in 22842 ms on 10.42.8.139 (executor 1) (21/48)
+26/03/17 01:09:36 INFO TaskSetManager: Finished task 21.0 in stage 2.0 (TID 221) in 19150 ms on 10.42.1.150 (executor 6) (22/48)
+26/03/17 01:09:44 INFO TaskSetManager: Finished task 22.0 in stage 2.0 (TID 222) in 22508 ms on 10.42.2.118 (executor 1) (23/48)
+26/03/17 01:09:47 INFO TaskSetManager: Finished task 23.0 in stage 2.0 (TID 223) in 18967 ms on 10.42.4.141 (executor 3) (24/48)
+26/03/17 01:09:50 INFO TaskSetManager: Finished task 24.0 in stage 2.0 (TID 224) in 20129 ms on 10.42.6.202 (executor 4) (25/48)
+26/03/17 01:09:56 INFO TaskSetManager: Finished task 25.0 in stage 2.0 (TID 225) in 19897 ms on 10.42.1.236 (executor 2) (26/48)
+26/03/17 01:10:02 INFO TaskSetManager: Finished task 26.0 in stage 2.0 (TID 226) in 16404 ms on 10.42.2.124 (executor 6) (27/48)
+26/03/17 01:10:08 INFO TaskSetManager: Finished task 27.0 in stage 2.0 (TID 227) in 24742 ms on 10.42.2.190 (executor 5) (28/48)
+26/03/17 01:10:12 INFO TaskSetManager: Finished task 28.0 in stage 2.0 (TID 228) in 19539 ms on 10.42.3.85 (executor 6) (29/48)
+26/03/17 01:10:16 INFO TaskSetManager: Finished task 29.0 in stage 2.0 (TID 229) in 16869 ms on 10.42.7.226 (executor 3) (30/48)
+26/03/17 01:10:21 INFO TaskSetManager: Finished task 30.0 in stage 2.0 (TID 230) in 21116 ms on 10.42.9.152 (executor 3) (31/48)
+26/03/17 01:10:26 INFO TaskSetManager: Finished task 31.0 in stage 2.0 (TID 231) in 24682 ms on 10.42.4.198 (executor 2) (32/48)
+26/03/17 01:10:33 INFO TaskSetManager: Finished task 32.0 in stage 2.0 (TID 232) in 24420 ms on 10.42.8.239 (executor 2) (33/48)
+26/03/17 01:10:40 INFO TaskSetManager: Finished task 33.0 in stage 2.0 (TID 233) in 17341 ms on 10.42.2.95 (executor 2) (34/48)
+26/03/17 01:10:46 INFO TaskSetManager: Finished task 34.0 in stage 2.0 (TID 234) in 22772 ms on 10.42.1.105 (executor 1) (35/48)
+26/03/17 01:10:50 INFO TaskSetManager: Finished task 35.0 in stage 2.0 (TID 235) in 16337 ms on 10.42.5.180 (executor 4) (36/48)
+26/03/17 01:10:54 INFO TaskSetManager: Finished task 36.0 in stage 2.0 (TID 236) in 16426 ms on 10.42.5.72 (executor 5) (37/48)
+26/03/17 01:11:00 INFO TaskSetManager: Finished task 37.0 in stage 2.0 (TID 237) in 19183 ms on 10.42.2.213 (executor 1) (38/48)
+26/03/17 01:11:04 INFO TaskSetManager: Finished task 38.0 in stage 2.0 (TID 238) in 24425 ms on 10.42.7.175 (executor 3) (39/48)
+26/03/17 01:11:08 INFO TaskSetManager: Finished task 39.0 in stage 2.0 (TID 239) in 20657 ms on 10.42.6.231 (executor 2) (40/48)
+26/03/17 01:11:14 INFO TaskSetManager: Finished task 40.0 in stage 2.0 (TID 240) in 22222 ms on 10.42.1.175 (executor 4) (41/48)
+26/03/17 01:11:20 INFO TaskSetManager: Finished task 41.0 in stage 2.0 (TID 241) in 21344 ms on 10.42.1.166 (executor 3) (42/48)
+26/03/17 01:11:27 INFO TaskSetManager: Finished task 42.0 in stage 2.0 (TID 242) in 19816 ms on 10.42.3.130 (executor 1) (43/48)
+26/03/17 01:11:30 INFO TaskSetManager: Finished task 43.0 in stage 2.0 (TID 243) in 21422 ms on 10.42.3.250 (executor 4) (44/48)
+26/03/17 01:11:35 INFO TaskSetManager: Finished task 44.0 in stage 2.0 (TID 244) in 21751 ms on 10.42.9.177 (executor 3) (45/48)
+26/03/17 01:11:40 INFO TaskSetManager: Finished task 45.0 in stage 2.0 (TID 245) in 22689 ms on 10.42.2.5 (executor 5) (46/48)
+26/03/17 01:11:47 INFO TaskSetManager: Finished task 46.0 in stage 2.0 (TID 246) in 22204 ms on 10.42.3.142 (executor 2) (47/48)
+26/03/17 01:11:53 INFO TaskSetManager: Finished task 47.0 in stage 2.0 (TID 247) in 24146 ms on 10.42.7.127 (executor 2) (48/48)
+26/03/17 01:11:53 INFO MeterReadsJob: refresh partitions via trino: ok
+26/03/17 01:11:54 INFO SparkContext: Successfully stopped SparkContext
+
+26/03/17 02:05:03 INFO SparkContext: Running Spark version 3.5.4
+26/03/17 02:05:03 INFO SparkContext: Submitted application: meter_reads_hourly
+26/03/17 02:05:03 INFO SparkContext: Application ID spark-1f391dfa7eeb8dea9757
+26/03/17 02:05:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/03/17 02:05:05 INFO SecurityManager: javax.net.ssl.trustStore=/opt/bwu/tls/truststore.jks
+26/03/17 02:05:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.2.204:37439) with ID 1, ResourceProfileId 0
+26/03/17 02:05:10 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.5.42:40606) with ID 2, ResourceProfileId 0
+26/03/17 02:05:11 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.7.58:34249) with ID 3, ResourceProfileId 0
+26/03/17 02:05:12 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.2.40:38441) with ID 4, ResourceProfileId 0
+26/03/17 02:05:13 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.6.143:58005) with ID 5, ResourceProfileId 0
+26/03/17 02:05:14 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.5.16:41040) with ID 6, ResourceProfileId 0
+26/03/17 02:05:17 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 02:05:23 INFO MeterReadsJob: dim_meter: 1184302 rows
+26/03/17 02:05:23 INFO DAGScheduler: Submitting 48 missing tasks from ResultStage 1
+26/03/17 02:05:27 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 100) in 12721 ms on 10.42.7.50 (executor 5) (1/48)
+26/03/17 02:05:30 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 101) in 11257 ms on 10.42.2.41 (executor 2) (2/48)
+26/03/17 02:05:34 INFO TaskSetManager: Finished task 2.0 in stage 1.0 (TID 102) in 14298 ms on 10.42.7.94 (executor 2) (3/48)
+26/03/17 02:05:36 INFO TaskSetManager: Finished task 3.0 in stage 1.0 (TID 103) in 13985 ms on 10.42.4.177 (executor 6) (4/48)
+26/03/17 02:05:41 INFO TaskSetManager: Finished task 4.0 in stage 1.0 (TID 104) in 12957 ms on 10.42.2.222 (executor 4) (5/48)
+26/03/17 02:05:44 INFO TaskSetManager: Finished task 5.0 in stage 1.0 (TID 105) in 13704 ms on 10.42.4.13 (executor 6) (6/48)
+26/03/17 02:05:45 INFO TaskSetManager: Finished task 6.0 in stage 1.0 (TID 106) in 15549 ms on 10.42.3.170 (executor 3) (7/48)
+26/03/17 02:05:50 INFO TaskSetManager: Finished task 7.0 in stage 1.0 (TID 107) in 16201 ms on 10.42.2.241 (executor 2) (8/48)
+26/03/17 02:05:53 INFO TaskSetManager: Finished task 8.0 in stage 1.0 (TID 108) in 16056 ms on 10.42.8.155 (executor 3) (9/48)
+26/03/17 02:05:57 INFO TaskSetManager: Finished task 9.0 in stage 1.0 (TID 109) in 11662 ms on 10.42.9.62 (executor 6) (10/48)
+26/03/17 02:05:59 INFO TaskSetManager: Finished task 10.0 in stage 1.0 (TID 110) in 15261 ms on 10.42.5.163 (executor 6) (11/48)
+26/03/17 02:06:02 INFO TaskSetManager: Finished task 11.0 in stage 1.0 (TID 111) in 17303 ms on 10.42.7.5 (executor 1) (12/48)
+26/03/17 02:06:06 INFO TaskSetManager: Finished task 12.0 in stage 1.0 (TID 112) in 12312 ms on 10.42.5.242 (executor 2) (13/48)
+26/03/17 02:06:10 INFO TaskSetManager: Finished task 13.0 in stage 1.0 (TID 113) in 12652 ms on 10.42.9.29 (executor 1) (14/48)
+26/03/17 02:06:11 INFO TaskSetManager: Finished task 14.0 in stage 1.0 (TID 114) in 16297 ms on 10.42.2.221 (executor 2) (15/48)
+26/03/17 02:06:16 INFO TaskSetManager: Finished task 15.0 in stage 1.0 (TID 115) in 14666 ms on 10.42.5.180 (executor 1) (16/48)
+26/03/17 02:06:19 INFO TaskSetManager: Finished task 16.0 in stage 1.0 (TID 116) in 11963 ms on 10.42.1.12 (executor 4) (17/48)
+26/03/17 02:06:21 INFO TaskSetManager: Finished task 17.0 in stage 1.0 (TID 117) in 14648 ms on 10.42.1.18 (executor 2) (18/48)
+26/03/17 02:06:24 INFO TaskSetManager: Finished task 18.0 in stage 1.0 (TID 118) in 15723 ms on 10.42.1.165 (executor 5) (19/48)
+26/03/17 02:06:28 INFO TaskSetManager: Finished task 19.0 in stage 1.0 (TID 119) in 14463 ms on 10.42.9.18 (executor 5) (20/48)
+26/03/17 02:06:30 INFO TaskSetManager: Finished task 20.0 in stage 1.0 (TID 120) in 11953 ms on 10.42.6.119 (executor 1) (21/48)
+26/03/17 02:06:31 INFO TaskSetManager: Finished task 21.0 in stage 1.0 (TID 121) in 15739 ms on 10.42.6.82 (executor 3) (22/48)
+26/03/17 02:06:36 INFO TaskSetManager: Finished task 22.0 in stage 1.0 (TID 122) in 12625 ms on 10.42.3.66 (executor 5) (23/48)
+26/03/17 02:06:37 INFO TaskSetManager: Finished task 23.0 in stage 1.0 (TID 123) in 11219 ms on 10.42.4.25 (executor 5) (24/48)
+26/03/17 02:06:42 INFO TaskSetManager: Finished task 24.0 in stage 1.0 (TID 124) in 16201 ms on 10.42.3.24 (executor 6) (25/48)
+26/03/17 02:06:44 INFO TaskSetManager: Finished task 25.0 in stage 1.0 (TID 125) in 16671 ms on 10.42.9.121 (executor 5) (26/48)
+26/03/17 02:06:47 INFO TaskSetManager: Finished task 26.0 in stage 1.0 (TID 126) in 14233 ms on 10.42.2.201 (executor 4) (27/48)
+26/03/17 02:06:51 INFO TaskSetManager: Finished task 27.0 in stage 1.0 (TID 127) in 13884 ms on 10.42.2.128 (executor 1) (28/48)
+26/03/17 02:06:53 INFO TaskSetManager: Finished task 28.0 in stage 1.0 (TID 128) in 12851 ms on 10.42.4.72 (executor 2) (29/48)
+26/03/17 02:06:57 INFO TaskSetManager: Finished task 29.0 in stage 1.0 (TID 129) in 17384 ms on 10.42.3.216 (executor 5) (30/48)
+26/03/17 02:07:01 INFO TaskSetManager: Finished task 30.0 in stage 1.0 (TID 130) in 15779 ms on 10.42.3.174 (executor 1) (31/48)
+26/03/17 02:07:05 INFO TaskSetManager: Finished task 31.0 in stage 1.0 (TID 131) in 12060 ms on 10.42.6.84 (executor 2) (32/48)
+26/03/17 02:07:09 INFO TaskSetManager: Finished task 32.0 in stage 1.0 (TID 132) in 13015 ms on 10.42.7.117 (executor 5) (33/48)
+26/03/17 02:07:12 INFO TaskSetManager: Finished task 33.0 in stage 1.0 (TID 133) in 15659 ms on 10.42.3.94 (executor 6) (34/48)
+26/03/17 02:07:15 INFO TaskSetManager: Finished task 34.0 in stage 1.0 (TID 134) in 13495 ms on 10.42.7.154 (executor 6) (35/48)
+26/03/17 02:07:17 INFO TaskSetManager: Finished task 35.0 in stage 1.0 (TID 135) in 16846 ms on 10.42.6.27 (executor 6) (36/48)
+26/03/17 02:07:21 INFO TaskSetManager: Finished task 36.0 in stage 1.0 (TID 136) in 11244 ms on 10.42.2.90 (executor 4) (37/48)
+26/03/17 02:07:23 INFO TaskSetManager: Finished task 37.0 in stage 1.0 (TID 137) in 15633 ms on 10.42.9.236 (executor 3) (38/48)
+26/03/17 02:07:27 INFO TaskSetManager: Finished task 38.0 in stage 1.0 (TID 138) in 11749 ms on 10.42.9.143 (executor 4) (39/48)
+26/03/17 02:07:30 INFO TaskSetManager: Finished task 39.0 in stage 1.0 (TID 139) in 13866 ms on 10.42.9.169 (executor 5) (40/48)
+26/03/17 02:07:32 INFO TaskSetManager: Finished task 40.0 in stage 1.0 (TID 140) in 11937 ms on 10.42.3.27 (executor 2) (41/48)
+26/03/17 02:07:34 INFO TaskSetManager: Finished task 41.0 in stage 1.0 (TID 141) in 17358 ms on 10.42.6.164 (executor 6) (42/48)
+26/03/17 02:07:37 INFO TaskSetManager: Finished task 42.0 in stage 1.0 (TID 142) in 15258 ms on 10.42.9.81 (executor 4) (43/48)
+26/03/17 02:07:38 INFO TaskSetManager: Finished task 43.0 in stage 1.0 (TID 143) in 15019 ms on 10.42.5.231 (executor 3) (44/48)
+26/03/17 02:07:42 INFO TaskSetManager: Finished task 44.0 in stage 1.0 (TID 144) in 13698 ms on 10.42.3.85 (executor 3) (45/48)
+26/03/17 02:07:44 INFO TaskSetManager: Finished task 45.0 in stage 1.0 (TID 145) in 11235 ms on 10.42.7.87 (executor 5) (46/48)
+26/03/17 02:07:48 INFO TaskSetManager: Finished task 46.0 in stage 1.0 (TID 146) in 15776 ms on 10.42.9.114 (executor 4) (47/48)
+26/03/17 02:07:50 INFO TaskSetManager: Finished task 47.0 in stage 1.0 (TID 147) in 17458 ms on 10.42.7.29 (executor 2) (48/48)
+26/03/17 02:07:50 INFO MeterReadsJob: writing curated/meter_reads
+26/03/17 02:07:50 INFO DAGScheduler: Submitting 48 missing tasks from ResultStage 2
+26/03/17 02:07:55 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 200) in 19523 ms on 10.42.5.90 (executor 2) (1/48)
+26/03/17 02:07:58 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 201) in 18754 ms on 10.42.7.59 (executor 6) (2/48)
+26/03/17 02:08:01 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 202) in 23943 ms on 10.42.9.91 (executor 2) (3/48)
+26/03/17 02:08:07 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 203) in 22871 ms on 10.42.8.48 (executor 5) (4/48)
+26/03/17 02:08:13 INFO TaskSetManager: Finished task 4.0 in stage 2.0 (TID 204) in 19045 ms on 10.42.3.218 (executor 3) (5/48)
+26/03/17 02:08:15 INFO TaskSetManager: Finished task 5.0 in stage 2.0 (TID 205) in 24049 ms on 10.42.7.116 (executor 2) (6/48)
+26/03/17 02:08:22 INFO TaskSetManager: Finished task 6.0 in stage 2.0 (TID 206) in 20572 ms on 10.42.1.43 (executor 5) (7/48)
+26/03/17 02:08:27 INFO TaskSetManager: Finished task 7.0 in stage 2.0 (TID 207) in 22087 ms on 10.42.2.237 (executor 5) (8/48)
+26/03/17 02:08:30 INFO TaskSetManager: Finished task 8.0 in stage 2.0 (TID 208) in 18775 ms on 10.42.6.157 (executor 6) (9/48)
+26/03/17 02:08:34 INFO TaskSetManager: Finished task 9.0 in stage 2.0 (TID 209) in 22865 ms on 10.42.2.183 (executor 2) (10/48)
+26/03/17 02:08:38 INFO TaskSetManager: Finished task 10.0 in stage 2.0 (TID 210) in 18838 ms on 10.42.7.21 (executor 2) (11/48)
+26/03/17 02:08:46 INFO TaskSetManager: Finished task 11.0 in stage 2.0 (TID 211) in 22755 ms on 10.42.4.190 (executor 1) (12/48)
+26/03/17 02:08:51 INFO TaskSetManager: Finished task 12.0 in stage 2.0 (TID 212) in 18703 ms on 10.42.1.5 (executor 1) (13/48)
+26/03/17 02:08:57 INFO TaskSetManager: Finished task 13.0 in stage 2.0 (TID 213) in 18679 ms on 10.42.4.210 (executor 5) (14/48)
+26/03/17 02:09:00 INFO TaskSetManager: Finished task 14.0 in stage 2.0 (TID 214) in 20995 ms on 10.42.4.71 (executor 5) (15/48)
+26/03/17 02:09:03 INFO TaskSetManager: Finished task 15.0 in stage 2.0 (TID 215) in 22833 ms on 10.42.1.200 (executor 4) (16/48)
+26/03/17 02:09:07 INFO TaskSetManager: Finished task 16.0 in stage 2.0 (TID 216) in 19575 ms on 10.42.8.185 (executor 4) (17/48)
+26/03/17 02:09:10 INFO TaskSetManager: Finished task 17.0 in stage 2.0 (TID 217) in 24336 ms on 10.42.6.140 (executor 4) (18/48)
+26/03/17 02:09:14 INFO TaskSetManager: Finished task 18.0 in stage 2.0 (TID 218) in 23856 ms on 10.42.4.16 (executor 2) (19/48)
+26/03/17 02:09:20 INFO TaskSetManager: Finished task 19.0 in stage 2.0 (TID 219) in 18623 ms on 10.42.3.87 (executor 5) (20/48)
+26/03/17 02:09:23 INFO TaskSetManager: Finished task 20.0 in stage 2.0 (TID 220) in 19351 ms on 10.42.8.211 (executor 3) (21/48)
+26/03/17 02:09:27 INFO TaskSetManager: Finished task 21.0 in stage 2.0 (TID 221) in 21883 ms on 10.42.9.179 (executor 6) (22/48)
+26/03/17 02:09:32 INFO TaskSetManager: Finished task 22.0 in stage 2.0 (TID 222) in 16518 ms on 10.42.2.130 (executor 5) (23/48)
+26/03/17 02:09:37 INFO TaskSetManager: Finished task 23.0 in stage 2.0 (TID 223) in 23349 ms on 10.42.6.248 (executor 4) (24/48)
+26/03/17 02:09:42 INFO TaskSetManager: Finished task 24.0 in stage 2.0 (TID 224) in 24086 ms on 10.42.9.149 (executor 1) (25/48)
+26/03/17 02:09:48 INFO TaskSetManager: Finished task 25.0 in stage 2.0 (TID 225) in 24925 ms on 10.42.3.88 (executor 1) (26/48)
+26/03/17 02:09:53 INFO TaskSetManager: Finished task 26.0 in stage 2.0 (TID 226) in 17918 ms on 10.42.8.26 (executor 3) (27/48)
+26/03/17 02:09:56 INFO TaskSetManager: Finished task 27.0 in stage 2.0 (TID 227) in 16866 ms on 10.42.8.182 (executor 5) (28/48)
+26/03/17 02:10:01 INFO TaskSetManager: Finished task 28.0 in stage 2.0 (TID 228) in 18905 ms on 10.42.7.123 (executor 5) (29/48)
+26/03/17 02:10:08 INFO TaskSetManager: Finished task 29.0 in stage 2.0 (TID 229) in 18415 ms on 10.42.8.191 (executor 6) (30/48)
+26/03/17 02:10:11 INFO TaskSetManager: Finished task 30.0 in stage 2.0 (TID 230) in 19082 ms on 10.42.4.60 (executor 6) (31/48)
+26/03/17 02:10:14 INFO TaskSetManager: Finished task 31.0 in stage 2.0 (TID 231) in 18931 ms on 10.42.2.90 (executor 2) (32/48)
+26/03/17 02:10:20 INFO TaskSetManager: Finished task 32.0 in stage 2.0 (TID 232) in 18619 ms on 10.42.9.57 (executor 3) (33/48)
+26/03/17 02:10:27 INFO TaskSetManager: Finished task 33.0 in stage 2.0 (TID 233) in 24160 ms on 10.42.4.165 (executor 1) (34/48)
+26/03/17 02:10:33 INFO TaskSetManager: Finished task 34.0 in stage 2.0 (TID 234) in 19117 ms on 10.42.1.234 (executor 1) (35/48)
+26/03/17 02:10:36 INFO TaskSetManager: Finished task 35.0 in stage 2.0 (TID 235) in 24380 ms on 10.42.8.102 (executor 6) (36/48)
+26/03/17 02:10:40 INFO TaskSetManager: Finished task 36.0 in stage 2.0 (TID 236) in 22641 ms on 10.42.2.150 (executor 3) (37/48)
+26/03/17 02:10:43 INFO TaskSetManager: Finished task 37.0 in stage 2.0 (TID 237) in 22210 ms on 10.42.8.48 (executor 3) (38/48)
+26/03/17 02:10:47 INFO TaskSetManager: Finished task 38.0 in stage 2.0 (TID 238) in 17209 ms on 10.42.9.212 (executor 4) (39/48)
+26/03/17 02:10:52 INFO TaskSetManager: Finished task 39.0 in stage 2.0 (TID 239) in 23666 ms on 10.42.7.130 (executor 6) (40/48)
+26/03/17 02:10:55 INFO TaskSetManager: Finished task 40.0 in stage 2.0 (TID 240) in 22834 ms on 10.42.1.71 (executor 1) (41/48)
+26/03/17 02:11:02 INFO TaskSetManager: Finished task 41.0 in stage 2.0 (TID 241) in 16708 ms on 10.42.5.204 (executor 2) (42/48)
+26/03/17 02:11:05 INFO TaskSetManager: Finished task 42.0 in stage 2.0 (TID 242) in 20107 ms on 10.42.5.98 (executor 1) (43/48)
+26/03/17 02:11:12 INFO TaskSetManager: Finished task 43.0 in stage 2.0 (TID 243) in 22879 ms on 10.42.7.61 (executor 5) (44/48)
+26/03/17 02:11:19 INFO TaskSetManager: Finished task 44.0 in stage 2.0 (TID 244) in 24785 ms on 10.42.4.225 (executor 1) (45/48)
+26/03/17 02:11:25 INFO TaskSetManager: Finished task 45.0 in stage 2.0 (TID 245) in 22769 ms on 10.42.8.174 (executor 1) (46/48)
+26/03/17 02:11:29 INFO TaskSetManager: Finished task 46.0 in stage 2.0 (TID 246) in 21265 ms on 10.42.3.212 (executor 4) (47/48)
+26/03/17 02:11:36 INFO TaskSetManager: Finished task 47.0 in stage 2.0 (TID 247) in 19342 ms on 10.42.8.67 (executor 1) (48/48)
+26/03/17 02:11:36 INFO MeterReadsJob: refresh partitions via trino: ok
+26/03/17 02:11:37 INFO SparkContext: Successfully stopped SparkContext
+
+26/03/17 03:05:03 INFO SparkContext: Running Spark version 3.5.4
+26/03/17 03:05:03 INFO SparkContext: Submitted application: meter_reads_hourly
+26/03/17 03:05:03 INFO SparkContext: Application ID spark-0d50edc7a1e801ab5ca6
+26/03/17 03:05:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/03/17 03:05:05 INFO SecurityManager: javax.net.ssl.trustStore=/opt/bwu/tls/truststore.jks
+26/03/17 03:05:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.6.101:42860) with ID 1, ResourceProfileId 0
+26/03/17 03:05:10 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.4.205:40887) with ID 2, ResourceProfileId 0
+26/03/17 03:05:11 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.2.231:54609) with ID 3, ResourceProfileId 0
+26/03/17 03:05:12 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.9.8:36151) with ID 4, ResourceProfileId 0
+26/03/17 03:05:13 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.4.31:40100) with ID 5, ResourceProfileId 0
+26/03/17 03:05:14 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.4.106:51744) with ID 6, ResourceProfileId 0
+26/03/17 03:05:17 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 03:05:18 ERROR MeterReadsJob: attempt 1 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 03:05:37 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 03:05:38 ERROR MeterReadsJob: attempt 2 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 03:05:57 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 03:05:58 ERROR MeterReadsJob: attempt 3 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 03:06:17 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 03:06:18 ERROR MeterReadsJob: attempt 4 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 03:06:37 ERROR ApplicationMaster: User class threw exception: java.sql.SQLException: Error executing query
+26/03/17 03:06:38 INFO SparkContext: Successfully stopped SparkContext
+
+26/03/17 04:05:03 INFO SparkContext: Running Spark version 3.5.4
+26/03/17 04:05:03 INFO SparkContext: Submitted application: meter_reads_hourly
+26/03/17 04:05:03 INFO SparkContext: Application ID spark-b177bf7faa6d800c602d
+26/03/17 04:05:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/03/17 04:05:05 INFO SecurityManager: javax.net.ssl.trustStore=/opt/bwu/tls/truststore.jks
+26/03/17 04:05:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.6.40:56978) with ID 1, ResourceProfileId 0
+26/03/17 04:05:10 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.8.134:45935) with ID 2, ResourceProfileId 0
+26/03/17 04:05:11 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.4.227:55020) with ID 3, ResourceProfileId 0
+26/03/17 04:05:12 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.2.99:55302) with ID 4, ResourceProfileId 0
+26/03/17 04:05:13 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.4.244:48954) with ID 5, ResourceProfileId 0
+26/03/17 04:05:14 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.7.99:48273) with ID 6, ResourceProfileId 0
+26/03/17 04:05:17 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 04:05:18 ERROR MeterReadsJob: attempt 1 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 04:05:37 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 04:05:38 ERROR MeterReadsJob: attempt 2 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 04:05:57 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 04:05:58 ERROR MeterReadsJob: attempt 3 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 04:06:17 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 04:06:18 ERROR MeterReadsJob: attempt 4 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 04:06:37 ERROR ApplicationMaster: User class threw exception: java.sql.SQLException: Error executing query
+26/03/17 04:06:38 INFO SparkContext: Successfully stopped SparkContext
+
+26/03/17 05:05:03 INFO SparkContext: Running Spark version 3.5.4
+26/03/17 05:05:03 INFO SparkContext: Submitted application: meter_reads_hourly
+26/03/17 05:05:03 INFO SparkContext: Application ID spark-b40898bc9cd9999bb303
+26/03/17 05:05:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/03/17 05:05:05 INFO SecurityManager: javax.net.ssl.trustStore=/opt/bwu/tls/truststore.jks
+26/03/17 05:05:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.8.135:54249) with ID 1, ResourceProfileId 0
+26/03/17 05:05:10 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.2.146:54243) with ID 2, ResourceProfileId 0
+26/03/17 05:05:11 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.4.176:54472) with ID 3, ResourceProfileId 0
+26/03/17 05:05:12 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.1.134:57254) with ID 4, ResourceProfileId 0
+26/03/17 05:05:13 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.3.42:59692) with ID 5, ResourceProfileId 0
+26/03/17 05:05:14 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.8.13:38302) with ID 6, ResourceProfileId 0
+26/03/17 05:05:17 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 05:05:18 ERROR MeterReadsJob: attempt 1 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 05:05:37 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 05:05:38 ERROR MeterReadsJob: attempt 2 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 05:05:57 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 05:05:58 ERROR MeterReadsJob: attempt 3 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 05:06:17 INFO MeterReadsJob: reading dim_meter from jdbc:trino://trino.data.brightwater.example:443/hive/ops?SSL=true
+26/03/17 05:06:18 ERROR MeterReadsJob: attempt 4 of 4 failed
+java.sql.SQLException: Error executing query
+	at io.trino.jdbc.TrinoStatement.internalExecute(TrinoStatement.java:289)
+	at io.trino.jdbc.TrinoStatement.executeQuery(TrinoStatement.java:78)
+	at org.apache.spark.sql.execution.datasources.jdbc.JDBCRDD$.resolveTable(JDBCRDD.scala:68)
+	at au.brightwater.jobs.MeterReadsJob$.main(MeterReadsJob.scala:41)
+Caused by: javax.net.ssl.SSLHandshakeException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1335)
+	at io.trino.jdbc.$internal.okhttp3.internal.connection.RealConnection.connectTls(RealConnection.java:379)
+	... 34 more
+26/03/17 05:06:37 ERROR ApplicationMaster: User class threw exception: java.sql.SQLException: Error executing query
+26/03/17 05:06:38 INFO SparkContext: Successfully stopped SparkContext

@@ -1,0 +1,11 @@
+{
+  "incident": "b5_06",
+  "verdict": "incident",
+  "cause": [
+    "e5353879b",
+    "b.status = 'open'"
+  ],
+  "class": "sql_code_bug",
+  "explanation": "The channel table shows mobile_app disappearing completely and branch losing about 1,000 loans from 19 February while int_loan_balances keeps its size, so the loss is inside fct_active_loans. Commit e5353879b added \"and b.status = 'open'\" after a left join, which drops every loan with a null branch_id (all app loans, as the comment in int_loan_balances says) as well as the merged branches.",
+  "tempting_wrong_answer": "Blaming the stale credit bureau scores, the only red line in the build, or the column rename in the same model later that afternoon."
+}

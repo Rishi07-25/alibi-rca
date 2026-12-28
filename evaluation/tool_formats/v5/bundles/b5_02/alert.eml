@@ -1,0 +1,20 @@
+From: Metric Watch <metric-watch@hartleyboone.example>
+To: data-oncall@hartleyboone.example
+Subject: [CRITICAL] orders_received down 94.8% (business date 31/08/2026)
+Date: Tue, 01 Sep 2026 06:00:14 +0100
+Message-ID: <mw-20260901-0600-orders_received@hartleyboone.example>
+Content-Type: text/plain; charset=utf-8
+
+Rule:       orders_received_wow
+Severity:   critical
+Metric:     warehouse.fct_orders / orders_received (all channels)
+Value:      372
+Reference:  7,110  (24/08/2026)
+Change:     -94.8%   limit -35%
+
+By channel
+  web        346   ref  3,127
+  edi         26   ref  3,478
+  phone        0   ref    505
+
+First evaluation in breach. Rule history: https://metricwatch.hartleyboone.example/r/orders_received_wow

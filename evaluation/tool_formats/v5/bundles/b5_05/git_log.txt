@@ -1,0 +1,54 @@
+commit 5a6df720540c20d95d530d3fd6885511223d5d20
+Author: Nerea Pons <nerea.pons@voltaro.example>
+Date:   Tue Jun 16 17:21:09 2026 +0200
+
+    docs: owner of mart_plant_daily
+
+diff --git a/models/marts/_marts.yml b/models/marts/_marts.yml
+index 1b2c3aa..90fe1d2 100644
+--- a/models/marts/_marts.yml
++++ b/models/marts/_marts.yml
+@@ -4,3 +4,3 @@ models:
+   - name: mart_plant_daily
+     meta:
+-      owner: "tbd"
++      owner: "asset-performance"
+
+commit a1047eab1035d58682a53557e0b2a75edbfd15fd
+Author: Nerea Pons <nerea.pons@voltaro.example>
+Date:   Thu Jun 11 10:02:55 2026 +0200
+
+    PR: use the module datasheet temperature coefficient (-0.36 %/K, was -0.37)
+
+    Applies to all plants from today, history is not rebuilt.
+
+diff --git a/models/marts/mart_plant_daily.sql b/models/marts/mart_plant_daily.sql
+index a2207fe..5cd1e90 100644
+--- a/models/marts/mart_plant_daily.sql
++++ b/models/marts/mart_plant_daily.sql
+@@ -9,10 +9,10 @@ select
+     p.plant_name,
+     sum(t.p_ac_kw) / 60.0 / 1000                                  as energy_mwh,
+     sum(t.poa_wm2) / 60.0 / 1000                                  as irradiation_kwh_m2,
+     sum(t.tmod * t.poa_wm2) / nullif(sum(t.poa_wm2), 0)           as module_temp_c,
+     sum(t.p_ac_kw) / 60.0 / 1000
+       / (p.peak_mw * (sum(t.poa_wm2) / 60.0 / 1000)
+-         * (1 - 0.0037 * (module_temp_c - 25)))                   as pr_corrected
++         * (1 - 0.0036 * (module_temp_c - 25)))                   as pr_corrected
+ from {{ ref('int_telemetry_minute') }} t
+ join {{ ref('dim_plant') }} p using (plant_code)
+ group by 1, 2, p.peak_mw
+
+commit c5e31d5915661de4393e3f1489b00ebc4497dd48
+Author: Oriol Camps <oriol.camps@voltaro.example>
+Date:   Wed May 27 12:44:31 2026 +0200
+
+    int_telemetry_minute: drop duplicated minutes after gateway reconnect
+
+diff --git a/models/intermediate/int_telemetry_minute.sql b/models/intermediate/int_telemetry_minute.sql
+index 0dd1a77..e3b9c54 100644
+--- a/models/intermediate/int_telemetry_minute.sql
++++ b/models/intermediate/int_telemetry_minute.sql
+@@ -18,1 +18,2 @@ select
+ from {{ source('iot', 'telemetry_raw') }}
++qualify row_number() over (partition by gw, date_trunc('minute', ts) order by ts desc) = 1

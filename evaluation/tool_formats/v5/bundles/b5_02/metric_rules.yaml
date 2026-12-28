@@ -1,0 +1,21 @@
+# exported from Metric Watch, 01/09/2026 08:12
+rules:
+  - name: orders_received_wow
+    source: warehouse.fct_orders
+    created: 2026-06-15
+    created_by: s.whitcombe
+    measure: count(distinct order_id)
+    grain: business_date
+    compare_to: 7d            # same weekday, previous week
+    max_drop_pct: 35
+    severity: critical
+    schedule: "0 6 * * *"
+    timezone: Europe/London
+  - name: orders_load_lag
+    source: warehouse.fct_orders
+    created: 2025-11-03
+    measure: minutes_since(max(loaded_at))
+    max_value: 90
+    severity: warning
+    schedule: "*/15 * * * *"
+    timezone: Europe/London

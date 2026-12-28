@@ -1,0 +1,7 @@
+deploy_id,service,version,env,finished_at_local,deployed_by,notes
+DEP-20884,order-service,8.2.0,prod,2026-09-30 13:47 EDT,t.nakashima,"gift options at checkout"
+DEP-20896,picker-app,3.40.1,prod,2026-10-01 14:20 EDT,l.osei,"crash fix on Zebra scanners"
+DEP-20907,payments-service,5.11.0,prod,2026-10-02 10:05 EDT,r.singh,"PayPal enabled for 5% of users"
+DEP-20922,kafka-connect,7.7.1-p2,prod,2026-10-07 12:39 EDT,platform-bot,"base image patch, workers restarted one by one"
+DEP-20931,order-service,8.3.0,prod,2026-10-07 13:13 EDT,t.nakashima,"slot model cleanup: delivery_slot is now an object with start and end"
+DEP-20933,picker-app,3.41.0,prod,2026-10-07 15:52 EDT,l.osei,"translations"

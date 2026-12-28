@@ -1,0 +1,22 @@
+{
+  "id": "7d0f2c9b-41ce-4f0e-9d3a-12a0b51d6b77-1779352751402",
+  "tinyId": "30918",
+  "message": "EMR step claims_severity_features timed out in prod",
+  "status": "open",
+  "priority": "P2",
+  "createdAt": "2026-05-21T08:39:11.402Z",
+  "source": "CloudWatch",
+  "tags": [
+    "emr",
+    "actuarial",
+    "prod"
+  ],
+  "owner": "",
+  "details": {
+    "region": "us-east-1",
+    "account": "quillfeather-data-prod",
+    "step": "claims_severity_features",
+    "reason": "Step timeout 10800 s"
+  },
+  "description": "Pricing model refresh waits for this feature table."
+}

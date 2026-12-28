@@ -1,0 +1,7 @@
+date_et,environment,owner,item,detail
+05/06/2026 10:00 AM,prod,cloudops,IAM,Unused roles removed in the marketing account
+05/12/2026 03:15 PM,prod,data-eng,claims_severity_features,driver memory 8g to 12g
+05/14/2026 11:00 AM,prod,dba,policy-db (Aurora),Reader instance added
+05/18/2026 04:30 PM,staging,cloudops,EMR,Release 7.5 to 7.8 in the staging account
+05/19/2026 09:40 AM,prod,bi,Tableau,Server patch
+05/20/2026 02:05 PM,prod,data-eng,claims_severity_features,progress line now also prints max task time

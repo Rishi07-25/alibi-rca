@@ -1,0 +1,5 @@
+{
+ "sha256": "5f013504dd3ceaa8c609e0d3f2214d7a5363ae05618c04d0349eed8ee1a94df7",
+ "frozen_on": "2026-12-28",
+ "note": "Written by a separate AI session (Claude) that was told not to open Alibi's code. It did see the project's rules file (CLAUDE.md), which its tool loads by itself. Frozen before the first run, with or without a model."
+}

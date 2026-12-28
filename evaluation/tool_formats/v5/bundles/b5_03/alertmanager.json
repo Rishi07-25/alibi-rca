@@ -1,0 +1,60 @@
+[
+  {
+    "annotations": {
+      "summary": "orders_hourly failed 2 runs in a row",
+      "description": "DAG orders_hourly has no successful run for more than 2h. Slot capacity board and picker app read from its output."
+    },
+    "startsAt": "2026-10-07T19:13:30.000Z",
+    "updatedAt": "2026-10-07T20:20:30.114Z",
+    "endsAt": "0001-01-01T00:00:00Z",
+    "fingerprint": "b01c7de2290fa3d1",
+    "status": {
+      "state": "active",
+      "silencedBy": [],
+      "inhibitedBy": []
+    },
+    "receivers": [
+      {
+        "name": "data-eng-page"
+      }
+    ],
+    "generatorURL": "http://prometheus.int.pantrylane.example/graph?g0.expr=airflow_dag_last_success_age_seconds",
+    "labels": {
+      "alertname": "DagNoSuccess",
+      "dag_id": "orders_hourly",
+      "severity": "page",
+      "env": "prod",
+      "team": "data-eng"
+    }
+  },
+  {
+    "annotations": {
+      "summary": "Kafka Connect task restarted",
+      "description": "snowflake-sink-orders task 3 restarted once in the last hour."
+    },
+    "startsAt": "2026-10-07T16:41:00.000Z",
+    "updatedAt": "2026-10-07T16:56:00.000Z",
+    "endsAt": "2026-10-07T16:56:00.000Z",
+    "fingerprint": "77ac0be51d3e9f40",
+    "status": {
+      "state": "suppressed",
+      "silencedBy": [
+        "9d0e"
+      ],
+      "inhibitedBy": []
+    },
+    "receivers": [
+      {
+        "name": "data-eng-slack"
+      }
+    ],
+    "generatorURL": "http://prometheus.int.pantrylane.example/graph?g0.expr=connect_restarts",
+    "labels": {
+      "alertname": "ConnectTaskRestart",
+      "connector": "snowflake-sink-orders",
+      "severity": "warning",
+      "env": "prod",
+      "team": "data-eng"
+    }
+  }
+]

@@ -1,0 +1,12 @@
+#data-platform-oncall  (export, times UTC)
+
+2026-09-23 16:41  nadia.brandt    starting the quarterly access review on the bigquery datasets, list came from the audit team. shout if you miss something
+2026-09-23 16:44  yusuf.demir     ok
+2026-09-24 05:36  dmitri.olsen    rotating the sa-transform key now, it hit 90 days on tuesday
+2026-09-24 05:53  dmitri.olsen    done. new key is in the composer secret, old one deleted
+2026-09-24 06:38  pager           [OPEN] Composer - failed task instances (prod): ancillary_revenue_daily
+2026-09-24 06:44  yusuf.demir     403s. dmitri, is that your key?
+2026-09-24 06:47  dmitri.olsen    looks like it could be, timing is awful. checking
+2026-09-24 07:20  p.lindqvist     no revenue mail today?
+2026-09-24 07:31  yusuf.demir     cleared the task once more from the UI? no, leave it, three tries were identical
+2026-09-24 08:36  yusuf.demir     exporting logs + audit for whoever picks this up

@@ -1,0 +1,8 @@
+{
+  "incident": "b5_02",
+  "verdict": "false_alarm",
+  "cause": [],
+  "class": "seasonality_public_holiday",
+  "explanation": "31 August 2026 was the UK summer bank holiday: the daily history shows the same roughly 400-order level on Good Friday, Easter Monday and both May bank holidays, and the rule (created in June) only compares with the previous Monday. Source and warehouse counts match for every hour and channel, and Saturday and Sunday after the release were normal, so nothing was lost.",
+  "tempting_wrong_answer": "Blaming order-intake 4.18.0 with its stricter EDI parser, deployed on the Friday before."
+}

@@ -1,0 +1,30 @@
+$ kubectl -n dados describe cronjob fechamento-diario
+Name:                          fechamento-diario
+Namespace:                     dados
+Labels:                        app.kubernetes.io/managed-by=argocd
+Annotations:                   <none>
+Schedule:                      30 1 * * *
+Concurrency Policy:            Forbid
+Suspend:                       False
+Successful Job History Limit:  3
+Failed Job History Limit:      1
+Starting Deadline Seconds:     <unset>
+Selector:                      <unset>
+Parallelism:                   <unset>
+Completions:                   <unset>
+Pod Template:
+  Containers:
+   fechamento:
+    Image:      registry.boapraca.example/etl:2026.07.2
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      /opt/etl/bin/fechamento.sh
+    Environment Variables from:
+      dw-credentials  Secret  Optional: false
+    Environment:      <none>
+    Mounts:           <none>
+  Volumes:            <none>
+Last Schedule Time:  Sun, 19 Jul 2026 22:30:00 -0300
+Active Jobs:         <none>
+Events:              <none>

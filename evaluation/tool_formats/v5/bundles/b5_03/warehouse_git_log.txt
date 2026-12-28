@@ -1,0 +1,67 @@
+commit b78f576611ec06f96af3ca654c22172a5d746c40
+Author: Colette Gagnon <colette.gagnon@pantrylane.example>
+Date:   Wed Oct 7 09:12:44 2026 -0400
+
+    stg_orders: expose gift_note and is_gift for the packing slip report (#1188)
+
+diff --git a/models/staging/stg_orders.sql b/models/staging/stg_orders.sql
+index 4c1f0aa..9e27b11 100644
+--- a/models/staging/stg_orders.sql
++++ b/models/staging/stg_orders.sql
+@@ -14,7 +14,9 @@ select
+     v:store_id::number              as store_id,
+     to_timestamp_tz(split_part(v:delivery_slot::string, '/', 1)) as slot_start,
+     to_timestamp_tz(split_part(v:delivery_slot::string, '/', 2)) as slot_end,
+     v:status::string                as status,
++    nullif(trim(v:gift_note::string), '')                        as gift_note,
++    coalesce(v:is_gift::boolean, false)                          as is_gift,
+     v:placed_at::timestamp_tz       as placed_at
+ from {{ source('kafka', 'orders_order_placed') }}
+ {% if is_incremental() %}
+
+commit c5fd961c9f737a955a308050062e7a2c34ee67c3
+Author: Marcus Webb <marcus.webb@pantrylane.example>
+Date:   Mon Oct 5 15:31:02 2026 -0400
+
+    warn, do not fail, on new payment methods (#1183)
+
+diff --git a/models/staging/_staging.yml b/models/staging/_staging.yml
+index 0b61e2c..1f0d9a4 100644
+--- a/models/staging/_staging.yml
++++ b/models/staging/_staging.yml
+@@ -88,2 +88,4 @@ models:
+           - accepted_values:
+               values: ['card', 'interac', 'gift_card', 'account']
++              config:
++                severity: warn
+
+commit e4fbe62d887b8cdee986e6be781203d8d938bbd5
+Author: Colette Gagnon <colette.gagnon@pantrylane.example>
+Date:   Thu Oct 1 11:05:19 2026 -0400
+
+    rpt_picker_queue: sort by slot_start then store
+
+diff --git a/models/reporting/rpt_picker_queue.sql b/models/reporting/rpt_picker_queue.sql
+index 77aa012..3c09b5e 100644
+--- a/models/reporting/rpt_picker_queue.sql
++++ b/models/reporting/rpt_picker_queue.sql
+@@ -31,2 +31,2 @@ from {{ ref('fct_orders') }}
+ where status in ('placed', 'picking')
+-order by store_id, placed_at
++order by slot_start, store_id
+
+commit 1b9645e71bb4d1ce9c48520b78a3d94f3f9a6a62
+Author: renovate[bot] <renovate@pantrylane.example>
+Date:   Mon Sep 28 04:10:00 2026 -0400
+
+    chore(deps): dbt-snowflake 1.9.1 -> 1.9.2
+
+diff --git a/requirements.txt b/requirements.txt
+index 5d00a1b..c11e8f0 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,2 +1,2 @@
+ dbt-core==1.9.4
+-dbt-snowflake==1.9.1
++dbt-snowflake==1.9.2
+
