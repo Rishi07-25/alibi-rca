@@ -10,9 +10,9 @@ This states what Alibi used and what was used to build it. Where something is no
 |---|---|
 | Language models | **None** for the scores on the 105 simulated incidents and every output in `outputs/` (`--no-llm`). The model runs are listed separately below. |
 | Tokens and model calls | 0 in every reported run (`usage.tokens_in`, `usage.tokens_out`, `usage.llm_calls` in each `package.json`). |
-| Tool calls (Level 2 runs, 2026-12-25) | 408 in 105 runs: dev 74 in 19, held-out set 1 57 in 15, set 2 57 in 15, set 3 56 in 15, set 4 61 in 15, set 5 103 in 26 (`usage.tool_calls`). |
+| Tool calls (Level 2 runs, 2026-12-29) | 408 in 105 runs: dev 74 in 19, held-out set 1 57 in 15, set 2 57 in 15, set 3 56 in 15, set 4 61 in 15, set 5 103 in 26 (`usage.tool_calls`). |
 | Sandbox runs, replay and fix rehearsal | 553 in 105 runs: dev 94, held-out sets 70, 70, 105, 99 and 115 (`usage.sandbox_runs`). |
-| Wall time and compute | at most 2.7 s per run on a 4-core Linux container with three other runs going; no GPU. A Level 1 run took at most 1.26 s on a MacBook. Each package now also records `usage.cpu_seconds` and `usage.peak_memory_mb` (the running example: 1.2 s CPU, about 115 MB peak). |
+| Wall time and compute | at most 4.7 s per run on a 4-core Linux container that was busy with two other sets and a video export (the more tolerant reading costs about 1.5 s more than on 25 December); at most 2.7 s on 2026-12-25 with three other runs going; no GPU. A Level 1 run took at most 1.26 s on a MacBook. Each package now also records `usage.cpu_seconds` and `usage.peak_memory_mb` (at most 4.6 s CPU and 103 MB in these runs). |
 | External services | None. Reduced mode makes no network access. |
 
 ### Model runs for Level 2: Qwen3 8B on a team member's laptop

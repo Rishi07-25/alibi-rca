@@ -14,7 +14,7 @@ Simulated incidents from this project's own generator. Not real production incid
 | cited evidence IDs that resolve | 213/213 | 227/227 | n/a |
 | stable over repeats | 15/15 | n/a | n/a |
 | incidents where a model step fell back to code (LLM versions) | n/a | n/a | n/a |
-| median seconds | 1.162 | 0.996 | 0.0 |
+| median seconds | 2.47 | 2.116 | 0.0 |
 | median tokens | 0 | 0 | 0 |
 
 ## Per incident

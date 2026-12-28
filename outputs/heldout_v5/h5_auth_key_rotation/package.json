@@ -15,12 +15,13 @@
       "observed_at_original": "2026-12-09T07:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-25T11:42:57.514405Z"
+    "generated_at_utc": "2026-12-28T19:08:12.712920Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "in_short": "job ingest_trackwell_blr failed at 2026-12-09T07:00:00+05:30: 401 Unauthorized: invalid API credential. The most likely cause, not proven by a replay, is SEC-7134 in trackwell_api (“rotated partner API credential for ingest_trackwell_blr; old key revoked”). Proposed: move trackwell_api to the new credential, which could not be rehearsed. Nothing has been changed: a person decides.",
   "verdict": "incident",
-  "verdict_reason": "2 of the last 6 runs of ingest_trackwell_blr failed (historical failure rate 0%)",
+  "verdict_reason": "2 of the last 6 finished runs of ingest_trackwell_blr failed (historical failure rate 0%)",
   "verdict_evidence": [
     "signal.json#r0",
     "derived:runs:ingest_trackwell_blr",
@@ -313,6 +314,11 @@
             "runs/job_runs.csv#L1004",
             "runs/job_runs.csv#L1010"
           ]
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
+          "evidence_ids": []
         }
       },
       "score": 2.0,
@@ -370,6 +376,11 @@
           "result": "neutral",
           "detail": "no job failures on this component after the change",
           "evidence_ids": []
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
+          "evidence_ids": []
         }
       },
       "score": 0.0,
@@ -421,6 +432,11 @@
         "runs": {
           "result": "neutral",
           "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
           "evidence_ids": []
         }
       },
@@ -747,7 +763,7 @@
       "id": "derived:runs:ingest_trackwell_blr",
       "source": "derived",
       "kind": "derived",
-      "text": "ingest_trackwell_blr: 2 of last 6 runs failed; historical failure rate 0% over 145 runs",
+      "text": "ingest_trackwell_blr: 2 of last 6 finished runs failed; historical failure rate 0% over 145 finished runs",
       "line_start": null,
       "line_end": null,
       "context_start": null,
@@ -1310,21 +1326,22 @@
     "quota_exhausted": false,
     "tool_calls": 4,
     "sandbox_runs": 0,
-    "wall_seconds": 1.03,
-    "cpu_seconds": 0.846,
-    "peak_memory_mb": 99.4,
-    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "wall_seconds": 1.736,
+    "cpu_seconds": 1.72,
+    "peak_memory_mb": 99.6,
+    "peak_memory_scope": "the larger of the agent process and its replay worker (each includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "f93c6e4a3b253573",
+    "config_digest": "c07b0c559e7056e2",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
       "baseline.v1": "140219de89ec",
       "diagnosis.v1": "45efe1f35f6c",
       "hypotheses.v1": "81774d7efbaf",
+      "leads.v3": "282cc59a58bd",
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
@@ -1334,7 +1351,7 @@
       "data_quality": "1e712f3f11f0",
       "gcp": "c37f8b5fa98b",
       "generic": "f4db101d1def",
-      "infra_config": "1d6d731db56d",
+      "infra_config": "8ff404a21688",
       "pipeline": "ae83d8f260b8",
       "schema": "7c50f13afa96",
       "sql": "cd5d77982458"
@@ -1354,7 +1371,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "cd4ca4b31744ac4d",
-    "git_commit": "d43bda40ff47"
+    "git_commit": "23176449481e"
   },
   "bundle_notes": {
     "files": [
@@ -1550,7 +1567,7 @@
       "factors": [
         "the cause is SUPPORTED, not proven",
         "the change could not be rehearsed",
-        "critical or customer-facing: ops_weekly",
+        "it reaches critical or customer-facing components: ops_weekly",
         "it changes who can reach the data"
       ]
     },

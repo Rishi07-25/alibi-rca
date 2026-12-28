@@ -265,5 +265,6 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 - **Every package opens with one plain paragraph.** A pass mark leaves room for the usual noise.
 - **Live platform:** deleted files, broken settings, endless SQL and a damaged repository no longer stop it; Reset always works.
 - **Corrected claim:** "right cause in 50 of 56" counted 7 incidents without a cause. It is 43 of 49 causes, plus 7 of 7 rightly
-  blamed on nothing. The Level 2 video still says the old sentence at 3:09.
+  blamed on nothing. The Level 2 video says the old sentence at 3:09; a correction is
+  now shown beside it.
 - 686 tests.

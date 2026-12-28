@@ -15,10 +15,11 @@
       "observed_at_original": "2026-11-25T06:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-25T11:44:24.663345Z"
+    "generated_at_utc": "2026-12-28T19:11:01.293040Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "in_short": "on_time_share for PNQ fell to 0.8915 from 24 Nov 21:30 UTC, where 0.9765 is usual. The cause is 40bc317 in ontime_kpi (“kpi: use second precision for comparisons”). In a local copy of the pipeline, undoing only this repaired 100% of the damage, and adding only this to a healthy copy caused 100% of it. Proposed: revert 40bc317 in sql/kpi.sql, which worked in a rehearsal on that copy. Nothing has been changed: a person decides.",
   "verdict": "incident",
   "verdict_reason": "value 0.8915 vs baseline median 0.9765 (same hour of day, n=28), robust z=-13.2",
   "verdict_evidence": [
@@ -218,6 +219,11 @@
           "result": "neutral",
           "detail": "no job failures on this component after the change",
           "evidence_ids": []
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
+          "evidence_ids": []
         }
       },
       "score": 5.0,
@@ -271,6 +277,11 @@
           "result": "neutral",
           "detail": "no job failures on this component after the change",
           "evidence_ids": []
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
+          "evidence_ids": []
         }
       },
       "score": -2.0,
@@ -322,6 +333,11 @@
         "runs": {
           "result": "neutral",
           "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
           "evidence_ids": []
         }
       },
@@ -1120,21 +1136,22 @@
     "quota_exhausted": false,
     "tool_calls": 4,
     "sandbox_runs": 7,
-    "wall_seconds": 1.835,
-    "cpu_seconds": 1.836,
-    "peak_memory_mb": 100.8,
-    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "wall_seconds": 3.246,
+    "cpu_seconds": 3.073,
+    "peak_memory_mb": 100.6,
+    "peak_memory_scope": "the larger of the agent process and its replay worker (each includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "f93c6e4a3b253573",
+    "config_digest": "c07b0c559e7056e2",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
       "baseline.v1": "140219de89ec",
       "diagnosis.v1": "45efe1f35f6c",
       "hypotheses.v1": "81774d7efbaf",
+      "leads.v3": "282cc59a58bd",
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
@@ -1144,7 +1161,7 @@
       "data_quality": "1e712f3f11f0",
       "gcp": "c37f8b5fa98b",
       "generic": "f4db101d1def",
-      "infra_config": "1d6d731db56d",
+      "infra_config": "8ff404a21688",
       "pipeline": "ae83d8f260b8",
       "schema": "7c50f13afa96",
       "sql": "cd5d77982458"
@@ -1164,7 +1181,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "33873afd503488ce",
-    "git_commit": "d43bda40ff47"
+    "git_commit": "48122506d9bb"
   },
   "bundle_notes": {
     "files": [
@@ -1421,7 +1438,7 @@
       "level": "LOW",
       "set_by": "code (alibi/remediate/plan.py), from the factors listed",
       "factors": [
-        "critical or customer-facing: billing_extract, customer_notifications, eta_dashboard"
+        "it reaches critical or customer-facing components: billing_extract, customer_notifications, eta_dashboard"
       ]
     },
     "risks": [
@@ -1513,7 +1530,7 @@
       {
         "when": "after the change",
         "check": "Watch on_time_share@ontime_kpi[PNQ]",
-        "pass_if": "At least 0.9539, the edge of the normal range for this hour, three times in a row. The rehearsal gave 0.9767",
+        "pass_if": "At least 0.9539, where the normal range for this hour starts (usually 0.9765), three times in a row. The rehearsal gave 0.9767",
         "evidence_ids": [
           "signal.json#r0",
           "derived:baseline:on_time_share@ontime_kpi[PNQ]"

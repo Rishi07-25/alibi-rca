@@ -15,12 +15,13 @@
       "observed_at_original": "2026-12-04T10:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-25T11:43:00.239630Z"
+    "generated_at_utc": "2026-12-28T19:05:56.281294Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "in_short": "job ingest_routeiq_hyd failed at 2026-12-04T10:00:00+05:30: 403 PERMISSION_DENIED: sa-ingest_routeiq_hyd lacks bigquery.tables.updateData. The most likely cause, not proven by a replay, is IAM-7787 in ingest_routeiq (“remove roles/bigquery.dataEditor from sa-ingest_routeiq_hyd”). Proposed: give roles/bigquery.dataEditor back to sa-ingest_routeiq_hyd, which could not be rehearsed. Nothing has been changed: a person decides.",
   "verdict": "incident",
-  "verdict_reason": "2 of the last 6 runs of ingest_routeiq_hyd failed (historical failure rate 0%)",
+  "verdict_reason": "2 of the last 6 finished runs of ingest_routeiq_hyd failed (historical failure rate 0%)",
   "verdict_evidence": [
     "signal.json#r0",
     "derived:runs:ingest_routeiq_hyd",
@@ -290,6 +291,11 @@
           "result": "neutral",
           "detail": "no job failures on this component after the change",
           "evidence_ids": []
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
+          "evidence_ids": []
         }
       },
       "score": -2.0,
@@ -338,6 +344,11 @@
         "runs": {
           "result": "neutral",
           "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
           "evidence_ids": []
         }
       },
@@ -650,7 +661,7 @@
       "id": "derived:runs:ingest_routeiq_hyd",
       "source": "derived",
       "kind": "derived",
-      "text": "ingest_routeiq_hyd: 2 of last 6 runs failed; historical failure rate 0% over 145 runs",
+      "text": "ingest_routeiq_hyd: 2 of last 6 finished runs failed; historical failure rate 0% over 145 finished runs",
       "line_start": null,
       "line_end": null,
       "context_start": null,
@@ -1199,21 +1210,22 @@
     "quota_exhausted": false,
     "tool_calls": 3,
     "sandbox_runs": 0,
-    "wall_seconds": 1.083,
-    "cpu_seconds": 0.872,
-    "peak_memory_mb": 103.3,
-    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "wall_seconds": 1.879,
+    "cpu_seconds": 1.795,
+    "peak_memory_mb": 101.8,
+    "peak_memory_scope": "the larger of the agent process and its replay worker (each includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "f93c6e4a3b253573",
+    "config_digest": "c07b0c559e7056e2",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
       "baseline.v1": "140219de89ec",
       "diagnosis.v1": "45efe1f35f6c",
       "hypotheses.v1": "81774d7efbaf",
+      "leads.v3": "282cc59a58bd",
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
@@ -1223,7 +1235,7 @@
       "data_quality": "1e712f3f11f0",
       "gcp": "c37f8b5fa98b",
       "generic": "f4db101d1def",
-      "infra_config": "1d6d731db56d",
+      "infra_config": "8ff404a21688",
       "pipeline": "ae83d8f260b8",
       "schema": "7c50f13afa96",
       "sql": "cd5d77982458"
@@ -1243,7 +1255,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "c48db9c3ce9e8aab",
-    "git_commit": "d43bda40ff47"
+    "git_commit": "41c8575367f9"
   },
   "bundle_notes": {
     "files": [
@@ -1426,7 +1438,7 @@
       "factors": [
         "the cause is SUPPORTED, not proven",
         "the change could not be rehearsed",
-        "critical or customer-facing: billing_extract",
+        "it reaches critical or customer-facing components: billing_extract",
         "it changes who can reach the data"
       ]
     },

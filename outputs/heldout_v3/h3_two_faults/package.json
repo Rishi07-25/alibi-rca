@@ -15,10 +15,11 @@
       "observed_at_original": "2026-11-24T08:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-25T11:35:12.829654Z"
+    "generated_at_utc": "2026-12-28T19:09:09.742547Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "in_short": "on_time_rate for MUM fell to 0 from 24 Nov 01:30 UTC, where 0.966 is usual. The cause is SCH-793 in routeiq_api (“routeiq contract v5: fixed-width export”). In a local copy of the pipeline, undoing only this repaired 93% of the damage, and adding only this to a healthy copy caused 100% of it. Proposed: accept the new format of routeiq_feed before the pipeline reads it and set grace_minutes back to 30 on kpi_on_time, which worked in a rehearsal on that copy. Nothing has been changed: a person decides.",
   "verdict": "incident",
   "verdict_reason": "value 0 vs baseline median 0.966 (same hour of day, n=28), robust z=-151.5",
   "verdict_evidence": [
@@ -218,6 +219,11 @@
           "result": "neutral",
           "detail": "no job failures on this component after the change",
           "evidence_ids": []
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
+          "evidence_ids": []
         }
       },
       "score": 5.0,
@@ -228,6 +234,71 @@
         "changes.json#r2",
         "metrics/metrics.csv#L13422",
         "metrics/metrics.csv#L13442"
+      ]
+    },
+    {
+      "id": "SCH-793",
+      "kind": "schema",
+      "source": "change",
+      "component": "routeiq_api",
+      "ts_utc": "2026-11-24T01:10:00Z",
+      "ts_original": "2026-11-24T01:10:00Z",
+      "summary": "routeiq contract v5: fixed-width export",
+      "playbook": "schema",
+      "checks": {
+        "timing": {
+          "result": "for",
+          "detail": "20 min before the symptom began (2026-11-24T01:30:00Z)",
+          "evidence_ids": [
+            "changes.json#r1"
+          ]
+        },
+        "lineage": {
+          "result": "for",
+          "detail": "routeiq_api is 5 step(s) upstream of kpi_on_time",
+          "evidence_ids": [
+            "lineage.yaml#L1-L21"
+          ]
+        },
+        "output": {
+          "result": "for",
+          "detail": "delivered_rows@scans_landing[MUM] turned abnormal at 2026-11-24T01:30:00Z (peak z 33.04)",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13424",
+            "metrics/metrics.csv#L13444"
+          ]
+        },
+        "control": {
+          "result": "neutral",
+          "detail": "control comparison inconclusive",
+          "evidence_ids": [
+            "metrics/metrics.csv#L13422",
+            "metrics/metrics.csv#L13442",
+            "metrics/metrics.csv#L13427",
+            "metrics/metrics.csv#L13447",
+            "metrics/metrics.csv#L13432",
+            "metrics/metrics.csv#L13452"
+          ]
+        },
+        "runs": {
+          "result": "neutral",
+          "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        }
+      },
+      "score": 5.0,
+      "loudness": 0,
+      "status": "root_cause",
+      "reason": "undo recovered 93% and inject recreated 100% of the symptom (threshold 80% each)",
+      "evidence_ids": [
+        "changes.json#r1",
+        "lineage.yaml#L1-L21",
+        "metrics/metrics.csv#L13424",
+        "metrics/metrics.csv#L13444",
+        "metrics/metrics.csv#L13422",
+        "metrics/metrics.csv#L13442",
+        "metrics/metrics.csv#L13427",
+        "metrics/metrics.csv#L13447"
       ]
     },
     {
@@ -270,6 +341,11 @@
           "result": "neutral",
           "detail": "no job failures on this component after the change",
           "evidence_ids": []
+        },
+        "wording": {
+          "result": "unknown",
+          "detail": "",
+          "evidence_ids": []
         }
       },
       "score": 4.0,
@@ -285,71 +361,6 @@
         "metrics/metrics.csv#L25",
         "metrics/metrics.csv#L30",
         "metrics/metrics.csv#L35"
-      ]
-    },
-    {
-      "id": "SCH-793",
-      "kind": "schema",
-      "source": "change",
-      "component": "routeiq_api",
-      "ts_utc": "2026-11-24T01:10:00Z",
-      "ts_original": "2026-11-24T01:10:00Z",
-      "summary": "routeiq contract v5: fixed-width export",
-      "playbook": "schema",
-      "checks": {
-        "timing": {
-          "result": "for",
-          "detail": "20 min before the symptom began (2026-11-24T01:30:00Z)",
-          "evidence_ids": [
-            "changes.json#r1"
-          ]
-        },
-        "lineage": {
-          "result": "for",
-          "detail": "routeiq_api is 5 step(s) upstream of kpi_on_time",
-          "evidence_ids": [
-            "lineage.yaml#L1-L21"
-          ]
-        },
-        "output": {
-          "result": "for",
-          "detail": "delivered_rows@scans_landing[MUM] turned abnormal at 2026-11-24T01:30:00Z (peak z 33.04)",
-          "evidence_ids": [
-            "metrics/metrics.csv#L13424",
-            "metrics/metrics.csv#L13444"
-          ]
-        },
-        "control": {
-          "result": "against",
-          "detail": "out-of-scope peers broke too (AMD, CHN, HYD)",
-          "evidence_ids": [
-            "metrics/metrics.csv#L13422",
-            "metrics/metrics.csv#L13442",
-            "metrics/metrics.csv#L13427",
-            "metrics/metrics.csv#L13447",
-            "metrics/metrics.csv#L13432",
-            "metrics/metrics.csv#L13452"
-          ]
-        },
-        "runs": {
-          "result": "neutral",
-          "detail": "no job failures on this component after the change",
-          "evidence_ids": []
-        }
-      },
-      "score": 2.0,
-      "loudness": 0,
-      "status": "root_cause",
-      "reason": "undo recovered 93% and inject recreated 100% of the symptom (threshold 80% each)",
-      "evidence_ids": [
-        "changes.json#r1",
-        "lineage.yaml#L1-L21",
-        "metrics/metrics.csv#L13424",
-        "metrics/metrics.csv#L13444",
-        "metrics/metrics.csv#L13422",
-        "metrics/metrics.csv#L13442",
-        "metrics/metrics.csv#L13427",
-        "metrics/metrics.csv#L13447"
       ]
     },
     {
@@ -390,6 +401,11 @@
           "result": "neutral",
           "detail": "no job failures on this component after the change",
           "evidence_ids": []
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
+          "evidence_ids": []
         }
       },
       "score": -2.0,
@@ -412,18 +428,18 @@
       "status": "closed"
     },
     {
-      "suspect_id": "data:scans_landing",
-      "statement": "output data of scans_landing shifted: delivered_rows@scans_landing[MUM] abnormal since 2026-11-24T01:30:00Z (peak z 33.04) (data on scans_landing) caused the symptom",
-      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
-      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
-      "status": "closed"
-    },
-    {
       "suspect_id": "SCH-793",
       "statement": "routeiq contract v5: fixed-width export (schema on routeiq_api) caused the symptom",
       "confirm_if": "undo in replay recovers the symptom and inject recreates it",
       "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
       "status": "confirmed"
+    },
+    {
+      "suspect_id": "data:scans_landing",
+      "statement": "output data of scans_landing shifted: delivered_rows@scans_landing[MUM] abnormal since 2026-11-24T01:30:00Z (peak z 33.04) (data on scans_landing) caused the symptom",
+      "confirm_if": "undo in replay recovers the symptom and inject recreates it; or evidence for: control",
+      "rule_out_if": "it happened after the symptom began; its component is not upstream of the symptom; its component's output stayed normal after it; peers outside its scope broke as well; or undo leaves the symptom in place",
+      "status": "closed"
     },
     {
       "suspect_id": "9a80af9",
@@ -844,6 +860,82 @@
       "derived_from": []
     },
     {
+      "id": "metrics/metrics.csv#L13427",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-24T01:30:00Z,on_time_rate,kpi_on_time,AMD,0.8893",
+      "line_start": 13427,
+      "line_end": 13427,
+      "context_start": 13424,
+      "context": [
+        "2026-11-24T01:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+        "2026-11-24T01:30:00Z,null_ts_rate,scans_landing,MUM,0.0038",
+        "2026-11-24T01:30:00Z,delivery_slack_min,fact_deliveries,MUM,-2.1509",
+        "2026-11-24T01:30:00Z,on_time_rate,kpi_on_time,AMD,0.8893",
+        "2026-11-24T01:30:00Z,rows_landed,scans_landing,AMD,464.8343",
+        "2026-11-24T01:30:00Z,delivered_rows,scans_landing,AMD,215.6563",
+        "2026-11-24T01:30:00Z,null_ts_rate,scans_landing,AMD,0.0018"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13447",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-24T02:30:00Z,on_time_rate,kpi_on_time,AMD,0.8903",
+      "line_start": 13447,
+      "line_end": 13447,
+      "context_start": 13444,
+      "context": [
+        "2026-11-24T02:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
+        "2026-11-24T02:30:00Z,null_ts_rate,scans_landing,MUM,0.0001",
+        "2026-11-24T02:30:00Z,delivery_slack_min,fact_deliveries,MUM,1.5343",
+        "2026-11-24T02:30:00Z,on_time_rate,kpi_on_time,AMD,0.8903",
+        "2026-11-24T02:30:00Z,rows_landed,scans_landing,AMD,455.5068",
+        "2026-11-24T02:30:00Z,delivered_rows,scans_landing,AMD,221.0063",
+        "2026-11-24T02:30:00Z,null_ts_rate,scans_landing,AMD,0.0007"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13432",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-24T01:30:00Z,on_time_rate,kpi_on_time,CHN,0.8720",
+      "line_start": 13432,
+      "line_end": 13432,
+      "context_start": 13429,
+      "context": [
+        "2026-11-24T01:30:00Z,delivered_rows,scans_landing,AMD,215.6563",
+        "2026-11-24T01:30:00Z,null_ts_rate,scans_landing,AMD,0.0018",
+        "2026-11-24T01:30:00Z,delivery_slack_min,fact_deliveries,AMD,142.0685",
+        "2026-11-24T01:30:00Z,on_time_rate,kpi_on_time,CHN,0.8720",
+        "2026-11-24T01:30:00Z,rows_landed,scans_landing,CHN,407.8320",
+        "2026-11-24T01:30:00Z,delivered_rows,scans_landing,CHN,204.0001",
+        "2026-11-24T01:30:00Z,null_ts_rate,scans_landing,CHN,0.0032"
+      ],
+      "derived_from": []
+    },
+    {
+      "id": "metrics/metrics.csv#L13452",
+      "source": "metrics/metrics.csv",
+      "kind": "lines",
+      "text": "2026-11-24T02:30:00Z,on_time_rate,kpi_on_time,CHN,0.8844",
+      "line_start": 13452,
+      "line_end": 13452,
+      "context_start": 13449,
+      "context": [
+        "2026-11-24T02:30:00Z,delivered_rows,scans_landing,AMD,221.0063",
+        "2026-11-24T02:30:00Z,null_ts_rate,scans_landing,AMD,0.0007",
+        "2026-11-24T02:30:00Z,delivery_slack_min,fact_deliveries,AMD,141.7718",
+        "2026-11-24T02:30:00Z,on_time_rate,kpi_on_time,CHN,0.8844",
+        "2026-11-24T02:30:00Z,rows_landed,scans_landing,CHN,386.4774",
+        "2026-11-24T02:30:00Z,delivered_rows,scans_landing,CHN,199.4976",
+        "2026-11-24T02:30:00Z,null_ts_rate,scans_landing,CHN,0.0025"
+      ],
+      "derived_from": []
+    },
+    {
       "id": "derived:shift:scans_landing",
       "source": "derived",
       "kind": "derived",
@@ -987,82 +1079,6 @@
         "2026-10-27T03:30:00Z,delivery_slack_min,fact_deliveries,CHN,158.2705",
         "2026-10-27T03:30:00Z,on_time_rate,kpi_on_time,HYD,0.9828",
         "2026-10-27T03:30:00Z,rows_landed,scans_landing,HYD,391.9556"
-      ],
-      "derived_from": []
-    },
-    {
-      "id": "metrics/metrics.csv#L13427",
-      "source": "metrics/metrics.csv",
-      "kind": "lines",
-      "text": "2026-11-24T01:30:00Z,on_time_rate,kpi_on_time,AMD,0.8893",
-      "line_start": 13427,
-      "line_end": 13427,
-      "context_start": 13424,
-      "context": [
-        "2026-11-24T01:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
-        "2026-11-24T01:30:00Z,null_ts_rate,scans_landing,MUM,0.0038",
-        "2026-11-24T01:30:00Z,delivery_slack_min,fact_deliveries,MUM,-2.1509",
-        "2026-11-24T01:30:00Z,on_time_rate,kpi_on_time,AMD,0.8893",
-        "2026-11-24T01:30:00Z,rows_landed,scans_landing,AMD,464.8343",
-        "2026-11-24T01:30:00Z,delivered_rows,scans_landing,AMD,215.6563",
-        "2026-11-24T01:30:00Z,null_ts_rate,scans_landing,AMD,0.0018"
-      ],
-      "derived_from": []
-    },
-    {
-      "id": "metrics/metrics.csv#L13447",
-      "source": "metrics/metrics.csv",
-      "kind": "lines",
-      "text": "2026-11-24T02:30:00Z,on_time_rate,kpi_on_time,AMD,0.8903",
-      "line_start": 13447,
-      "line_end": 13447,
-      "context_start": 13444,
-      "context": [
-        "2026-11-24T02:30:00Z,delivered_rows,scans_landing,MUM,0.0000",
-        "2026-11-24T02:30:00Z,null_ts_rate,scans_landing,MUM,0.0001",
-        "2026-11-24T02:30:00Z,delivery_slack_min,fact_deliveries,MUM,1.5343",
-        "2026-11-24T02:30:00Z,on_time_rate,kpi_on_time,AMD,0.8903",
-        "2026-11-24T02:30:00Z,rows_landed,scans_landing,AMD,455.5068",
-        "2026-11-24T02:30:00Z,delivered_rows,scans_landing,AMD,221.0063",
-        "2026-11-24T02:30:00Z,null_ts_rate,scans_landing,AMD,0.0007"
-      ],
-      "derived_from": []
-    },
-    {
-      "id": "metrics/metrics.csv#L13432",
-      "source": "metrics/metrics.csv",
-      "kind": "lines",
-      "text": "2026-11-24T01:30:00Z,on_time_rate,kpi_on_time,CHN,0.8720",
-      "line_start": 13432,
-      "line_end": 13432,
-      "context_start": 13429,
-      "context": [
-        "2026-11-24T01:30:00Z,delivered_rows,scans_landing,AMD,215.6563",
-        "2026-11-24T01:30:00Z,null_ts_rate,scans_landing,AMD,0.0018",
-        "2026-11-24T01:30:00Z,delivery_slack_min,fact_deliveries,AMD,142.0685",
-        "2026-11-24T01:30:00Z,on_time_rate,kpi_on_time,CHN,0.8720",
-        "2026-11-24T01:30:00Z,rows_landed,scans_landing,CHN,407.8320",
-        "2026-11-24T01:30:00Z,delivered_rows,scans_landing,CHN,204.0001",
-        "2026-11-24T01:30:00Z,null_ts_rate,scans_landing,CHN,0.0032"
-      ],
-      "derived_from": []
-    },
-    {
-      "id": "metrics/metrics.csv#L13452",
-      "source": "metrics/metrics.csv",
-      "kind": "lines",
-      "text": "2026-11-24T02:30:00Z,on_time_rate,kpi_on_time,CHN,0.8844",
-      "line_start": 13452,
-      "line_end": 13452,
-      "context_start": 13449,
-      "context": [
-        "2026-11-24T02:30:00Z,delivered_rows,scans_landing,AMD,221.0063",
-        "2026-11-24T02:30:00Z,null_ts_rate,scans_landing,AMD,0.0007",
-        "2026-11-24T02:30:00Z,delivery_slack_min,fact_deliveries,AMD,141.7718",
-        "2026-11-24T02:30:00Z,on_time_rate,kpi_on_time,CHN,0.8844",
-        "2026-11-24T02:30:00Z,rows_landed,scans_landing,CHN,386.4774",
-        "2026-11-24T02:30:00Z,delivered_rows,scans_landing,CHN,199.4976",
-        "2026-11-24T02:30:00Z,null_ts_rate,scans_landing,CHN,0.0025"
       ],
       "derived_from": []
     },
@@ -1472,21 +1488,22 @@
     "quota_exhausted": false,
     "tool_calls": 5,
     "sandbox_runs": 11,
-    "wall_seconds": 2.041,
-    "cpu_seconds": 2.043,
-    "peak_memory_mb": 103.8,
-    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "wall_seconds": 4.471,
+    "cpu_seconds": 4.415,
+    "peak_memory_mb": 102.6,
+    "peak_memory_scope": "the larger of the agent process and its replay worker (each includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "f93c6e4a3b253573",
+    "config_digest": "c07b0c559e7056e2",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
       "baseline.v1": "140219de89ec",
       "diagnosis.v1": "45efe1f35f6c",
       "hypotheses.v1": "81774d7efbaf",
+      "leads.v3": "282cc59a58bd",
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
@@ -1496,7 +1513,7 @@
       "data_quality": "1e712f3f11f0",
       "gcp": "c37f8b5fa98b",
       "generic": "f4db101d1def",
-      "infra_config": "1d6d731db56d",
+      "infra_config": "8ff404a21688",
       "pipeline": "ae83d8f260b8",
       "schema": "7c50f13afa96",
       "sql": "cd5d77982458"
@@ -1516,7 +1533,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "57d5d1cb4548a3df",
-    "git_commit": "7f6322bcc2da"
+    "git_commit": "48122506d9bb"
   },
   "bundle_notes": {
     "files": [
@@ -1797,7 +1814,7 @@
       "level": "MEDIUM",
       "set_by": "code (alibi/remediate/plan.py), from the factors listed",
       "factors": [
-        "critical or customer-facing: billing_extract",
+        "it reaches critical or customer-facing components: billing_extract",
         "it adds a new step instead of going back to a known version",
         "2 changes are needed together"
       ]
@@ -1941,7 +1958,7 @@
       {
         "when": "after the change",
         "check": "Watch on_time_rate@kpi_on_time[MUM]",
-        "pass_if": "At least 0.9437, the edge of the normal range for this hour, three times in a row. The rehearsal gave 0.9689",
+        "pass_if": "At least 0.9437, where the normal range for this hour starts (usually 0.966), three times in a row. The rehearsal gave 0.9689",
         "evidence_ids": [
           "signal.json#r0",
           "derived:baseline:on_time_rate@kpi_on_time[MUM]"

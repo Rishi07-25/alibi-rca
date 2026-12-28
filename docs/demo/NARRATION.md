@@ -13,6 +13,9 @@ played at double speed. The report shown for about eight seconds at 1:08 is the 
 separately in a browser. The voice, captions and label were added afterwards; the voice is synthetic (macOS
 text-to-speech).
 
+At 3:09 the voice and the table count 7 incidents that had no cause to find as "right cause". A box added on 28 December
+shows the fair count: 43 of 49 causes named, and 7 of 7 rightly blamed on nothing. The table in the README has been corrected too.
+
 The live platform was filmed in a browser in one take. A script pressed the button with real mouse events and applied the
 patch with `git apply`. Waiting times longer than 3 seconds would be played faster and marked so; none was needed.
 

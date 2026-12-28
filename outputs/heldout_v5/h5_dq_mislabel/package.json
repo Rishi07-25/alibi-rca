@@ -15,10 +15,11 @@
       "observed_at_original": "2026-11-16T09:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-25T11:43:11.653956Z"
+    "generated_at_utc": "2026-12-28T19:08:36.472466Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "in_short": "on_time_rate for DEL fell to 0.6505 from 16 Nov 01:30 UTC, where 0.9719 is usual. A possible cause, still to be confirmed, is data:scans_landing (“output data of scans_landing shifted: delivered_rows@scans_landing[DEL] abnormal since 2026-11-16T01:30:00Z (peak z 1...”). Proposed: get the bad rows in scans_landing sent again, then reload them, which could not be rehearsed. Nothing has been changed: a person decides.",
   "verdict": "incident",
   "verdict_reason": "value 0.6505 vs baseline median 0.972 (same hour of day, n=28), robust z=-50.4",
   "verdict_evidence": [
@@ -222,6 +223,11 @@
           "result": "neutral",
           "detail": "no job failures on this component after the change",
           "evidence_ids": []
+        },
+        "wording": {
+          "result": "unknown",
+          "detail": "",
+          "evidence_ids": []
         }
       },
       "score": 4.0,
@@ -281,6 +287,11 @@
           "result": "neutral",
           "detail": "no job failures on this component after the change",
           "evidence_ids": []
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
+          "evidence_ids": []
         }
       },
       "score": 1.0,
@@ -332,6 +343,11 @@
         "runs": {
           "result": "neutral",
           "detail": "no job failures on this component after the change",
+          "evidence_ids": []
+        },
+        "wording": {
+          "result": "neutral",
+          "detail": "no new error names anything this change altered",
           "evidence_ids": []
         }
       },
@@ -1180,21 +1196,22 @@
     "quota_exhausted": false,
     "tool_calls": 4,
     "sandbox_runs": 0,
-    "wall_seconds": 1.017,
-    "cpu_seconds": 1.016,
-    "peak_memory_mb": 99.9,
-    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "wall_seconds": 2.027,
+    "cpu_seconds": 2.017,
+    "peak_memory_mb": 99.6,
+    "peak_memory_scope": "the larger of the agent process and its replay worker (each includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "f93c6e4a3b253573",
+    "config_digest": "c07b0c559e7056e2",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
       "baseline.v1": "140219de89ec",
       "diagnosis.v1": "45efe1f35f6c",
       "hypotheses.v1": "81774d7efbaf",
+      "leads.v3": "282cc59a58bd",
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
@@ -1204,7 +1221,7 @@
       "data_quality": "1e712f3f11f0",
       "gcp": "c37f8b5fa98b",
       "generic": "f4db101d1def",
-      "infra_config": "1d6d731db56d",
+      "infra_config": "8ff404a21688",
       "pipeline": "ae83d8f260b8",
       "schema": "7c50f13afa96",
       "sql": "cd5d77982458"
@@ -1224,7 +1241,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "a2964e24c48229ce",
-    "git_commit": "d43bda40ff47"
+    "git_commit": "23176449481e"
   },
   "bundle_notes": {
     "files": [
@@ -1401,7 +1418,7 @@
       "factors": [
         "the cause is SUSPECTED, not proven",
         "the change could not be rehearsed",
-        "critical or customer-facing: billing_extract, ops_weekly, sla_report",
+        "it reaches critical or customer-facing components: billing_extract, ops_weekly, sla_report",
         "it depends on someone outside the team"
       ]
     },
@@ -1518,7 +1535,7 @@
       {
         "when": "after the change",
         "check": "Watch on_time_rate@ontime_kpi[DEL]",
-        "pass_if": "At least 0.9496, the edge of the normal range for this hour, three times in a row",
+        "pass_if": "At least 0.9496, where the normal range for this hour starts (usually 0.9719), three times in a row",
         "evidence_ids": [
           "signal.json#r0",
           "derived:baseline:on_time_rate@ontime_kpi[DEL]"

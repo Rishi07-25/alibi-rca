@@ -178,7 +178,7 @@ because only it can say PROVEN, it has two more errors at high confidence.
 **Current version, run again on everything.** It has now been corrected with sets 3 to 5 in view, so these numbers are
 optimistic.
 
-| set | cause right | recommendation fully right | wrong at high confidence |
+| set | right: cause named, or rightly none | recommendation fully right | wrong at high confidence |
 |---|---|---|---|
 | development (19) | 19/19 | 19/19 | 0/19 |
 | 1 (15) | 12/15 | 12/15 | 3/15 |
@@ -187,7 +187,9 @@ optimistic.
 | 4 (15) | 15/15 | 15/15 | 0/15 |
 | 5 (26) | 23/26 | 25/26 | 2/26 |
 
-All 105 incidents gave the same answer in two runs. Set 1 went from 2 to 3 errors at high confidence: in
+This was last run on 2026-12-29, twice for each incident: all 105 gave the same answer both times, and the same
+causes and recommendations as before the reading and security changes of 28 December. One development incident without replay material went from
+SUSPECTED to SUPPORTED, as its answer key expects. Set 1 went from 2 to 3 errors at high confidence: in
 `ho_false_seasonal` Alibi now blames the partner errors as SUPPORTED instead of SUSPECTED. Those errors do drop rows in
 that incident, which is the flaw in answer key 1 described below. Every table is in `docs/results/`:
 `heldout_v3_first_run.md` to `heldout_v5_first_run.md`, and the `_final.md` files for the current version.
@@ -213,7 +215,7 @@ the Level 2 version; the Level 1 packages are in the Git history at commit `4d6c
 
 **Commit IDs.** On 2026-12-22 the author details on earlier commits were corrected, which changed every commit ID but
 no file contents or dates. The packages in `outputs/` (except `outputs/llm/`) and `examples/outputs/` were last regenerated
-on 2026-12-29 and record the commit that made them.
+on 2026-12-29. They record commits `41c8575`, `2317644` or `4812250`, because documents were committed while the runs went on.
 
 ## Both held-out sets side by side (Alibi = full version, reduced mode)
 

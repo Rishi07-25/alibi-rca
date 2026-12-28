@@ -221,6 +221,7 @@ It proposes no change, and lists what to collect.
 56
 00:03:09,674 --> 00:03:15,127
 On 56 new simulated incidents, the first run found the right cause in 50,
+[Correction: right cause 43 of 49, rightly blamed nothing 7 of 7]
 
 57
 00:03:15,127 --> 00:03:18,076

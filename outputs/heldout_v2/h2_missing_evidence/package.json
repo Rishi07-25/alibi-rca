@@ -15,10 +15,11 @@
       "observed_at_original": "2026-11-21T09:00:00+05:30",
       "evidence_id": "signal.json#r0"
     },
-    "generated_at_utc": "2026-12-25T11:43:17.808827Z"
+    "generated_at_utc": "2026-12-28T19:06:29.406730Z"
   },
   "mode": "reduced_no_llm",
   "mode_note": "REDUCED MODE (--no-llm): no language model was used. Hypotheses and prose are templated by code. Detection, checks, replay and confidence rules are unchanged.",
+  "in_short": "otd_rate for DEL fell to 0.9282 from 21 Nov 03:30 UTC, where 0.9625 is usual. The evidence does not show what caused it, so no cause is named and no fix is proposed. Nothing has been changed: a person decides.",
   "verdict": "incident",
   "verdict_reason": "value 0.9282 vs baseline median 0.9625 (same hour of day, n=28), robust z=-5.8",
   "verdict_evidence": [
@@ -321,21 +322,22 @@
     "quota_exhausted": false,
     "tool_calls": 0,
     "sandbox_runs": 0,
-    "wall_seconds": 0.849,
-    "cpu_seconds": 0.849,
-    "peak_memory_mb": 100.4,
-    "peak_memory_scope": "whole process (includes earlier runs in the same process)",
+    "wall_seconds": 1.06,
+    "cpu_seconds": 1.044,
+    "peak_memory_mb": 101.0,
+    "peak_memory_scope": "the larger of the agent process and its replay worker (each includes earlier runs in the same process)",
     "gpu": "none used"
   },
   "reproducibility": {
     "alibi_version": "0.1.0",
-    "config_digest": "f93c6e4a3b253573",
+    "config_digest": "c07b0c559e7056e2",
     "replay_threshold": 0.8,
     "seed": 7,
     "prompt_hashes": {
       "baseline.v1": "140219de89ec",
       "diagnosis.v1": "45efe1f35f6c",
       "hypotheses.v1": "81774d7efbaf",
+      "leads.v3": "282cc59a58bd",
       "tool_plan.v1": "f1501eb693d4"
     },
     "playbook_hashes": {
@@ -345,7 +347,7 @@
       "data_quality": "1e712f3f11f0",
       "gcp": "c37f8b5fa98b",
       "generic": "f4db101d1def",
-      "infra_config": "1d6d731db56d",
+      "infra_config": "8ff404a21688",
       "pipeline": "ae83d8f260b8",
       "schema": "7c50f13afa96",
       "sql": "cd5d77982458"
@@ -365,7 +367,7 @@
       "pyyaml": "6.0.2"
     },
     "bundle_digest": "c2f85ddd00737257",
-    "git_commit": "d43bda40ff47"
+    "git_commit": "41c8575367f9"
   },
   "bundle_notes": {
     "files": [
@@ -396,7 +398,7 @@
   },
   "recommendation": {
     "decision": "investigate_more",
-    "headline": "Change nothing yet. The evidence does not show a cause, so collect what is missing first.",
+    "headline": "The evidence does not show a cause yet, so make no change until what is missing has been collected.",
     "set_by": "code (alibi/remediate/); a language model cannot add or edit a proposed change",
     "status": "proposed_not_applied",
     "conditions": [],

@@ -10,11 +10,11 @@ Simulated incidents from this project's own generator. Not real production incid
 | confidence level as expected | 23/24 | 11/24 | 0/24 |
 | false alarms dismissed | 2/2 | 2/2 | 0/2 |
 | missing evidence -> UNKNOWN | 1/1 | 1/1 | 0/1 |
-| high confidence and wrong (lower is better) | 2/26 | 0/26 | 11/26 |
-| cited evidence IDs that resolve | 421/421 | 444/444 | n/a |
+| high confidence and wrong (lower is better) | 2/26 | 1/26 | 11/26 |
+| cited evidence IDs that resolve | 421/421 | 445/445 | n/a |
 | stable over repeats | 26/26 | n/a | n/a |
 | incidents where a model step fell back to code (LLM versions) | n/a | n/a | n/a |
-| median seconds | 1.315 | 0.954 | 0.0 |
+| median seconds | 2.341 | 2.169 | 0.0 |
 | median tokens | 0 | 0 | 0 |
 
 ## Per incident
@@ -60,7 +60,7 @@ Simulated incidents from this project's own generator. Not real production incid
 | h5_infra_oom | alibi_no_replay | incident | SUPPORTED (SUPPORTED) | INF-7866 | yes |
 | h5_missing_evidence | alibi_no_replay | incident | UNKNOWN (UNKNOWN) | - | yes |
 | h5_pair_1 | alibi_no_replay | incident | SUSPECTED (PROVEN) | CFG-9302 | no |
-| h5_pair_2 | alibi_no_replay | incident | SUSPECTED (PROVEN) | 23c56f7 | no |
+| h5_pair_2 | alibi_no_replay | incident | SUPPORTED (PROVEN) | 88f732a | no |
 | h5_pipeline_partial | alibi_no_replay | incident | SUSPECTED (PROVEN) | SCH-DAG-168 | yes |
 | h5_pipeline_skip | alibi_no_replay | incident | SUPPORTED (SUPPORTED) | SCH-DAG-935 | yes |
 | h5_promise_rule | alibi_no_replay | incident | SUSPECTED (SUSPECTED) | BR-175 | yes |
@@ -86,7 +86,7 @@ Simulated incidents from this project's own generator. Not real production incid
 | h5_infra_oom | loudest_error | incident | None (SUPPORTED) | INF-7866 | yes |
 | h5_missing_evidence | loudest_error | incident | None (UNKNOWN) | - | no |
 | h5_pair_1 | loudest_error | incident | None (PROVEN) | CFG-9302 | no |
-| h5_pair_2 | loudest_error | incident | None (PROVEN) | 23c56f7 | no |
+| h5_pair_2 | loudest_error | incident | None (PROVEN) | 88f732a | no |
 | h5_pipeline_partial | loudest_error | incident | None (PROVEN) | EVT-432 | no |
 | h5_pipeline_skip | loudest_error | incident | None (SUPPORTED) | SCH-DAG-935 | yes |
 | h5_promise_rule | loudest_error | incident | None (SUSPECTED) | EVT-891 | no |

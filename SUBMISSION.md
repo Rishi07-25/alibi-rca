@@ -18,4 +18,4 @@ Where each required item is in this repository. Everything is simulated or hand-
 | Demo video | [docs/demo/alibi_level2_demo.mp4](docs/demo/alibi_level2_demo.mp4): both levels, the live platform and the local model, 3:30. Narration and sources in [docs/demo/NARRATION.md](docs/demo/NARRATION.md). The two Level 1 videos are beside it. |
 | Presentation | Submitted as a separate link; made with Claude (see the usage declaration). Claims checked in [docs/DECK_CHECK.md](docs/DECK_CHECK.md), live demo script above |
 
-120 packages in the repository, each with its trace and report (checked 2026-12-25).
+120 packages in the repository, each with its trace and report (checked 2026-12-29).
