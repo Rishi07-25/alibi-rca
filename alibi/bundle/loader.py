@@ -46,7 +46,17 @@ from alibi.investigate.lineage import norm
 from alibi.timeutil import LEADING_TS, parse_ts
 
 TS_KEYS = ("ts", "timestamp", "time", "datetime", "observed_at", "fired_at", "at", "date", "event_time", "created_at")
-SIGNAL_TS_KEYS = ("executed_at", "occurred_at", "detected_at", "opened_at", "started_at", "created", "eventtime", "updated_at")
+SIGNAL_TS_KEYS = (
+    "executed_at",
+    "occurred_at",
+    "date_happened",
+    "detected_at",
+    "opened_at",
+    "started_at",
+    "created",
+    "eventtime",
+    "updated_at",
+)
 CATALOG_KEYS = ("tier", "criticality", "customer_facing", "business_impact", "sla", "slo", "consumers")
 COMPONENT_KEYS = ("component", "service", "job", "job_name", "table", "source", "pipeline", "task", "resource", "target")
 COMPONENT_KEYS += ("task_id", "dag_id", "workflow", "table_id", "model", "dataset", "test", "cmdb_ci")
@@ -269,6 +279,11 @@ def _ingest(
         for rec, first, last in planned:
             _change(bundle, relpath, gw.store.line_id(relpath, first, last), rec)
         return "changes", f"change calendar ({len(planned)} entries)"
+    mails = exports.notices(text)
+    if mails:
+        for rec, first, last in mails:
+            _change(bundle, relpath, gw.store.line_id(relpath, first, last), rec)
+        return "changes", f"mailbox ({len(mails)} notices)"
     entries = prose.calendar_entries(text) if "BEGIN:VCALENDAR" in text[:200] else []
     if entries:
         zone = bundle.time_styles[relpath][0] or UTC
@@ -323,7 +338,7 @@ def _by_columns(
     if records and any(isinstance(v, list) for v in records[0][0].values()):  # the time may sit in a list of targets
         records = [(rec | {"first_time": t} if (t := _time_inside(rec)) else rec, line) for rec, line in records]
     rows = [rec for rec, _ in records]
-    if kind not in (*_READABLE, "unknown", "catalog", "schema", "maintenance") or len(rows) < 2:
+    if kind not in (*_READABLE, "unknown", "catalog", "schema", "maintenance", "events") or len(rows) < 2:
         return None
     shape = tables.profile(rows, bundle.time_styles.get(relpath, (None, False))[1])
     found = shape.kind()
@@ -333,6 +348,8 @@ def _by_columns(
     if kind in _READABLE and _reads_well(kind, rows) and not (kind == hint == "changes" and figures_only):
         return None
     if found is None or (kind in ("catalog", "maintenance", "schema") and not (found == "changes" or found == "metrics")):
+        return None
+    if kind == "events" and not figures_only:
         return None
     if kind in ("runs", "changes") and found != kind and not (kind == "changes" and figures_only):
         return None
@@ -653,6 +670,7 @@ def _alert(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
             fired_at_raw=raw,
             severity=_str(get(rec, "severity", "priority", "level")),
             message=str(get(rec, "message", "description", "summary", "text") or ""),
+            over=str(get(rec, "status", "state") or "").lower() in ("closed", "resolved", "ok", "cleared", "inactive"),
         )
     )
 
@@ -806,6 +824,8 @@ def _all_text(rec: Record) -> str:
 
 def _event(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
     ts, raw = _ts(bundle, relpath, get(rec, "start", "started_at", "began_at", *TS_KEYS))
+    if ts is None and not get(rec, "status", "impact", "summary", "description", "title", "message"):
+        return  # a settings file or a sample of messages, not something that happened
     end, _ = _ts(bundle, relpath, get(rec, "end", "resolved_at", "ended_at"))
     bundle.events.append(
         ExternalEvent(
@@ -1133,7 +1153,7 @@ def _choose_signal(bundle: Bundle, gw: ReadOnlyGateway, candidates: list[tuple[i
             bundle.signal = signal
             return
     if bundle.alerts:
-        first = sorted(bundle.alerts, key=lambda a: (a.fired_at is None, a.fired_at or _EPOCH0))[0]
+        first = sorted(bundle.alerts, key=lambda a: (a.over, a.fired_at is None, a.fired_at or _EPOCH0))[0]
         bundle.problems.append(f"no signal file; using earliest alert {first.evidence_id} as the signal")
         bundle.signal = Signal(
             evidence_id=first.evidence_id,

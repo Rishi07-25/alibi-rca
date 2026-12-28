@@ -30,7 +30,18 @@ def report_strength(text: str) -> int:
     letter = len(set(_LETTER.findall(text)))
     if _is_letter(text):  # whatever language it is written in
         trouble, letter = max(trouble, 1), max(letter, 2)
+    if chat_times(text):
+        trouble, letter = max(trouble, 1), max(letter, 1)
     return trouble + 2 * letter if trouble and (letter or trouble >= 3) else 0
+
+
+_CHAT_LINE = re.compile(r"(?m)^\[(\d{1,2}:\d{2})(?::\d{2})?\]\s+[^\W\d_][^:\n]{1,60}:\s")
+
+
+def chat_times(text: str) -> list[str]:
+    """The clock times of a conversation that is written as "[hh:mm] Name: text" under one date."""
+    times = _CHAT_LINE.findall(text)
+    return times if len(times) >= 3 else []
 
 
 def _is_letter(text: str) -> bool:
@@ -45,6 +56,9 @@ _MESSAGE_START = re.compile(r"^(?:\[|-{2,}\s*|\*\*|(?:Date|Sent|Fecha|Data|Datum
 
 def last_message(text: str, us_dates: bool = False) -> str | None:
     """The time of the last message, for a text that holds several. By then everything that was said was known."""
+    clocks = chat_times(text)
+    if clocks and (day := find_time(text.split("[", 1)[0], us_dates)) is not None:
+        return f"{day[0].date().isoformat()} {clocks[-1]}"
     times = []
     for line in text.splitlines():
         m = _MESSAGE_START.match(line)

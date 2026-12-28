@@ -396,7 +396,7 @@ def _without_lineage(s: Suspect, bundle: Bundle, det: Detection, index: MetricIn
         if lag >= -0.25 and steps <= (1 if sparse and not effect else 2):
             text = f"{label} began to move within {max(lag, 0):.1f} h of it"
             s.checks["output"] = Check("for", text, s.evidence[:1], coincidence=True)
-        elif lag > 6 and not sparse:
+        elif lag > 6 and (not sparse or steps > 4):
             s.checks["output"] = Check("against", f"{label} stayed normal for {lag:.0f} h after it", s.evidence[:1])
     elif s.checks["output"].result == "unknown" and bundle.signal and bundle.signal.kind == "job_failure":
         fine = [r for r in _signal_runs(bundle) if s.ts < r.started_at <= observed and not failed(r.status)]

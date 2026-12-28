@@ -610,6 +610,8 @@ _PER_RECORD = (
     ("schema registry versions", _is_schema_version, _schema_version),
     ("Datadog events", _is_monitor_event, _monitor_event),
     ("log search result", exports.is_search_result, exports.search_result),
+    ("inventory with expiry dates", exports.is_expiring, exports.expiring),
+    ("warehouse query history", exports.is_warehouse_query, exports.warehouse_query),
 )
 
 

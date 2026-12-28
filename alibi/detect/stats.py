@@ -173,7 +173,8 @@ class MetricIndex:
         if near is not None:
             return near
         # An hourly export is often taken a while before the report about it is finished.
-        reach = 2.5 * self.cadence(key) if self.is_sparse(key) else EXPORT_LAG
+        # A row for a day is about the whole day, and reports are often written after a weekend.
+        reach = 3.5 * self.cadence(key) if self.is_sparse(key) else EXPORT_LAG
         past = [p for p in self._series[key] if p.ts <= ts and ts - p.ts <= reach]
         return past[-1] if past else None
 

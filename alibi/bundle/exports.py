@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import datetime, tzinfo
+from datetime import datetime, timedelta, tzinfo
 from typing import Any
 
 from alibi.bundle.parse import get
@@ -44,6 +44,70 @@ def search_result(r: Record) -> list[Item]:
         "host": r.get("host"),
     }
     return [("logs", rec, r)]
+
+
+_STATEMENT = re.compile(
+    r"(?is)^\s*(?:grant|revoke|alter|drop|truncate|undrop|comment\s+on)\b|"
+    r"^\s*create\s+(?:or\s+replace\s+)?(?:secure\s+)?(?:row\s+access\s+policy|masking\s+policy|function|procedure|view|"
+    r"materialized\s+view|dynamic\s+table|task|stream|pipe|stage|file\s+format|role|index|trigger|policy)\b"
+)
+_ON_OBJECT = re.compile(
+    r"(?i)\b(?:table|view|function|procedure|task|stream|pipe|stage|policy|role|index|trigger|warehouse|on)\s+"
+    r"(?:if\s+(?:not\s+)?exists\s+)?(?:all\s+tables\s+in\s+)?([A-Za-z_][\w.\"$]*)"
+)
+
+
+def _lower(r: Record) -> Record:
+    return {str(k).lower(): v for k, v in r.items()}
+
+
+def is_warehouse_query(r: Record) -> bool:
+    low = _lower(r)
+    return "query_text" in low and any(k.startswith(("start_time", "query_start")) for k in low)
+
+
+def warehouse_query(r: Record) -> list[Item]:
+    """A row of a warehouse's query history. A statement that defines something or gives a right is a change."""
+    low = _lower(r)
+    text, error = str(low.get("query_text") or ""), low.get("error") or low.get("error_message")
+    when = next((low[k] for k in low if k.startswith(("start_time", "query_start"))), None)
+    failed = bool(error) or str(low.get("execution_status") or "").lower().startswith("fail")
+    who = str(low.get("user_name") or low.get("user") or "")
+    m = _ON_OBJECT.search(text)
+    component = m.group(1).replace('"', "").split(".")[-1] if m else None
+    name = low.get("query_id")
+    if failed:
+        message = f"{error or 'the statement failed'}: {text[:300]}"
+        return [("logs", {"ts": when, "level": "ERROR", "component": component or who, "message": message}, r)]
+    if not _STATEMENT.match(text):
+        return []
+    rec = {"id": name, "ts": when, "author": who, "component": component, "summary": text[:MAX_TEXT]}
+    return [("changes", rec, r)]
+
+
+_EXPIRY = re.compile(
+    r"(?i)^(?:not_?after|valid_?(?:until|to|till)|expir(?:y|es|ation|ed)|expires_?(?:at|on)|expir(?:y|ation)_?(?:date|time|at))"
+)
+_SUBJECT = ("common_name", "host", "name", "subject", "credential", "key_id", "account", "id")
+
+
+def _expiry_column(r: Record) -> str | None:
+    return next((k for k in r if _EXPIRY.match(str(k))), None)
+
+
+def is_expiring(r: Record) -> bool:
+    return _expiry_column(r) is not None and get(r, *_SUBJECT) is not None and get(r, "status", "message", "event") is None
+
+
+def expiring(r: Record) -> list[Item]:
+    """An inventory of certificates, keys or tokens. The moment one of them ends is a change that nobody makes."""
+    column, name = _expiry_column(r), str(get(r, *_SUBJECT))
+    if column is None or not r[column]:
+        return []
+    rest = ", ".join(f"{k} {v}" for k, v in r.items() if v not in (None, "", name) and k != column)
+    rec = {"id": f"expiry of {name}", "ts": r[column], "component": name.split(".")[0], "kind": "credential"}
+    rec["summary"] = f"the validity of {name} ended ({rest})"[:400]
+    return [("changes", rec, r)]
 
 
 def build_server(obj: Record) -> list[Item] | None:
@@ -214,6 +278,43 @@ def command(message: str) -> tuple[str, str, str | None] | None:
         return None
     who, ref = _BY.search(message), _REFERENCE.search(message)
     return m.group(1).strip(), next((g for g in who.groups() if g), "") if who else "", ref.group(1) if ref else None
+
+
+_MAIL_START = re.compile(r"(?m)^From \S+.* \d{4}\s*$")
+_MAIL_FIELD = re.compile(r"(?m)^(Subject|Date|From):\s*(.+)$")
+_SUBJECT_CODE = re.compile(r"\b[A-Z]{2,}(?:-\d+)+\b")
+NOTICE_AHEAD = timedelta(days=120)
+
+
+def notices(text: str) -> list[tuple[Record, int, int]]:
+    """The mails of a mailbox file. A notice that names a later day takes effect then, not when it was sent."""
+    starts = [m.start() for m in _MAIL_START.finditer(text)]
+    if not starts or text[: starts[0]].strip():
+        return []
+    out = []
+    for begin, end in zip(starts, [*starts[1:], len(text)], strict=True):
+        head, _, body = text[begin:end].partition("\n\n")
+        field = {k: v.strip() for k, v in _MAIL_FIELD.findall(head)}
+        sent = find_time(field.get("Date", ""))
+        if sent is None or "Subject" not in field:
+            continue
+        code, say = _SUBJECT_CODE.search(field["Subject"]), " ".join(body.split())
+        when = _takes_effect(say, sent[0]) or field["Date"]
+        rec = {"id": code.group(0) if code else field["Subject"][:60], "ts": when, "author": field.get("From", "")}
+        rec["summary"] = f"{field['Subject']}: {say}"[:MAX_TEXT]
+        out.append((rec, text.count("\n", 0, begin) + 1, text.count("\n", 0, end) + (end == len(text))))
+    return out
+
+
+def _takes_effect(say: str, sent: datetime) -> str | None:
+    """The first day after the mail was sent that its text names, in the sender's own time."""
+    at = 0
+    while (found := find_time(say[at:])) is not None:
+        day = found[0].replace(tzinfo=found[0].tzinfo or sent.tzinfo)
+        if sent.tzinfo is not None and sent < day <= sent + NOTICE_AHEAD:
+            return day.isoformat()
+        at += found[3]
+    return None
 
 
 _VEVENT = re.compile(r"BEGIN:VEVENT\r?\n(.*?)END:VEVENT", re.S)

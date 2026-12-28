@@ -45,6 +45,7 @@ class Alert:
     fired_at_raw: str | None
     severity: str | None
     message: str
+    over: bool = False  # the tool says that it was closed
 
 
 @dataclass
