@@ -52,7 +52,8 @@ _STATEMENT = re.compile(
     r"materialized\s+view|dynamic\s+table|task|stream|pipe|stage|file\s+format|role|index|trigger|policy)\b"
 )
 _ON_OBJECT = re.compile(
-    r"(?i)\b(?:table|view|function|procedure|task|stream|pipe|stage|policy|role|index|trigger|warehouse|on)\s+"
+    r"(?i)\b(?:table|view|function|procedure|task|stream|pipe|stage|policy|role|index|trigger|warehouse|database|schema|"
+    r"on(?!\s+(?:all|future|table|view|function|procedure|task|stream|pipe|stage|policy|role|index|warehouse|database|schema)\b))\s+"
     r"(?:if\s+(?:not\s+)?exists\s+)?(?:all\s+tables\s+in\s+)?([A-Za-z_][\w.\"$]*)"
 )
 
@@ -302,7 +303,7 @@ def notices(text: str) -> list[tuple[Record, int, int]]:
         when = _takes_effect(say, sent[0]) or field["Date"]
         rec = {"id": code.group(0) if code else field["Subject"][:60], "ts": when, "author": field.get("From", "")}
         rec["summary"] = f"{field['Subject']}: {say}"[:MAX_TEXT]
-        out.append((rec, text.count("\n", 0, begin) + 1, text.count("\n", 0, end) + (end == len(text))))
+        out.append((rec, text.count("\n", 0, begin) + 1, text.count("\n", 0, end) + (not text[:end].endswith("\n"))))
     return out
 
 

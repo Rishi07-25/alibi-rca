@@ -205,3 +205,48 @@ def test_review_command(out: Path) -> None:
     assert run(app, ["review", str(out), "--by", "A", "--approve", "--reject", "no"]).exit_code == 2
     done = run(app, ["review", str(out), "--by", "A", "--approve"])
     assert done.exit_code == 0 and "Approved by A" in done.output and "applied nothing" in done.output
+
+
+def test_approval_covers_the_patches_and_the_report(out: Path) -> None:
+    record(out, "approve", "A. Reviewer")
+    patch = out / "proposed_fix.patch"
+    patch.write_text(patch.read_text() + "+one more line\n")
+    state, text = status(out)
+    assert state == "awaiting_review" and "proposed_fix.patch" in text and "no longer counts" in text
+
+
+def test_a_second_question_does_not_overwrite_the_first_answer(out: Path, bundles: Path) -> None:
+    opts, bundle = Options(config=load_config()), bundles / "running_example"
+    _, first = send_back(out, bundle, opts, "A", "Why not the loudest one?")
+    kept = (first / "package.json").read_bytes()
+    _, second = send_back(out, bundle, opts, "A", "And the lineage?")
+    assert (first.name, second.name) == ("revision-2", "revision-3")
+    assert (first / "package.json").read_bytes() == kept
+
+
+def test_a_replaced_package_cannot_be_approved(out: Path, bundles: Path) -> None:
+    _, new = send_back(out, bundles / "running_example", Options(config=load_config()), "A", "And the lineage?")
+    with pytest.raises(ReviewError, match="replaced"):
+        record(out, "approve", "A")
+    assert status(out)[0] == "request_more_investigation"
+    record(new, "approve", "A")
+    assert status(new)[0] == "approve"
+
+
+def test_a_question_in_plain_words_finds_its_suspect(out: Path, bundles: Path, run_once) -> None:
+    first, _ = run_once("running_example")
+    subject = first.root_cause.suspect_id
+    pkg, _ = send_back(
+        out,
+        bundles / "running_example",
+        Options(config=load_config()),
+        "A",
+        "Are you sure about the timestamp handling refactor?",
+    )
+    assert subject in {a.subject for a in pkg.review_request.answers}
+
+
+def test_the_package_opens_with_plain_words(run_once) -> None:
+    pkg, folder = run_once("running_example")
+    assert pkg.root_cause.suspect_id in pkg.in_short and "%" in pkg.in_short and pkg.in_short.endswith("a person decides.")
+    assert pkg.in_short in (folder / "report.html").read_text().replace("&#39;", "'")

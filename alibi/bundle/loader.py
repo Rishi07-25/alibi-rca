@@ -944,13 +944,15 @@ def _log_owner(relpath: str, text: str) -> str:
 
 def _parse_text_log(bundle: Bundle, relpath: str, text: str) -> int:
     default_component = _log_owner(relpath, text)
-    count = 0
+    count = headless = 0
     for i, line in enumerate(text.splitlines(), start=1):
         s = line.strip()
         stamp = _leading_time(s)
         if stamp is None:
             if count and s and len(bundle.logs[-1].context) < MAX_CONTEXT:
                 bundle.logs[-1].context += f" {s}"
+            elif s and not count:
+                headless += 1
             continue
         ts, raw = _ts(bundle, relpath, stamp[0])
         rest = _LOG_SOURCE.sub("", s[stamp[1] :].strip(" -|]"))
@@ -984,6 +986,8 @@ def _parse_text_log(bundle: Bundle, relpath: str, text: str) -> int:
             rec = {"id": ran[2] or f"{_stem(relpath)}-{i}", "ts": ts, "kind": "command", "summary": ran[0], "author": ran[1]}
             _change(bundle, relpath, f"{relpath}#L{i}", rec)
         count += 1
+    if headless:
+        bundle.problems.append(f"{relpath}: {headless} lines before the first readable time, available to search only")
     return count
 
 

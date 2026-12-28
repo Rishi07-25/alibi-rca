@@ -5,12 +5,15 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 import os
 import random
 import shutil
 import subprocess
 import tempfile
 import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -27,8 +30,13 @@ HISTORY_DAYS = 15
 ALERT_BELOW = 0.88
 TOO_EARLY = 260  # minutes before the promise, on average
 SETTINGS = {"late_scan_window_min": 60, "grace_min": 30}
+# What the jobs accept. A value outside these is a mistake in the file, and the job that reads it stops.
+LIMITS = {"late_scan_window_min": (1, 10_080), "grace_min": (-1_440, 1_440)}
+STEP_SECONDS = 10.0  # a step or query that runs longer is stopped
 STEPS = ("sql/01_load.sql", "sql/02_parse.sql", "sql/03_on_time.sql")
 JOBS = dict(zip(STEPS, ("scan_loader", "scan_parser", "on_time_kpi"), strict=True))
+TABLES = dict(zip(STEPS, ("scans_landed", "deliveries", "on_time_kpi"), strict=True))  # what each step must leave behind
+CONFIG = "config/pipeline.yaml"
 METRICS = {
     "on_time_rate": "SELECT on_time_rate FROM on_time_kpi WHERE hub = ?",
     "minutes_before_promise": "SELECT AVG(date_diff('second', d.delivered_utc, CAST(p.promised_utc AS TIMESTAMP))) / 60.0 "
@@ -145,12 +153,18 @@ class Platform:
         env |= {
             "GIT_CONFIG_GLOBAL": os.devnull,
             "GIT_CONFIG_NOSYSTEM": "1",
+            # without this, a deleted .git would make git use whatever repository surrounds our folder
+            "GIT_CEILING_DIRECTORIES": str(self.folder.resolve()),
             "GIT_AUTHOR_DATE": stamp,
             "GIT_COMMITTER_DATE": stamp,
         }
         mail = f"{author.split()[0].lower()}@parcels.example"
         env |= {"GIT_AUTHOR_NAME": author, "GIT_COMMITTER_NAME": author, "GIT_AUTHOR_EMAIL": mail, "GIT_COMMITTER_EMAIL": mail}
-        done = subprocess.run(["git", "-C", str(self.repo), *args], env=env, capture_output=True, text=True, timeout=20)
+        command = ["git", "-C", str(self.repo), "-c", f"core.hooksPath={os.devnull}", *args]
+        try:
+            done = subprocess.run(command, env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=20)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise RuntimeError(f"git {args[0]}: {type(exc).__name__}") from exc
         if done.returncode:
             raise RuntimeError(f"git {args[0]}: {done.stderr.strip()}")
         return done.stdout
@@ -164,9 +178,10 @@ class Platform:
                     raise ValueError(f"outside the repository: {path}")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(text, encoding="utf-8")
-            self.git("add", "-A", "--", *(files or ["."]))
-            self.git("commit", "-q", "-m", message, when=moment, author=author)
-            self.last_commit = moment
+            self.git("add", "-A", *(["-f"] if files else []), "--", *(files or ["."]))
+            if self.git("diff", "--cached", "--name-only").strip():  # an edit may have been taken back again
+                self.git("commit", "-q", "-m", message, when=moment, author=author)
+                self.last_commit = moment
             return self.git("rev-parse", "--short", "HEAD").strip()
 
     def commit_edits(self) -> None:
@@ -177,13 +192,82 @@ class Platform:
 
     def healthy_files(self) -> dict[str, str]:
         """The repository's pipeline files as they were before anyone broke them."""
-        return {path: REPOSITORY[path] for path in (*STEPS, "config/pipeline.yaml") if self.read(path) != REPOSITORY[path]}
+        changed = {path: REPOSITORY[path] for path in (*STEPS, CONFIG) if self._current(path) != REPOSITORY[path]}
+        changed |= {
+            path: REPOSITORY[path] for path in ("lineage.yaml", "services.yaml") if self._current(path) != REPOSITORY[path]
+        }
+        if self._current("README.md") is None:
+            changed["README.md"] = REPOSITORY["README.md"]
+        return changed
+
+    def put_back(self) -> list[str]:
+        """Make the pipeline healthy again, whatever was done to the files or to Git. Says what it did."""
+        with self.lock:
+            try:
+                for lock in ("index.lock", "HEAD.lock"):  # left behind by a git command that a person interrupted
+                    (self.repo / ".git" / lock).unlink(missing_ok=True)
+                files = self.healthy_files()
+                # what runs is what is committed, so that has to be healthy too
+                files |= {path: REPOSITORY[path] for path in (*STEPS, CONFIG) if self._show("HEAD", path) != REPOSITORY[path]}
+                if not files:
+                    self.git("status", "--porcelain")
+                    return []
+                for path in files:
+                    self.clear_way(path)
+                self.commit("Put the pipeline back", files, "On-call engineer", self.now)
+                return [f"{', '.join(files)} back to normal"]
+            except (OSError, RuntimeError, ValueError):
+                self._new_repository()
+                return ["the repository was damaged and has been made again"]
+
+    def _new_repository(self) -> None:
+        if self.repo.is_symlink() or self.repo.is_file():
+            self.repo.unlink()
+        elif self.repo.exists():
+            shutil.rmtree(self.repo)
+        self.repo.mkdir(parents=True)
+        self.git("init", "-q", "-b", "main")
+        self.commit("Parcel pipeline", REPOSITORY, "On-call engineer", self.now)
+
+    def clear_way(self, path: str) -> None:
+        """Remove whatever stands where a file belongs: a link, a folder, or a file in place of its folder."""
+        target = self.repo
+        parts = Path(path).parts
+        for i, part in enumerate(parts, start=1):
+            target /= part
+            last = i == len(parts)
+            if target.is_symlink() or (target.is_file() and (not last or target.stat().st_nlink > 1)):
+                target.unlink()
+            elif last and target.is_dir():
+                shutil.rmtree(target)
+            elif last:
+                target.unlink(missing_ok=True)
 
     def read(self, path: str) -> str:
-        return (self.repo / path).read_text(encoding="utf-8")
+        """A file of the repository. A missing or unreadable one, or a link that leaves the repository, is an OSError."""
+        target = self.repo / path
+        if not target.resolve().is_relative_to(self.repo.resolve()) or not target.is_file():
+            raise FileNotFoundError(f"{path}: file not found")
+        try:
+            return target.read_text(encoding="utf-8")
+        except UnicodeDecodeError as exc:
+            raise OSError(f"{path}: not a UTF-8 text file") from exc
+
+    def _current(self, path: str) -> str | None:
+        try:
+            return self.read(path)
+        except OSError:
+            return None
+
+    def _show(self, revision: str, path: str) -> str | None:
+        """A file as committed, or None where that revision has no such file."""
+        try:
+            return self.git("show", f"{revision}:{path}")
+        except RuntimeError:
+            return None
 
     def settings(self) -> dict[str, Any]:
-        return _settings(self.read("config/pipeline.yaml"))
+        return _settings(self._current(CONFIG))
 
     def start(self) -> None:
         """A fresh repository and fifteen days of healthy history."""
@@ -269,7 +353,8 @@ class Platform:
         """Run the next hour. Returns the on-time rate of each hub, for hubs that got one."""
         with self.lock:
             self.commit_edits()
-            live = {path: self.git("show", f"HEAD:{path}") for path in (*STEPS, "config/pipeline.yaml")}
+            self.git("rev-parse", "HEAD")  # without a repository there is nothing to run
+            live = {path: self._show("HEAD", path) for path in (*STEPS, CONFIG)}
             self.now += timedelta(hours=1)
             hour = self.now
             scans, promises = self.feed(hour)
@@ -299,7 +384,9 @@ class Platform:
         for service, rows in self.logs.items():
             self.logs[service] = [r for r in rows if r["timestamp"] >= utc(old)]
 
-    def _pipeline(self, tables: dict[str, str], live: dict[str, str]) -> tuple[dict[str, dict[str, Any]], tuple[str, str] | None]:
+    def _pipeline(
+        self, tables: dict[str, str], live: dict[str, str | None]
+    ) -> tuple[dict[str, dict[str, Any]], tuple[str, str] | None]:
         """The three SQL steps as committed when the hour began. A step that fails stops the ones after it."""
         con = duckdb.connect(":memory:", config={"threads": 1, "memory_limit": "512MB"})
         failed = None
@@ -310,27 +397,29 @@ class Platform:
                     path.write_text(text, encoding="utf-8")
                     types = "types={'scanned_at': 'VARCHAR'}, " if name == "partner_scans" else ""
                     con.execute(f"CREATE TABLE {name} AS SELECT * FROM read_csv(?, {types}header=true)", [str(path)])
-            problem = _yaml_problem(live["config/pipeline.yaml"])
-            if problem:
-                failed = ("scan_loader", f"config/pipeline.yaml: {problem}")
+            problem = _config_problem(live[CONFIG])
             con.execute("CREATE TABLE settings (key VARCHAR, value VARCHAR)")
-            for key, value in _settings(live["config/pipeline.yaml"]).items():
+            for key, value in _settings(live[CONFIG]).items():
                 con.execute("INSERT INTO settings VALUES (?, ?)", [key, str(value)])
             con.execute("SET enable_external_access = false")
             con.execute("SET lock_configuration = true")
-            for step in () if failed else STEPS:
-                try:
-                    con.execute(live[step])
-                except (duckdb.Error, OSError) as exc:
-                    failed = (JOBS[step], " ".join(str(exc).split("\n")[0].split())[:300])
+            for step in STEPS:
+                if problem and problem[0] == JOBS[step]:
+                    failed = (problem[0], f"{CONFIG}: {problem[1]}")
+                else:
+                    failed = _step(con, step, live[step])
+                if failed:
                     break
-            out = {}
-            for hub in HUBS:
-                out[hub] = {
-                    "rate": _one(con, METRICS["on_time_rate"], hub),
-                    "landed": int(_one(con, "SELECT COUNT(*) FROM scans_landed WHERE hub = ?", hub) or 0),
-                    "margin": _one(con, METRICS["minutes_before_promise"], hub),
-                }
+            with _deadline(con):
+                out = {}
+                for hub in HUBS:
+                    out[hub] = {
+                        "rate": _one(con, METRICS["on_time_rate"], hub),
+                        "landed": int(_one(con, "SELECT COUNT(*) FROM scans_landed WHERE hub = ?", hub) or 0),
+                        "margin": _one(con, METRICS["minutes_before_promise"], hub),
+                    }
+            if not failed and all(r["rate"] is None for r in out.values()):
+                failed = ("on_time_kpi", "on_time_kpi has no on_time_rate for any hub")
             return out, failed
         finally:
             con.close()
@@ -357,7 +446,9 @@ class Platform:
         with tempfile.TemporaryDirectory(prefix="live-") as tmp:
             target = Path(tmp) / path
             target.parent.mkdir(parents=True)
-            target.write_text(self.read(path), encoding="utf-8")
+            current = self._current(path)
+            if current is not None:  # undoing a deletion starts from no file
+                target.write_text(current, encoding="utf-8")
             diff = self.git("show", "--format=", sha, "--", path)
             env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")} | {
                 "GIT_CEILING_DIRECTORIES": str(Path(tmp).parent)
@@ -365,7 +456,9 @@ class Platform:
             done = subprocess.run(
                 ["git", "apply", "-R", "-"], cwd=tmp, env=env, input=diff, capture_output=True, text=True, timeout=20
             )
-            return target.read_text(encoding="utf-8") if done.returncode == 0 else None
+            if done.returncode or not target.is_file():
+                return None
+            return target.read_text(encoding="utf-8", errors="replace")
 
     # --- alerting ---------------------------------------------------------------------------------------------
 
@@ -416,9 +509,9 @@ class Platform:
                 [{"ts": utc(t), "metric": m, "component": c, "hub": h, "value": round(v, 4)} for t, m, c, h, v in self.metrics]
             ),
             "job_runs.csv": _csv([r for r in self.runs if r["started_at"] >= utc(self.now - timedelta(days=7))]),
-            "lineage.yaml": self.read("lineage.yaml"),
-            "services.yaml": self.read("services.yaml"),
-            "config/pipeline.yaml": self.read("config/pipeline.yaml"),
+            "lineage.yaml": self._current("lineage.yaml") or "",  # a deleted file is left out, like any empty one
+            "services.yaml": self._current("services.yaml") or "",
+            CONFIG: self._current(CONFIG) or "",
             "audit_log.json": json.dumps(self.audit, indent=1),
             "partner_changelog.json": json.dumps(self.partner_news, indent=1),
         }
@@ -430,7 +523,7 @@ class Platform:
 
     def _replay_material(self, metric_sql: str) -> dict[str, str]:
         """The pipeline and this hour's input, so that the hour can be run again somewhere else with one change undone."""
-        files = {f"replay/{step}": self.read(step) for step in STEPS}
+        files = {f"replay/{step}": self._current(step) or "-- file not found\n" for step in STEPS}
         files |= {f"replay/data/{name}.csv": text for name, text in self.last_inputs.items()}
         files["replay/metric.sql"] = f"{metric_sql}\n"
         changes = []
@@ -444,8 +537,8 @@ class Platform:
                     saved = f"before/{sha}_{Path(path).name}"
                     files[f"replay/{saved}"] = without
                     changes.append({"action": "revert_sql", "change_id": sha, "target": path, "before": saved, "after": path})
-                elif path == "config/pipeline.yaml":
-                    old, new = (_settings(self.git("show", f"{r}:{path}")) for r in (f"{sha}^", sha))
+                elif path == CONFIG:
+                    old, new = (_settings(self._show(r, path)) for r in (f"{sha}^", sha))
                     current = self.settings()
                     changes += [
                         {
@@ -470,30 +563,86 @@ class Platform:
         return files if changes else {}
 
 
-def _settings(text: str) -> dict[str, Any]:
-    """The settings in the file, or none when a person's edit broke it."""
+def _load_settings(text: str | None) -> tuple[dict[str, Any], str | None]:
+    """The settings in the file and, when a person's edit broke it as a whole, what is wrong."""
+    if text is None:
+        return {}, "file not found"
     try:
-        found = yaml.safe_load(text)["settings"]
-        return dict(found) if isinstance(found, dict) else {}
-    except (yaml.YAMLError, TypeError, KeyError):
-        return {}
+        found = yaml.safe_load(text)
+    except (yaml.YAMLError, ValueError, RecursionError) as exc:
+        return {}, f"invalid YAML, {' '.join(str(exc).split())}"[:200]
+    settings = found.get("settings") if isinstance(found, dict) else None
+    if not isinstance(settings, dict):
+        return {}, "no settings found"
+    # nested values are dropped: aliases can make a tiny file expand without end
+    return {k: v if isinstance(v, str | int | float | None) else type(v).__name__ for k, v in settings.items()}, None
 
 
-def _yaml_problem(text: str) -> str | None:
+def _settings(text: str | None) -> dict[str, Any]:
+    return _load_settings(text)[0]
+
+
+def _config_problem(text: str | None) -> tuple[str, str] | None:
+    """(the job that stops, why), or None when every setting can be used."""
+    settings, problem = _load_settings(text)
+    if problem:
+        return "scan_loader", problem
+    for job, key in (("scan_loader", "late_scan_window_min"), ("on_time_kpi", "grace_min")):
+        low, high = LIMITS[key]
+        if key not in settings:
+            return job, f"setting {key} is missing"
+        value = settings[key]
+        if type(value) is not int:
+            return job, f"setting {key} must be a whole number, not {str(value)[:40]!r}"
+        if not low <= value <= high:
+            return job, f"setting {key} must be from {low} to {high}"
+    return None
+
+
+@contextmanager
+def _deadline(con: duckdb.DuckDBPyConnection) -> Iterator[None]:
+    """Stop whatever runs on this connection after STEP_SECONDS, so that an edit cannot hang the platform."""
+    done = threading.Event()
+
+    def watch() -> None:
+        if done.wait(STEP_SECONDS):
+            return
+        while not done.wait(0.05):  # again and again: a later query must not start an endless run either
+            con.interrupt()
+
+    watcher = threading.Thread(target=watch, daemon=True)
+    watcher.start()
     try:
-        return None if isinstance(yaml.safe_load(text)["settings"], dict) else "no settings found"
-    except yaml.YAMLError as exc:
-        return f"invalid YAML, {' '.join(str(exc).split())}"[:200]
-    except (TypeError, KeyError):
-        return "no settings found"
+        yield
+    finally:
+        done.set()
+        watcher.join()
+
+
+def _step(con: duckdb.DuckDBPyConnection, step: str, sql: str | None) -> tuple[str, str] | None:
+    """Run one SQL file. Returns (job, error) when it fails."""
+    if sql is None:
+        return JOBS[step], f"{step}: file not found"
+    try:
+        with _deadline(con):
+            con.execute(sql)
+            made = con.execute("SELECT COUNT(*) FROM information_schema.tables WHERE lower(table_name) = ?", [TABLES[step]])
+            if not made.fetchone()[0]:
+                return JOBS[step], f"{step} did not create the table {TABLES[step]}"
+    except duckdb.InterruptException:
+        return JOBS[step], f"{step} ran longer than {STEP_SECONDS:g} seconds and was stopped"
+    except Exception as exc:  # whatever a hand-written statement raises, it is this job that failed
+        return JOBS[step], " ".join(str(exc).split("\n")[0].split())[:300]
+    return None
 
 
 def _one(con: duckdb.DuckDBPyConnection, sql: str, hub: str) -> float | None:
     try:
         row = con.execute(sql, [hub]).fetchone()
-    except duckdb.Error:  # the table does not exist because its step failed
+        value = float(row[0]) if row and row[0] is not None else None
+    except (duckdb.Error, TypeError, ValueError, OverflowError):  # no such table, or not a number
         return None
-    return float(row[0]) if row and row[0] is not None else None
+    return value if value is not None and math.isfinite(value) else None
 
 
 def _csv(rows: list[dict[str, Any]]) -> str:

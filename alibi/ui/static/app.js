@@ -18,6 +18,11 @@ const svg = (tag, attrs = {}, text) => {
   if (text !== undefined) node.textContent = text;
   return node;
 };
+// Live regions are only written when the words change, so nothing is announced twice.
+const setText = (node, text) => { if (node.textContent !== text) node.textContent = text; };
+// Redrawn controls are found again by their data-key, so keyboard focus can be put back.
+const heldKey = (box) => (box.contains(document.activeElement) ? document.activeElement.dataset.key : null);
+const refocus = (box, key) => { if (key) box.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true }); };
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const human = (name) => String(name ?? "").replace(/_/g, " ");
 const sentence = (text) => (text ? text[0].toUpperCase() + text.slice(1) : "");
@@ -53,7 +58,7 @@ async function api(path, body) {
 }
 
 function showProblem(text) {
-  $("problem").textContent = text || "";
+  setText($("problem"), text || "");
   $("problem").hidden = !text;
 }
 
@@ -67,14 +72,16 @@ function nameOf(bundle) {
 }
 
 function drawIncidents() {
+  const held = heldKey($("incidents"));
   $("incidents").replaceChildren(...app.bundles.map((b) => {
     const s = b.signal;
     const share = isShare(s.value, s.threshold);
-    return el("button", { type: "button", class: "incident", "aria-current": String(b === app.selected), onclick: () => select(b) },
+    return el("button", { type: "button", class: "incident", "data-key": b.id, "aria-current": String(b === app.selected), onclick: () => select(b) },
       el("strong", {}, nameOf(b)),
       el("span", { class: "value" }, typeof s.value === "number" ? amount(s.value, share) : ""),
       el("small", {}, [s.segment, human(b.id)].filter(Boolean).join(", ")));
   }));
+  refocus($("incidents"), held);
 }
 
 function select(bundle) {
@@ -118,7 +125,8 @@ function resetRun() {
   app.evidence.clear();
   for (const id of ["preview", "chart", "suspects-section", "answer", "fix", "review", "trace"]) $(id).hidden = true;
   for (const id of ["suspects", "answer", "fix", "review", "trace-steps", "plot"]) $(id).replaceChildren();
-  $("now").textContent = "";
+  setText($("now"), "");
+  setText($("outcome"), "");
   drawStages(null, {});
 }
 
@@ -134,10 +142,13 @@ function drawStages(active, notes) {
 async function investigate(description, sentBackAs) {
   if (app.busy || !app.selected) return;
   app.busy = true;
+  // "Send back" starts a new run, which redraws the review panel that has focus.
+  const held = heldKey($("review"));
   resetRun();
   if (!sentBackAs) app.described = Boolean(description);
   const token = (app.token += 1);
-  $("investigate").disabled = true;
+  // aria-disabled, not disabled: a disabled button drops keyboard focus. app.busy blocks a second run.
+  $("investigate").setAttribute("aria-disabled", "true");
   $("investigate").textContent = "Investigating";
   $("kicker").textContent = "Investigating";
   $("kicker").className = "kicker wait";
@@ -155,8 +166,9 @@ async function investigate(description, sentBackAs) {
     $("kicker").textContent = "Stopped";
   } finally {
     app.busy = false;
-    $("investigate").disabled = false;
+    $("investigate").removeAttribute("aria-disabled");
     $("investigate").textContent = "Investigate again";
+    if (document.activeElement === document.body) refocus($("review"), held);
   }
 }
 
@@ -199,7 +211,7 @@ function showStep(step, seen) {
   drawStages(stage, seen.notes);
   const what = sentence(human(step.action));
   const about = [step.suspect || step.tool, step.tool ? step.args?.pattern : null, step.reason].filter(Boolean).join(": ");
-  $("now").textContent = `${what}${about ? `: ${about}` : ""}`;
+  setText($("now"), `${what}${about ? `: ${about}` : ""}`);
   $("trace-steps").append(el("li", {}, el("span", { class: "mono" }, `${step.t_ms} ms`), el("strong", {}, step.stage), el("span", {}, what), el("span", {}, about)));
 }
 
@@ -214,8 +226,9 @@ function finish(id, update, seen) {
   seen.notes.diagnose = incident ? sentence(pkg.confidence.level.toLowerCase()) : "Dismissed";
   seen.notes.recommend = DECISIONS[pkg.recommendation.decision];
   drawStages("finished", seen.notes);
-  $("now").textContent = `Finished in ${pkg.usage.wall_seconds.toFixed(1)} seconds of agent time, ${pkg.usage.llm_calls} model calls. The steps above were shown at reading speed.`;
+  setText($("now"), `Finished in ${pkg.usage.wall_seconds.toFixed(1)} seconds of agent time, ${pkg.usage.llm_calls} model calls. The steps above were shown at reading speed.`);
   drawHeadline(pkg);
+  setText($("outcome"), `${$("kicker").textContent}. ${$("title").textContent}.`);
   if (redraw) redraw(pkg);
   if (pkg.suspects.length) drawSuspects(pkg);
   drawAnswer(pkg, path);
@@ -396,11 +409,11 @@ function fold(title, ...children) {
 
 function drawReview(id, pkg) {
   const status = el("p", { role: "status" }, "Alibi stops here and waits for a person. It can't approve its own answer, and nothing has been changed or applied.");
-  const reviewer = el("input", { id: "reviewer", autocomplete: "name", maxlength: "80" });
-  const note = el("input", { id: "review-note", maxlength: "1000" });
+  const reviewer = el("input", { id: "reviewer", "data-key": "reviewer", autocomplete: "name", maxlength: "80" });
+  const note = el("input", { id: "review-note", "data-key": "review-note", maxlength: "1000" });
   const labels = { approve: "Approve", reject: "Reject", request_more_investigation: "Send back with a question" };
   const buttons = pkg.human_gate.options.map((option) => el("button", {
-    type: "button", "aria-pressed": "false",
+    type: "button", "aria-pressed": "false", "data-key": option,
     onclick: async (event) => {
       const pressed = event.currentTarget;
       try {
@@ -485,7 +498,8 @@ const resizer = new ResizeObserver(() => { if (redraw && !$("chart").hidden) red
 let opener = null;
 function openEvidence(id) {
   const item = app.evidence.get(id);
-  opener = document.activeElement;
+  // A chip followed from inside the drawer is redrawn away, so keep the original opener.
+  if ($("drawer").hidden) opener = document.activeElement;
   const lines = item.context.length ? item.context : item.text.split("\n");
   const start = item.context.length ? item.context_start : item.line_start;
   const hit = (n) => item.line_start === null || !item.context.length || (n >= item.line_start && n <= item.line_end);
@@ -495,11 +509,12 @@ function openEvidence(id) {
   };
   const close = el("button", { type: "button", class: "quiet", onclick: closeEvidence }, "Close");
   $("drawer").replaceChildren(
-    el("header", {}, el("div", {}, el("h2", {}, "Evidence"), el("p", { class: "mono" }, item.id)), close),
+    el("header", {}, el("div", {}, el("h2", { id: "drawer-title" }, "Evidence"), el("p", { class: "mono" }, item.id)), close),
     el("pre", {}, lines.map((text, i) => el("span", { class: mark(text, start + i) }, start ? el("i", {}, String(start + i)) : null, pretty(text)))),
     el("p", {}, item.kind === "derived" ? "Worked out by code from the records below." : `Read from ${item.source} in the bundle. Personal data is masked before anyone sees it.`),
     el("div", {}, chips(item.derived_from, 12)));
   $("drawer").hidden = false;
+  setBackground(true);
   close.focus();
 }
 
@@ -511,8 +526,15 @@ function pretty(text) {
   return text;
 }
 
+// While the drawer is open, the page behind it is out of reach of the keyboard and screen readers.
+function setBackground(inert) {
+  for (const node of document.querySelectorAll(".top, .layout")) node.inert = inert;
+}
+
 function closeEvidence() {
+  if ($("drawer").hidden) return;
   $("drawer").hidden = true;
+  setBackground(false);
   if (opener?.isConnected) opener.focus();
   opener = null;
 }

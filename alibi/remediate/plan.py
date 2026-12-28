@@ -447,7 +447,7 @@ def _risk_level(run: Run, plan: Plan, impact: Impact) -> tuple[list[str], str]:
     critical = {norm(b["component"]) for b in business_impact(run) if b["critical"]}
     names = [c.component for c in impact.components if norm(c.component) in critical]
     if names:
-        add(1, f"critical or customer-facing: {', '.join(names)}")
+        add(1, f"it reaches critical or customer-facing components: {', '.join(names)}")
     if any(a.change_type == "permission" for a in actions):
         add(1, "it changes who can reach the data")
     if any(a.made_by != "our team" for a in actions):
@@ -541,21 +541,24 @@ def _goal(run: Run, plan: Plan) -> str | None:
     limit = sig.threshold if sig else None
     band = normal_range(run)
     edge = (band[0] if drop else band[1]) if band else None
+    median = sum(band) / 2 if band else None
+    usual = f"{edge:.4g} (usually {median:.4g})" if edge is not None else ""
     if edge is None and limit is None:
         return None
     if r.status == "passed" and r.after is not None and edge is not None and (r.after < edge if drop else r.after > edge):
-        reach = limit if limit is not None and r.clears_alert else r.after
+        noise = (edge - median) if median is not None else 0.0  # what the figure moves by on ordinary days
+        reach = limit if limit is not None and r.clears_alert else r.after + noise
         rest = [
             x.suspect_id
             for x in run.replay.per_suspect
             if _share(x) >= MATERIAL and x.suspect_id not in {c.facts.suspect.id for c in plan.candidates}
         ]
         gap = f", because of what is left: {', '.join(rest)}" if rest else ""
-        return f"{side.capitalize()} {reach:.4g} three times in a row. The rehearsal gave {r.after:.4g}. Expect it to stay a little short of the normal {edge:.4g}{gap}"
+        return f"{side.capitalize()} {reach:.4g} three times in a row. The rehearsal gave {r.after:.4g}. Expect it to stay a little short of the normal range, which starts at {usual}{gap}"
     if edge is None:
         goal = f"{side.capitalize()} {limit:g}, the alert threshold, three times in a row"
     else:
-        goal = f"{side.capitalize()} {edge:.4g}, the edge of the normal range for this hour, three times in a row"
+        goal = f"{side.capitalize()} {edge:.4g}, where the normal range for this hour starts (usually {median:.4g}), three times in a row"
         if limit is not None and (limit > edge if drop else limit < edge):
             goal += f", and past the alert threshold of {limit:g}"
     return goal + (f". The rehearsal gave {r.after:.4g}" if r.after is not None else "")
@@ -742,7 +745,7 @@ def _no_change(run: Run) -> Recommendation:
     return _without_change(
         run,
         "no_change",
-        "Change nothing. The signal is a false alarm.",
+        "The signal is a false alarm, so there is nothing to fix.",
         [Cited(text=det.reason, evidence_ids=det.evidence)],
         steps,
         nothing,
@@ -784,7 +787,7 @@ def _investigate_more(run: Run) -> Recommendation:
         risk="A change made now would be a guess, and could hide the real fault or add a second one.",
         mitigation="Collect the evidence below first, then run Alibi again.",
     )
-    headline = "Change nothing yet. The evidence does not show a cause, so collect what is missing first."
+    headline = "The evidence does not show a cause yet, so make no change until what is missing has been collected."
     return _without_change(run, "investigate_more", headline, why, steps, impact, [risk])
 
 

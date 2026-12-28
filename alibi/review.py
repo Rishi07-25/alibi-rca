@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -23,6 +24,9 @@ from alibi.timeutil import iso
 
 DECISIONS = ("approve", "reject", "request_more_investigation")
 REVIEW_FILE = "review.json"
+SEEN_FILES = ("report.html", "proposed_fix.patch", "rollback.patch")  # what a person reads or uses besides the package
+MAX_WIDER = 6  # doublings of the window, enough for more than a month
+_REVISION = re.compile(r"revision-(\d+)")
 
 
 class ReviewError(ValueError):
@@ -40,6 +44,32 @@ def package_digest(out_dir: Path) -> str:
     return hashlib.sha256((Path(out_dir) / "package.json").read_bytes()).hexdigest()
 
 
+def _files_digest(out_dir: Path) -> dict[str, str | None]:
+    """The report and the patches that go with a package. A missing one is noted as missing."""
+    paths = {name: Path(out_dir) / name for name in SEEN_FILES}
+    return {n: hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None for n, p in paths.items()}
+
+
+def _family(out_dir: Path) -> tuple[Path, int]:
+    """(folder of the first package, number of this one). Later packages sit next to each other in the first folder."""
+    here = Path(out_dir).resolve()
+    m = _REVISION.fullmatch(here.name)
+    if m and (here.parent / "package.json").is_file():
+        return here.parent, int(m.group(1))
+    return here, 1
+
+
+def _revisions(first: Path) -> list[int]:
+    return sorted(int(m.group(1)) for p in first.iterdir() if p.is_dir() and (m := _REVISION.fullmatch(p.name)))
+
+
+def newer_package(out_dir: Path) -> Path | None:
+    """The newest investigation that a person asked for after this package, if there is one."""
+    first, number = _family(out_dir)
+    done = [n for n in _revisions(first) if n > number and (first / f"revision-{n}" / "package.json").is_file()]
+    return first / f"revision-{done[-1]}" if done else None
+
+
 def record(out_dir: Path, decision: str, by: str, note: str = "") -> dict[str, Any]:
     """Write a person's decision. Raises ReviewError if the decision is not complete enough to stand."""
     by, note = by.strip()[:80], note.strip()[:1000]
@@ -54,6 +84,8 @@ def record(out_dir: Path, decision: str, by: str, note: str = "") -> dict[str, A
         raise ReviewError("say what should be looked at")
     if decision == "approve" and rec["risk_level"]["level"] == "HIGH" and not note:
         raise ReviewError("the risk is HIGH, so say why you accept it")
+    if decision == "approve" and (newer := newer_package(out_dir)) is not None:
+        raise ReviewError(f"this package was sent back and {newer.name} replaced it, so decide on {newer}")
     earlier = current(out_dir)
     review = {
         "decision": decision,
@@ -61,6 +93,7 @@ def record(out_dir: Path, decision: str, by: str, note: str = "") -> dict[str, A
         "note": note,
         "decided_at": iso(datetime.now(UTC)),
         "package_sha256": package_digest(out_dir),
+        "files_sha256": _files_digest(out_dir),
         "recommendation": rec["headline"],
         "risk_level": rec["risk_level"]["level"],
         "applied": False,
@@ -84,6 +117,10 @@ def status(out_dir: Path) -> tuple[str, str]:
     who = f"{review['decided_by']} at {review['decided_at']}"
     if review["package_sha256"] != package_digest(out_dir):
         return "awaiting_review", f"The package changed after the decision by {who}, so that decision no longer counts."
+    seen = review.get("files_sha256")
+    changed = [n for n, digest in _files_digest(out_dir).items() if seen and seen.get(n) != digest]
+    if changed:
+        return "awaiting_review", f"{', '.join(changed)} changed after the decision by {who}, so that decision no longer counts."
     text = {
         "approve": f"Approved by {who}. Alibi applied nothing: a person makes the change through the normal release.",
         "reject": f"Rejected by {who}: {review['note']}",
@@ -99,9 +136,11 @@ def reinvestigate(out_dir: Path, bundle: Path | SourceAdapter, opts: Options, by
     """
     out_dir = Path(out_dir)
     previous = load_package(out_dir)
-    revision = (previous["review_request"] or {"revision": 1})["revision"] + 1
+    asked_before = (previous["review_request"] or {"revision": 1})["revision"]
+    first, number = _family(out_dir)
+    revision = max([asked_before, number, *_revisions(first)]) + 1  # an earlier answer is never written over
     cause = previous["root_cause"]["suspect_id"] if previous["root_cause"] else "no named cause"
-    wider = opts.config.investigate.lookback_hours * 2 ** (revision - 1)
+    wider = opts.config.investigate.lookback_hours * 2 ** min(asked_before, MAX_WIDER)
     config = opts.config.model_copy(update={"investigate": opts.config.investigate.model_copy(update={"lookback_hours": wider})})
     run = Run(bundle, replace(opts, config=config))
     run.review_request = ReviewRequest(
@@ -114,7 +153,6 @@ def reinvestigate(out_dir: Path, bundle: Path | SourceAdapter, opts: Options, by
         question=question.strip()[:1000],
         answers=[],
     )
-    first = out_dir.parent if revision > 2 and out_dir.name == f"revision-{revision - 1}" else out_dir
     return run, first / f"revision-{revision}"
 
 

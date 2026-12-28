@@ -109,7 +109,8 @@ _PATTERNS: list[tuple[str, re.Pattern[str], int]] = [
 ]
 
 # "address" is also what infrastructure tools call a resource, as in google_pubsub_subscription.orders
-_RESOURCE_NAME = re.compile(r"^[a-z][a-z0-9]*_[a-z0-9_]+(\.[A-Za-z0-9_\-\[\]]+)+$")
+# and "fullName" is what build servers call the path of a job, as in team/nightly-load
+_RESOURCE_NAME = re.compile(r"^(?:[a-z][a-z0-9]*_[a-z0-9_]+(\.[A-Za-z0-9_\-\[\]]+)+|[A-Za-z][\w.\-]*(?:/[A-Za-z][\w.\-]*)+)$")
 
 _PII_COLUMNS = re.compile(
     r"(?i)^(customer[_ ]?name|recipient(_name)?|full[_ ]?name|consignee|contact[_ ]?name|address|home_address|"

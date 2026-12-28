@@ -25,6 +25,7 @@ from alibi.report.package import (
     SuspectOut,
     TimelineOut,
 )
+from alibi.report.short import in_short
 from alibi.timeutil import iso
 
 MODE_NOTES = {
@@ -116,6 +117,7 @@ def build_package(run: Run) -> Package:
         },
         mode=run.opts.mode,  # type: ignore[arg-type]
         mode_note=MODE_NOTES[run.opts.mode] + _when_needed_note(run) + _fallback_note(run),
+        in_short=in_short(run),
         verdict=det.verdict if det else "insufficient_data",  # type: ignore[arg-type]
         verdict_reason=det.reason if det else (run.stop_reason or "bundle could not be analysed"),
         verdict_evidence=det.evidence if det else [],

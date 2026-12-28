@@ -7,7 +7,9 @@ import re
 import threading
 import time
 import urllib.request
+from collections.abc import Callable
 from http import HTTPStatus
+from http.client import HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -87,7 +89,7 @@ class Live:
         try:
             with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=5):
                 self.told = "sent"
-        except OSError as exc:
+        except (OSError, ValueError, HTTPException) as exc:
             self.told = f"not delivered: {exc}"
 
     # --- for the page -----------------------------------------------------------------------------------------
@@ -99,7 +101,10 @@ class Live:
             rates = {(m[0], m[3]): m[4] for m in p.metrics if m[1] == "on_time_rate" and m[0] >= hours[0]}
             alert = p.alerts[-1] if p.alerts else None
             errors = [r for rows in p.logs.values() for r in rows[-60:] if r["severity"] == "ERROR"]
-            log = p.git("log", "-6", "--format=%h%x09%an%x09%s").splitlines()
+            try:
+                log = p.git("log", "-6", "--format=%h%x09%an%x09%s").splitlines()
+            except RuntimeError:
+                log = []  # the page has to stay up, so that "put everything back" can still be pressed
             return {
                 "now": utc(p.now),
                 "pace": self.pace,
@@ -128,7 +133,7 @@ class Live:
     def act(self, name: str, body: dict[str, Any]) -> dict[str, Any]:
         p = self.platform
         with p.lock:
-            if name == "break" and body.get("fault") in FAULTS:
+            if name == "break" and isinstance(body.get("fault"), str) and body["fault"] in FAULTS:
                 if p.open_alert:
                     raise ValueError("something is broken already; put everything back and wait for the next run")
                 p.commit_edits()  # a repair that nobody has committed yet must not end up in the next commit
@@ -140,13 +145,14 @@ class Live:
                 return {"done": "Harmless errors are on." if body.get("on") else "Harmless errors are off."}
             if name == "restore":
                 done = repair_outside(p)
-                files = p.healthy_files()
-                if files:
-                    p.commit("Put the pipeline back", files, "On-call engineer", p.now)
-                    done.append(f"{', '.join(files)} back to normal")
+                done += p.put_back()
                 return {"done": f"Repaired: {'; '.join(done)}." if done else "Nothing was broken."}
             if name == "edit" and body.get("path") in EDITABLE and isinstance(body.get("text"), str):
-                (p.repo / body["path"]).write_text(body["text"], encoding="utf-8")
+                data = body["text"].encode()  # refuses unusable text before the file is touched
+                p.clear_way(body["path"])
+                target = p.repo / body["path"]
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
                 return {"done": f"Saved {body['path']}. The next run uses it."}
         raise ValueError("unknown action")
 
@@ -155,8 +161,21 @@ def _handler(live: Live) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         server_version, sys_version = "parcels", ""
 
+        timeout = 30  # a request that never finishes its body must not keep a thread
+
         def log_message(self, *args: Any) -> None:
             pass
+
+        def _answer(self, work: Callable[[], None]) -> None:
+            """Every request gets a reply, even one that fails."""
+            try:
+                work()
+            except FileNotFoundError:
+                self._json({"error": "file not found"}, HTTPStatus.NOT_FOUND)
+            except (ValueError, RuntimeError) as exc:
+                self._json({"error": str(exc)[:300]}, HTTPStatus.BAD_REQUEST)
+            except Exception as exc:
+                self._json({"error": f"the platform could not do that ({type(exc).__name__})"}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
         def _local(self) -> bool:
             """Other websites open in the same browser must not be able to use this page's actions."""
@@ -168,6 +187,12 @@ def _handler(live: Live) -> type[BaseHTTPRequestHandler]:
             return False
 
         def do_GET(self) -> None:
+            self._answer(self._get)
+
+        def do_POST(self) -> None:
+            self._answer(self._post)
+
+        def _get(self) -> None:
             path = urlsplit(self.path).path
             if not self._local():
                 return
@@ -196,7 +221,7 @@ def _handler(live: Live) -> type[BaseHTTPRequestHandler]:
                 listing = {"files": sorted(alert.evidence), "simulated": True}
                 self._json(listing if name else listing | {"snapshot": alert.name})
 
-        def do_POST(self) -> None:
+        def _post(self) -> None:
             path = urlsplit(self.path).path
             if path.startswith("/evidence"):
                 self._refuse()
@@ -207,11 +232,8 @@ def _handler(live: Live) -> type[BaseHTTPRequestHandler]:
             if self.headers.get_content_type() != "application/json" or not length.isdigit() or int(length) > MAX_BODY:
                 self._json({"error": "send a short JSON object"}, HTTPStatus.BAD_REQUEST)
                 return
-            try:
-                body = json.loads(self.rfile.read(int(length)))
-                self._json(live.act(path.removeprefix("/api/"), body if isinstance(body, dict) else {}))
-            except (ValueError, RuntimeError) as exc:
-                self._json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
+            body = json.loads(self.rfile.read(int(length)))
+            self._json(live.act(path.removeprefix("/api/"), body if isinstance(body, dict) else {}))
 
         def _refuse(self) -> None:
             live.refused_writes += 1

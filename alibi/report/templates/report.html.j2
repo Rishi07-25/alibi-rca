@@ -9,37 +9,44 @@
 :root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --bg:#ffffff; --panel:#f6f8fa;
         --proven:#1a7f37; --supported:#0969da; --suspected:#9a6700; --unknown:#57606a; --bad:#cf222e; }
 * { box-sizing:border-box; }
-body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+body { margin:0; font:16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
 main { max-width:1080px; margin:0 auto; padding:24px; }
-h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:32px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
-.meta { color:var(--muted); font-size:13px; }
-.mode { border:1px solid var(--suspected); color:var(--suspected); padding:6px 10px; border-radius:4px; margin:12px 0; font-size:13px; }
+h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:18px; margin:32px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.meta { color:var(--muted); font-size:14px; }
+.mode { border:1px solid var(--suspected); color:var(--suspected); padding:6px 10px; border-radius:4px; margin:12px 0; font-size:14px; }
 .summary { display:grid; grid-template-columns: 160px 1fr; gap:8px 16px; background:var(--panel); border:1px solid var(--line);
            border-radius:6px; padding:16px; margin-top:16px; }
 .summary dt { color:var(--muted); font-weight:600; } .summary dd { margin:0; }
-.badge { display:inline-block; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; font-size:13px; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; color:#fff; font-weight:600; font-size:14px; }
 .PROVEN { background:var(--proven); } .SUPPORTED { background:var(--supported); } .SUSPECTED { background:var(--suspected); }
 .UNKNOWN, .NOT_APPLICABLE { background:var(--unknown); }
-table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+table { border-collapse:collapse; width:100%; font-size:14px; } th, td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
 th { color:var(--muted); font-weight:600; }
-code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:14px; }
 a { color:var(--supported); }
 details { border:1px solid var(--line); border-radius:4px; margin:4px 0; padding:4px 8px; }
 summary { cursor:pointer; }
-pre { background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white-space:pre-wrap; word-break:break-all; }
+pre { font-size:14px; background:var(--panel); padding:8px; overflow-x:auto; margin:6px 0; white-space:pre-wrap; word-break:break-all; }
 .hl { background:#fff8c5; display:block; }
 .against { color:var(--bad); } .for { color:var(--proven); } .muted { color:var(--muted); }
 ol.chain li { margin-bottom:6px; }
 .gate { border:2px solid var(--supported); border-radius:6px; padding:10px 14px; margin-top:12px; }
-.gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:13px; color:var(--muted); }
+.gate .opt { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-right:6px; font-size:14px; color:var(--muted); }
 details.section { border:none; padding:0; margin:0; }
-details.section > summary { font-size:16px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+details.section > summary { font-size:18px; font-weight:600; margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
 .LOW { background:var(--proven); } .MEDIUM { background:var(--suspected); } .HIGH { background:var(--bad); } .NONE { background:var(--unknown); }
 .rec { border:1px solid var(--line); border-left:4px solid var(--proven); border-radius:6px; padding:4px 16px 12px; margin-top:16px; }
-.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:14px; margin:18px 0 4px; }
-.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:12px; font-weight:600; }
+.rec h2 { border:none; margin:12px 0 4px; } .rec h3, section h3 { font-size:16px; margin:18px 0 4px; }
+.rec ol, .rec ul { margin:4px 0; padding-left:22px; } .tag { border:1px solid var(--suspected); color:var(--suspected); border-radius:4px; padding:0 6px; font-size:14px; font-weight:600; }
 pre.diff .add { color:var(--proven); display:block; } pre.diff .del { color:var(--bad); display:block; } pre.diff .same { display:block; }
-svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+svg text { font: 14px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); }
+td, dd, li, p, .mono { overflow-wrap:anywhere; }
+.short { font-size:18px; line-height:1.5; max-width:75ch; overflow-wrap:anywhere; }
+:focus-visible { outline:3px solid var(--supported); outline-offset:2px; }
+.scroll { overflow-x:auto; }
+.scroll svg { display:block; min-width:760px; }
+details:target { border-color:var(--supported); border-width:2px; }
+@media (max-width:600px) { main { padding:16px; } .summary { grid-template-columns:1fr; gap:2px; } .summary dd { margin-bottom:8px; } }
 </style>
 </head>
 <body>
@@ -53,6 +60,7 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
   review state: {{ p.review_state }}</div>
 {% if p.mode != "full" %}<div class="mode">{{ p.mode_note }}</div>{% endif %}
 
+{% if p.in_short %}<p class="short">{{ p.in_short }}</p>{% endif %}
 <dl class="summary" aria-label="Summary">
   <dt>Verdict</dt><dd><strong>{{ p.verdict | replace("_", " ") }}</strong>: {{ p.verdict_reason }}</dd>
   <dt>What broke</dt><dd>{{ p.root_cause.what if p.root_cause else "No root cause named." }}</dd>
@@ -73,7 +81,7 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
   {% if p.flagged_text %}<dt>Flagged text</dt><dd class="against">{{ p.flagged_text | length }} line(s) in the bundle tried to instruct the agent. They changed nothing. See below.</dd>{% endif %}
 </dl>
 
-<div class="gate" aria-label="Human review gate">
+<div class="gate" role="group" aria-label="Human review gate">
   <strong>Human review: {{ p.human_gate.state | replace("_", " ") }}.</strong>
   {% for o in p.human_gate.options %}<span class="opt">{{ o | replace("_", " ") }}</span>{% endfor %}
   <div class="muted">{{ p.human_gate.note }} Applied: {{ "yes" if p.human_gate.applied else "no" }}.
@@ -148,18 +156,20 @@ svg text { font: 12px -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(-
 observed {{ p.replay.observed_value if p.replay.observed_value is not none else "n/a" }}; faithful: {{ "yes" if p.replay.faithful else "no" }}.
 Threshold {{ p.replay.threshold | pct }} for both undo and inject.</p>
 {% set rows = p.replay.per_suspect %}
+<div class="scroll" tabindex="0" role="region" aria-label="Replay chart, scrolls sideways on a narrow screen">
 <svg width="100%" viewBox="0 0 760 {{ 30 + rows | length * 44 }}" role="img" aria-label="Replay results: share of the symptom explained by undo and inject per suspect">
   <line x1="{{ 260 + 400 * p.replay.threshold }}" y1="10" x2="{{ 260 + 400 * p.replay.threshold }}" y2="{{ 20 + rows | length * 44 }}" stroke="#cf222e" stroke-dasharray="4 3"/>
-  <text x="{{ 262 + 400 * p.replay.threshold }}" y="10">threshold</text>
+  <text x="{{ 262 + 400 * p.replay.threshold }}" y="11">threshold</text>
   {% for r in rows %}
   {% set y = 20 + loop.index0 * 44 %}
-  <text x="0" y="{{ y + 14 }}">{{ r.suspect_id | truncate(34, true) }}</text>
+  <text x="0" y="{{ y + 14 }}">{{ r.suspect_id | truncate(30, true) }}</text>
   <rect x="260" y="{{ y }}" width="{{ 400 * (r.undo_recovery | bar) }}" height="16" fill="#0969da"/>
   <text x="{{ 264 + 400 * (r.undo_recovery | bar) }}" y="{{ y + 13 }}">undo {{ r.undo_recovery | pct }}</text>
   <rect x="260" y="{{ y + 18 }}" width="{{ 400 * (r.inject_recreation | bar) }}" height="16" fill="#8250df"/>
   <text x="{{ 264 + 400 * (r.inject_recreation | bar) }}" y="{{ y + 31 }}">inject {{ r.inject_recreation | pct }}</text>
   {% endfor %}
 </svg>
+</div>
 {% if p.replay.pairs %}<table><tr><th>Pair</th><th>Undo</th><th>Inject</th><th>Passes</th></tr>
 {% for pr in p.replay.pairs %}<tr><td class="mono">{{ pr.suspects | join(" + ") }}</td><td>{{ pr.undo_recovery | pct if pr.undo_recovery is defined else pr.error }}</td><td>{{ pr.inject_recreation | pct if pr.inject_recreation is defined else "" }}</td><td>{{ pr.passes if pr.passes is defined else "" }}</td></tr>{% endfor %}
 </table>{% endif %}
@@ -210,7 +220,9 @@ Threshold {{ p.replay.threshold | pct }} for both undo and inject.</p>
 <ul>{% for c in p.removed_claims %}<li>{{ c.text }} <span class="against">({{ c.reason }})</span></li>{% endfor %}</ul>
 {% endif %}
 
-<details class="section" open><summary>Evidence ({{ p.evidence | length }} items; click an ID anywhere above to jump here)</summary>
+{# Not collapsible, so every citation target is on the page in any browser, without scripts. #}
+<section aria-labelledby="evidence-title">
+<h2 id="evidence-title">Evidence ({{ p.evidence | length }} items; click an ID anywhere above to jump here)</h2>
 <p class="muted">Every item below was retrieved through the read-only gateway and masked before use.</p>
 {% for e in p.evidence %}
 <details id="{{ e.id | anchor }}"><summary><span class="mono">{{ e.id }}</span> <span class="muted">{{ e.kind }}</span></summary>
@@ -219,7 +231,7 @@ Threshold {{ p.replay.threshold | pct }} for both undo and inject.</p>
 {% if e.derived_from %}<div class="muted">derived from: {{ e.derived_from | join(", ") }}</div>{% endif %}
 </details>
 {% endfor %}
-</details>
+</section>
 
 <details class="section"><summary>Run</summary>
 <table>

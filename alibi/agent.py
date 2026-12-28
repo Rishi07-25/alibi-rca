@@ -758,6 +758,9 @@ class Run:
             return out
         for src in self.bundle.assumed_utc_sources:
             out.append({"assumption": f"timestamps in {src} are UTC", "basis": "they carry no time zone"})
+        for src in sorted(self.bundle.used_local_time):
+            basis = "they carry no time zone, and other files in the evidence state that zone"
+            out.append({"assumption": f"timestamps in {src} are in the local time zone of the other files", "basis": basis})
         present = self.bundle.present()
         if not present.get("lineage", True):
             out.append(

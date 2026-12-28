@@ -268,6 +268,7 @@ class Package(_M):
     incident: dict[str, Any]
     mode: Literal["full", "model_when_needed", "no_replay", "reduced_no_llm", "reduced_no_llm_no_replay"]
     mode_note: str
+    in_short: str = ""  # symptom, cause, proof and proposal in plain words, written by code
     verdict: Literal["incident", "false_alarm", "insufficient_data"]
     verdict_reason: str
     verdict_evidence: list[str]

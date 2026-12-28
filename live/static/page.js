@@ -13,6 +13,8 @@ const svg = (tag, attrs) => {
 };
 const FILES = ["sql/01_load.sql", "sql/02_parse.sql", "sql/03_on_time.sql", "config/pipeline.yaml"];
 const when = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+// Live regions are only written when the words change, or a screen reader repeats them every second.
+const setText = (node, text) => { if (node.textContent !== text) node.textContent = text; };
 const percent = (v) => (v === null ? "no data" : `${(v * 100).toFixed(1)}%`);
 
 async function ask(path, body) {
@@ -32,7 +34,7 @@ async function act(name, body) {
 }
 
 function say(text, bad = false) {
-  $("reply").textContent = text;
+  setText($("reply"), text);
   $("reply").classList.toggle("bad", bad);
 }
 
@@ -60,11 +62,11 @@ function draw(state) {
   $("chart-note").textContent = `Parcels delivered on time in the last ${state.hours.length} hours, from 0 to 100%. Dotted line: alert below ${Math.round(state.alert_below * 100)}%.`;
   const alert = state.alert, open = alert && !alert.recovered;
   $("status").classList.toggle("bad", Boolean(open));
-  $("headline").textContent = open ? "Alert: something broke" : alert ? "Back to normal" : "All hubs are healthy";
-  $("detail").textContent = state.problem ? `The last run stopped: ${state.problem}`
+  setText($("headline"), open ? "Alert: something broke" : alert ? "Back to normal" : "All hubs are healthy");
+  setText($("detail"), state.problem ? `The last run stopped: ${state.problem}`
     : open ? `${alert.text}. ${alert.told === "sent" ? "Alibi got the alert and is reading the evidence." : `Alibi did not get it: ${alert.told}.`}`
     : alert ? `The alert from ${when(alert.at)} ended at ${when(alert.recovered)}.`
-    : "The pipeline runs every hour. Break it, and an alert goes to Alibi.";
+    : "The pipeline runs every hour. Break it, and an alert goes to Alibi.");
   $("alibi").hidden = !alert || alert.told !== "sent" || !state.alibi;
   if (state.alibi) $("alibi").href = state.alibi;
   if (!$("faults").children.length) {
@@ -81,7 +83,9 @@ function draw(state) {
 let open = FILES[1];
 async function show(path) {
   open = path;
-  $("tabs").replaceChildren(...FILES.map((f) => el("button", { type: "button", "aria-pressed": String(f === open), onclick: () => show(f) }, f)));
+  // The tabs are built once and then only updated, so the focused one keeps focus.
+  if (!$("tabs").children.length) $("tabs").append(...FILES.map((f) => el("button", { type: "button", onclick: () => show(f) }, f)));
+  for (const tab of $("tabs").children) tab.setAttribute("aria-pressed", String(tab.textContent === open));
   $("text").value = await (await fetch(`/api/files/${path}`)).text();
 }
 
@@ -95,8 +99,8 @@ $("editor").addEventListener("toggle", () => { if ($("editor").open) show(open);
     try {
       draw(await ask("/api/state"));
     } catch {
-      $("headline").textContent = "The platform stopped answering";
-      $("detail").textContent = "Start it again with: python -m live";
+      setText($("headline"), "The platform stopped answering");
+      setText($("detail"), "Start it again with: python -m live");
     }
     await new Promise((done) => setTimeout(done, 1000));
   }

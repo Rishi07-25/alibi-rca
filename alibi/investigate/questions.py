@@ -7,6 +7,7 @@ What the evidence does not cover is said, not guessed.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from typing import TYPE_CHECKING
 
 from alibi.investigate.lineage import norm
@@ -16,6 +17,11 @@ from alibi.report.package import ReviewerAnswer
 if TYPE_CHECKING:
     from alibi.agent import Run
 
+_COMMON = set(
+    "what about could that this thi with from have been were when where which would should there their they then than cause caused "
+    "because problem issue incident change changed check look please again more also only just into over after before still "
+    "really sure think other wrong right metric alert value evidence figure number time date hour reason root please maybe why".split()
+)
 MAX_SUSPECTS = 4
 MAX_TERMS = 4
 MAX_HITS = 30
@@ -45,7 +51,24 @@ def _asked_about(run: Run, question: str) -> list[Suspect]:
         return bool(name) and re.search(rf"(?<![\w]){re.escape(name.lower())}(?![\w])", text) is not None  # type: ignore[union-attr]
 
     ranked = run.ranked()
-    return sorted((s for s in ranked if named(s.id) or named(s.component)), key=lambda s: not named(s.id))
+    by_name = sorted((s for s in ranked if named(s.id) or named(s.component)), key=lambda s: not named(s.id))
+    return by_name or _described(ranked, question)
+
+
+def _described(ranked: list[Suspect], question: str) -> list[Suspect]:
+    """Suspects that share the question's ordinary words, such as "the batch window", when it names none of them."""
+    asked = _words(question)
+    said = {s.id: asked & _words(f"{s.id} {s.component or ''} {s.summary}") for s in ranked}
+    counts = Counter(w for words in said.values() for w in words)
+    # one word is only enough when it points at a single suspect
+    fits = {i: len(words) for i, words in said.items() if len(words) >= 2 or any(counts[w] == 1 for w in words)}
+    best = max(fits.values(), default=0)
+    return [s for s in ranked if fits.get(s.id) == best] if best else []
+
+
+def _words(text: str) -> set[str]:
+    words = (w.rstrip("s") for part in norm(text).split("_") for w in re.findall(r"[a-z]{4,}", part))
+    return {w for w in words if w not in _COMMON}
 
 
 def _compared(run: Run) -> ReviewerAnswer:

@@ -25,7 +25,10 @@ class Fault:
 
 
 def _edit(p: Platform, path: str, old: str, new: str, message: str, author: str) -> None:
-    text = p.read(path)
+    try:
+        text = p.read(path)
+    except OSError:
+        raise ValueError(f"{path} is missing or unreadable; put everything back first") from None
     if old not in text:
         raise ValueError("this is already broken; fix it first")
     p.commit(message, {path: text.replace(old, new)}, author, p.now + SOON)
@@ -39,8 +42,12 @@ def _timestamps(p: Platform) -> None:
 
 
 def _setting(p: Platform, key: str, value: int, message: str) -> None:
-    config = yaml.safe_load(p.read("config/pipeline.yaml"))
-    if config["settings"][key] == value:
+    try:
+        config = yaml.safe_load(p.read("config/pipeline.yaml"))
+        current = config["settings"][key]
+    except (OSError, yaml.YAMLError, ValueError, KeyError, TypeError, RecursionError):
+        raise ValueError("config/pipeline.yaml is missing or broken; put everything back first") from None
+    if current == value:
         raise ValueError("this is already broken; fix it first")
     config["settings"][key] = value
     p.commit(message, {"config/pipeline.yaml": yaml.safe_dump(config, sort_keys=False)}, "Dev Malhotra", p.now + SOON)

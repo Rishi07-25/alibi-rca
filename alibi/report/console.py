@@ -36,6 +36,8 @@ def summary(p: dict[str, Any], gate: str) -> str:
     """``gate`` is the state of the human decision, which the package itself never holds."""
     rec, root = p["recommendation"], p["root_cause"]
     out = [f"{p['incident']['id']}: {p['symptom']['text'] or p['verdict_reason']}", "-" * WIDTH]
+    if p.get("in_short"):
+        out += [textwrap.fill(p["in_short"], WIDTH, break_long_words=False, break_on_hyphens=False), ""]
     if p["review_request"]:
         out.append(_row("You asked", p["review_request"]["question"]))
         out += _list("Answer", [f"{a['subject']}: {a['answer']}" for a in p["review_request"]["answers"]])
