@@ -7,14 +7,20 @@
   attach databases, install extensions or change settings;
 * each statement is checked against an allowlist of statement types (and of things CREATE may make) before it runs;
 * results are read in small batches and only as many rows are kept as the caller needs;
-* every statement has a time limit enforced by interrupting the connection.
+* the database lives in a worker process. Every statement has a time limit: the connection is interrupted, and because
+  some DuckDB functions never look for that, the worker is killed if it is still busy shortly after the limit;
+* the worker's data size is capped where the operating system enforces it (Linux; macOS does not, so there only the
+  time limit and DuckDB's own memory limit apply).
 
 No Python or shell from a bundle is ever executed.
 """
 
 from __future__ import annotations
 
+import multiprocessing
+import os
 import re
+import signal
 import tempfile
 import threading
 import time
@@ -22,6 +28,7 @@ from collections import Counter
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from multiprocessing.connection import Connection
 from pathlib import Path
 
 import duckdb
@@ -47,6 +54,9 @@ _CREATE_ALLOWED = re.compile(
 )
 MAX_SPILL = "1GB"
 FETCH_BATCH = 2048
+KILL_GRACE = 0.5  # seconds an interrupt is given to work before the worker is killed
+START_TIMEOUT = 60.0  # seconds a new worker is given to start; this is not part of any statement's time
+WORKER_DATA_CAP = 4 << 30  # bytes
 
 
 class OutOfTime(Exception):
@@ -55,6 +65,10 @@ class OutOfTime(Exception):
 
 class SandboxError(Exception):
     pass
+
+
+class LimitReached(SandboxError):
+    """The sandbox stopped the run. It says nothing about what the SQL would have done in production."""
 
 
 @dataclass(frozen=True)
@@ -96,7 +110,7 @@ def run_queries(
 
     ``deadline`` is a time.monotonic() value; each statement's timeout is cut so no run outlives it."""
     with _pipeline(state, list(queries.values()), cfg, deadline) as con:
-        return {key: _number(_timed(con, q, _limit(cfg, deadline), deadline, keep=1), key) for key, q in queries.items()}
+        return {key: _number(_timed(con, q, _limit(cfg, deadline), keep=1), key) for key, q in queries.items()}
 
 
 @dataclass(frozen=True)
@@ -112,6 +126,8 @@ def run_snapshot(state: ReplayState, metric_query: str, cfg: ReplayConfig, deadl
     """Build the pipeline and return the metric with the contents of each table the pipeline created."""
     try:
         return _snapshot(state, metric_query, cfg, deadline)
+    except LimitReached:
+        raise
     except SandboxError as exc:
         if state.same_error and is_same_error(state.same_error, str(exc)):
             return Snapshot(0.0, {})
@@ -130,63 +146,48 @@ def _snapshot(state: ReplayState, metric_query: str, cfg: ReplayConfig, deadline
     with _pipeline(state, [metric_query], cfg, deadline) as con:
         value = 1.0
         if not state.same_error:
-            value = _number(_timed(con, metric_query, _limit(cfg, deadline), deadline, keep=1), "value")
+            value = _number(_timed(con, metric_query, _limit(cfg, deadline), keep=1), "value")
         names = [r[0] for r in con.execute("SELECT table_name FROM information_schema.tables ORDER BY 1").fetchall()]
         tables, skipped = {}, []
         for name in names:
             if name in state.tables or name == state.config_table:
                 continue
             quoted = '"' + name.replace('"', '""') + '"'
-            count = _timed(con, f"SELECT COUNT(*) FROM {quoted}", _limit(cfg, deadline), deadline, keep=1)
+            count = _timed(con, f"SELECT COUNT(*) FROM {quoted}", _limit(cfg, deadline), keep=1)
             if count[0][0] > cfg.max_compared_rows:
                 skipped.append(name)
                 continue
-            rows = _timed(con, f"SELECT * FROM {quoted}", _limit(cfg, deadline), deadline, keep=cfg.max_compared_rows)
+            rows = _timed(con, f"SELECT * FROM {quoted}", _limit(cfg, deadline), keep=cfg.max_compared_rows)
             tables[name] = Counter(rows)
     return Snapshot(value, tables, tuple(skipped))
 
 
 @contextmanager
-def _pipeline(
-    state: ReplayState, queries: list[str], cfg: ReplayConfig, deadline: float | None
-) -> Iterator[duckdb.DuckDBPyConnection]:
+def _pipeline(state: ReplayState, queries: list[str], cfg: ReplayConfig, deadline: float | None) -> Iterator[_Sandbox]:
+    seen: set[str] = set()
     for name in (*state.tables, state.config_table):
         if not _IDENT.match(name):
             raise SandboxError(f"invalid table name: {name!r}")
+        if name.lower() in seen:
+            raise SandboxError(
+                f"table name {name!r} is used twice (case is ignored): the config table and each input table need their own"
+            )
+        seen.add(name.lower())
     missing = [n for n in state.pipeline if n not in state.sql]
     if missing:
         raise SandboxError(f"pipeline SQL missing: {missing}")
     for text in [*(state.sql[n] for n in state.pipeline), *queries]:
         check_sql(text)
+    limit = _limit(cfg, deadline)  # no time left: do not start
     with tempfile.TemporaryDirectory(prefix="alibi-replay-") as tmp:
-        con = duckdb.connect(
-            ":memory:",
-            config={
-                "memory_limit": cfg.memory_limit,
-                "threads": 1,
-                "allow_persistent_secrets": False,
-                "secret_directory": str(Path(tmp) / "secrets"),
-                "temp_directory": str(Path(tmp) / "spill"),
-                "max_temp_directory_size": MAX_SPILL,
-            },
-        )
+        box = _Sandbox(_take_worker(), cfg, deadline)
         try:
-            for name, csv_text in state.tables.items():
-                path = Path(tmp) / f"{name}.csv"
-                path.write_text(csv_text, encoding="utf-8")
-                con.execute(f'CREATE TABLE "{name}" AS SELECT * FROM read_csv(?, header=true, sample_size=-1)', [str(path)])
-            con.execute(f'CREATE TABLE "{state.config_table}" (key VARCHAR, value VARCHAR)')
-            if state.config:
-                con.executemany(
-                    f'INSERT INTO "{state.config_table}" VALUES (?, ?)', [[k, str(v)] for k, v in sorted(state.config.items())]
-                )
-            con.execute("SET enable_external_access = false")
-            con.execute("SET lock_configuration = true")
+            box.ask(("open", state, cfg, tmp), limit)  # loading the tables is bounded too
             for name in state.pipeline:
-                _timed(con, state.sql[name], _limit(cfg, deadline), deadline)
-            yield con
+                _timed(box, state.sql[name], _limit(cfg, deadline))
+            yield box
         finally:
-            con.close()
+            box.close()
 
 
 def _number(rows: list[tuple], key: str) -> float:
@@ -207,10 +208,149 @@ def _limit(cfg: ReplayConfig, deadline: float | None) -> float:
     return min(cfg.statement_timeout_seconds, left)
 
 
-def _timed(con: duckdb.DuckDBPyConnection, sql: str, timeout: float, deadline: float | None = None, keep: int = 0) -> list[tuple]:
-    """Run ``sql`` and return the first ``keep`` rows of its last statement.
+def _timed(con: _Sandbox, sql: str, timeout: float, keep: int = 0) -> list[tuple]:
+    """Run ``sql`` and return the first ``keep`` rows of its last statement."""
+    return con.ask(("timed", sql, timeout, keep), timeout)
 
-    The rest is still read, batch by batch, so an error late in a result is raised, without holding it in memory."""
+
+# The parent's side of a worker. A worker is our own code: it holds one database at a time and answers one request at a
+# time. It is reused, because starting one costs more than a typical run.
+
+
+class _Worker:
+    def __init__(self) -> None:
+        context = multiprocessing.get_context("spawn")  # never fork: the caller may have threads
+        self.conn, theirs = context.Pipe()
+        self.process = context.Process(target=_serve, args=(theirs,), daemon=True)
+        self.owner = os.getpid()
+        self.busy = True  # until it has said that it is ready, and while it is answering
+        self.process.start()
+        theirs.close()
+
+    def kill(self) -> None:
+        self.process.kill()
+        self.process.join()
+        self.conn.close()
+
+    def receive(self, seconds: float, deadline: float | None, what: str) -> tuple[bool, object]:
+        until = time.monotonic() + seconds
+        if deadline is not None:
+            until = min(until, deadline + KILL_GRACE)
+        if not self.conn.poll(max(0.0, until - time.monotonic())):
+            if deadline is not None and time.monotonic() >= deadline:
+                raise OutOfTime("time budget exhausted during a replay statement")
+            raise LimitReached(what)
+        try:
+            reply = self.conn.recv()
+        except (EOFError, OSError) as exc:
+            raise LimitReached("the sandbox process stopped before finishing (out of memory, or it crashed)") from exc
+        self.busy = False
+        return reply
+
+
+_idle: list[_Worker] = []
+_idle_lock = threading.Lock()
+
+
+def _take_worker() -> _Worker:
+    with _idle_lock:
+        while _idle:
+            worker = _idle.pop()
+            if worker.owner == os.getpid() and worker.process.is_alive():
+                return worker
+    return _Worker()
+
+
+class _Rows(list):
+    def fetchall(self) -> list[tuple]:
+        return list(self)
+
+
+class _Sandbox:
+    """One database inside a worker."""
+
+    def __init__(self, worker: _Worker, cfg: ReplayConfig, deadline: float | None) -> None:
+        self.worker, self.cfg, self.deadline = worker, cfg, deadline
+
+    def ask(self, request: tuple, limit: float) -> object:
+        worker = self.worker
+        if worker.busy:  # a new one: wait for it to start, outside the statement's own time
+            worker.receive(START_TIMEOUT, self.deadline, "the sandbox process did not start")
+        worker.busy = True
+        try:
+            worker.conn.send((limit, request))
+        except OSError as exc:
+            raise LimitReached("the sandbox process stopped before finishing (out of memory, or it crashed)") from exc
+        ok, value = worker.receive(limit + KILL_GRACE, self.deadline, f"statement exceeded {limit:.3g}s")
+        if ok:
+            return value
+        if isinstance(value, LimitReached) and self.deadline is not None and time.monotonic() >= self.deadline:
+            raise OutOfTime("time budget exhausted during a replay statement") from value
+        raise value
+
+    def execute(self, sql: str) -> _Rows:
+        """For the sandbox's own fixed queries, not for SQL from a bundle."""
+        return _Rows(self.ask(("execute", sql), self.cfg.statement_timeout_seconds))
+
+    def close(self) -> None:
+        """Drop the database and keep the worker, or kill the worker if it has not finished what it was asked."""
+        worker = self.worker
+        if not worker.busy:
+            try:
+                worker.busy = True
+                worker.conn.send((self.cfg.statement_timeout_seconds, ("close",)))
+                worker.receive(self.cfg.statement_timeout_seconds, None, "closing the database took too long")
+            except (LimitReached, OSError):
+                worker.busy = True
+        if worker.busy:
+            worker.kill()
+        else:
+            with _idle_lock:
+                _idle.append(worker)
+
+
+# Everything below runs in the worker process.
+
+
+def _cap_memory() -> None:
+    try:
+        import resource
+
+        _, hard = resource.getrlimit(resource.RLIMIT_DATA)
+        cap = WORKER_DATA_CAP if hard == resource.RLIM_INFINITY else min(WORKER_DATA_CAP, hard)
+        resource.setrlimit(resource.RLIMIT_DATA, (cap, hard))
+    except (ImportError, OSError, ValueError):
+        pass  # not available here; the time limit and DuckDB's memory limit still apply
+
+
+def _open(state: ReplayState, cfg: ReplayConfig, tmp: str) -> duckdb.DuckDBPyConnection:
+    con = duckdb.connect(
+        ":memory:",
+        config={
+            "memory_limit": cfg.memory_limit,
+            "threads": 1,
+            "allow_persistent_secrets": False,
+            "secret_directory": str(Path(tmp) / "secrets"),
+            "temp_directory": str(Path(tmp) / "spill"),
+            "max_temp_directory_size": MAX_SPILL,
+        },
+    )
+    for name, csv_text in state.tables.items():
+        path = Path(tmp) / f"{name}.csv"
+        path.write_text(csv_text, encoding="utf-8")
+        con.execute(f'CREATE TABLE "{name}" AS SELECT * FROM read_csv(?, header=true, sample_size=-1)', [str(path)])
+    con.execute(f'CREATE TABLE "{state.config_table}" (key VARCHAR, value VARCHAR)')
+    if state.config:
+        con.executemany(
+            f'INSERT INTO "{state.config_table}" VALUES (?, ?)', [[k, str(v)] for k, v in sorted(state.config.items())]
+        )
+    con.execute("SET enable_external_access = false")
+    con.execute("SET lock_configuration = true")
+    return con
+
+
+def _run_sql(con: duckdb.DuckDBPyConnection, sql: str, timeout: float, keep: int) -> list[tuple]:
+    """The rest of the result is still read, batch by batch, so an error late in it is raised, without holding it."""
     timer = threading.Timer(timeout, con.interrupt)
     timer.start()
     try:
@@ -223,10 +363,43 @@ def _timed(con: duckdb.DuckDBPyConnection, sql: str, timeout: float, deadline: f
                 rows += batch[: max(0, keep - len(rows))]
         return rows
     except duckdb.InterruptException as exc:
-        if deadline is not None and time.monotonic() >= deadline:
-            raise OutOfTime("time budget exhausted during a replay statement") from exc
-        raise SandboxError(f"statement exceeded {timeout:.3g}s") from exc
+        raise LimitReached(f"statement exceeded {timeout:.3g}s") from exc
     except duckdb.Error as exc:
         raise SandboxError(f"SQL failed: {str(exc).splitlines()[0]}") from exc
     finally:
         timer.cancel()
+
+
+def _serve(conn: Connection) -> None:
+    signal.signal(signal.SIGINT, signal.SIG_IGN)  # the parent decides when a worker stops
+    _cap_memory()
+    con: duckdb.DuckDBPyConnection | None = None
+    conn.send((True, None))  # ready
+    while True:
+        try:
+            limit, (kind, *args) = conn.recv()
+        except (EOFError, OSError):
+            return
+        if hasattr(signal, "setitimer"):
+            signal.setitimer(signal.ITIMER_REAL, limit + KILL_GRACE + 5)  # ends the worker even if the parent is gone
+        value: object = None
+        ok = True
+        try:
+            if kind == "open":
+                con = _open(*args)
+            elif kind == "timed":
+                value = _run_sql(con, *args)
+            elif kind == "execute":
+                value = con.execute(*args).fetchall()
+            elif con is not None:
+                con.close()
+                con = None
+        except SandboxError as exc:
+            ok, value = False, exc
+        except duckdb.Error as exc:
+            ok, value = False, SandboxError(str(exc))
+        except Exception as exc:
+            ok, value = False, LimitReached(f"sandbox run failed: {type(exc).__name__}")
+        conn.send((ok, value))
+        if hasattr(signal, "setitimer"):
+            signal.setitimer(signal.ITIMER_REAL, 0)
