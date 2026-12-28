@@ -39,7 +39,7 @@ from alibi.bundle.records import (
     RunRecord,
     Signal,
 )
-from alibi.clock import find_time, month_first, stated_zone
+from alibi.clock import find_time, month_first, stated_zone, zone_named
 from alibi.evidence import EvidenceItem
 from alibi.gateway import AccessDenied, ReadOnlyGateway
 from alibi.investigate.lineage import norm
@@ -182,8 +182,8 @@ def load_bundle(gateway: ReadOnlyGateway, name: str) -> Bundle:
         bundle.problems.append("no lineage file; lineage was read from the SQL and workflow code")
     if not bundle.runs:
         _runs_from_logs(bundle)
-    if not bundle.metrics:
-        bundle.metrics = bundle.run_numbers
+    if not bundle.metrics or not bundle.lineage:
+        bundle.metrics += bundle.run_numbers
     _name_after_tables(bundle, built)
     _choose_signal(bundle, gateway, signal_candidates)
     bundle.logs.sort(key=lambda r: r.ts or _EPOCH0)
@@ -434,6 +434,7 @@ def _dispatch_known(
     return max(kinds, key=lambda k: kinds[k]) if kinds else "unknown"
 
 
+_ZONE_AFTER = re.compile(r" ([A-Z]{3,5})\b")
 _MAYBE_TIME = re.compile(r"^\[?(?:\d{1,4}[/.\- ]|[A-Z][a-z]{2}[ ,])")
 
 
@@ -441,6 +442,9 @@ def _leading_time(line: str) -> tuple[str, int] | None:
     """The time that a log line starts with, and where the rest of the line begins."""
     m = LEADING_TS.match(line)
     if m:
+        zone = _ZONE_AFTER.match(line, m.end())  # 11:45:10 EST INFO ...
+        if zone and zone_named(zone.group(1)) is not None:
+            return f"{m.group('ts')} {zone.group(1)}", zone.end()
         return m.group("ts"), m.end()
     if not _MAYBE_TIME.match(line):
         return None
@@ -891,6 +895,10 @@ def _parse_text_log(bundle: Bundle, relpath: str, text: str) -> int:
             if cm and not _EXCEPTION_NAME.search(cm.group(1)):
                 component = cm.group(1)
                 break
+        owner = bundle.logs[-1] if count else None
+        same_moment = owner and ts and owner.ts and (ts - owner.ts).total_seconds() < 1
+        if owner and same_moment and owner.level == "ERROR" and level == "INFO" and len(owner.context) < MAX_CONTEXT:
+            owner.context += f" {after_level}"  # tools that log line by line put the reason right below the error
         bundle.logs.append(LogLine(f"{relpath}#L{i}", ts, raw, level, component or default_component, after_level))
         count += 1
     return count

@@ -12,7 +12,7 @@ from dataclasses import replace
 from datetime import datetime
 
 from alibi.bundle.prose import plain, quoted_numbers
-from alibi.bundle.records import Bundle, Signal
+from alibi.bundle.records import Bundle, LogLine, Signal
 from alibi.detect.stats import MetricIndex, SeriesKey
 from alibi.evidence import EvidenceStore
 from alibi.investigate.lineage import Lineage, norm
@@ -23,6 +23,7 @@ DROP_WORDS |= {"below", "decline", "declined", "decrease", "decreased", "down", 
 RISE_WORDS = {"spike", "spiked", "rise", "rose", "rising", "risen", "high", "higher", "above", "increase", "increased", "surge"}
 FAIL_WORDS = {"fail", "failed", "failing", "failure", "crash", "crashed", "timeout", "aborted", "killed"}
 FAR_OFF = 2.0  # how many times the usual alarm threshold a series must exceed to be picked without being named
+_LONG_NUMBER = re.compile(r"(?<![\w.])\d{5,15}(?:\.\d+)?(?![\w.])")
 MIN_NAME_MATCH = 0.5  # share of a metric name's words that the text must contain
 
 
@@ -40,6 +41,10 @@ def resolve_free_text(sig: Signal, bundle: Bundle, index: MetricIndex, graph: Li
     if key is None and job is None:
         key, observed_at = _furthest_off(sig, index, direction), sig.observed_at
         how = "not named in the text, but the figure furthest from its usual value at that time"
+    elif key is not None and observed_at is not None:
+        other = _same_table_or_job(sig, bundle, index, key, observed_at, direction)
+        if other is not None:
+            key, how = other, f"since {key.label()}, which the text names, is at its usual value"
     if key is not None and observed_at is not None:
         point = index.latest(key, observed_at)
         time_basis = "time given in the text" if sig.observed_at else "no time in the text, so the latest data point is assumed"
@@ -126,6 +131,16 @@ def _quoted_value(sig: Signal, index: MetricIndex) -> SeriesKey | None:
     return max(found, key=lambda k: (found[k], _abnormality(index, k, sig.observed_at, None), k.label()))
 
 
+def quoted_lines(bundle: Bundle) -> list[LogLine]:
+    """Log lines that hold a figure which the report itself names, to the last digit."""
+    sig = bundle.signal
+    wanted = {v for v, _ in quoted_numbers(sig.message) if v >= 10_000} if sig and sig.free_text else set()
+    if not wanted:
+        return []
+    found = [ln for ln in bundle.logs if any(float(n) in wanted for n in _LONG_NUMBER.findall(ln.message))]
+    return found if len(found) <= 5 else []
+
+
 def _furthest_off(sig: Signal, index: MetricIndex, direction: str | None) -> SeriesKey | None:
     """For a report that names no figure: the one that is clearly and by far out of line at the time of the report."""
     if sig.observed_at is None:
@@ -155,6 +170,8 @@ def _series(
     ranked: list[tuple[float, bool, float, str, SeriesKey, datetime]] = []
     keys = index.series_keys()
     segments = {k.segment for k in keys if k.segment and _names_segment(k.segment, sig.message)}
+    if len(segments) > 1 and any(k.segment is None for k in keys):  # several places at once: look at the total first
+        segments = {None}
     for key in keys:
         if segments and key.segment not in segments:
             continue
@@ -185,6 +202,20 @@ def _abnormality(index: MetricIndex, key: SeriesKey, at: datetime, direction: st
         return 0.0
     z = baseline.z(point.value)
     return {"drop": -z, "rise": z}.get(direction or "", abs(z))
+
+
+def _same_table_or_job(
+    sig: Signal, bundle: Bundle, index: MetricIndex, key: SeriesKey, at: datetime, direction: str | None
+) -> SeriesKey | None:
+    """When the named figure looks normal, another one of the same table, or of the job runs, may be the broken one."""
+    limit = index.cfg.robust_z_threshold
+    if _abnormality(index, key, at, direction) >= limit:
+        return None
+    runs = {(p.metric, p.component) for p in bundle.run_numbers}
+    near = [k for k in index.series_keys() if k.component == key.component or (k.metric, k.component) in runs]
+    ranked = [(_abnormality(index, k, at, direction), k.label(), k) for k in near]
+    best = max(ranked, key=lambda r: r[:2], default=None)
+    return best[2] if best and best[0] >= FAR_OFF * limit else None
 
 
 def _failed_job(words: set[str], bundle: Bundle) -> tuple[str, datetime] | None:

@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, tzinfo
-from typing import Any
 
 # Statuses that do not say how a run ended: still going, or not read.
 UNSETTLED = frozenset(
@@ -176,7 +175,6 @@ class Bundle:
     catalog: list[CatalogEntry] = field(default_factory=list)
     calendar: list[CalendarEntry] = field(default_factory=list)
     run_numbers: list[MetricPoint] = field(default_factory=list)  # figures in a run history, such as rows loaded
-    run_index: Any = None  # the same figures as a metric index, built when first needed
     time_styles: dict[str, tuple[tzinfo | None, bool]] = field(default_factory=dict)  # per file: stated zone, month first
     config_files: list[str] = field(default_factory=list)
     schema_files: list[str] = field(default_factory=list)

@@ -54,6 +54,7 @@ class Profile:
     ids: list[str] = field(default_factory=list)  # a different short code in every row
     versions: list[str] = field(default_factory=list)  # 2.4.1, or a name that ends in it
     people: list[str] = field(default_factory=list)  # j.doe, Jane Doe
+    distinct: dict[str, int] = field(default_factory=dict)
     rows: int = 0
 
     def kind(self) -> str | None:
@@ -82,7 +83,7 @@ def profile(records: list[Record], us_dates: bool = False) -> Profile:
         if len(cells) * 2 < len(rows):
             continue
         texts = [str(c).strip() for c in cells]
-        distinct = len(set(texts))
+        distinct = out.distinct[name] = len(set(texts))
         if _share(texts, lambda t: _is_time(t, us_dates)) >= 0.9:
             out.times.append(name)
         elif _share(texts, lambda t: t.lower().replace(" ", "_") in OUTCOMES) >= 0.9:
@@ -125,8 +126,8 @@ def named_columns(kind: str, p: Profile) -> dict[str, str]:
             out["summary"] = p.sentences[-1]
         if p.versions:
             out["version"] = p.versions[-1]
-        if p.labels:
-            out["component"] = p.labels[-1]
+        if p.labels:  # the column with the most different values says most about what was changed
+            out["component"] = max(reversed(p.labels), key=lambda name: p.distinct.get(name, 0))
         if p.people:
             out["author"] = p.people[0]
     return out

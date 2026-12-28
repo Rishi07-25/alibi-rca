@@ -9,13 +9,10 @@ from __future__ import annotations
 import re
 from datetime import datetime, timedelta
 
-from alibi.bundle.prose import quoted_numbers
-from alibi.bundle.records import Bundle, Change, LogLine
-from alibi.config import DetectConfig
+from alibi.bundle.records import Bundle, Change
 from alibi.detect.detector import Detection
 from alibi.detect.stats import MetricIndex, SeriesKey
 from alibi.investigate.lineage import norm
-from alibi.timeutil import iso
 
 MIN_SINGLE = 8  # a single shared word has to be this long to count as a name
 _ADDED = re.compile(r"^\+(?!\+\+)(.*)$", re.M)
@@ -61,15 +58,13 @@ def symptom_names(bundle: Bundle, det: Detection) -> list[str]:
     return [n for n in dict.fromkeys(names) if n]
 
 
-def moved_after(bundle: Bundle, cfg: DetectConfig, names: list[str], text: str, at: datetime, observed: datetime):
+def moved_after(bundle: Bundle, index: MetricIndex, names: list[str], text: str, at: datetime, observed: datetime):
     """The figure of a named job's runs that left its usual range at the first run after ``at``: (label, onset, ids)."""
-    if not bundle.run_numbers:
-        return None
-    if bundle.run_index is None:
-        bundle.run_index = MetricIndex(bundle.run_numbers, cfg)
-    index: MetricIndex = bundle.run_index
+    figures = {(p.metric, p.component) for p in bundle.run_numbers}
     spoken = f"_{norm(text)}_"
     for key in index.series_keys():
+        if (key.metric, key.component) not in figures:
+            continue
         job = key.component or ""
         if not (shared_name(names, [job]) or any(len(w) >= MIN_SINGLE and f"_{w}_" in spoken for w in _heads(job))):
             continue
@@ -117,26 +112,3 @@ def _like(a: str, b: str) -> bool:
     """The same line with one name replaced is a rename, not a new condition."""
     wa, wb = re.findall(r"\w+", a.lower()), re.findall(r"\w+", b.lower())
     return len(wa) == len(wb) and sum(x != y for x, y in zip(wa, wb, strict=True)) <= 2
-
-
-def quoted_lines(bundle: Bundle) -> list[LogLine]:
-    """Log lines that hold a figure which the report itself names, to the last digit."""
-    sig = bundle.signal
-    if sig is None or not sig.message:
-        return []
-    wanted = {v for v, _ in quoted_numbers(sig.message) if v >= 10_000}
-    if not wanted:
-        return []
-    out = []
-    for ln in bundle.logs:
-        if any(v in wanted for v in _numbers(ln.message)):
-            out.append(ln)
-    return out if len(out) <= 5 else []
-
-
-def _numbers(text: str) -> set[float]:
-    return {float(n) for n in re.findall(r"(?<![\w.])\d{5,15}(?:\.\d+)?(?![\w.])", text)}
-
-
-def say_time(at: datetime | None) -> str:
-    return iso(at) or "an unknown time"

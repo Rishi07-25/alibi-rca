@@ -66,6 +66,11 @@ ONSET_SHARE = 0.1
 SPARSE = timedelta(hours=5)
 
 
+def _climbs(sizes: list[float]) -> bool:
+    """A figure that grows step by step, such as a disk that fills up, began with its first small step."""
+    return len(sizes) >= 5 and all(b > a for a, b in zip(sizes, sizes[1:], strict=False))
+
+
 def _scale(med: float, mad: float) -> float:
     return max(1.4826 * mad, 1e-6 + 0.005 * abs(med))
 
@@ -190,7 +195,11 @@ class MetricIndex:
                 run = []
         if run:
             biggest = max(size[p.evidence_id] for p in run)
-            while size[run[0].evidence_id] < ONSET_SHARE * biggest:  # a wobble just before the break is not its start
+            small = [p for p in run if size[p.evidence_id] < ONSET_SHARE * biggest]
+            steady = _climbs([size[p.evidence_id] for p in run[: len(small) + 1]]) if small == run[: len(small)] else False
+            while (
+                not steady and size[run[0].evidence_id] < ONSET_SHARE * biggest
+            ):  # a wobble just before the break is not its start
                 run.pop(0)
             onset = run[0].ts
         peak = max((abs(z) for _, z in zs), default=0.0)

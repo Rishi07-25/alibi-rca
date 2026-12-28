@@ -24,6 +24,7 @@ from datetime import datetime, timedelta
 from alibi.bundle.records import Bundle, LogLine, unsettled
 from alibi.config import AlibiConfig
 from alibi.detect.detector import Detection, failed
+from alibi.detect.freetext import quoted_lines
 from alibi.detect.stats import ONSET_SHARE, Finding, MetricIndex
 from alibi.evidence import EvidenceStore
 from alibi.investigate import links
@@ -40,6 +41,7 @@ WEIGHTS = {
     "model": (2.0, 0.0),
     "effect": (1.0, 0.0),
 }
+NO_LINEAGE = "no lineage provided"
 EXPLAINED_PENALTY = 3.0
 SYMPTOM_SOURCES = ("error_burst", "run_failures")  # suspects that are the failure's own errors
 DERIVED_PENALTY = 1.0  # suspects inferred from symptoms are less specific than recorded changes
@@ -354,15 +356,13 @@ def run_checks(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, index
     s.checks["control"] = _control(s, bundle, det, index, observed)
     s.checks["runs"] = _runs(s, bundle, graph, observed)
     if graph.empty and s.source in ("change", "event"):
-        _without_lineage(s, bundle, det, index, observed, cfg)
+        _without_lineage(s, bundle, det, index, observed)
     if graph.empty or not bundle.metrics or s.checks["control"].result == "unknown":  # nothing stronger, so read the errors
         s.checks["wording"] = _wording(s, bundle, det, graph, observed)
     s.score = score(s)
 
 
-def _without_lineage(
-    s: Suspect, bundle: Bundle, det: Detection, index: MetricIndex, observed: datetime | None, cfg: AlibiConfig
-) -> None:
+def _without_lineage(s: Suspect, bundle: Bundle, det: Detection, index: MetricIndex, observed: datetime | None) -> None:
     """Nobody said what feeds what, so use names, the figures of runs, and the SQL itself."""
     change = next((c for c in bundle.changes if c.id == s.id), None)
     names = links.change_names(s.component, change)
@@ -371,20 +371,24 @@ def _without_lineage(
         s.checks["lineage"] = Check("for", f"no lineage was given, but {pair[0]} and {pair[1]} share their name", s.evidence[:1])
     if s.ts is None or observed is None or s.checks["timing"].result != "for":
         return
-    moved = links.moved_after(bundle, cfg.detect, names, s.summary, s.ts, observed)
+    moved = links.moved_after(bundle, index, names, s.summary, s.ts, observed)
     if moved:
         label, onset, ids, last, first = moved
         text = f"{label} left its usual range at the first run after this change ({last.value:g}, then {first.value:g} at {iso(onset)})"
         s.checks["output"] = Check("for", text, [last.evidence_id, *ids])
-    elif s.checks["output"].result == "unknown" and det.series and det.onset and not index.is_sparse(det.series):
+    elif s.checks["output"].result == "unknown" and det.series and det.onset:
         lag = (det.onset - s.ts).total_seconds() / 3600
         steps = lag / max(index.cadence(det.series).total_seconds() / 3600, 1 / 60)
-        if lag >= -0.25 and steps <= 2:
-            s.checks["output"] = Check(
-                "for", f"{det.series.label()} began to move within {max(lag, 0):.1f} h of it", s.evidence[:1]
-            )
-        elif lag > 6:
-            s.checks["output"] = Check("against", f"{det.series.label()} stayed normal for {lag:.0f} h after it", s.evidence[:1])
+        sparse, label = index.is_sparse(det.series), det.series.label()
+        if lag >= -0.25 and steps <= (1 if sparse else 2):
+            s.checks["output"] = Check("for", f"{label} began to move within {max(lag, 0):.1f} h of it", s.evidence[:1])
+        elif lag > 6 and not sparse:
+            s.checks["output"] = Check("against", f"{label} stayed normal for {lag:.0f} h after it", s.evidence[:1])
+    elif s.checks["output"].result == "unknown" and bundle.signal and bundle.signal.kind == "job_failure":
+        fine = [r for r in _signal_runs(bundle) if s.ts < r.started_at <= observed and not failed(r.status)]
+        if len(fine) >= 2 and det.onset and fine[-1].started_at <= det.onset:
+            text = f"{fine[0].job} still succeeded {len(fine)} times after this change before it began to fail"
+            s.checks["output"] = Check("against", text, [fine[0].evidence_id, fine[-1].evidence_id])
     value = (det.deviation or 0.0) if det.series else 0.0
     direction = "drop" if value < 0 else "rise" if value > 0 else None
     effect = links.sql_effect(change.diff, direction) if change else None
@@ -419,7 +423,7 @@ def _lineage(s: Suspect, det: Detection, graph: Lineage) -> Check:
     if graph.empty and det.signal_node and norm(s.component) == det.signal_node:
         return Check("for", f"it is on {s.component}, the component that raised the signal", s.evidence[:1])
     if graph.empty:
-        return Check("unknown", "no lineage provided")
+        return Check("unknown", NO_LINEAGE)
     if not det.signal_node or det.signal_node not in graph.names:
         return Check("unknown", "the symptom's component is not in the lineage")
     if s.node is None:
@@ -598,7 +602,7 @@ def _runs(s: Suspect, bundle: Bundle, graph: Lineage, observed: datetime | None)
 _WORD = re.compile(r"<[A-Z_]+_\d+>|[A-Za-z0-9][\w]*")
 _NUMBER = re.compile(r"(?<![\w.])(?:\d{4,6}|[45]\d\d|\d+\.\d+\.\d+)(?![\w.])")  # ports, HTTP errors, versions
 _QUOTED = re.compile(r"[\"'`](\w+)[\"'`]")  # what a parser quotes back, as in: no column named "x"
-_REGION = re.compile(r"(?<![\w-])[a-z]{2,}(?:-[a-z]+)?-\d(?![\w-])", re.I)  # us-east-1, eu-1
+_REGION = re.compile(r"(?i)(?<![\w-])(?:us|eu|uk|ap|sa|ca|me|af|asia|europe|australia)(?:-[a-z]+)?-\d(?![\w-])")  # us-east-1
 _YEAR = re.compile(r"^(?:19|20)\d\d$")
 _CHANGED_LINE = re.compile(r"^[+-](?![+-]{2}).*$", re.M)
 
@@ -638,13 +642,20 @@ def _squash(text: str) -> str:
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
-def _still_working(s: Suspect, bundle: Bundle, det: Detection, observed: datetime) -> str:
+def _signal_runs(bundle: Bundle) -> list:
+    job = norm(bundle.signal.component) if bundle.signal else ""
+    return sorted((r for r in bundle.runs if r.started_at and norm(r.job) == job), key=lambda r: r.started_at)
+
+
+def _still_working(s: Suspect, bundle: Bundle, det: Detection, observed: datetime) -> set[str]:
     """What the log still reports without an error after the failure began. A thing that goes on working did not break."""
     since = max(s.ts, det.onset) if s.ts and det.onset else s.ts
     if since is None:
-        return ""
-    lines = (ln for ln in bundle.logs if ln.ts and since <= ln.ts <= observed and ln.level == "INFO")
-    return " ".join(f"{ln.message} {ln.context}" for ln in lines).lower()[:2_000_000]
+        return set()
+    reasons = " ".join(ln.context for ln in bundle.logs if ln.level in ("ERROR", "CRITICAL"))[:2_000_000]
+    lines = [ln for ln in bundle.logs if ln.ts and since <= ln.ts <= observed and ln.level == "INFO"]
+    lines = [ln for ln in lines if ln.message not in reasons]  # a line that explains an error is not a sign of health
+    return set(_specific(" ".join(f"{ln.message} {ln.context}" for ln in lines)[:2_000_000]))
 
 
 def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observed: datetime | None) -> Check:
@@ -654,6 +665,7 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
     text, edited = s.summary, ""
     if change:
         edited = " ".join(_CHANGED_LINE.findall(change.diff[:20000]))
+        edited += f" {change.summary}" if change.kind == "schema" else ""  # a published schema is all content
         text += f" {change.before or ''} {change.after or ''} {edited}"
     lines = bundle.logs + [LogLine(r.evidence_id, r.started_at, None, "ERROR", r.job, r.error) for r in bundle.runs if r.error]
     # An error is old news if it also came up while the job worked. The same error in an earlier outage doesn't make it so.
@@ -669,9 +681,9 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
         if ln.ts and s.ts <= ln.ts <= observed and ln.level in ("ERROR", "CRITICAL") and template(ln.message) not in before
     ]
     new = [ln for ln in new if not feeds or graph.resolve(ln.component) in feeds]
-    pointed = links.quoted_lines(bundle) if graph.empty else []  # the lines with the very figure that was reported
+    pointed = quoted_lines(bundle) if graph.empty else []  # the lines with the very figure that was reported
     new += [ln for ln in pointed if ln.ts and s.ts <= ln.ts <= observed and ln not in new]
-    works = _still_working(s, bundle, det, observed) if graph.empty else ""
+    works = _still_working(s, bundle, det, observed) if graph.empty else set()
     parts = {norm(x) for x in (*graph.names, *(ln.component for ln in new), *(r.job for r in bundle.runs))}
     for ln in new:
         named, touched = _specific(f"{ln.message} {ln.context}"), _specific(text) | {w.lower(): w for w in _WORD.findall(edited)}

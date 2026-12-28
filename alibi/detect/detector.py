@@ -10,7 +10,7 @@ from datetime import UTC, datetime, timedelta
 
 from alibi.bundle.records import Bundle, LogLine, RunRecord, Signal
 from alibi.config import DetectConfig
-from alibi.detect.freetext import resolve_free_text, resolve_named_metric
+from alibi.detect.freetext import quoted_lines, resolve_free_text, resolve_named_metric
 from alibi.detect.stats import Baseline, MetricIndex, SeriesKey, is_anomalous
 from alibi.evidence import EvidenceStore
 from alibi.investigate.lineage import Lineage, norm
@@ -133,10 +133,16 @@ def _metric(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStor
     evidence = [sig.evidence_id, base_id] + ([point.evidence_id] if point else [])
     bl_info = _bl_dict(hour_bl, z_hour, week_bl, z_week)
     deviation = (value - hour_bl.median) / abs(hour_bl.median) if hour_bl.median else None
-    finding = index.analyse(key, at - (timedelta(days=21) if sparse else timedelta(hours=24)), at, direction)
+    span = timedelta(days=21) if sparse else timedelta(hours=24)
+    finding = index.analyse(key, at - span, at, direction)
+    while finding.onset and span < timedelta(days=21) and finding.onset - (at - span) <= index.cadence(key):
+        span *= 2  # it was already abnormal when the window opened, so it began earlier
+        finding = index.analyse(key, at - span, at, direction)
     onset = finding.onset or at
     if sparse:  # the row of a day is complete at the end of that day
         onset = min(onset + index.cadence(key), sig.observed_at)
+        told = [ln.ts for ln in quoted_lines(bundle) if ln.ts and onset < ln.ts <= sig.observed_at]
+        onset = max(told, default=onset)  # the last log line with the very figure that was reported says when it came in
     if is_anomalous(z_hour, direction, thr):
         marked = _marked_days(bundle, index, key, at, value, hour_bl) if sparse else None
         if marked is not None:
