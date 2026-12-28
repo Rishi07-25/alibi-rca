@@ -31,8 +31,6 @@ MIN_NAME_MATCH = 0.5  # share of a metric name's words that the text must contai
 def resolve_free_text(sig: Signal, bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceStore) -> Signal:
     words = _words(sig.message)
     direction = _direction(words)
-    if sig.observed_at is None:  # an undated report was written when the evidence was collected
-        sig = replace(sig, observed_at=_last_moment(bundle))
     component = _component(words, bundle, graph)
     how = "named in the text"
     key, observed_at = _quoted_value(sig, index), sig.observed_at
@@ -47,7 +45,7 @@ def resolve_free_text(sig: Signal, bundle: Bundle, index: MetricIndex, graph: Li
     if key is None and job is None:
         key, observed_at = _furthest_off(sig, index, direction), sig.observed_at
         how = "not named in the text, but the figure furthest from its usual value at that time"
-    elif key is not None and observed_at is not None:
+    elif key is not None and observed_at is not None and not _names_in_full(key, sig.message):
         other = _same_table_or_job(sig, bundle, index, key, observed_at, direction)
         if other is not None:
             how = f"since {key.label()}, which the text names, is at its usual value"
@@ -198,6 +196,11 @@ def _series(
     return best[4], best[5]
 
 
+def _names_in_full(key: SeriesKey, text: str) -> bool:
+    """Someone who writes on_time_share means that figure, so a different one must not be judged in its place."""
+    return "_" in key.metric and re.search(rf"(?<!\w){re.escape(key.metric)}(?!\w)", text) is not None
+
+
 def _names_segment(segment: str, text: str) -> bool:
     """Short codes must match in their own case, so a segment called IN is not found in 'in the morning'."""
     flags = 0 if len(segment) <= 3 else re.IGNORECASE
@@ -254,12 +257,6 @@ def _failed_job(words: set[str], bundle: Bundle) -> tuple[str, datetime] | None:
         return None
     last = max(runs, key=lambda r: (len(norm(r.job).split("_")), r.started_at))
     return last.job, last.started_at
-
-
-def _last_moment(bundle: Bundle) -> datetime | None:
-    times = [ln.ts for ln in bundle.logs if ln.ts] + [p.ts for p in bundle.metrics]
-    times += [r.started_at for r in bundle.runs if r.started_at]
-    return max(times, default=None)
 
 
 def _newly_broken_job(words: set[str], bundle: Bundle, at: datetime | None) -> tuple[str, datetime] | None:
