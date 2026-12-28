@@ -10,6 +10,7 @@ from __future__ import annotations
 import http.client
 import json
 import re
+import time
 from pathlib import PurePosixPath
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -21,12 +22,18 @@ from alibi.gateway.adapter import MAX_FILE_BYTES, AccessDenied
 TIMEOUT = 15
 MAX_FILES = 2000
 MAX_INDEX_BYTES = 1_000_000
+MAX_TOTAL_BYTES = 200 * 1024 * 1024  # everything read from one address
+MAX_TOTAL_SECONDS = 120.0  # time spent waiting for it, in total; TIMEOUT limits only each single wait
 LOOPBACK = ("127.0.0.1", "localhost", "::1")
 _SNAPSHOT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
 
 
 class SourceUnavailable(OSError):
     """The evidence address did not answer as expected."""
+
+
+class _OverLimit(SourceUnavailable):
+    """A total limit for the whole address was reached."""
 
 
 class _NoRedirects(HTTPRedirectHandler):
@@ -45,6 +52,8 @@ class HttpAdapter:
         self._opener = build_opener(*handlers)
         self._base = url.rstrip("/")
         self._cache: dict[str, tuple[bytes, bool]] = {}
+        self._over: dict[str, str] = {}  # files not read because of a total limit
+        self._bytes, self._seconds = 0, 0.0
         listing = self._listing()
         snapshot = listing.get("snapshot")
         if snapshot is not None:
@@ -61,13 +70,20 @@ class HttpAdapter:
         return self._base
 
     def list(self) -> tuple[list[str], list[str]]:
-        return list(self._files), list(self._refused)
+        over = [f"{name}: {why}" for name, why in sorted(self._over.items())]
+        return [f for f in self._files if f not in self._over], self._refused + over
 
     def read_bytes(self, relpath: str) -> tuple[bytes, bool]:
         if relpath not in self._files:
             raise AccessDenied(f"not in the list of evidence files: {relpath}")
+        if relpath in self._over:
+            return b"", True  # reported when the limit was hit; no part of the file is used
         if relpath not in self._cache:
-            data = self._get(f"{self._base}/{quote(relpath)}", MAX_FILE_BYTES + 1)
+            try:
+                data = self._get(f"{self._base}/{quote(relpath)}", MAX_FILE_BYTES + 1)
+            except _OverLimit as exc:
+                self._over[relpath] = str(exc)
+                raise
             self._cache[relpath] = data[:MAX_FILE_BYTES], len(data) > MAX_FILE_BYTES
         return self._cache[relpath]
 
@@ -103,10 +119,27 @@ class HttpAdapter:
 
     def _get(self, url: str, limit: int) -> bytes:
         request = Request(url, headers={"User-Agent": "alibi", "Accept": "*/*"}, method="GET")
+        left = MAX_TOTAL_SECONDS - self._seconds
+        if left <= 0:
+            raise _OverLimit(f"not read: over the limit of {MAX_TOTAL_SECONDS:g}s for all evidence")
+        started = time.monotonic()
         try:
-            with self._opener.open(request, timeout=TIMEOUT) as reply:
-                return bytes(reply.read(limit))
+            with self._opener.open(request, timeout=min(TIMEOUT, left)) as reply:
+                data = bytearray()
+                while len(data) < limit:
+                    if time.monotonic() - started > left:
+                        raise _OverLimit(f"not read: over the limit of {MAX_TOTAL_SECONDS:g}s for all evidence")
+                    chunk = reply.read1(min(65536, limit - len(data)))
+                    if not chunk:
+                        break
+                    data += chunk
+                    self._bytes += len(chunk)
+                    if self._bytes > MAX_TOTAL_BYTES:
+                        raise _OverLimit(f"not read: over the limit of {MAX_TOTAL_BYTES} bytes for all evidence")
+                return bytes(data)
         except HTTPError as exc:
             raise SourceUnavailable(f"the evidence address answered {exc.code}") from exc
         except (URLError, http.client.HTTPException, TimeoutError) as exc:
             raise SourceUnavailable(f"the evidence address can't be reached: {exc}") from exc
+        finally:
+            self._seconds += time.monotonic() - started

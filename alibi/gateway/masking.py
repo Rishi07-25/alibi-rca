@@ -11,26 +11,38 @@ import io
 import re
 from dataclasses import dataclass, field
 
-# Order matters: multi-line and structured secrets first, then generic key=value, then personal data.
+# A key word on its own ("password", "tokens") or ending a longer name ("DB_PASSWORD"), with the usual endings.
+# In a longer name only the singular counts: "max_tokens" is a setting.
+_WORDS = r"(?:password|passwd|pwd|secret|api[_-]?key|apikey|access[_-]?key|client[_-]?secret|auth[_-]?token|token|credential)"
+_KEY = (
+    rf"(?i)(?:\b{_WORDS}s?|(?<=_){_WORDS})(?:[_-](?:access[_-]?key|key|value|string|raw|plain|b64|base64)){{0,3}}"
+    r"(?![A-Za-z0-9_])[\"']?\s*[:=]\s*"
+)
+_NOT_SECRET_WORDS = frozenset({"true", "false", "null", "none"})
+_PLACEHOLDER = re.compile(r"<[A-Z_]+_\d+>")
+
+# Every repeat that can be retried from many starting points is bounded, so that one long line cannot take
+# quadratic time. Order matters: multi-line and structured secrets first, then generic key=value, then personal data.
 _PATTERNS: list[tuple[str, re.Pattern[str], int]] = [
-    ("PRIVATE_KEY", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----", re.S), 0),
+    (
+        "PRIVATE_KEY",
+        re.compile(r"-----BEGIN [A-Z ]{0,40}PRIVATE KEY-----.{0,16384}?-----END [A-Z ]{0,40}PRIVATE KEY-----", re.S),
+        0,
+    ),
     ("SECRET", re.compile(r"(?i)\"private_key\"\s*:\s*\"([^\"]+)\""), 1),
-    ("TOKEN", re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b"), 0),
+    ("TOKEN", re.compile(r"\beyJ[A-Za-z0-9_-]{8,8192}\.[A-Za-z0-9_-]{8,8192}\.[A-Za-z0-9_-]{8,8192}\b"), 0),
     ("TOKEN", re.compile(r"(?i)\bbearer\s+([A-Za-z0-9._~+/=-]{12,})"), 1),
+    ("SECRET", re.compile(r"(?i)\bauthorization[\"']?\s*[:=]\s*[\"']?(?:basic|token|apikey)\s+([A-Za-z0-9._~+/=-]{8,})"), 1),
     ("SECRET", re.compile(r"\b(AKIA|ASIA)[A-Z0-9]{16}\b"), 0),
     ("SECRET", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"), 0),
-    ("SECRET", re.compile(r"\b(?:sk|pk|rk)[-_](?:live|test|ant|proj)?[-_]?[A-Za-z0-9_-]{16,}\b"), 0),
+    ("SECRET", re.compile(r"\b(?:sk|pk|rk)[-_](?:live|test|ant|proj)?[-_]?[A-Za-z0-9_-]{16,8192}\b"), 0),
     ("SECRET", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"), 0),
-    (
-        "SECRET",
-        re.compile(
-            r"(?i)\b(?:password|passwd|pwd|secret|api[_-]?key|apikey|access[_-]?key|client[_-]?secret|"
-            r"auth[_-]?token|token|credential)s?\b[\"']?\s*[:=]\s*[\"']?([^\s\"',;}{]{4,})"
-        ),
-        1,
-    ),
-    ("SECRET", re.compile(r"(?i)\b[a-z][a-z0-9+.-]*://[^\s:/@]+:([^\s@/]+)@"), 1),
-    ("EMAIL", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), 0),
+    # a quoted value is masked whole, spaces and all; "${...}" and "{{...}}" are references, not values
+    ("SECRET", re.compile(_KEY + r"\"(?![${])((?:\\.|[^\"\\\n]){4,512})\""), 1),
+    ("SECRET", re.compile(_KEY + r"'(?![${])((?:\\.|[^'\\\n]){4,512})'"), 1),
+    ("SECRET", re.compile(_KEY + r"[\"']?([^\s\"',;}{]{4,})"), 1),
+    ("SECRET", re.compile(r"(?i)\b[a-z][a-z0-9+.-]{0,31}://[^\s:/@]{0,256}:([^\s@/]{1,1024})@"), 1),
+    ("EMAIL", re.compile(r"\b[A-Za-z0-9._%+-]{1,128}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,63}\b"), 0),
     ("CARD", re.compile(r"\b(?:\d{4}[ -]){3}\d{4}\b"), 0),
     ("GOVID", re.compile(r"\b\d{4}\s\d{4}\s\d{4}\b"), 0),
     ("GOVID", re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b"), 0),
@@ -77,6 +89,10 @@ class Masker:
         value = m.group(group) if group else whole
         if value.startswith("<") and value.endswith(">"):
             return whole
+        if category == "SECRET" and group:
+            longer_name = m.start() > 0 and m.string[m.start() - 1] == "_"
+            if _PLACEHOLDER.search(value) or (longer_name and value.lower() in _NOT_SECRET_WORDS):
+                return whole
         if category == "PERSON" and _RESOURCE_NAME.match(value.strip()):
             return whole
         ph = self.placeholder(category, value.strip())
