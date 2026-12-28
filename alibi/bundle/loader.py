@@ -166,6 +166,8 @@ def load_bundle(gateway: ReadOnlyGateway, name: str) -> Bundle:
             kind, reason = "malformed", f"{type(exc).__name__}: {exc}"
             bundle.problems.append(f"{relpath}: malformed, skipped ({exc})")
         bundle.files.append(FileNote(relpath, kind, reason))
+    for relpath in gateway.truncated:
+        bundle.problems.append(f"{relpath}: over the size limit; only its first and last lines were read, not the middle")
     for refused in gateway.refused:
         bundle.problems.append(f"refused: {refused}")
     _attach_diffs(bundle, gateway, diffs)
@@ -262,7 +264,7 @@ def _whole(relpath: str, text: str) -> Any:
         return None
     try:
         return raw_structure(relpath, text)
-    except (json.JSONDecodeError, ValueError):
+    except (json.JSONDecodeError, ValueError, ParseError):
         return None
 
 

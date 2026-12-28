@@ -17,7 +17,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
-from alibi.gateway.adapter import MAX_FILE_BYTES, AccessDenied
+from alibi.gateway.adapter import MAX_FILE_BYTES, AccessDenied, keep_ends, tail_bytes
 
 TIMEOUT = 15
 MAX_FILES = 2000
@@ -80,17 +80,19 @@ class HttpAdapter:
             return b"", True  # reported when the limit was hit; no part of the file is used
         if relpath not in self._cache:
             try:
-                data = self._get(f"{self._base}/{quote(relpath)}", MAX_FILE_BYTES + 1)
+                url = f"{self._base}/{quote(relpath)}"
+                data, tail = self._get(url, MAX_FILE_BYTES + 1, tail_bytes(MAX_FILE_BYTES) + 1)
             except _OverLimit as exc:
                 self._over[relpath] = str(exc)
                 raise
-            self._cache[relpath] = data[:MAX_FILE_BYTES], len(data) > MAX_FILE_BYTES
+            cut = len(data) > MAX_FILE_BYTES
+            self._cache[relpath] = keep_ends(data, tail, MAX_FILE_BYTES) if cut else data, cut
         return self._cache[relpath]
 
     def _listing(self) -> dict[str, Any]:
         try:
-            data = json.loads(self._get(f"{self._base}/", MAX_INDEX_BYTES))
-        except ValueError as exc:
+            data = json.loads(self._get(f"{self._base}/", MAX_INDEX_BYTES)[0])
+        except (ValueError, RecursionError) as exc:
             raise SourceUnavailable("the evidence address did not send a list of files") from exc
         if not isinstance(data, dict):
             raise SourceUnavailable("the evidence address did not send a list of files")
@@ -117,7 +119,8 @@ class HttpAdapter:
             refused.append(f"{len(names) - MAX_FILES} more files: over the limit of {MAX_FILES}")
         return sorted(set(good)), refused
 
-    def _get(self, url: str, limit: int) -> bytes:
+    def _get(self, url: str, limit: int, tail: int = 0) -> tuple[bytes, bytes]:
+        """The first ``limit`` bytes and, when ``tail`` is asked for, the last ``tail`` bytes of the whole reply."""
         request = Request(url, headers={"User-Agent": "alibi", "Accept": "*/*"}, method="GET")
         left = MAX_TOTAL_SECONDS - self._seconds
         if left <= 0:
@@ -125,18 +128,22 @@ class HttpAdapter:
         started = time.monotonic()
         try:
             with self._opener.open(request, timeout=min(TIMEOUT, left)) as reply:
-                data = bytearray()
-                while len(data) < limit:
+                data, end = bytearray(), bytearray()
+                while len(data) < limit or tail:
                     if time.monotonic() - started > left:
                         raise _OverLimit(f"not read: over the limit of {MAX_TOTAL_SECONDS:g}s for all evidence")
-                    chunk = reply.read1(min(65536, limit - len(data)))
+                    chunk = reply.read1(min(65536, limit - len(data)) if len(data) < limit else 65536)
                     if not chunk:
                         break
-                    data += chunk
+                    if len(data) < limit:
+                        data += chunk
+                    else:
+                        end += chunk
+                        end[:-tail] = b""
                     self._bytes += len(chunk)
                     if self._bytes > MAX_TOTAL_BYTES:
                         raise _OverLimit(f"not read: over the limit of {MAX_TOTAL_BYTES} bytes for all evidence")
-                return bytes(data)
+                return bytes(data), bytes((data[-tail:] + end)[-tail:]) if tail else b""
         except HTTPError as exc:
             raise SourceUnavailable(f"the evidence address answered {exc.code}") from exc
         except (URLError, http.client.HTTPException, TimeoutError) as exc:
