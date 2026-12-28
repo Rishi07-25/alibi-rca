@@ -197,7 +197,7 @@ def _series(
 
 
 def _names_in_full(key: SeriesKey, text: str) -> bool:
-    """Someone who writes on_time_share means that figure, so a different one must not be judged in its place."""
+    """Someone who writes a figure by its exact column name means that figure, so a different one must not be judged in its place."""
     return "_" in key.metric and re.search(rf"(?<!\w){re.escape(key.metric)}(?!\w)", text) is not None
 
 

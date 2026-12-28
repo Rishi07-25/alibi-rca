@@ -33,6 +33,7 @@ include = ["alibi*", "simulator*", "evaluation*", "live*"]
 "alibi.report" = ["templates/*"]
 
 [tool.ruff]
+extend-exclude = ["evaluation/tool_formats/*/bundles"]  # evidence, not our code
 line-length = 130
 target-version = "py311"
 

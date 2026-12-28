@@ -2,14 +2,8 @@ import csv
 import io
 
 from dagster import (
-    AssetExecutionContext,
-    AssetSelection,
-    DynamicPartitionsDefinition,
-    RunRequest,
-    SensorEvaluationContext,
-    asset,
-    define_asset_job,
-    sensor,
+    AssetExecutionContext, AssetSelection, DynamicPartitionsDefinition, RunRequest,
+    SensorEvaluationContext, asset, define_asset_job, sensor,
 )
 
 from ridgeline.resources import S3, Warehouse

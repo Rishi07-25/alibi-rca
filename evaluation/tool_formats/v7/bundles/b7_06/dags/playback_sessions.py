@@ -1,5 +1,4 @@
 """Daily playback sessions: raw player events -> analytics.playback_sessions"""
-
 from datetime import timedelta
 
 import pandas as pd
