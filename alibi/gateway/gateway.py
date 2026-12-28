@@ -46,8 +46,12 @@ class ReadOnlyGateway:
         raw, truncated = self.adapter.read_bytes(relpath)
         if truncated:
             self.truncated.append(relpath)
-        text = raw.decode("utf-8", errors="replace").replace("\r\n", "\n")
-        masked = self.masker.mask_csv(text) if relpath.lower().endswith(".csv") else self.masker.mask(text)
+        text = raw.decode("utf-8-sig", errors="replace").replace("\r\n", "\n")
+        lower = relpath.lower()
+        if lower.endswith((".csv", ".tsv")):
+            masked = self.masker.mask_csv(text, "\t" if lower.endswith(".tsv") else None)
+        else:
+            masked = self.masker.mask(text)
         self._cache[relpath] = masked
         self.store.register_file(relpath, masked)
         self._scan_lines(relpath, masked)

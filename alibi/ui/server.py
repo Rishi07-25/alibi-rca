@@ -65,7 +65,7 @@ class Dashboard:
     ) -> None:
         self.out = Path(out)
         self.opts = opts
-        self.bundles: dict[str, Path | SourceAdapter] = dict(_find_bundles([Path(f) for f in folders]))
+        self.bundles: dict[str, Path | SourceAdapter] = dict(find_bundles([Path(f) for f in folders]))
         self.source = source  # where evidence is read when an alert comes in; only the command line can set it
         self.on_event = on_event or (lambda what, about: None)
         self._live_signals: dict[str, dict[str, Any]] = {}
@@ -200,7 +200,7 @@ class Dashboard:
         return self.sessions[run_id]
 
 
-def _find_bundles(folders: list[Path]) -> dict[str, Path]:
+def find_bundles(folders: list[Path]) -> dict[str, Path]:
     """Each folder is either one bundle (it holds files) or a folder of bundles."""
     found: dict[str, Path] = {}
     for folder in (f.resolve() for f in folders):
@@ -268,6 +268,8 @@ def _handler(dash: Dashboard) -> type[BaseHTTPRequestHandler]:
                 action()
             except RequestError as exc:
                 self._json({"error": str(exc)}, exc.status)
+            except RecursionError:  # a body nested too deeply to read or to print
+                self._json({"error": "the request is nested too deeply"}, HTTPStatus.BAD_REQUEST)
             except (BrokenPipeError, ConnectionResetError):
                 pass
 
