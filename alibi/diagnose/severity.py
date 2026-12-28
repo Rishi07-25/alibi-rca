@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from alibi.detect.detector import FAILED
+from alibi.detect.detector import FAILED, _direction_from_threshold
 from alibi.investigate.lineage import norm
 from alibi.timeutil import iso
 
 if TYPE_CHECKING:
     from alibi.agent import Run
+    from alibi.bundle.records import Signal
+    from alibi.detect.detector import Detection
 
 CRITICAL_TIERS = ("tier1", "tier-1", "tier 1", "t1", "critical", "p0", "p1", "high")
 
@@ -63,7 +65,8 @@ def assess_severity(run: Run) -> dict[str, Any]:
     impact = abs(det.deviation) if det.deviation is not None else None
     breach = None
     if sig and sig.value is not None and sig.threshold is not None:
-        breach = sig.value < sig.threshold if (sig.direction or "drop") == "drop" else sig.value > sig.threshold
+        direction = sig.direction or _unstated_direction(det, sig)
+        breach = sig.value < sig.threshold if direction == "drop" else sig.value > sig.threshold
     business = business_impact(run)
     critical = [b for b in business if b["critical"]]
     parts = [
@@ -111,6 +114,15 @@ def assess_severity(run: Run) -> dict[str, Any]:
         "data_freshness": fresh,
         "evidence_ids": evidence,
     }
+
+
+def _unstated_direction(det: Detection, sig: Signal) -> str | None:
+    """Which way the value moved. The usual value shows it best. Without one, the detector's reading of the
+    threshold is used, which takes the alert to be a breach."""
+    usual = (det.baseline or {}).get("median")
+    if isinstance(usual, int | float) and sig.value != usual:
+        return "rise" if sig.value > usual else "drop"  # type: ignore[operator]
+    return _direction_from_threshold(sig, sig.value)  # type: ignore[arg-type]
 
 
 LONG_DISRUPTION_HOURS = 6.0  # a disruption this long is at least SEV2 (FAQ Q46: duration of the disruption)

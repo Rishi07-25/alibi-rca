@@ -147,23 +147,25 @@ class Dashboard:
 
     def _answer_alert(self, url: str) -> None:
         self._busy.acquire()  # one investigation at a time; the next alert waits for its turn
+        launched = False
         try:
             adapter = HttpAdapter(url)
             if adapter.name in self.bundles:  # alert managers repeat themselves
-                self._busy.release()
                 return
             signal = load_bundle(ReadOnlyGateway(adapter), adapter.name).signal
             if signal:
                 shown = ("name", "metric", "component", "segment", "value", "message")
                 found = {k: getattr(signal, k) for k in shown if getattr(signal, k)}
                 self._live_signals[adapter.name] = found | {"observed_at": iso(signal.observed_at) or ""}
-        except (OSError, ValueError) as exc:
-            self._busy.release()
-            self.on_event("problem", str(exc))
-            return
-        self.bundles[adapter.name] = adapter
-        self.on_event("alert", adapter.name)
-        self._launch(adapter, None)
+            self.bundles[adapter.name] = adapter
+            self.on_event("alert", adapter.name)
+            self._launch(adapter, None)
+            launched = True
+        except Exception as exc:  # whatever went wrong, later alerts must still get their turn
+            self.on_event("problem", f"{type(exc).__name__}: {exc}")
+        finally:
+            if not launched:  # a started run gives the turn back itself
+                self._busy.release()
 
     def _launch(self, bundle: Path | SourceAdapter, description: str | None, sent_back: SentBack | None = None) -> Session:
         """Start a run. The caller holds the turn, and the run gives it back when it ends."""
@@ -224,7 +226,7 @@ def _peek_signal(path: Path) -> dict[str, Any]:
         return {}
     try:
         record = json.loads(text)
-    except ValueError:
+    except (ValueError, RecursionError):
         return {"text": text.strip()[:300]}
     if not isinstance(record, dict):
         return {}

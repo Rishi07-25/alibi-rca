@@ -9,7 +9,8 @@ from dataclasses import dataclass
 from alibi.gateway import ReadOnlyGateway
 from alibi.investigate.lineage import norm
 
-_HUNK = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@(.*)$")
+_HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(.*)$")
+_VERSION = re.compile(r"^\d+\.\d+")  # the last line of a git format-patch file
 _SETTING = re.compile(r"""^(\s*(?:-\s+)?["']?)([A-Za-z_][\w.\-]*)(["']?\s*[:=]\s*)(["']?)([^"'#,]*?)(["']?)(\s*,?\s*(?:#.*)?)$""")
 _MASKED = re.compile(r"<[A-Z][A-Z_]*_\d+>")
 
@@ -34,16 +35,18 @@ def reverse_diff(diff: str) -> str | None:
         if ln.startswith("diff --git "):
             m = re.match(r"diff --git a/(.+) b/(.+)$", ln)
             out.append(f"diff --git a/{m.group(2)} b/{m.group(1)}" if m else ln)
+        elif ln.startswith(("new file mode ", "deleted file mode ")):  # git needs this to create or delete
+            out.append(ln.replace("new", "deleted", 1) if ln.startswith("new") else ln.replace("deleted", "new", 1))
         elif ln.startswith("--- ") and i + 1 < len(lines) and lines[i + 1].startswith("+++ "):
             old_path, new_path = ln[4:].split("\t")[0], lines[i + 1][4:].split("\t")[0]
             out += [f"--- {_side(new_path, 'a')}", f"+++ {_side(old_path, 'b')}"]
             i += 1
         elif m := _HUNK.match(ln):
-            body, i = _hunk_body(lines, i + 1)
+            body, i = _hunk_body(lines, i + 1, _count(m.group(2)), _count(m.group(4)))
             swapped = _swap(body)
             removed = sum(x[:1] in ("-", " ") for x in swapped)
             added = sum(x[:1] in ("+", " ") for x in swapped)
-            out.append(f"@@ -{m.group(2)},{removed} +{m.group(1)},{added} @@{m.group(3)}")
+            out.append(f"@@ -{m.group(3)},{removed} +{m.group(1)},{added} @@{m.group(5)}")
             out += swapped
             continue
         i += 1
@@ -54,13 +57,46 @@ def _side(path: str, side: str) -> str:
     return path if path == "/dev/null" else f"{side}/{re.sub(r'^[ab]/', '', path)}"
 
 
-def _hunk_body(lines: list[str], start: int) -> tuple[list[str], int]:
+def _count(text: str | None) -> int:
+    return 1 if text is None else int(text)
+
+
+def _hunk_body(lines: list[str], start: int, old: int, new: int) -> tuple[list[str], int]:
+    """The lines of one hunk. The counts in its header say how far it surely reaches, so a removed line such as
+    ``-- a comment`` (written ``--- a comment``) is not mistaken for the next file. Hand-made counts can be too
+    small, so after them the hunk goes on until the next header or the format-patch trailer."""
     i = start
-    while i < len(lines) and lines[i][:1] in (" ", "+", "-", "\\", "") and not lines[i].startswith("--- "):
-        if lines[i] == "" and all(not x for x in lines[i:]):
+    while i < len(lines):
+        ln = lines[i]
+        counting = old > 0 or new > 0
+        if ln[:1] not in (" ", "+", "-", "\\", "") or _file_header(lines, i, counting):
             break
+        if not counting and _trailer(lines, i):
+            break
+        if ln == "" and not (old > 0 and new > 0) and not _body_follows(lines, i):
+            break
+        old -= ln[:1] in (" ", "-", "")
+        new -= ln[:1] in (" ", "+", "")
         i += 1
     return [ln or " " for ln in lines[start:i]], i
+
+
+def _file_header(lines: list[str], i: int, counting: bool) -> bool:
+    """A ``---`` / ``+++`` pair followed by a hunk. While the counts still expect lines, it also needs git's paths."""
+    if i + 2 >= len(lines) or not lines[i].startswith("--- ") or not lines[i + 1].startswith("+++ "):
+        return False
+    if not lines[i + 2].startswith("@@ "):
+        return False
+    return not counting or (lines[i][4:].startswith(("a/", "/dev/null")) and lines[i + 1][4:].startswith(("b/", "/dev/null")))
+
+
+def _trailer(lines: list[str], i: int) -> bool:
+    return lines[i] in ("-- ", "--") and i + 1 < len(lines) and bool(_VERSION.match(lines[i + 1]))
+
+
+def _body_follows(lines: list[str], i: int) -> bool:
+    j = next((j for j in range(i + 1, len(lines)) if lines[j]), None)
+    return j is not None and lines[j][:1] in (" ", "+", "-") and not _trailer(lines, j) and not _file_header(lines, j, False)
 
 
 def _swap(body: list[str]) -> list[str]:
@@ -84,7 +120,9 @@ def changed_files(patch: str) -> list[str]:
 
 
 def changed_lines(patch: str) -> int:
-    return sum(1 for ln in patch.splitlines() if ln[:1] in "+-" and ln and not ln.startswith(("+++ ", "--- ")))
+    lines = patch.splitlines()
+    headers = {j for i in range(len(lines)) if _file_header(lines, i, False) for j in (i, i + 1)}
+    return sum(1 for i, ln in enumerate(lines) if ln[:1] in ("+", "-") and i not in headers)
 
 
 def has_masked_values(patch: str) -> bool:
