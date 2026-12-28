@@ -212,12 +212,8 @@ The package, report and trace of every incident are in `outputs/`, and `outputs/
 the Level 2 version; the Level 1 packages are in the Git history at commit `4d6c6c2`.
 
 **Commit IDs.** On 2026-12-22 the author details on earlier commits were corrected, which changed every commit ID but
-no file contents or dates. The packages in `outputs/` and `examples/` were generated before that and record the code
-version as `045501d`. That commit is now `07da45c`.
-
-The packages in `outputs/` (except `outputs/llm/`) and `examples/outputs/` were regenerated on 2026-12-23 and record
-`d8f96d9`. They were made with the uncommitted FAQ changes that were committed next as `4296301`; verdicts, root
-causes and levels are identical to the earlier outputs for all 49 incidents.
+no file contents or dates. The packages in `outputs/` (except `outputs/llm/`) and `examples/outputs/` were last regenerated
+on 2026-12-29 and record the commit that made them.
 
 ## Both held-out sets side by side (Alibi = full version, reduced mode)
 

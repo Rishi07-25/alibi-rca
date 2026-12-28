@@ -248,3 +248,22 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
 - The Level 2 video now also shows the live platform and the local model: 3:30, filmed on the team's laptop.
 - The model scene showed that Alibi took the writer of a chat line for a component ("the owner of ..."). Fixed, with a test. 272
   tests.
+
+## 2026-12-28: review with the ECC plugin, three blind sets
+
+- **Reviews** by the ECC plugin's agents (security, Python, silent failures, tests, accessibility, documents). What they found
+  and we fixed: time limits that a query could outlive, gaps in masking, input that crashed a run or was dropped without a word,
+  certainty that the evidence didn't carry, and pages that were hard to use with a keyboard or a small screen.
+- **Three blind sets** (`v5` to `v7`), written by a separate session that did not open the code. First runs without a model: 1, 2
+  and 1 of 12, never wrong at high confidence. General reasons were fixed after each set; the next set was still low, so the
+  documents now say plainly that Alibi seldom names the cause in a layout it has never met.
+- **Reading:** Splunk, Jenkins, Helm, Slack, ServiceNow, Datadog, Snowflake history, change calendars, mailboxes, expiry lists;
+  months in other languages; a zone that another file states; tables with one figure per day.
+- **Two changes that nothing tells apart** now end as UNKNOWN with both listed.
+- **Approval gate:** an approval also covers the report and the patches, a replaced package can't be approved, a second question
+  no longer overwrites the first answer, and a question in ordinary words finds its suspect.
+- **Every package opens with one plain paragraph.** A pass mark leaves room for the usual noise.
+- **Live platform:** deleted files, broken settings, endless SQL and a damaged repository no longer stop it; Reset always works.
+- **Corrected claim:** "right cause in 50 of 56" counted 7 incidents without a cause. It is 43 of 49 causes, plus 7 of 7 rightly
+  blamed on nothing. The Level 2 video still says the old sentence at 3:09.
+- 686 tests.

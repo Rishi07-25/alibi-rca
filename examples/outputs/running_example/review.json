@@ -2,8 +2,13 @@
   "decision": "request_more_investigation",
   "decided_by": "Example reviewer",
   "note": "Why not EVT-782? It has the most errors.",
-  "decided_at": "2026-12-25T11:36:07.252540Z",
-  "package_sha256": "da5da142477880c583749d013400cb0588a0d4b817919f77dcd4a09c625a82df",
+  "decided_at": "2026-12-28T19:08:55.943335Z",
+  "package_sha256": "5d7c66af4c8f7e68fafd54bdac7f4a7b866d77b172743ef735d2f687db4df871",
+  "files_sha256": {
+    "report.html": "f7144e8ab22a4d70cf1fac8a7112cb9a7ae981626ca20c2cfaa622bf2eac4d7a",
+    "proposed_fix.patch": "0f221094287e2cddf3ce6b628c110ab3cc2769558e01e22da7631faeacd4eac1",
+    "rollback.patch": "662bc90b88c918aa0e18547b93236607820b26b9a01056cc59371e6e851514a1"
+  },
   "recommendation": "Revert f240528 in event_normalizer/timeparse.py. In rehearsal the metric went from 0.2431 to 0.9266, and no row that was right became wrong.",
   "risk_level": "LOW",
   "applied": false,

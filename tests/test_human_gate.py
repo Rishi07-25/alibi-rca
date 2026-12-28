@@ -250,3 +250,13 @@ def test_the_package_opens_with_plain_words(run_once) -> None:
     pkg, folder = run_once("running_example")
     assert pkg.root_cause.suspect_id in pkg.in_short and "%" in pkg.in_short and pkg.in_short.endswith("a person decides.")
     assert pkg.in_short in (folder / "report.html").read_text().replace("&#39;", "'")
+
+
+def test_a_new_run_in_the_same_folder_is_not_held_back_by_old_answers(out: Path, bundles: Path) -> None:
+    opts, bundle = Options(config=load_config()), bundles / "running_example"
+    send_back(out, bundle, opts, "A", "And the lineage?")
+    investigate(bundle, out, opts)
+    record(out, "approve", "A")
+    assert status(out)[0] == "approve"
+    _, again = send_back(out, bundle, opts, "A", "And the logs?")
+    assert again.name == "revision-2", "the folder of the earlier run is used again"

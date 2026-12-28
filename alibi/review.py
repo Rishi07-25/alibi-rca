@@ -59,15 +59,25 @@ def _family(out_dir: Path) -> tuple[Path, int]:
     return here, 1
 
 
-def _revisions(first: Path) -> list[int]:
-    return sorted(int(m.group(1)) for p in first.iterdir() if p.is_dir() and (m := _REVISION.fullmatch(p.name)))
+def _answers_to(out_dir: Path, first: Path) -> list[int]:
+    """Numbers of the later packages that go back to this one. Folders left from an earlier run don't: they answer
+    a package that is no longer there."""
+    line, found = {package_digest(out_dir)}, []
+    for n in sorted(int(m.group(1)) for p in first.iterdir() if (m := _REVISION.fullmatch(p.name))):
+        folder = first / f"revision-{n}"
+        if (folder / "package.json").is_file():
+            asked = load_package(folder).get("review_request") or {}
+            if asked.get("previous_package_sha256") in line:
+                line.add(package_digest(folder))
+                found.append(n)
+    return found
 
 
 def newer_package(out_dir: Path) -> Path | None:
     """The newest investigation that a person asked for after this package, if there is one."""
-    first, number = _family(out_dir)
-    done = [n for n in _revisions(first) if n > number and (first / f"revision-{n}" / "package.json").is_file()]
-    return first / f"revision-{done[-1]}" if done else None
+    first, _ = _family(out_dir)
+    later = _answers_to(out_dir, first)
+    return first / f"revision-{later[-1]}" if later else None
 
 
 def record(out_dir: Path, decision: str, by: str, note: str = "") -> dict[str, Any]:
@@ -138,7 +148,9 @@ def reinvestigate(out_dir: Path, bundle: Path | SourceAdapter, opts: Options, by
     previous = load_package(out_dir)
     asked_before = (previous["review_request"] or {"revision": 1})["revision"]
     first, number = _family(out_dir)
-    revision = max([asked_before, number, *_revisions(first)]) + 1  # an earlier answer is never written over
+    revision = (
+        max([asked_before, number, *_answers_to(first, first), *_answers_to(out_dir, first)]) + 1
+    )  # an earlier answer is never written over
     cause = previous["root_cause"]["suspect_id"] if previous["root_cause"] else "no named cause"
     wider = opts.config.investigate.lookback_hours * 2 ** min(asked_before, MAX_WIDER)
     config = opts.config.model_copy(update={"investigate": opts.config.investigate.model_copy(update={"lookback_hours": wider})})

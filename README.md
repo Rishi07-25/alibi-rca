@@ -247,6 +247,12 @@ of them changes, the approval lapses. A package that was sent back and replaced 
 ```
 running_example: on_time_share for CHN = 0.2431 (threshold 0.9) at 2026-11-11T08:00:00+05:30
 ----------------------------------------------------------------------------------------------------
+on_time_share for CHN fell to 0.2431 from 10 Nov 23:30 UTC, where 0.9665 is usual. The cause is
+f240528 in event_normalizer (“refactor: simplify timestamp handling in parser”). In a local copy of
+the pipeline, undoing only this repaired 94% of the damage, and adding only this to a healthy copy
+caused 99% of it. Proposed: revert f240528 in event_normalizer/timeparse.py, which worked in a
+rehearsal on that copy. Nothing has been changed: a person decides.
+
 What broke     f240528: refactor: simplify timestamp handling in parser
 Why            timing: 30 min before the symptom began (2026-11-10T23:30:00Z); lineage:
                event_normalizer is 2 step(s) upstream of ontime_kpi; output:
@@ -262,14 +268,14 @@ Recommended    Make a change. Revert f240528 in event_normalizer/timeparse.py. I
                +    if fmt == "v1":
                +        # legacy partner feeds send local time
                +        return ts - LOCAL_OFFSET
-Risk           LOW: critical or customer-facing: billing_extract, customer_notifications,
-               eta_dashboard
+Risk           LOW: it reaches critical or customer-facing components: billing_extract,
+               customer_notifications, eta_dashboard
 Impact         The change is made in event_normalizer; 2 component(s) after it have to be
                recalculated; billing_extract, customer_notifications, eta_dashboard read the
                corrected numbers.
 Check after    - Watch on_time_share@ontime_kpi[CHN]: At least 0.9 three times in a row. The
-               rehearsal gave 0.9266. Expect it to stay a little short of the normal 0.9495, because
-               of what is left: EVT-782
+               rehearsal gave 0.9266. Expect it to stay a little short of the normal range, which
+               starts at 0.9495 (usually 0.9665), because of what is left: EVT-782
                - Check the output of event_normalizer: The series that changed is back in its normal
                range
 Roll back      Before the change, keep a copy of every table that will be recalculated; Apply
