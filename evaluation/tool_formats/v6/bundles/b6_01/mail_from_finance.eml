@@ -1,0 +1,26 @@
+From: Siv Henriksen <siv.henriksen@havrevik.example>
+To: DWH vakt <dwh-vakt@havrevik.example>
+Cc: Torgeir Moen <torgeir.moen@havrevik.example>
+Date: Tue, 17 Nov 2026 10:26:09 +0100
+Subject: Net sales in the store dashboard too high vs till ledger
+Message-ID: <20261117102609.4471@havrevik.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+I closed the week this morning and the store dashboard does not agree with
+the till ledger. For Saturday 14 November the dashboard says 101,1 MNOK and the
+ledger says 94,8 MNOK. Sunday and yesterday are also off. All regions are too
+high, small and large stores alike. I have attached our daily reconciliation,
+it is normally within a few thousand kroner.
+
+Torgeir says his big item query has been timing out every day since last
+week, so maybe the warehouse is not well? We also opened two stores on
+Thursday, Orkanger and Verdal, could they be counted twice?
+
+The board pack goes out Thursday, so I need a number I can trust by
+Wednesday lunch.
+
+Siv Henriksen
+Group accounting

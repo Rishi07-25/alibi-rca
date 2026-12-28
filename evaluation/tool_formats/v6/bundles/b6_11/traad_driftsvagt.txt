@@ -1,0 +1,26 @@
+Operations thread, exported 11-11-2026 15:30
+
+11-11-2026 09:12  Mette Kragelund (Billing)
+Around 1,900 meters have had no reading since the weekend. Our estimate routine
+fills the gaps, but month end is coming. It is not one street or one area, it is
+a bit of everything.
+
+11-11-2026 09:40  Signe Toftegaard
+Head-end is running and the queue is empty. The service only logs what it stores.
+I turned on debug yesterday in test, not in production.
+
+11-11-2026 10:05  Aksel Brandt
+Three things happened that night: concentrators, parser and the SIM cards.
+Wave 1 of the concentrators gave no trouble that I remember, but nobody compared
+the counts then. I have asked the supplier which units were in wave 2. Ticket is open.
+
+11-11-2026 11:21  Signe Toftegaard
+I do not have a list of the missing meters with type or concentrator. The database
+team can pull it, but Villads is off until Thursday next week.
+
+11-11-2026 13:02  Mette Kragelund
+Called two customers. Both meters show normal numbers on the display.
+
+11-11-2026 14:48  Aksel Brandt
+Mobile operator says "no known faults" and wants card numbers from us before they
+look further. Which we do not have without the list.

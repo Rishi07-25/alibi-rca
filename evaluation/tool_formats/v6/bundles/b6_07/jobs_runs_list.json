@@ -1,0 +1,2117 @@
+{
+ "runs": [
+  {
+   "job_id": 771204,
+   "run_id": 88178901,
+   "number_in_job": 88178901,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794482400783,
+   "setup_duration": 135000,
+   "execution_duration": 1491335,
+   "cleanup_duration": 0,
+   "end_time": 1794484027118,
+   "cluster_instance": {
+    "cluster_id": "1112-112008-7b85d112"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88179517,
+   "number_in_job": 88179517,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794459600559,
+   "setup_duration": 130000,
+   "execution_duration": 659222,
+   "cleanup_duration": 0,
+   "end_time": 1794460389781,
+   "cluster_instance": {
+    "cluster_id": "1112-050003-3b203a4e"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88180380,
+   "number_in_job": 88180380,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794447600590,
+   "setup_duration": 170000,
+   "execution_duration": 962959,
+   "cleanup_duration": 0,
+   "end_time": 1794448733549,
+   "cluster_instance": {
+    "cluster_id": "1112-014006-1e1a8efa"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88177835,
+   "number_in_job": 88177835,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794396000307,
+   "setup_duration": 157000,
+   "execution_duration": 1432157,
+   "cleanup_duration": 0,
+   "end_time": 1794397589464,
+   "cluster_instance": {
+    "cluster_id": "1111-112056-474d8266"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88178160,
+   "number_in_job": 88178160,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794373201748,
+   "setup_duration": 104000,
+   "execution_duration": 547019,
+   "cleanup_duration": 0,
+   "end_time": 1794373852767,
+   "cluster_instance": {
+    "cluster_id": "1111-050029-516aac51"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88178479,
+   "number_in_job": 88178479,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794361201538,
+   "setup_duration": 95000,
+   "execution_duration": 1256710,
+   "cleanup_duration": 0,
+   "end_time": 1794362553248,
+   "cluster_instance": {
+    "cluster_id": "1111-014003-ea80c3a9"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88175961,
+   "number_in_job": 88175961,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794309601431,
+   "setup_duration": 169000,
+   "execution_duration": 1764312,
+   "cleanup_duration": 0,
+   "end_time": 1794311534743,
+   "cluster_instance": {
+    "cluster_id": "1110-112049-194f1f63"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88176354,
+   "number_in_job": 88176354,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794286800284,
+   "setup_duration": 108000,
+   "execution_duration": 574899,
+   "cleanup_duration": 0,
+   "end_time": 1794287483183,
+   "cluster_instance": {
+    "cluster_id": "1110-050019-d77ef67d"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88176961,
+   "number_in_job": 88176961,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794274801059,
+   "setup_duration": 184000,
+   "execution_duration": 984846,
+   "cleanup_duration": 0,
+   "end_time": 1794275969905,
+   "cluster_instance": {
+    "cluster_id": "1110-014024-312100bc"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88173842,
+   "number_in_job": 88173842,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794219601431,
+   "setup_duration": 123000,
+   "execution_duration": 1544663,
+   "cleanup_duration": 0,
+   "end_time": 1794221269094,
+   "cluster_instance": {
+    "cluster_id": "1109-102048-e225562c"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88174521,
+   "number_in_job": 88174521,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794200400712,
+   "setup_duration": 128000,
+   "execution_duration": 644991,
+   "cleanup_duration": 0,
+   "end_time": 1794201173703,
+   "cluster_instance": {
+    "cluster_id": "1109-050041-a3426335"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88175120,
+   "number_in_job": 88175120,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794188401306,
+   "setup_duration": 131000,
+   "execution_duration": 944217,
+   "cleanup_duration": 0,
+   "end_time": 1794189476523,
+   "cluster_instance": {
+    "cluster_id": "1109-014041-732098f4"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88171701,
+   "number_in_job": 88171701,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794133201660,
+   "setup_duration": 172000,
+   "execution_duration": 1423986,
+   "cleanup_duration": 0,
+   "end_time": 1794134797646,
+   "cluster_instance": {
+    "cluster_id": "1108-102034-6060ad25"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88172156,
+   "number_in_job": 88172156,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794114001452,
+   "setup_duration": 148000,
+   "execution_duration": 687700,
+   "cleanup_duration": 0,
+   "end_time": 1794114837152,
+   "cluster_instance": {
+    "cluster_id": "1108-050006-5a491743"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88172978,
+   "number_in_job": 88172978,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794102000222,
+   "setup_duration": 106000,
+   "execution_duration": 1022454,
+   "cleanup_duration": 0,
+   "end_time": 1794103128676,
+   "cluster_instance": {
+    "cluster_id": "1108-014055-b5f21013"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88169518,
+   "number_in_job": 88169518,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794046800962,
+   "setup_duration": 175000,
+   "execution_duration": 1463211,
+   "cleanup_duration": 0,
+   "end_time": 1794048439173,
+   "cluster_instance": {
+    "cluster_id": "1107-102004-6acdac96"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88170170,
+   "number_in_job": 88170170,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794027601778,
+   "setup_duration": 161000,
+   "execution_duration": 647123,
+   "cleanup_duration": 0,
+   "end_time": 1794028409901,
+   "cluster_instance": {
+    "cluster_id": "1107-050012-3c4d8174"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88170891,
+   "number_in_job": 88170891,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1794015600596,
+   "setup_duration": 115000,
+   "execution_duration": 954931,
+   "cleanup_duration": 0,
+   "end_time": 1794016670527,
+   "cluster_instance": {
+    "cluster_id": "1107-014027-75704049"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88167649,
+   "number_in_job": 88167649,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793960401141,
+   "setup_duration": 114000,
+   "execution_duration": 1396391,
+   "cleanup_duration": 0,
+   "end_time": 1793961911532,
+   "cluster_instance": {
+    "cluster_id": "1106-102011-e9fe44bc"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88168372,
+   "number_in_job": 88168372,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793941200760,
+   "setup_duration": 169000,
+   "execution_duration": 583639,
+   "cleanup_duration": 0,
+   "end_time": 1793941953399,
+   "cluster_instance": {
+    "cluster_id": "1106-050003-2773a572"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88169154,
+   "number_in_job": 88169154,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "FAILED",
+    "state_message": "Task rollup_10min failed with message: Workload failed, see run output for details."
+   },
+   "start_time": 1793929201563,
+   "setup_duration": 100000,
+   "execution_duration": 211000,
+   "cleanup_duration": 0,
+   "end_time": 1793929512563,
+   "cluster_instance": {
+    "cluster_id": "1106-014042-adf83970"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88165833,
+   "number_in_job": 88165833,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793874000697,
+   "setup_duration": 143000,
+   "execution_duration": 1386780,
+   "cleanup_duration": 0,
+   "end_time": 1793875530477,
+   "cluster_instance": {
+    "cluster_id": "1105-102002-79c0fd20"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88166320,
+   "number_in_job": 88166320,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793854801150,
+   "setup_duration": 122000,
+   "execution_duration": 558819,
+   "cleanup_duration": 0,
+   "end_time": 1793855481969,
+   "cluster_instance": {
+    "cluster_id": "1105-050039-95397a09"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88166961,
+   "number_in_job": 88166961,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793842801694,
+   "setup_duration": 106000,
+   "execution_duration": 938514,
+   "cleanup_duration": 0,
+   "end_time": 1793843846208,
+   "cluster_instance": {
+    "cluster_id": "1105-014050-8a9cf164"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88163895,
+   "number_in_job": 88163895,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793787600606,
+   "setup_duration": 183000,
+   "execution_duration": 1549043,
+   "cleanup_duration": 0,
+   "end_time": 1793789332649,
+   "cluster_instance": {
+    "cluster_id": "1104-102037-11ada958"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88164527,
+   "number_in_job": 88164527,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793768400892,
+   "setup_duration": 160000,
+   "execution_duration": 672126,
+   "cleanup_duration": 0,
+   "end_time": 1793769233018,
+   "cluster_instance": {
+    "cluster_id": "1104-050001-b2f2f10e"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88165287,
+   "number_in_job": 88165287,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793756401174,
+   "setup_duration": 150000,
+   "execution_duration": 1163511,
+   "cleanup_duration": 0,
+   "end_time": 1793757714685,
+   "cluster_instance": {
+    "cluster_id": "1104-014013-0a31011b"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88161986,
+   "number_in_job": 88161986,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793701201687,
+   "setup_duration": 168000,
+   "execution_duration": 1464098,
+   "cleanup_duration": 0,
+   "end_time": 1793702833785,
+   "cluster_instance": {
+    "cluster_id": "1103-102045-4fb83380"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88162743,
+   "number_in_job": 88162743,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793682000361,
+   "setup_duration": 150000,
+   "execution_duration": 682369,
+   "cleanup_duration": 0,
+   "end_time": 1793682832730,
+   "cluster_instance": {
+    "cluster_id": "1103-050000-008852b5"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88163292,
+   "number_in_job": 88163292,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793670001086,
+   "setup_duration": 95000,
+   "execution_duration": 1266312,
+   "cleanup_duration": 0,
+   "end_time": 1793671362398,
+   "cluster_instance": {
+    "cluster_id": "1103-014054-62e4fb95"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88159940,
+   "number_in_job": 88159940,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793614800367,
+   "setup_duration": 151000,
+   "execution_duration": 1533222,
+   "cleanup_duration": 0,
+   "end_time": 1793616484589,
+   "cluster_instance": {
+    "cluster_id": "1102-102034-e92c1b30"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88160495,
+   "number_in_job": 88160495,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793595601153,
+   "setup_duration": 183000,
+   "execution_duration": 634606,
+   "cleanup_duration": 0,
+   "end_time": 1793596418759,
+   "cluster_instance": {
+    "cluster_id": "1102-050058-a686b46b"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88161330,
+   "number_in_job": 88161330,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793583601461,
+   "setup_duration": 180000,
+   "execution_duration": 1118127,
+   "cleanup_duration": 0,
+   "end_time": 1793584899588,
+   "cluster_instance": {
+    "cluster_id": "1102-014024-79a3688a"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88158027,
+   "number_in_job": 88158027,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793528400936,
+   "setup_duration": 139000,
+   "execution_duration": 1485358,
+   "cleanup_duration": 0,
+   "end_time": 1793530025294,
+   "cluster_instance": {
+    "cluster_id": "1101-102002-1d1f8902"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88158513,
+   "number_in_job": 88158513,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793509201247,
+   "setup_duration": 176000,
+   "execution_duration": 626382,
+   "cleanup_duration": 0,
+   "end_time": 1793510003629,
+   "cluster_instance": {
+    "cluster_id": "1101-050014-2e835736"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88159249,
+   "number_in_job": 88159249,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793497201456,
+   "setup_duration": 128000,
+   "execution_duration": 948631,
+   "cleanup_duration": 0,
+   "end_time": 1793498278087,
+   "cluster_instance": {
+    "cluster_id": "1101-014042-d4ba40b9"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88157001,
+   "number_in_job": 88157001,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793442001034,
+   "setup_duration": 173000,
+   "execution_duration": 1519624,
+   "cleanup_duration": 0,
+   "end_time": 1793443693658,
+   "cluster_instance": {
+    "cluster_id": "1031-102044-d0038197"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88157316,
+   "number_in_job": 88157316,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793422800975,
+   "setup_duration": 157000,
+   "execution_duration": 427789,
+   "cleanup_duration": 0,
+   "end_time": 1793423385764,
+   "cluster_instance": {
+    "cluster_id": "1031-050036-5c4513da"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88157651,
+   "number_in_job": 88157651,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793410801676,
+   "setup_duration": 148000,
+   "execution_duration": 1068082,
+   "cleanup_duration": 0,
+   "end_time": 1793412017758,
+   "cluster_instance": {
+    "cluster_id": "1031-014024-f8cf39c8"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88155016,
+   "number_in_job": 88155016,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793355601120,
+   "setup_duration": 110000,
+   "execution_duration": 1549315,
+   "cleanup_duration": 0,
+   "end_time": 1793357260435,
+   "cluster_instance": {
+    "cluster_id": "1030-102037-235d3724"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88155493,
+   "number_in_job": 88155493,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793336401591,
+   "setup_duration": 143000,
+   "execution_duration": 518423,
+   "cleanup_duration": 0,
+   "end_time": 1793337063014,
+   "cluster_instance": {
+    "cluster_id": "1030-050037-9f637772"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88156352,
+   "number_in_job": 88156352,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793324401713,
+   "setup_duration": 130000,
+   "execution_duration": 978864,
+   "cleanup_duration": 0,
+   "end_time": 1793325510577,
+   "cluster_instance": {
+    "cluster_id": "1030-014056-3f07eab3"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88152953,
+   "number_in_job": 88152953,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793269201574,
+   "setup_duration": 178000,
+   "execution_duration": 1555376,
+   "cleanup_duration": 0,
+   "end_time": 1793270934950,
+   "cluster_instance": {
+    "cluster_id": "1029-102004-504e29e5"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88153727,
+   "number_in_job": 88153727,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793250000634,
+   "setup_duration": 144000,
+   "execution_duration": 691079,
+   "cleanup_duration": 0,
+   "end_time": 1793250835713,
+   "cluster_instance": {
+    "cluster_id": "1029-050006-130202a7"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88154535,
+   "number_in_job": 88154535,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793238001026,
+   "setup_duration": 169000,
+   "execution_duration": 1141525,
+   "cleanup_duration": 0,
+   "end_time": 1793239311551,
+   "cluster_instance": {
+    "cluster_id": "1029-014058-4b6b5b3e"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88151478,
+   "number_in_job": 88151478,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793182801778,
+   "setup_duration": 101000,
+   "execution_duration": 1382285,
+   "cleanup_duration": 0,
+   "end_time": 1793184285063,
+   "cluster_instance": {
+    "cluster_id": "1028-102056-7eb7737f"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88151945,
+   "number_in_job": 88151945,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793163601429,
+   "setup_duration": 147000,
+   "execution_duration": 583238,
+   "cleanup_duration": 0,
+   "end_time": 1793164331667,
+   "cluster_instance": {
+    "cluster_id": "1028-050057-c403a120"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88152586,
+   "number_in_job": 88152586,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793151600716,
+   "setup_duration": 171000,
+   "execution_duration": 1116054,
+   "cleanup_duration": 0,
+   "end_time": 1793152887770,
+   "cluster_instance": {
+    "cluster_id": "1028-014048-2403db8d"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88148974,
+   "number_in_job": 88148974,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793096401851,
+   "setup_duration": 111000,
+   "execution_duration": 1517651,
+   "cleanup_duration": 0,
+   "end_time": 1793098030502,
+   "cluster_instance": {
+    "cluster_id": "1027-102029-056c648b"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88149818,
+   "number_in_job": 88149818,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793077201247,
+   "setup_duration": 122000,
+   "execution_duration": 650232,
+   "cleanup_duration": 0,
+   "end_time": 1793077973479,
+   "cluster_instance": {
+    "cluster_id": "1027-050013-1d6bde84"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88150657,
+   "number_in_job": 88150657,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793065201258,
+   "setup_duration": 161000,
+   "execution_duration": 932641,
+   "cleanup_duration": 0,
+   "end_time": 1793066294899,
+   "cluster_instance": {
+    "cluster_id": "1027-014012-30c70876"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88146803,
+   "number_in_job": 88146803,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1793010000783,
+   "setup_duration": 124000,
+   "execution_duration": 1585799,
+   "cleanup_duration": 0,
+   "end_time": 1793011710582,
+   "cluster_instance": {
+    "cluster_id": "1026-102010-0512376f"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88147420,
+   "number_in_job": 88147420,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792990800402,
+   "setup_duration": 109000,
+   "execution_duration": 538500,
+   "cleanup_duration": 0,
+   "end_time": 1792991447902,
+   "cluster_instance": {
+    "cluster_id": "1026-050056-eeb72e84"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88148139,
+   "number_in_job": 88148139,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792978801470,
+   "setup_duration": 184000,
+   "execution_duration": 1058435,
+   "cleanup_duration": 0,
+   "end_time": 1792980043905,
+   "cluster_instance": {
+    "cluster_id": "1026-014040-d4a5c2ff"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88145183,
+   "number_in_job": 88145183,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792923600977,
+   "setup_duration": 105000,
+   "execution_duration": 1540140,
+   "cleanup_duration": 0,
+   "end_time": 1792925246117,
+   "cluster_instance": {
+    "cluster_id": "1025-102038-15c94a61"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88145865,
+   "number_in_job": 88145865,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792904401376,
+   "setup_duration": 165000,
+   "execution_duration": 651500,
+   "cleanup_duration": 0,
+   "end_time": 1792905217876,
+   "cluster_instance": {
+    "cluster_id": "1025-050033-80e4a930"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88146419,
+   "number_in_job": 88146419,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792892400929,
+   "setup_duration": 179000,
+   "execution_duration": 933033,
+   "cleanup_duration": 0,
+   "end_time": 1792893512962,
+   "cluster_instance": {
+    "cluster_id": "1025-014029-6380f580"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88143064,
+   "number_in_job": 88143064,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792833601087,
+   "setup_duration": 157000,
+   "execution_duration": 1605866,
+   "cleanup_duration": 0,
+   "end_time": 1792835363953,
+   "cluster_instance": {
+    "cluster_id": "1024-092049-571b25cd"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88143699,
+   "number_in_job": 88143699,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792814400549,
+   "setup_duration": 101000,
+   "execution_duration": 555102,
+   "cleanup_duration": 0,
+   "end_time": 1792815056651,
+   "cluster_instance": {
+    "cluster_id": "1024-040037-5e033fef"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88144390,
+   "number_in_job": 88144390,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792802401268,
+   "setup_duration": 127000,
+   "execution_duration": 1172067,
+   "cleanup_duration": 0,
+   "end_time": 1792803700335,
+   "cluster_instance": {
+    "cluster_id": "1024-004050-138a5ed0"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88141176,
+   "number_in_job": 88141176,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792747200425,
+   "setup_duration": 185000,
+   "execution_duration": 1617513,
+   "cleanup_duration": 0,
+   "end_time": 1792749002938,
+   "cluster_instance": {
+    "cluster_id": "1023-092033-02e493bf"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88141877,
+   "number_in_job": 88141877,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792728001605,
+   "setup_duration": 98000,
+   "execution_duration": 572138,
+   "cleanup_duration": 0,
+   "end_time": 1792728671743,
+   "cluster_instance": {
+    "cluster_id": "1023-040051-4ca44de4"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88142239,
+   "number_in_job": 88142239,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792716001247,
+   "setup_duration": 151000,
+   "execution_duration": 1285337,
+   "cleanup_duration": 0,
+   "end_time": 1792717437584,
+   "cluster_instance": {
+    "cluster_id": "1023-004037-199fa1b0"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88139014,
+   "number_in_job": 88139014,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792660800298,
+   "setup_duration": 145000,
+   "execution_duration": 1428692,
+   "cleanup_duration": 0,
+   "end_time": 1792662373990,
+   "cluster_instance": {
+    "cluster_id": "1022-092055-9b6a4ec9"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88139653,
+   "number_in_job": 88139653,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792641601871,
+   "setup_duration": 141000,
+   "execution_duration": 669869,
+   "cleanup_duration": 0,
+   "end_time": 1792642412740,
+   "cluster_instance": {
+    "cluster_id": "1022-040001-5486aabf"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88140551,
+   "number_in_job": 88140551,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792629600536,
+   "setup_duration": 143000,
+   "execution_duration": 1191767,
+   "cleanup_duration": 0,
+   "end_time": 1792630935303,
+   "cluster_instance": {
+    "cluster_id": "1022-004051-b1071bea"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88137212,
+   "number_in_job": 88137212,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792574400735,
+   "setup_duration": 147000,
+   "execution_duration": 1416100,
+   "cleanup_duration": 0,
+   "end_time": 1792575963835,
+   "cluster_instance": {
+    "cluster_id": "1021-092058-a4bfd0f4"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88137971,
+   "number_in_job": 88137971,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792555201196,
+   "setup_duration": 186000,
+   "execution_duration": 445553,
+   "cleanup_duration": 0,
+   "end_time": 1792555832749,
+   "cluster_instance": {
+    "cluster_id": "1021-040027-8dfcae70"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88138297,
+   "number_in_job": 88138297,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "FAILED",
+    "state_message": "Task rollup_10min failed with message: Workload failed, see run output for details."
+   },
+   "start_time": 1792543201891,
+   "setup_duration": 176000,
+   "execution_duration": 211000,
+   "cleanup_duration": 0,
+   "end_time": 1792543588891,
+   "cluster_instance": {
+    "cluster_id": "1021-004029-3b2a2ae1"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88135644,
+   "number_in_job": 88135644,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792488000911,
+   "setup_duration": 141000,
+   "execution_duration": 1518613,
+   "cleanup_duration": 0,
+   "end_time": 1792489660524,
+   "cluster_instance": {
+    "cluster_id": "1020-092004-ee4558f9"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88135994,
+   "number_in_job": 88135994,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792468801413,
+   "setup_duration": 183000,
+   "execution_duration": 587596,
+   "cleanup_duration": 0,
+   "end_time": 1792469572009,
+   "cluster_instance": {
+    "cluster_id": "1020-040023-abf90f2b"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88136351,
+   "number_in_job": 88136351,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792456801819,
+   "setup_duration": 106000,
+   "execution_duration": 1070809,
+   "cleanup_duration": 0,
+   "end_time": 1792457978628,
+   "cluster_instance": {
+    "cluster_id": "1020-004030-e23297f3"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88133741,
+   "number_in_job": 88133741,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792401600228,
+   "setup_duration": 95000,
+   "execution_duration": 1558432,
+   "cleanup_duration": 0,
+   "end_time": 1792403253660,
+   "cluster_instance": {
+    "cluster_id": "1019-092043-3aff0acf"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88134573,
+   "number_in_job": 88134573,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792382400256,
+   "setup_duration": 184000,
+   "execution_duration": 545834,
+   "cleanup_duration": 0,
+   "end_time": 1792383130090,
+   "cluster_instance": {
+    "cluster_id": "1019-040058-971f2863"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88135091,
+   "number_in_job": 88135091,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792370401299,
+   "setup_duration": 132000,
+   "execution_duration": 1148778,
+   "cleanup_duration": 0,
+   "end_time": 1792371682077,
+   "cluster_instance": {
+    "cluster_id": "1019-004029-6bce7f19"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88132154,
+   "number_in_job": 88132154,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792315200873,
+   "setup_duration": 150000,
+   "execution_duration": 1438835,
+   "cleanup_duration": 0,
+   "end_time": 1792316789708,
+   "cluster_instance": {
+    "cluster_id": "1018-092043-53d19807"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88132759,
+   "number_in_job": 88132759,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792296000819,
+   "setup_duration": 121000,
+   "execution_duration": 419429,
+   "cleanup_duration": 0,
+   "end_time": 1792296541248,
+   "cluster_instance": {
+    "cluster_id": "1018-040034-be3b3e49"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88133236,
+   "number_in_job": 88133236,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792284000675,
+   "setup_duration": 148000,
+   "execution_duration": 1067401,
+   "cleanup_duration": 0,
+   "end_time": 1792285216076,
+   "cluster_instance": {
+    "cluster_id": "1018-004000-e5041863"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88130074,
+   "number_in_job": 88130074,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792228800272,
+   "setup_duration": 152000,
+   "execution_duration": 1390015,
+   "cleanup_duration": 0,
+   "end_time": 1792230342287,
+   "cluster_instance": {
+    "cluster_id": "1017-092009-6ddf0141"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88130672,
+   "number_in_job": 88130672,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792209601890,
+   "setup_duration": 137000,
+   "execution_duration": 413559,
+   "cleanup_duration": 0,
+   "end_time": 1792210152449,
+   "cluster_instance": {
+    "cluster_id": "1017-040000-d976a417"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88131559,
+   "number_in_job": 88131559,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792197601541,
+   "setup_duration": 100000,
+   "execution_duration": 1175751,
+   "cleanup_duration": 0,
+   "end_time": 1792198877292,
+   "cluster_instance": {
+    "cluster_id": "1017-004018-3bb86753"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88128694,
+   "number_in_job": 88128694,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792142400850,
+   "setup_duration": 168000,
+   "execution_duration": 1437184,
+   "cleanup_duration": 0,
+   "end_time": 1792144006034,
+   "cluster_instance": {
+    "cluster_id": "1016-092022-84ecc005"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88129294,
+   "number_in_job": 88129294,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792123201430,
+   "setup_duration": 99000,
+   "execution_duration": 653205,
+   "cleanup_duration": 0,
+   "end_time": 1792123953635,
+   "cluster_instance": {
+    "cluster_id": "1016-040021-a5e07599"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88129667,
+   "number_in_job": 88129667,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792111201253,
+   "setup_duration": 138000,
+   "execution_duration": 1213084,
+   "cleanup_duration": 0,
+   "end_time": 1792112552337,
+   "cluster_instance": {
+    "cluster_id": "1016-004049-14ee8458"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88127052,
+   "number_in_job": 88127052,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792056000608,
+   "setup_duration": 176000,
+   "execution_duration": 1600450,
+   "cleanup_duration": 0,
+   "end_time": 1792057777058,
+   "cluster_instance": {
+    "cluster_id": "1015-092050-ae607028"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88127641,
+   "number_in_job": 88127641,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792036801753,
+   "setup_duration": 155000,
+   "execution_duration": 403880,
+   "cleanup_duration": 0,
+   "end_time": 1792037360633,
+   "cluster_instance": {
+    "cluster_id": "1015-040002-cc473746"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88128037,
+   "number_in_job": 88128037,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1792024801303,
+   "setup_duration": 135000,
+   "execution_duration": 1265759,
+   "cleanup_duration": 0,
+   "end_time": 1792026202062,
+   "cluster_instance": {
+    "cluster_id": "1015-004018-9a29c0f3"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88125431,
+   "number_in_job": 88125431,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1791969601224,
+   "setup_duration": 180000,
+   "execution_duration": 1425643,
+   "cleanup_duration": 0,
+   "end_time": 1791971206867,
+   "cluster_instance": {
+    "cluster_id": "1014-092019-761bda9f"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88126144,
+   "number_in_job": 88126144,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1791950400793,
+   "setup_duration": 154000,
+   "execution_duration": 577291,
+   "cleanup_duration": 0,
+   "end_time": 1791951132084,
+   "cluster_instance": {
+    "cluster_id": "1014-040003-ecdf5074"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88126647,
+   "number_in_job": 88126647,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1791938401050,
+   "setup_duration": 163000,
+   "execution_duration": 981324,
+   "cleanup_duration": 0,
+   "end_time": 1791939545374,
+   "cluster_instance": {
+    "cluster_id": "1014-004034-ece4b3ba"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88123338,
+   "number_in_job": 88123338,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1791883201425,
+   "setup_duration": 130000,
+   "execution_duration": 1555449,
+   "cleanup_duration": 0,
+   "end_time": 1791884886874,
+   "cluster_instance": {
+    "cluster_id": "1013-092028-99949a7c"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88124092,
+   "number_in_job": 88124092,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1791864001332,
+   "setup_duration": 158000,
+   "execution_duration": 588286,
+   "cleanup_duration": 0,
+   "end_time": 1791864747618,
+   "cluster_instance": {
+    "cluster_id": "1013-040006-1618c9cd"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88124787,
+   "number_in_job": 88124787,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1791852001045,
+   "setup_duration": 156000,
+   "execution_duration": 941472,
+   "cleanup_duration": 0,
+   "end_time": 1791853098517,
+   "cluster_instance": {
+    "cluster_id": "1013-004039-4f715918"
+   }
+  },
+  {
+   "job_id": 771204,
+   "run_id": 88121215,
+   "number_in_job": 88121215,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "da_offer_forecast",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1791796800236,
+   "setup_duration": 163000,
+   "execution_duration": 1535766,
+   "cleanup_duration": 0,
+   "end_time": 1791798499002,
+   "cluster_instance": {
+    "cluster_id": "1012-092042-254662cc"
+   }
+  },
+  {
+   "job_id": 771188,
+   "run_id": 88121828,
+   "number_in_job": 88121828,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "settlement_import",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1791777601236,
+   "setup_duration": 179000,
+   "execution_duration": 670857,
+   "cleanup_duration": 0,
+   "end_time": 1791778451093,
+   "cluster_instance": {
+    "cluster_id": "1012-040007-312d51e5"
+   }
+  },
+  {
+   "job_id": 771231,
+   "run_id": 88122569,
+   "number_in_job": 88122569,
+   "creator_user_name": "svc-data@girasolenergia.example",
+   "run_name": "plant_scada_rollup",
+   "run_type": "JOB_RUN",
+   "trigger": "PERIODIC",
+   "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": ""
+   },
+   "start_time": 1791765601200,
+   "setup_duration": 130000,
+   "execution_duration": 1224070,
+   "cleanup_duration": 0,
+   "end_time": 1791766955270,
+   "cluster_instance": {
+    "cluster_id": "1012-004006-cfb2f2a2"
+   }
+  }
+ ],
+ "has_more": false
+}

@@ -1,0 +1,47 @@
+[cmoraga@bast-01 ~]$ date; kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --group connect-fare-sink-dwh
+Mon Oct  5 06:02:11 -03 2026
+
+GROUP                  TOPIC          PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG      CONSUMER-ID                       HOST          CLIENT-ID
+connect-fare-sink-dwh  fare.taps.v2   0          41186753        41186768        15       connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0
+connect-fare-sink-dwh  fare.taps.v2   1          41216339        41216354        15       connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0
+connect-fare-sink-dwh  fare.taps.v2   2          41195389        41195401        12       connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0
+connect-fare-sink-dwh  fare.taps.v2   3          41203254        41203269        15       connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0
+connect-fare-sink-dwh  fare.taps.v2   4          41210915        41210933        18       connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0
+connect-fare-sink-dwh  fare.taps.v2   5          41177544        41177556        12       connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0
+
+[cmoraga@bast-01 ~]$ date; kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --group connect-fare-sink-dwh
+Mon Oct  5 09:37:40 -03 2026
+
+Consumer group 'connect-fare-sink-dwh' has no active members.
+
+GROUP                  TOPIC          PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG      CONSUMER-ID                       HOST          CLIENT-ID
+connect-fare-sink-dwh  fare.taps.v2   0          41234520        41237625        3105     -                                  -            -
+connect-fare-sink-dwh  fare.taps.v2   1          41263253        41266302        3049     -                                  -            -
+connect-fare-sink-dwh  fare.taps.v2   2          41243437        41246560        3123     -                                  -            -
+connect-fare-sink-dwh  fare.taps.v2   3          41249884        41252915        3031     -                                  -            -
+connect-fare-sink-dwh  fare.taps.v2   4          41258400        41261486        3086     -                                  -            -
+connect-fare-sink-dwh  fare.taps.v2   5          41225023        41228109        3086     -                                  -            -
+
+[cmoraga@bast-01 ~]$ date; kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --group connect-fare-sink-dwh
+Mon Oct  5 09:44:05 -03 2026
+
+Consumer group 'connect-fare-sink-dwh' has no active members.
+
+GROUP                  TOPIC          PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG      CONSUMER-ID                       HOST          CLIENT-ID
+connect-fare-sink-dwh  fare.taps.v2   0          41189586        41238677        49091    -                                  -            -
+connect-fare-sink-dwh  fare.taps.v2   1          41219122        41267336        48214    -                                  -            -
+connect-fare-sink-dwh  fare.taps.v2   2          41198236        41247619        49383    -                                  -            -
+connect-fare-sink-dwh  fare.taps.v2   3          41206020        41253942        47922    -                                  -            -
+connect-fare-sink-dwh  fare.taps.v2   4          41213734        41262532        48798    -                                  -            -
+connect-fare-sink-dwh  fare.taps.v2   5          41180357        41229155        48798    -                                  -            -
+
+[cmoraga@bast-01 ~]$ date; kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --group connect-fare-sink-dwh
+Mon Oct  5 10:21:33 -03 2026
+
+GROUP                  TOPIC          PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG      CONSUMER-ID                       HOST          CLIENT-ID
+connect-fare-sink-dwh  fare.taps.v2   0          41243933        41243942        9        connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0
+connect-fare-sink-dwh  fare.taps.v2   1          41272497        41272507        10       connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0
+connect-fare-sink-dwh  fare.taps.v2   2          41252906        41252915        9        connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0
+connect-fare-sink-dwh  fare.taps.v2   3          41259073        41259082        9        connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0
+connect-fare-sink-dwh  fare.taps.v2   4          41267732        41267766        34       connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0
+connect-fare-sink-dwh  fare.taps.v2   5          41234375        41234389        14       connector-consumer-fare-sink-dwh-0 /10.4.7.31   connector-consumer-fare-sink-dwh-0

@@ -1,0 +1,63 @@
+commit f96933e9a9d8be7990d78697796b7cc7023b8e4b
+Author: Bohdana Kysela <bohdana.kysela@telvanta.example>
+Date:   Wed Oct 14 16:05:12 2026 +0200
+
+    cost centre moved to 4417
+
+diff --git a/envs/prod/dns.auto.tfvars b/envs/prod/dns.auto.tfvars
+index b32af8c..82f142c 100644
+--- a/envs/prod/dns.auto.tfvars
++++ b/envs/prod/dns.auto.tfvars
+@@ -6,6 +6,6 @@
+ }
+ 
+ tags = {
+   owner = "net-eng"
+-  cost  = "4410"
++  cost  = "4417"
+ }
+
+commit 370e3129e4ff0716a82ea952eaa465745887ef3e
+Author: Radovan Smetka <radovan.smetka@telvanta.example>
+Date:   Wed Oct 14 13:36:48 2026 +0200
+
+    dns: remove leftovers of the BI move
+
+    Reporting has lived in 10.80 since last year.
+    NET-882
+
+diff --git a/envs/prod/dns.auto.tfvars b/envs/prod/dns.auto.tfvars
+index a7f8777..b32af8c 100644
+--- a/envs/prod/dns.auto.tfvars
++++ b/envs/prod/dns.auto.tfvars
+@@ -1,7 +1,6 @@
+ dns_consumers = {
+   core       = "vpc-04be17d20c5a9e611" # 10.60.0.0/16
+-  bi_old     = "vpc-0a9137ff62d8b0c45" # 10.62.0.0/16
+   fraud      = "vpc-07c2f0e6a41b95d38" # 10.71.0.0/16
+   billing    = "vpc-0f5583bb1e07c4a29" # 10.75.0.0/16
+   bi         = "vpc-0c86ad9e35f1742b0" # 10.80.0.0/16
+ }
+
+commit 0b05733cdfbfee2dd356e0b106a7e194b94b27db
+Author: Bohdana Kysela <bohdana.kysela@telvanta.example>
+Date:   Tue Oct 13 15:18:30 2026 +0200
+
+    mediation: allow sftp from the new BI range
+
+    NET-879
+
+diff --git a/modules/mediation/sg.tf b/modules/mediation/sg.tf
+index 1906fbd..dc0a4e8 100644
+--- a/modules/mediation/sg.tf
++++ b/modules/mediation/sg.tf
+@@ -2,7 +2,7 @@
+   type              = "ingress"
+   from_port         = 22
+   to_port           = 22
+   protocol          = "tcp"
+-  cidr_blocks       = ["10.62.0.0/16", "10.71.0.0/16", "10.75.0.0/16"]
++  cidr_blocks       = ["10.62.0.0/16", "10.71.0.0/16", "10.75.0.0/16", "10.80.0.0/16"]
+   security_group_id = aws_security_group.mediation.id
+ }
+

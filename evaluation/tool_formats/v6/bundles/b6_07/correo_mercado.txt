@@ -1,0 +1,24 @@
+De: Ximena Arroyo <ximena.arroyo@girasolenergia.example>
+Para: Guardia Datos <guardia-datos@girasolenergia.example>
+CC: Amadeo Quiroga; Leocadia Ferrándiz
+Fecha: jueves 12/11/2026 13:04
+Asunto: RV: Oferta rechazada, tercer día seguido
+
+Buenas,
+
+Tercera oferta diaria rechazada por el operador del mercado. Hemos tenido que
+comprar el desvío en intradía los tres días, unos 41.000 EUR hasta ahora.
+
+El job sale en verde todos los días, nadie ha recibido aviso. Amadeo comenta que
+el lunes pasó el pool a instancias spot para ahorrar y que en el log se ven
+máquinas perdidas. ¿Volvemos a on-demand hoy mismo?
+
+Ximena
+
+-----Mensaje original-----
+De: noreply@operador-mercado.example
+Fecha: jueves 12/11/2026 12:50
+Asunto: Acuse de recibo GIRASOL_DA_20261113.xml
+
+Estado: RECHAZADO. Motivo: fichero recibido después de la hora de cierre
+(12:00, hora peninsular).

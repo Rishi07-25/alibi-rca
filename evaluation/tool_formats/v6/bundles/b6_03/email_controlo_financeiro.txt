@@ -1,0 +1,17 @@
+De: Graça Penedo <graca.penedo@bancolitoral.example>
+Para: Operações Dados <ops-dados@bancolitoral.example>
+Enviado: quinta-feira, 3 de dezembro de 2026 07:08
+Assunto: Balancete de ontem não está disponível
+
+Bom dia,
+
+O balancete de 2 de dezembro não chegou ao reporting e o quadro de saldos ainda
+mostra 1 de dezembro. O reporte ao regulador sai às 11h00.
+Também não consigo entrar no reporting com o meu utilizador, dá erro de base de
+dados. O Telmo lembrou-se de que a base de dados foi reiniciada ontem à noite por
+causa da memória. Pode ser disso?
+
+Podem ver com urgência?
+
+Graça Penedo
+Controlo Financeiro

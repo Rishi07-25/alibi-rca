@@ -1,0 +1,31 @@
+{
+  "result": {
+    "number": "INC0093352",
+    "opened_at": "18/11/2026 08:52:11",
+    "opened_by": "Yusuf Brannigan",
+    "caller": "Customer Service Desk",
+    "priority": "2 - High",
+    "state": "In Progress",
+    "assignment_group": "Data Platform",
+    "cmdb_ci": "KES-SQL-04",
+    "short_description": "No proof of delivery in customer portal since yesterday evening",
+    "description": "Customers ring us because deliveries from yesterday evening and this morning show as 'out for delivery'. Drivers did get signatures, we can see them on the handhelds and in the POD app itself. The vehicle map in the portal is up to date. Depot scorecard mail came as usual at 05:31 but on-time % looks far too low.",
+    "comments": [
+      {
+        "at": "18/11/2026 09:05:47",
+        "by": "Dilys Penhaligon",
+        "text": "CU21 went on KES-SQL-04 last night, and the errorlog has lock errors and slow tempdb since. Looking at whether we need to roll it back."
+      },
+      {
+        "at": "18/11/2026 09:21:30",
+        "by": "Yusuf Brannigan",
+        "text": "Is there an ETA? 61 calls so far."
+      },
+      {
+        "at": "18/11/2026 09:33:02",
+        "by": "Dilys Penhaligon",
+        "text": "Attached errorlog, agent history and the change list for this month."
+      }
+    ]
+  }
+}

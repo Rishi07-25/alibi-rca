@@ -1,0 +1,11 @@
+{
+  "incident": "b6_09",
+  "verdict": "incident",
+  "cause": [
+    "738734263c",
+    "(#214)"
+  ],
+  "class": "dependency_upgrade",
+  "explanation": "The job stays green and logs its row count, but the table keeps snapshot date 10/18 and 146 stores from 20 October on; the console shows a COMMIT after every statement on Monday and a single ROLLBACK at the end on Tuesday. The bot commit moved SQLAlchemy from 1.4.54 to 2.0.36, where the implicit autocommit that load.py relies on no longer exists.",
+  "tempting_wrong_answer": "The commit of the same day that leaves out closed stores (#213), or the POS API read timeouts."
+}

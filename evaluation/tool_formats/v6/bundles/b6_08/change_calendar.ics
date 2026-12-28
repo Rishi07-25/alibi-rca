@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marlowe Bay City Council//Change Calendar//EN
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:C26-1108@change.marlowebay.example
+DTSTART;TZID=Australia/Sydney:20261110T190000
+DTEND;TZID=Australia/Sydney:20261110T200000
+SUMMARY:Civic database - quarterly patch
+DESCRIPTION:Rolling\, no downtime. Owner: Tamsin Okoro
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:C26-1112@change.marlowebay.example
+DTSTART;TZID=Australia/Sydney:20261112T084500
+DTEND;TZID=Australia/Sydney:20261112T091500
+SUMMARY:NiFi - new trust store
+DESCRIPTION:Replace trust store on the permit flow (old one expires 30 Nov). SSL context service is disabled for under a minute. Owner: Callum Everingham
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:C26-1115@change.marlowebay.example
+DTSTART;TZID=Australia/Sydney:20261112T093000
+DTEND;TZID=Australia/Sydney:20261112T100000
+SUMMARY:Website - permit form wording
+DESCRIPTION:Text change on step 3 of the building permit form. Owner: Web team
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:C26-1119@change.marlowebay.example
+DTSTART;TZID=Australia/Sydney:20261116T180000
+DTEND;TZID=Australia/Sydney:20261116T190000
+SUMMARY:GIS server restart
+DESCRIPTION:Memory increase. Owner: Tamsin Okoro
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

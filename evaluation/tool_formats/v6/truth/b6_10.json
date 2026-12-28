@@ -1,0 +1,8 @@
+{
+  "incident": "b6_10",
+  "verdict": "false_alarm",
+  "cause": [],
+  "class": "false_alarm",
+  "explanation": "1 May is a closing day of the bulk clearing, and the daily history shows the same zero files and about 1,450 transactions on every earlier closing day (Good Friday and Easter Monday 2026, 1 January, 25-26 December, 1 May 2025). The gateway's session is up, polls succeed and announce the next cycle for 4 May, and instant payments still flow, so nothing is broken.",
+  "tempting_wrong_answer": "The gateway upgrade to 5.18.0 the evening before, since the last bulk file came before it and new warnings came after it."
+}

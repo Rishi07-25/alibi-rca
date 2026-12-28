@@ -1,0 +1,17 @@
+De: Control de Ingresos <control.ingresos@metrocordillera.example>
+Para: Turno Datos <turno.datos@metrocordillera.example>
+Fecha: lunes, 5 de octubre de 2026 11:08
+Asunto: Validaciones de la mañana no cuadran
+
+Estimados,
+
+El tablero muestra 635.216 validaciones hasta las 10:00. Los contadores de los
+torniquetes suman 367.758. A las 9:30 el tablero estaba detenido y luego se
+recuperó, pero ahora está muy por encima.
+
+Antes de las 6 cuadra. ¿Tiene que ver con el reinicio de los servidores Kafka de
+esta madrugada? La liquidación a los operadores de buses sale a las 14:00 con estos
+datos, por favor avisar si la detenemos.
+
+Rosario Echaurren
+Control de Ingresos

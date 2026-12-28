@@ -1,0 +1,57 @@
+===== 1 of 4 =====
+From: Release desk <releases@meridilab.example>
+To: lab-integration@srz-hospitals.example
+Date: Mon, 2 Nov 2026 11:14:22 +0100
+Subject: LabCore 8.4.0 - planned update of your production site NOORD
+
+Dear customer,
+
+Release package LC-8.4.0-R2 will be installed at site NOORD on Tuesday
+24 November 2026 at 06:00. Expected interruption: 10 minutes.
+
+Contents
+ - faster worklist search
+ - new autoverification screen
+ - result messages follow the national unit table: substance concentrations
+   (creatinine, glucose, urea, bilirubin) go out in SI units, see OBX-6/OBX-7
+ - 31 small corrections
+
+No action is needed in the laboratory. Please contact us with any question.
+
+MeridiLab release desk
+
+===== 2 of 4 =====
+From: Joren Vlaminck <joren.vlaminck@srz-hospitals.example>
+To: lab-integration@srz-hospitals.example
+Date: Mon, 23 Nov 2026 16:31:09 +0100
+Subject: AKI rule v12 active
+
+Hi all, the kidney alert rule v12 has been switched on at 16:30 for all sites.
+Baseline is now the lowest creatinine of the past 180 days (was 365). Ratio
+stays 1.5. Tested on last month's data: 9.1 alerts a day, was 8.7.
+Joren
+
+===== 3 of 4 =====
+From: Infra monitoring <monitoring@srz-hospitals.example>
+To: lab-integration@srz-hospitals.example
+Date: Mon, 23 Nov 2026 21:12:40 +0100
+Subject: [CRITICAL] shir-srz-dc2 offline
+
+Integration runtime node shir-srz-dc2 not reachable since 20:58 (host patching
+overran). Closed 23:41, node online.
+
+===== 4 of 4 =====
+From: Dr. Hanne Oosterlinck <hanne.oosterlinck@srz-hospitals.example>
+To: lab-integration@srz-hospitals.example
+Date: Tue, 24 Nov 2026 13:52:18 +0100
+Subject: Kidney alerts for nearly everyone at Noord
+
+Colleagues,
+
+Since this morning we get an acute kidney injury alert for almost every
+inpatient at Noord. The trend graphs jump straight up. On the lab's own
+screen the patients look fine. We have now told the wards to ignore the alert,
+which is not a safe situation. The glucose graphs look strange as well.
+Was this the new rule from yesterday?
+
+Hanne Oosterlinck, nephrology

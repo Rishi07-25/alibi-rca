@@ -1,0 +1,7962 @@
+{
+ "value": [
+  {
+   "runId": "28be17ca-f98d-4aaf-a4fc-148298bed261",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-25T07:00:00Z"
+   },
+   "runStart": "2026-11-25T08:05:07.5747794Z",
+   "runEnd": "2026-11-25T08:06:45.1198873Z",
+   "durationInMs": 98069,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 774,
+    "rowsCopied": 774,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "f6689d1a-cbbc-4e08-a177-51fc5d278473",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-25T06:00:00Z"
+   },
+   "runStart": "2026-11-25T07:05:12.4872310Z",
+   "runEnd": "2026-11-25T07:06:54.4329754Z",
+   "durationInMs": 102174,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1026,
+    "rowsCopied": 1026,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "35eb1317-dd2c-4853-ae81-5306f51db332",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-25T05:00:00Z"
+   },
+   "runStart": "2026-11-25T06:05:05.1786221Z",
+   "runEnd": "2026-11-25T06:06:54.8224920Z",
+   "durationInMs": 109653,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 396,
+    "rowsCopied": 396,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c502eb04-cc28-475a-a71a-cd3348eefb7f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-25T04:00:00Z"
+   },
+   "runStart": "2026-11-25T05:05:20.5479160Z",
+   "runEnd": "2026-11-25T05:06:18.7912531Z",
+   "durationInMs": 58229,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 402,
+    "rowsCopied": 402,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ba4f502a-a166-4a48-aaa9-64d6159d16bd",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-25T03:00:00Z"
+   },
+   "runStart": "2026-11-25T04:05:13.4935948Z",
+   "runEnd": "2026-11-25T04:06:20.6015152Z",
+   "durationInMs": 67111,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 24,
+    "rowsCopied": 24,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ac935e0b-988f-43b8-af16-4691cb66e180",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-25T02:00:00Z"
+   },
+   "runStart": "2026-11-25T03:05:20.8852046Z",
+   "runEnd": "2026-11-25T03:06:41.9905659Z",
+   "durationInMs": 81705,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 78,
+    "rowsCopied": 78,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "6fb5adac-16eb-4c5d-adae-67c3ec677951",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-25T01:00:00Z"
+   },
+   "runStart": "2026-11-25T02:05:10.2408086Z",
+   "runEnd": "2026-11-25T02:06:05.3375102Z",
+   "durationInMs": 55859,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 42,
+    "rowsCopied": 42,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "919fe62a-14dc-41ec-a220-eb86c5478c3d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-25T00:00:00Z"
+   },
+   "runStart": "2026-11-25T01:05:02.1324147Z",
+   "runEnd": "2026-11-25T01:06:41.2249079Z",
+   "durationInMs": 99196,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 78,
+    "rowsCopied": 78,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "45773b37-a754-43e9-a52b-6c331fe15f37",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T23:00:00Z"
+   },
+   "runStart": "2026-11-25T00:05:22.1104895Z",
+   "runEnd": "2026-11-25T00:06:54.5768480Z",
+   "durationInMs": 92501,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c4303b75-4101-4272-a2da-8ff95df8fade",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T22:00:00Z"
+   },
+   "runStart": "2026-11-24T23:05:21.6219029Z",
+   "runEnd": "2026-11-24T23:06:11.2523700Z",
+   "durationInMs": 50939,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d317b2c9-b410-4170-a177-10afbb40841c",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T21:00:00Z"
+   },
+   "runStart": "2026-11-24T22:05:20.6632007Z",
+   "runEnd": "2026-11-24T22:06:20.1935524Z",
+   "durationInMs": 60477,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "b80257bf-ea0b-44eb-aeeb-18415c5ed3ba",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T20:00:00Z"
+   },
+   "runStart": "2026-11-24T21:05:21.2781601Z",
+   "runEnd": "2026-11-24T21:06:29.2950275Z",
+   "durationInMs": 68779,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 240,
+    "rowsCopied": 240,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "1b78e595-33d9-42e8-ad29-51d1fa595f3c",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T19:00:00Z"
+   },
+   "runStart": "2026-11-24T20:05:09.2324439Z",
+   "runEnd": "2026-11-24T20:06:29.0818634Z",
+   "durationInMs": 80858,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 162,
+    "rowsCopied": 162,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "f0e52b69-8a28-4b6c-acb0-618714979304",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T18:00:00Z"
+   },
+   "runStart": "2026-11-24T19:05:14.8396529Z",
+   "runEnd": "2026-11-24T19:06:57.7882227Z",
+   "durationInMs": 103140,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 72,
+    "rowsCopied": 72,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "26105032-d1a6-4569-aac4-7b27fa7f89d0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T17:00:00Z"
+   },
+   "runStart": "2026-11-24T18:05:17.8541316Z",
+   "runEnd": "2026-11-24T18:06:22.7065540Z",
+   "durationInMs": 65452,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 396,
+    "rowsCopied": 396,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "5955708c-8004-4821-a289-4a0060545a22",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T16:00:00Z"
+   },
+   "runStart": "2026-11-24T17:05:07.1033408Z",
+   "runEnd": "2026-11-24T17:06:50.5480479Z",
+   "durationInMs": 103897,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 192,
+    "rowsCopied": 192,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2dfa2bd7-804c-4273-af71-1880a8f32b81",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T15:00:00Z"
+   },
+   "runStart": "2026-11-24T16:05:10.1066146Z",
+   "runEnd": "2026-11-24T16:07:01.5738852Z",
+   "durationInMs": 111640,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 912,
+    "rowsCopied": 912,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c5cac605-7642-4294-a911-fb94a337de42",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T14:00:00Z"
+   },
+   "runStart": "2026-11-24T15:05:22.9717269Z",
+   "runEnd": "2026-11-24T15:06:20.3542263Z",
+   "durationInMs": 58338,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1104,
+    "rowsCopied": 1104,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "037e2be4-b12d-4c36-ae40-1c9608160381",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T13:00:00Z"
+   },
+   "runStart": "2026-11-24T14:05:09.5267388Z",
+   "runEnd": "2026-11-24T14:06:54.6000496Z",
+   "durationInMs": 105331,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1050,
+    "rowsCopied": 1050,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "df1079e0-4cb4-4695-aa24-71e28bf9a62c",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T12:00:00Z"
+   },
+   "runStart": "2026-11-24T13:05:07.5104085Z",
+   "runEnd": "2026-11-24T13:06:08.4330015Z",
+   "durationInMs": 61623,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 606,
+    "rowsCopied": 606,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "550ec89e-6f57-4287-a7e4-b2ce75d0b1b7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T11:00:00Z"
+   },
+   "runStart": "2026-11-24T12:05:08.5655578Z",
+   "runEnd": "2026-11-24T12:06:53.9803010Z",
+   "durationInMs": 105901,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1104,
+    "rowsCopied": 1104,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "1857b346-2b94-4b3b-acd0-b12b003ec0fc",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T10:00:00Z"
+   },
+   "runStart": "2026-11-24T11:05:26.6659437Z",
+   "runEnd": "2026-11-24T11:07:16.8373819Z",
+   "durationInMs": 110870,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 714,
+    "rowsCopied": 714,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "dc85f31f-c991-4697-a722-9c325c53a1e6",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T09:00:00Z"
+   },
+   "runStart": "2026-11-24T10:05:06.5254903Z",
+   "runEnd": "2026-11-24T10:06:17.6742364Z",
+   "durationInMs": 71286,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 726,
+    "rowsCopied": 726,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3916dd08-1258-450f-a585-bef36bdb6ee6",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T08:00:00Z"
+   },
+   "runStart": "2026-11-24T09:05:16.8207027Z",
+   "runEnd": "2026-11-24T09:07:00.2717755Z",
+   "durationInMs": 104586,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1038,
+    "rowsCopied": 1038,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "cfec4b9f-21d3-4d36-aa68-57abc66ca8b7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T07:00:00Z"
+   },
+   "runStart": "2026-11-24T08:05:19.9577603Z",
+   "runEnd": "2026-11-24T08:06:55.9101260Z",
+   "durationInMs": 96818,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 834,
+    "rowsCopied": 834,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "cbc70e83-1984-4cb9-a510-a5c141dd6e57",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T06:00:00Z"
+   },
+   "runStart": "2026-11-24T07:05:05.8307646Z",
+   "runEnd": "2026-11-24T07:06:00.0944982Z",
+   "durationInMs": 55228,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 882,
+    "rowsCopied": 882,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "79aabcd4-7145-40d3-a7dd-47a5b7c16b3e",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T05:00:00Z"
+   },
+   "runStart": "2026-11-24T06:05:10.1098277Z",
+   "runEnd": "2026-11-24T06:06:01.8311700Z",
+   "durationInMs": 51690,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 180,
+    "rowsCopied": 180,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "771dd0ed-62eb-49d1-a418-404459b9db4b",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T04:00:00Z"
+   },
+   "runStart": "2026-11-24T05:05:28.6541724Z",
+   "runEnd": "2026-11-24T05:06:47.0332392Z",
+   "durationInMs": 79243,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 192,
+    "rowsCopied": 192,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "7d426a09-26c6-412b-ab2f-54ee3ac88c39",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T03:00:00Z"
+   },
+   "runStart": "2026-11-24T04:05:08.7895119Z",
+   "runEnd": "2026-11-24T04:06:11.2606181Z",
+   "durationInMs": 63962,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 30,
+    "rowsCopied": 30,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "097cdf7b-ae09-4be8-a263-237a4eb5b072",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T02:00:00Z"
+   },
+   "runStart": "2026-11-24T03:05:19.3327209Z",
+   "runEnd": "2026-11-24T03:06:23.8266235Z",
+   "durationInMs": 64188,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 60,
+    "rowsCopied": 60,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "55d29c43-2d2f-4c9b-a170-db12a754170c",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T01:00:00Z"
+   },
+   "runStart": "2026-11-24T02:05:02.1768927Z",
+   "runEnd": "2026-11-24T02:06:03.9097017Z",
+   "durationInMs": 61963,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 66,
+    "rowsCopied": 66,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "f6501447-bc78-42ac-abe9-18ebffdeb9a2",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-24T00:00:00Z"
+   },
+   "runStart": "2026-11-24T01:05:11.9484894Z",
+   "runEnd": "2026-11-24T01:06:40.8743760Z",
+   "durationInMs": 89590,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 24,
+    "rowsCopied": 24,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "01095577-f639-4633-a53c-16bc4fa39ae7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T23:00:00Z"
+   },
+   "runStart": "2026-11-24T00:05:25.6127128Z",
+   "runEnd": "2026-11-24T00:07:24.0771934Z",
+   "durationInMs": 119732,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "4cdf3f73-176d-42e2-a1e1-dd4ec0fbc2c9",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T22:00:00Z"
+   },
+   "runStart": "2026-11-23T23:05:07.3900815Z",
+   "runEnd": "2026-11-23T23:06:26.6124495Z",
+   "durationInMs": 79027,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 8,
+    "rowsRead": 474,
+    "rowsCopied": 474,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "e41ed422-13c5-4515-a5f0-08e5c93aeb60",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T21:00:00Z"
+   },
+   "runStart": "2026-11-23T22:05:04.2190980Z",
+   "runEnd": "2026-11-23T22:06:00.8560269Z",
+   "durationInMs": 56659,
+   "status": "Failed",
+   "message": "Operation on target cp_hl7_to_silver failed: ErrorCode=SystemErrorSelfHostedIntegrationRuntimeOffline, The Self-hosted Integration Runtime 'shir-srz-dc2' is offline, last connect time is '11/23/2026 19:58:41'.",
+   "annotations": [],
+   "output": {
+    "filesRead": 0,
+    "rowsRead": 0,
+    "rowsCopied": 0,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "afce3f79-66bb-4983-ae88-fc565692d976",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T20:00:00Z"
+   },
+   "runStart": "2026-11-23T21:05:03.8216163Z",
+   "runEnd": "2026-11-23T21:06:33.1207081Z",
+   "durationInMs": 90839,
+   "status": "Failed",
+   "message": "Operation on target cp_hl7_to_silver failed: ErrorCode=SystemErrorSelfHostedIntegrationRuntimeOffline, The Self-hosted Integration Runtime 'shir-srz-dc2' is offline, last connect time is '11/23/2026 19:58:41'.",
+   "annotations": [],
+   "output": {
+    "filesRead": 0,
+    "rowsRead": 0,
+    "rowsCopied": 0,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2e8d92de-e1bf-4ea3-a292-228a515d1591",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T19:00:00Z"
+   },
+   "runStart": "2026-11-23T20:05:14.9784116Z",
+   "runEnd": "2026-11-23T20:07:05.5408934Z",
+   "durationInMs": 111669,
+   "status": "Failed",
+   "message": "Operation on target cp_hl7_to_silver failed: ErrorCode=SystemErrorSelfHostedIntegrationRuntimeOffline, The Self-hosted Integration Runtime 'shir-srz-dc2' is offline, last connect time is '11/23/2026 19:58:41'.",
+   "annotations": [],
+   "output": {
+    "filesRead": 0,
+    "rowsRead": 0,
+    "rowsCopied": 0,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c70c6602-2a4f-4b59-a7a3-14e2f34a58f8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T18:00:00Z"
+   },
+   "runStart": "2026-11-23T19:05:24.2814966Z",
+   "runEnd": "2026-11-23T19:07:05.9381284Z",
+   "durationInMs": 101902,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 102,
+    "rowsCopied": 102,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "23bc0fab-51b1-40fb-a6b4-f03ca8c0a9d4",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T17:00:00Z"
+   },
+   "runStart": "2026-11-23T18:05:17.7580011Z",
+   "runEnd": "2026-11-23T18:07:13.4449382Z",
+   "durationInMs": 116918,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 360,
+    "rowsCopied": 360,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "17bc8d80-c338-4647-af69-fc8f19ee051a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T16:00:00Z"
+   },
+   "runStart": "2026-11-23T17:05:07.0384800Z",
+   "runEnd": "2026-11-23T17:06:57.7360725Z",
+   "durationInMs": 110150,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 294,
+    "rowsCopied": 294,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "8d8bf84e-f4dd-4a05-a3df-06a78e342f52",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T15:00:00Z"
+   },
+   "runStart": "2026-11-23T16:05:12.4634539Z",
+   "runEnd": "2026-11-23T16:07:12.5801493Z",
+   "durationInMs": 120779,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1068,
+    "rowsCopied": 1068,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "41cf86a2-1744-4b7e-a12c-e327de164d4f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T14:00:00Z"
+   },
+   "runStart": "2026-11-23T15:05:13.5543977Z",
+   "runEnd": "2026-11-23T15:06:36.7954936Z",
+   "durationInMs": 83576,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 834,
+    "rowsCopied": 834,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "38d3341f-b181-4233-a168-9cccf320da86",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T13:00:00Z"
+   },
+   "runStart": "2026-11-23T14:05:03.8569535Z",
+   "runEnd": "2026-11-23T14:06:48.5787602Z",
+   "durationInMs": 105738,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1104,
+    "rowsCopied": 1104,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "0996e286-58be-4ffd-a26b-290da15fa203",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T12:00:00Z"
+   },
+   "runStart": "2026-11-23T13:05:10.5322835Z",
+   "runEnd": "2026-11-23T13:06:00.1210410Z",
+   "durationInMs": 50833,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 840,
+    "rowsCopied": 840,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3d7b7bb0-3db5-45d9-a33f-a8f5c4e78fd0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T11:00:00Z"
+   },
+   "runStart": "2026-11-23T12:05:10.3882048Z",
+   "runEnd": "2026-11-23T12:06:12.2360100Z",
+   "durationInMs": 62252,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 756,
+    "rowsCopied": 756,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "bed2b4dc-0dba-4253-af0e-038951edbbc7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T10:00:00Z"
+   },
+   "runStart": "2026-11-23T11:05:24.7159041Z",
+   "runEnd": "2026-11-23T11:06:40.1858387Z",
+   "durationInMs": 76500,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1008,
+    "rowsCopied": 1008,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3fbded00-7037-4403-ae4d-a5e4b9921d5f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T09:00:00Z"
+   },
+   "runStart": "2026-11-23T10:05:26.9025041Z",
+   "runEnd": "2026-11-23T10:06:22.4617403Z",
+   "durationInMs": 56194,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1110,
+    "rowsCopied": 1110,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ae7f1559-fe54-4acf-a934-0cd60359ffc8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T08:00:00Z"
+   },
+   "runStart": "2026-11-23T09:05:29.9054149Z",
+   "runEnd": "2026-11-23T09:07:06.4465325Z",
+   "durationInMs": 97515,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 762,
+    "rowsCopied": 762,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "9e4679d7-5776-4b45-aa0c-b59915e0e172",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T07:00:00Z"
+   },
+   "runStart": "2026-11-23T08:05:28.8129550Z",
+   "runEnd": "2026-11-23T08:06:25.0442743Z",
+   "durationInMs": 57721,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 996,
+    "rowsCopied": 996,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "9008ef3a-44a2-4cb9-a381-4c691cfd167d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T06:00:00Z"
+   },
+   "runStart": "2026-11-23T07:05:07.9619834Z",
+   "runEnd": "2026-11-23T07:06:39.7284248Z",
+   "durationInMs": 92541,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 924,
+    "rowsCopied": 924,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "7a8b7fca-ad4a-4104-a7e3-fa100ff58cf6",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T05:00:00Z"
+   },
+   "runStart": "2026-11-23T06:05:13.2161283Z",
+   "runEnd": "2026-11-23T06:06:18.1549230Z",
+   "durationInMs": 65756,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 336,
+    "rowsCopied": 336,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "bb444290-2161-42d6-a758-20692c573115",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T04:00:00Z"
+   },
+   "runStart": "2026-11-23T05:05:25.0835394Z",
+   "runEnd": "2026-11-23T05:06:51.5739210Z",
+   "durationInMs": 86769,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 234,
+    "rowsCopied": 234,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "42770793-6576-4628-a52d-7b30c041e715",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T03:00:00Z"
+   },
+   "runStart": "2026-11-23T04:05:03.8133430Z",
+   "runEnd": "2026-11-23T04:06:58.3623331Z",
+   "durationInMs": 115753,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 24,
+    "rowsCopied": 24,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "66482a07-8e34-4357-a5bc-438be558005f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T02:00:00Z"
+   },
+   "runStart": "2026-11-23T03:05:22.5841601Z",
+   "runEnd": "2026-11-23T03:06:43.6659951Z",
+   "durationInMs": 81916,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 24,
+    "rowsCopied": 24,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "881e7bd0-c7d0-488b-a505-af6948f3e5b5",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T01:00:00Z"
+   },
+   "runStart": "2026-11-23T02:05:12.2344523Z",
+   "runEnd": "2026-11-23T02:06:46.7206004Z",
+   "durationInMs": 94380,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d71a3d07-6a87-4bc8-aa0e-d81aacd88a5f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-23T00:00:00Z"
+   },
+   "runStart": "2026-11-23T01:05:03.7945966Z",
+   "runEnd": "2026-11-23T01:06:13.5398349Z",
+   "durationInMs": 70061,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 30,
+    "rowsCopied": 30,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "fdf3c545-8f6d-4188-a0ae-5aa3c52d8f61",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T23:00:00Z"
+   },
+   "runStart": "2026-11-23T00:05:05.0626049Z",
+   "runEnd": "2026-11-23T00:06:01.5473943Z",
+   "durationInMs": 56508,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 66,
+    "rowsCopied": 66,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "4bd30180-2c96-47cc-af29-15c46525d811",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T22:00:00Z"
+   },
+   "runStart": "2026-11-22T23:05:02.8398471Z",
+   "runEnd": "2026-11-22T23:07:00.1545164Z",
+   "durationInMs": 118873,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 18,
+    "rowsCopied": 18,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "8844ec31-2564-4b35-a3b9-c02396de7c9e",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T21:00:00Z"
+   },
+   "runStart": "2026-11-22T22:05:19.7565780Z",
+   "runEnd": "2026-11-22T22:06:16.5687795Z",
+   "durationInMs": 57496,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 114,
+    "rowsCopied": 114,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "507fbefe-548f-4ac5-a9a4-e9027eb36117",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T20:00:00Z"
+   },
+   "runStart": "2026-11-22T21:05:14.5333083Z",
+   "runEnd": "2026-11-22T21:06:37.5152768Z",
+   "durationInMs": 83901,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 132,
+    "rowsCopied": 132,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "e3974d2c-9a05-4242-afc2-28d68bbc89ae",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T19:00:00Z"
+   },
+   "runStart": "2026-11-22T20:05:06.4370458Z",
+   "runEnd": "2026-11-22T20:06:04.3200888Z",
+   "durationInMs": 58429,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 132,
+    "rowsCopied": 132,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "0134be5b-2a65-47d0-a507-27b93f462cb8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T18:00:00Z"
+   },
+   "runStart": "2026-11-22T19:05:16.3823200Z",
+   "runEnd": "2026-11-22T19:06:21.6175980Z",
+   "durationInMs": 65991,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 132,
+    "rowsCopied": 132,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "a0d59c25-9756-4777-ab88-f08a9a8a868f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T17:00:00Z"
+   },
+   "runStart": "2026-11-22T18:05:10.5828946Z",
+   "runEnd": "2026-11-22T18:07:09.7374877Z",
+   "durationInMs": 119449,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 354,
+    "rowsCopied": 354,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "215cf0f8-c525-4911-a770-05c4dcb13298",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T16:00:00Z"
+   },
+   "runStart": "2026-11-22T17:05:16.0620212Z",
+   "runEnd": "2026-11-22T17:06:04.1822849Z",
+   "durationInMs": 48975,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 258,
+    "rowsCopied": 258,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "967a186d-55fe-4b23-a434-c6e712fa6c58",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T15:00:00Z"
+   },
+   "runStart": "2026-11-22T16:05:09.0336013Z",
+   "runEnd": "2026-11-22T16:06:14.5167291Z",
+   "durationInMs": 65463,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 804,
+    "rowsCopied": 804,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "90f282d5-3231-4d7f-a286-67558ed382e7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T14:00:00Z"
+   },
+   "runStart": "2026-11-22T15:05:05.7863025Z",
+   "runEnd": "2026-11-22T15:05:54.6259876Z",
+   "durationInMs": 49064,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1128,
+    "rowsCopied": 1128,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "f587708d-fdfa-432a-acb2-ef98ab5239f8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T13:00:00Z"
+   },
+   "runStart": "2026-11-22T14:05:27.3329060Z",
+   "runEnd": "2026-11-22T14:07:03.9589842Z",
+   "durationInMs": 96476,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 906,
+    "rowsCopied": 906,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "efaf150b-aa32-44f3-ae74-bd1e25799fc0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T12:00:00Z"
+   },
+   "runStart": "2026-11-22T13:05:20.6101899Z",
+   "runEnd": "2026-11-22T13:06:41.4773338Z",
+   "durationInMs": 81851,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 600,
+    "rowsCopied": 600,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d888f859-c377-4c5b-aa9c-fb5059bfcc71",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T11:00:00Z"
+   },
+   "runStart": "2026-11-22T12:05:22.8334067Z",
+   "runEnd": "2026-11-22T12:06:38.5675882Z",
+   "durationInMs": 76712,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 702,
+    "rowsCopied": 702,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ec11c61e-13d9-4ace-aa3f-9c7a37967636",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T10:00:00Z"
+   },
+   "runStart": "2026-11-22T11:05:28.8277098Z",
+   "runEnd": "2026-11-22T11:07:12.8383281Z",
+   "durationInMs": 104877,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 858,
+    "rowsCopied": 858,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "de5fba0a-3acf-40ec-afbf-05d0ce5f38e4",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T09:00:00Z"
+   },
+   "runStart": "2026-11-22T10:05:10.5808860Z",
+   "runEnd": "2026-11-22T10:06:17.7920704Z",
+   "durationInMs": 67986,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 900,
+    "rowsCopied": 900,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "91c9242c-3e7d-424e-a7dc-1a91350939dc",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T08:00:00Z"
+   },
+   "runStart": "2026-11-22T09:05:12.1042754Z",
+   "runEnd": "2026-11-22T09:06:57.6935464Z",
+   "durationInMs": 105882,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 612,
+    "rowsCopied": 612,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "83a95962-7233-4999-a879-dc5d1a8e5a44",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T07:00:00Z"
+   },
+   "runStart": "2026-11-22T08:05:17.3404628Z",
+   "runEnd": "2026-11-22T08:06:32.4802125Z",
+   "durationInMs": 75833,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1098,
+    "rowsCopied": 1098,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "8ebc7c5c-1d0d-423a-a0a5-95691777024a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T06:00:00Z"
+   },
+   "runStart": "2026-11-22T07:05:17.8542107Z",
+   "runEnd": "2026-11-22T07:06:21.7936759Z",
+   "durationInMs": 64624,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1014,
+    "rowsCopied": 1014,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "09e71808-d7bb-45f4-a85f-3a5ac3b1500a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T05:00:00Z"
+   },
+   "runStart": "2026-11-22T06:05:06.8281369Z",
+   "runEnd": "2026-11-22T06:06:25.9863083Z",
+   "durationInMs": 79254,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 414,
+    "rowsCopied": 414,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "0e26d52f-cc90-455b-a744-398e486879de",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T04:00:00Z"
+   },
+   "runStart": "2026-11-22T05:05:25.1980752Z",
+   "runEnd": "2026-11-22T05:07:21.0617110Z",
+   "durationInMs": 116329,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 192,
+    "rowsCopied": 192,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "be60e8ac-1ffa-4ef9-ac5d-5ec9cb8a5f73",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T03:00:00Z"
+   },
+   "runStart": "2026-11-22T04:05:08.6077152Z",
+   "runEnd": "2026-11-22T04:06:41.0410451Z",
+   "durationInMs": 93873,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "e4935d41-7816-4b13-aceb-c91747a58fe5",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T02:00:00Z"
+   },
+   "runStart": "2026-11-22T03:05:17.2758673Z",
+   "runEnd": "2026-11-22T03:06:46.2767115Z",
+   "durationInMs": 89798,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 60,
+    "rowsCopied": 60,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "5d4746c0-a9b7-49df-a012-fe965e7b69d0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T01:00:00Z"
+   },
+   "runStart": "2026-11-22T02:05:22.9753630Z",
+   "runEnd": "2026-11-22T02:06:32.4070570Z",
+   "durationInMs": 70353,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 42,
+    "rowsCopied": 42,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d20b776b-2f88-489c-a25b-89dc0b4655a7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-22T00:00:00Z"
+   },
+   "runStart": "2026-11-22T01:05:05.8141049Z",
+   "runEnd": "2026-11-22T01:06:40.7288310Z",
+   "durationInMs": 95630,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 30,
+    "rowsCopied": 30,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "cb73ee94-b750-4fee-a729-5acc93a98bfd",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T23:00:00Z"
+   },
+   "runStart": "2026-11-22T00:05:02.6032404Z",
+   "runEnd": "2026-11-22T00:06:11.6376690Z",
+   "durationInMs": 69222,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "37137fe5-2192-4385-a3c3-58e14809c228",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T22:00:00Z"
+   },
+   "runStart": "2026-11-21T23:05:06.4492339Z",
+   "runEnd": "2026-11-21T23:05:58.8888983Z",
+   "durationInMs": 52716,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 42,
+    "rowsCopied": 42,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "dfc42ea6-c410-486e-aaed-e6e1340376b0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T21:00:00Z"
+   },
+   "runStart": "2026-11-21T22:05:02.0147428Z",
+   "runEnd": "2026-11-21T22:06:34.7006286Z",
+   "durationInMs": 92134,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 222,
+    "rowsCopied": 222,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "dcc0a0a0-9ad1-46da-a757-7be714a019b6",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T20:00:00Z"
+   },
+   "runStart": "2026-11-21T21:05:16.9190349Z",
+   "runEnd": "2026-11-21T21:07:16.6119816Z",
+   "durationInMs": 120070,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 156,
+    "rowsCopied": 156,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "5b515192-82c2-467c-a169-dd62a776b264",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T19:00:00Z"
+   },
+   "runStart": "2026-11-21T20:05:10.3250289Z",
+   "runEnd": "2026-11-21T20:06:13.5406882Z",
+   "durationInMs": 63250,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 72,
+    "rowsCopied": 72,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2cfa78cf-8dae-4bdf-ab36-ac39b1ff71b6",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T18:00:00Z"
+   },
+   "runStart": "2026-11-21T19:05:04.2699888Z",
+   "runEnd": "2026-11-21T19:05:53.1056982Z",
+   "durationInMs": 49610,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 138,
+    "rowsCopied": 138,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "b90f9d6a-bede-4c3c-a095-7bd0519f0506",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T17:00:00Z"
+   },
+   "runStart": "2026-11-21T18:05:14.8206986Z",
+   "runEnd": "2026-11-21T18:06:05.6730414Z",
+   "durationInMs": 51218,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 366,
+    "rowsCopied": 366,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "672336c1-fc71-4efb-aef9-29e8b3ebcbad",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T16:00:00Z"
+   },
+   "runStart": "2026-11-21T17:05:04.7274220Z",
+   "runEnd": "2026-11-21T17:06:00.5413514Z",
+   "durationInMs": 56916,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 216,
+    "rowsCopied": 216,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3d8c6ca1-4070-404d-abe3-e9807346d0a4",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T15:00:00Z"
+   },
+   "runStart": "2026-11-21T16:05:20.3467941Z",
+   "runEnd": "2026-11-21T16:06:49.0475262Z",
+   "durationInMs": 89074,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 924,
+    "rowsCopied": 924,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "f9670ba8-3f9f-4ff6-a6a8-bbed8d214a34",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T14:00:00Z"
+   },
+   "runStart": "2026-11-21T15:05:09.2429943Z",
+   "runEnd": "2026-11-21T15:06:23.6156068Z",
+   "durationInMs": 74427,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1014,
+    "rowsCopied": 1014,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "55292f2c-7634-4ae3-a50e-cc97eb8943c8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T13:00:00Z"
+   },
+   "runStart": "2026-11-21T14:05:26.3477602Z",
+   "runEnd": "2026-11-21T14:06:59.7948393Z",
+   "durationInMs": 93618,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 606,
+    "rowsCopied": 606,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "e9f3bbbb-0635-4cfa-a5b5-21618018c3f8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T12:00:00Z"
+   },
+   "runStart": "2026-11-21T13:05:23.5675163Z",
+   "runEnd": "2026-11-21T13:06:27.4959104Z",
+   "durationInMs": 64628,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 756,
+    "rowsCopied": 756,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "9b8a75cf-13ee-446f-a774-3792a31df535",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T11:00:00Z"
+   },
+   "runStart": "2026-11-21T12:05:29.8946967Z",
+   "runEnd": "2026-11-21T12:07:01.7568519Z",
+   "durationInMs": 92917,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1050,
+    "rowsCopied": 1050,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3efe4bad-17a8-41ff-a733-84e5022c1ee8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T10:00:00Z"
+   },
+   "runStart": "2026-11-21T11:05:08.9810878Z",
+   "runEnd": "2026-11-21T11:06:53.4135774Z",
+   "durationInMs": 105409,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1134,
+    "rowsCopied": 1134,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c4c7429f-0a62-4679-a6e2-c3f046029aa0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T09:00:00Z"
+   },
+   "runStart": "2026-11-21T10:05:16.3037306Z",
+   "runEnd": "2026-11-21T10:07:01.6368914Z",
+   "durationInMs": 105310,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 714,
+    "rowsCopied": 714,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "87b68240-91da-4383-aade-1d7b3de29327",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T08:00:00Z"
+   },
+   "runStart": "2026-11-21T09:05:29.0284313Z",
+   "runEnd": "2026-11-21T09:06:17.8580779Z",
+   "durationInMs": 48752,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 774,
+    "rowsCopied": 774,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d08b4d46-e5f2-4ca9-a1f4-88e6d065edba",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T07:00:00Z"
+   },
+   "runStart": "2026-11-21T08:05:15.6887264Z",
+   "runEnd": "2026-11-21T08:06:53.5607693Z",
+   "durationInMs": 98038,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 636,
+    "rowsCopied": 636,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "4f808f0e-89e7-4545-ac7d-bef673981e87",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T06:00:00Z"
+   },
+   "runStart": "2026-11-21T07:05:04.0350784Z",
+   "runEnd": "2026-11-21T07:05:56.2318284Z",
+   "durationInMs": 52294,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 672,
+    "rowsCopied": 672,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "6359ee35-3ee7-4efc-ab50-dc9aae8bec5f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T05:00:00Z"
+   },
+   "runStart": "2026-11-21T06:05:18.3059441Z",
+   "runEnd": "2026-11-21T06:06:57.9091243Z",
+   "durationInMs": 99376,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 288,
+    "rowsCopied": 288,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "729895a8-2403-4042-aa6c-506a97fdd298",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T04:00:00Z"
+   },
+   "runStart": "2026-11-21T05:05:11.3415335Z",
+   "runEnd": "2026-11-21T05:06:47.8567945Z",
+   "durationInMs": 96753,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 354,
+    "rowsCopied": 354,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "0d180fbf-f354-4507-a8a2-e5cac4b69c6b",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T03:00:00Z"
+   },
+   "runStart": "2026-11-21T04:05:21.5395483Z",
+   "runEnd": "2026-11-21T04:06:35.8940232Z",
+   "durationInMs": 74472,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "78c84134-0fc1-4114-acd7-936bbce14214",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T02:00:00Z"
+   },
+   "runStart": "2026-11-21T03:05:29.2998999Z",
+   "runEnd": "2026-11-21T03:06:35.8766959Z",
+   "durationInMs": 66779,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 66,
+    "rowsCopied": 66,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "9e067514-c8d7-492e-a2f9-7a5c14b74fea",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T01:00:00Z"
+   },
+   "runStart": "2026-11-21T02:05:19.6191980Z",
+   "runEnd": "2026-11-21T02:06:52.4622204Z",
+   "durationInMs": 93120,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "56dcf300-e77d-40aa-a0f4-d7d710f4930d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-21T00:00:00Z"
+   },
+   "runStart": "2026-11-21T01:05:02.2692065Z",
+   "runEnd": "2026-11-21T01:06:57.9708626Z",
+   "durationInMs": 115918,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 30,
+    "rowsCopied": 30,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "8035ca32-f044-4f29-ae48-f74ab0340f58",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T23:00:00Z"
+   },
+   "runStart": "2026-11-21T00:05:02.0974237Z",
+   "runEnd": "2026-11-21T00:06:46.3551270Z",
+   "durationInMs": 104968,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 66,
+    "rowsCopied": 66,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "71dd78e0-e454-4893-a1ed-a3d1acfd3b2b",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T22:00:00Z"
+   },
+   "runStart": "2026-11-20T23:05:18.7605563Z",
+   "runEnd": "2026-11-20T23:06:22.4528852Z",
+   "durationInMs": 64413,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 42,
+    "rowsCopied": 42,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ed7f0783-002c-46da-a57a-78b030c0ef8d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T21:00:00Z"
+   },
+   "runStart": "2026-11-20T22:05:02.5021034Z",
+   "runEnd": "2026-11-20T22:06:34.4322042Z",
+   "durationInMs": 92741,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "27751c7a-fb13-40e1-ae04-8a263f1fa9bd",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T20:00:00Z"
+   },
+   "runStart": "2026-11-20T21:05:28.0553550Z",
+   "runEnd": "2026-11-20T21:07:24.5044454Z",
+   "durationInMs": 116061,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 168,
+    "rowsCopied": 168,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "12a2e3d2-fd72-460c-a497-24749507d97b",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T19:00:00Z"
+   },
+   "runStart": "2026-11-20T20:05:25.2291413Z",
+   "runEnd": "2026-11-20T20:06:45.2203410Z",
+   "durationInMs": 80474,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 186,
+    "rowsCopied": 186,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "0fbcf487-3860-4a30-a452-a6bf74286792",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T18:00:00Z"
+   },
+   "runStart": "2026-11-20T19:05:17.5264948Z",
+   "runEnd": "2026-11-20T19:07:13.5269118Z",
+   "durationInMs": 116651,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 240,
+    "rowsCopied": 240,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "242ac7b0-3062-4f81-a548-d9f27c05056d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T17:00:00Z"
+   },
+   "runStart": "2026-11-20T18:05:16.0002637Z",
+   "runEnd": "2026-11-20T18:07:11.1960956Z",
+   "durationInMs": 115089,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 252,
+    "rowsCopied": 252,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c745d8ee-d148-47b1-acb5-d76ebd56a43b",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T16:00:00Z"
+   },
+   "runStart": "2026-11-20T17:05:22.4367085Z",
+   "runEnd": "2026-11-20T17:06:40.8102681Z",
+   "durationInMs": 78644,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 420,
+    "rowsCopied": 420,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "e0f839b1-413f-4e8f-a8bf-303fadef609d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T15:00:00Z"
+   },
+   "runStart": "2026-11-20T16:05:05.4139213Z",
+   "runEnd": "2026-11-20T16:06:29.7153767Z",
+   "durationInMs": 84270,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 702,
+    "rowsCopied": 702,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "aadc0556-7bdc-40b7-aedd-1ff1699402e1",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T14:00:00Z"
+   },
+   "runStart": "2026-11-20T15:05:03.4063587Z",
+   "runEnd": "2026-11-20T15:06:21.5618658Z",
+   "durationInMs": 78122,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1110,
+    "rowsCopied": 1110,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "84520644-e31c-4e63-a4da-031ae6102966",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T13:00:00Z"
+   },
+   "runStart": "2026-11-20T14:05:12.8645535Z",
+   "runEnd": "2026-11-20T14:06:55.0077611Z",
+   "durationInMs": 103878,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 624,
+    "rowsCopied": 624,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ead954e1-de26-4f40-a6fd-207cd0c0c3e2",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T12:00:00Z"
+   },
+   "runStart": "2026-11-20T13:05:09.4350799Z",
+   "runEnd": "2026-11-20T13:06:26.1761288Z",
+   "durationInMs": 77338,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 870,
+    "rowsCopied": 870,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "e7ce983b-9816-478d-a47b-e7791c5a82cd",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T11:00:00Z"
+   },
+   "runStart": "2026-11-20T12:05:21.5512572Z",
+   "runEnd": "2026-11-20T12:06:41.1837510Z",
+   "durationInMs": 80191,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1128,
+    "rowsCopied": 1128,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3436f464-49cb-4d16-a18e-c2325e4976f4",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T10:00:00Z"
+   },
+   "runStart": "2026-11-20T11:05:21.0382499Z",
+   "runEnd": "2026-11-20T11:06:46.2492608Z",
+   "durationInMs": 85325,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 612,
+    "rowsCopied": 612,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "715b6162-cbcc-4cd7-aca7-121648b115de",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T09:00:00Z"
+   },
+   "runStart": "2026-11-20T10:05:28.0261615Z",
+   "runEnd": "2026-11-20T10:06:43.9262768Z",
+   "durationInMs": 75911,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 888,
+    "rowsCopied": 888,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "84d6d9d5-558a-4c29-a06c-64c615f8e10b",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T08:00:00Z"
+   },
+   "runStart": "2026-11-20T09:05:11.6416187Z",
+   "runEnd": "2026-11-20T09:07:00.1583769Z",
+   "durationInMs": 109350,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 594,
+    "rowsCopied": 594,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "05efef36-8e4e-47c7-a5d4-fbd55634cc7c",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T07:00:00Z"
+   },
+   "runStart": "2026-11-20T08:05:03.6673922Z",
+   "runEnd": "2026-11-20T08:06:52.9953809Z",
+   "durationInMs": 109712,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1026,
+    "rowsCopied": 1026,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "a99b5ec0-79ee-4057-a709-b89b35818258",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T06:00:00Z"
+   },
+   "runStart": "2026-11-20T07:05:12.2823732Z",
+   "runEnd": "2026-11-20T07:06:44.9330551Z",
+   "durationInMs": 92614,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1026,
+    "rowsCopied": 1026,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d8444888-e475-4154-a55d-d1ef36c90014",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T05:00:00Z"
+   },
+   "runStart": "2026-11-20T06:05:13.9904187Z",
+   "runEnd": "2026-11-20T06:06:59.1456658Z",
+   "durationInMs": 106140,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 372,
+    "rowsCopied": 372,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "1a0597c2-222f-40af-a8e1-3b4d99df2585",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T04:00:00Z"
+   },
+   "runStart": "2026-11-20T05:05:17.7468185Z",
+   "runEnd": "2026-11-20T05:06:50.7652097Z",
+   "durationInMs": 93747,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 312,
+    "rowsCopied": 312,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "81398ec5-baf5-4969-a477-1a92b3b72dd2",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T03:00:00Z"
+   },
+   "runStart": "2026-11-20T04:05:23.9602345Z",
+   "runEnd": "2026-11-20T04:07:15.0167482Z",
+   "durationInMs": 112250,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 36,
+    "rowsCopied": 36,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "71ebd678-f803-4bc7-aaf5-c5cc7eeb95fe",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T02:00:00Z"
+   },
+   "runStart": "2026-11-20T03:05:12.3058924Z",
+   "runEnd": "2026-11-20T03:06:53.8158146Z",
+   "durationInMs": 101475,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 66,
+    "rowsCopied": 66,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "57acb8f7-266c-4fbc-aea0-990bce7dcb47",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T01:00:00Z"
+   },
+   "runStart": "2026-11-20T02:05:11.4997108Z",
+   "runEnd": "2026-11-20T02:06:08.7312178Z",
+   "durationInMs": 57725,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 60,
+    "rowsCopied": 60,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "57cbceac-1430-46aa-a332-acd80aa088cb",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-20T00:00:00Z"
+   },
+   "runStart": "2026-11-20T01:05:15.2045202Z",
+   "runEnd": "2026-11-20T01:06:40.4879824Z",
+   "durationInMs": 85644,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 66,
+    "rowsCopied": 66,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "66d1173b-1ebd-4d0f-ad31-c5a39ebd8085",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T23:00:00Z"
+   },
+   "runStart": "2026-11-20T00:05:08.8866193Z",
+   "runEnd": "2026-11-20T00:06:18.8524686Z",
+   "durationInMs": 70165,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 54,
+    "rowsCopied": 54,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "27e70c7b-c207-48ab-a24a-b320d1153536",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T22:00:00Z"
+   },
+   "runStart": "2026-11-19T23:05:17.0775653Z",
+   "runEnd": "2026-11-19T23:06:56.8884469Z",
+   "durationInMs": 99897,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 36,
+    "rowsCopied": 36,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "8847f3df-674d-4f72-a218-056327f9266b",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T21:00:00Z"
+   },
+   "runStart": "2026-11-19T22:05:28.8397230Z",
+   "runEnd": "2026-11-19T22:06:39.2999422Z",
+   "durationInMs": 71459,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 108,
+    "rowsCopied": 108,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "690b95c3-ad2a-4a7a-abc2-7533cc1808b5",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T20:00:00Z"
+   },
+   "runStart": "2026-11-19T21:05:13.7376430Z",
+   "runEnd": "2026-11-19T21:06:39.2089634Z",
+   "durationInMs": 86905,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 192,
+    "rowsCopied": 192,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "948af9a4-b42d-47f9-ad82-2ace43aa4ff4",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T19:00:00Z"
+   },
+   "runStart": "2026-11-19T20:05:25.4638818Z",
+   "runEnd": "2026-11-19T20:06:31.4016089Z",
+   "durationInMs": 66572,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 216,
+    "rowsCopied": 216,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "fe983054-3de7-456b-a2c9-313843a2b328",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T18:00:00Z"
+   },
+   "runStart": "2026-11-19T19:05:08.0253081Z",
+   "runEnd": "2026-11-19T19:06:59.9147598Z",
+   "durationInMs": 111356,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 240,
+    "rowsCopied": 240,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "5d515de7-16b7-41c7-a665-c1cb359c5fbf",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T17:00:00Z"
+   },
+   "runStart": "2026-11-19T18:05:05.5762617Z",
+   "runEnd": "2026-11-19T18:05:56.2039081Z",
+   "durationInMs": 51951,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 336,
+    "rowsCopied": 336,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "4835954f-bd19-474c-a2c8-450cb30bf3d4",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T16:00:00Z"
+   },
+   "runStart": "2026-11-19T17:05:25.0983608Z",
+   "runEnd": "2026-11-19T17:07:08.1271744Z",
+   "durationInMs": 103975,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 408,
+    "rowsCopied": 408,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c30aacbc-e959-4dc3-a534-0ab5f31338bf",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T15:00:00Z"
+   },
+   "runStart": "2026-11-19T16:05:21.4582575Z",
+   "runEnd": "2026-11-19T16:06:46.8454931Z",
+   "durationInMs": 85629,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 924,
+    "rowsCopied": 924,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "b58ed98c-c07b-49c7-a623-700a2b17e345",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T14:00:00Z"
+   },
+   "runStart": "2026-11-19T15:05:15.9552841Z",
+   "runEnd": "2026-11-19T15:06:46.6762020Z",
+   "durationInMs": 91290,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 774,
+    "rowsCopied": 774,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "1f3b3e8a-d60c-4dc7-a9b9-dd9fee3a6668",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T13:00:00Z"
+   },
+   "runStart": "2026-11-19T14:05:07.3532350Z",
+   "runEnd": "2026-11-19T14:06:39.3301223Z",
+   "durationInMs": 92081,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 666,
+    "rowsCopied": 666,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "25433514-98b0-4228-a2ba-f8221309e1de",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T12:00:00Z"
+   },
+   "runStart": "2026-11-19T13:05:28.1233756Z",
+   "runEnd": "2026-11-19T13:06:49.5409307Z",
+   "durationInMs": 81013,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1044,
+    "rowsCopied": 1044,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2ff7f4c1-e1ef-4c34-af92-a91de657fb74",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T11:00:00Z"
+   },
+   "runStart": "2026-11-19T12:05:06.5215223Z",
+   "runEnd": "2026-11-19T12:06:14.3710395Z",
+   "durationInMs": 68437,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 690,
+    "rowsCopied": 690,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3f8e3b41-d806-41ce-a3d3-6db979f9a14f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T10:00:00Z"
+   },
+   "runStart": "2026-11-19T11:05:09.9702894Z",
+   "runEnd": "2026-11-19T11:06:56.9224464Z",
+   "durationInMs": 107632,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 828,
+    "rowsCopied": 828,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3fff7950-7c9e-40a1-a132-cd05f11ad82f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T09:00:00Z"
+   },
+   "runStart": "2026-11-19T10:05:21.3552107Z",
+   "runEnd": "2026-11-19T10:07:20.6780256Z",
+   "durationInMs": 119919,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 696,
+    "rowsCopied": 696,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3e18c832-b1cd-4156-afa6-95df27c5563d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T08:00:00Z"
+   },
+   "runStart": "2026-11-19T09:05:23.1716546Z",
+   "runEnd": "2026-11-19T09:06:25.7666471Z",
+   "durationInMs": 62561,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1092,
+    "rowsCopied": 1092,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "1fa9d8d1-8980-4882-ac70-2dfbc464eeab",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T07:00:00Z"
+   },
+   "runStart": "2026-11-19T08:05:24.9797069Z",
+   "runEnd": "2026-11-19T08:06:57.5887188Z",
+   "durationInMs": 93966,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 876,
+    "rowsCopied": 876,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "5a223ed7-5f99-4bc0-a0db-0906c361725e",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T06:00:00Z"
+   },
+   "runStart": "2026-11-19T07:05:15.8975485Z",
+   "runEnd": "2026-11-19T07:06:07.9486013Z",
+   "durationInMs": 52197,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 576,
+    "rowsCopied": 576,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c065ca5c-2872-4edb-a4df-c68f06bf063e",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T05:00:00Z"
+   },
+   "runStart": "2026-11-19T06:05:03.5626655Z",
+   "runEnd": "2026-11-19T06:06:55.0969218Z",
+   "durationInMs": 112823,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 336,
+    "rowsCopied": 336,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "257d2acb-814e-4560-af0b-7ecc215105cb",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T04:00:00Z"
+   },
+   "runStart": "2026-11-19T05:05:29.8380534Z",
+   "runEnd": "2026-11-19T05:07:26.4532790Z",
+   "durationInMs": 117073,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 312,
+    "rowsCopied": 312,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "73c64601-faee-4091-aa63-9d23cf3609e1",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T03:00:00Z"
+   },
+   "runStart": "2026-11-19T04:05:04.0966063Z",
+   "runEnd": "2026-11-19T04:06:02.0996933Z",
+   "durationInMs": 58708,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 66,
+    "rowsCopied": 66,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2aff7432-a4a0-4a8f-a232-f73d1a3e3014",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T02:00:00Z"
+   },
+   "runStart": "2026-11-19T03:05:23.4790741Z",
+   "runEnd": "2026-11-19T03:06:34.0231051Z",
+   "durationInMs": 71589,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 72,
+    "rowsCopied": 72,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c98324ca-f8af-4e53-a5b2-4d22b4aa61d8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T01:00:00Z"
+   },
+   "runStart": "2026-11-19T02:05:13.3823230Z",
+   "runEnd": "2026-11-19T02:06:36.5996012Z",
+   "durationInMs": 83986,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 36,
+    "rowsCopied": 36,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "91df9165-8edb-4b6c-aed8-4d22e9bd1800",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-19T00:00:00Z"
+   },
+   "runStart": "2026-11-19T01:05:14.7040090Z",
+   "runEnd": "2026-11-19T01:06:43.7241016Z",
+   "durationInMs": 89340,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 30,
+    "rowsCopied": 30,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "e5ea5541-de3a-4ad1-a423-5980238475a2",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T23:00:00Z"
+   },
+   "runStart": "2026-11-19T00:05:16.0921247Z",
+   "runEnd": "2026-11-19T00:06:47.6504109Z",
+   "durationInMs": 91904,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 42,
+    "rowsCopied": 42,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ca6ea473-8998-44f3-a2b6-c61f8169a673",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T22:00:00Z"
+   },
+   "runStart": "2026-11-18T23:05:07.6001835Z",
+   "runEnd": "2026-11-18T23:06:53.1775144Z",
+   "durationInMs": 106080,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 60,
+    "rowsCopied": 60,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "12afa954-c363-445a-af84-9b18993a923c",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T21:00:00Z"
+   },
+   "runStart": "2026-11-18T22:05:08.5667093Z",
+   "runEnd": "2026-11-18T22:06:05.9675851Z",
+   "durationInMs": 57982,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 168,
+    "rowsCopied": 168,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d5168e42-ef6d-4341-a258-3d2ecc28a0ac",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T20:00:00Z"
+   },
+   "runStart": "2026-11-18T21:05:11.3746942Z",
+   "runEnd": "2026-11-18T21:06:38.4898581Z",
+   "durationInMs": 87724,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 192,
+    "rowsCopied": 192,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2ec6cc42-9d1f-4461-a4b0-c7ff77677d1a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T19:00:00Z"
+   },
+   "runStart": "2026-11-18T20:05:17.1879325Z",
+   "runEnd": "2026-11-18T20:06:06.7638160Z",
+   "durationInMs": 49278,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 234,
+    "rowsCopied": 234,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "4942d045-080e-45e5-aebc-49f1552d22b4",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T18:00:00Z"
+   },
+   "runStart": "2026-11-18T19:05:18.0850829Z",
+   "runEnd": "2026-11-18T19:06:10.5235431Z",
+   "durationInMs": 52818,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 126,
+    "rowsCopied": 126,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "895b65eb-2282-4c32-ad55-cd8e2bea5d3d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T17:00:00Z"
+   },
+   "runStart": "2026-11-18T18:05:03.1213980Z",
+   "runEnd": "2026-11-18T18:06:11.2022773Z",
+   "durationInMs": 68546,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 288,
+    "rowsCopied": 288,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "083cd48d-39ee-4200-add7-28ec0ae8734e",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T16:00:00Z"
+   },
+   "runStart": "2026-11-18T17:05:22.4565389Z",
+   "runEnd": "2026-11-18T17:06:44.3972555Z",
+   "durationInMs": 82242,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 288,
+    "rowsCopied": 288,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "cb9dcca0-45f0-4340-acc6-6875e5a3b6eb",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T15:00:00Z"
+   },
+   "runStart": "2026-11-18T16:05:02.0259763Z",
+   "runEnd": "2026-11-18T16:06:15.8424069Z",
+   "durationInMs": 73007,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 648,
+    "rowsCopied": 648,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "a21ecb6e-726e-4233-a0df-4d64c3838ec8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T14:00:00Z"
+   },
+   "runStart": "2026-11-18T15:05:13.8278277Z",
+   "runEnd": "2026-11-18T15:06:11.9487861Z",
+   "durationInMs": 58039,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 954,
+    "rowsCopied": 954,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "5016c75c-52b9-4e06-a262-19de439ca251",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T13:00:00Z"
+   },
+   "runStart": "2026-11-18T14:05:14.0124293Z",
+   "runEnd": "2026-11-18T14:06:24.4523530Z",
+   "durationInMs": 70760,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1134,
+    "rowsCopied": 1134,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "4a79579e-cd4a-4f40-a2e9-82aa5aabac53",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T12:00:00Z"
+   },
+   "runStart": "2026-11-18T13:05:24.7756753Z",
+   "runEnd": "2026-11-18T13:06:27.3011410Z",
+   "durationInMs": 63744,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 846,
+    "rowsCopied": 846,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "7ecff765-62fe-433f-acb7-e379c189a19d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T11:00:00Z"
+   },
+   "runStart": "2026-11-18T12:05:26.0142945Z",
+   "runEnd": "2026-11-18T12:06:35.4553346Z",
+   "durationInMs": 69174,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 780,
+    "rowsCopied": 780,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "7fe7b866-8003-4a1d-a313-197ec83d9b32",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T10:00:00Z"
+   },
+   "runStart": "2026-11-18T11:05:17.1634697Z",
+   "runEnd": "2026-11-18T11:06:25.5957332Z",
+   "durationInMs": 68421,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 756,
+    "rowsCopied": 756,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "29651054-d801-4c09-aab3-11964bbd9aba",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T09:00:00Z"
+   },
+   "runStart": "2026-11-18T10:05:17.0110740Z",
+   "runEnd": "2026-11-18T10:07:00.3763056Z",
+   "durationInMs": 103663,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 612,
+    "rowsCopied": 612,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "32768c12-8e43-4399-a479-5d36779e6f49",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T08:00:00Z"
+   },
+   "runStart": "2026-11-18T09:05:07.7751405Z",
+   "runEnd": "2026-11-18T09:06:12.4377973Z",
+   "durationInMs": 65718,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 912,
+    "rowsCopied": 912,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "9bdeb2d4-eea9-4dbd-a182-16dce39dfa96",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T07:00:00Z"
+   },
+   "runStart": "2026-11-18T08:05:04.0524717Z",
+   "runEnd": "2026-11-18T08:06:04.3967348Z",
+   "durationInMs": 60918,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1062,
+    "rowsCopied": 1062,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "dc3d2c9b-068f-40ca-a04f-6eca3dd74d90",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T06:00:00Z"
+   },
+   "runStart": "2026-11-18T07:05:06.2149275Z",
+   "runEnd": "2026-11-18T07:06:55.8174637Z",
+   "durationInMs": 109493,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 654,
+    "rowsCopied": 654,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "7a4507cc-bdbd-4606-aaee-b759d40b1ff0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T05:00:00Z"
+   },
+   "runStart": "2026-11-18T06:05:19.8555437Z",
+   "runEnd": "2026-11-18T06:07:00.6263439Z",
+   "durationInMs": 101291,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 384,
+    "rowsCopied": 384,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c9a3d290-afa5-4b7e-a2ee-0f0b0b690da8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T04:00:00Z"
+   },
+   "runStart": "2026-11-18T05:05:11.1642437Z",
+   "runEnd": "2026-11-18T05:06:01.9957969Z",
+   "durationInMs": 50662,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 342,
+    "rowsCopied": 342,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "141edd86-b8c8-47e1-a98a-90c47adeeb94",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T03:00:00Z"
+   },
+   "runStart": "2026-11-18T04:05:19.9445673Z",
+   "runEnd": "2026-11-18T04:07:03.2177953Z",
+   "durationInMs": 104019,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 42,
+    "rowsCopied": 42,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "404076ca-66ce-4e9d-a0ad-ce219aa3d5e8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T02:00:00Z"
+   },
+   "runStart": "2026-11-18T03:05:18.5211179Z",
+   "runEnd": "2026-11-18T03:07:06.1153329Z",
+   "durationInMs": 108084,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "73a28b30-01ff-47ff-a13f-9243c6d92e5f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T01:00:00Z"
+   },
+   "runStart": "2026-11-18T02:05:07.5592468Z",
+   "runEnd": "2026-11-18T02:06:56.9634757Z",
+   "durationInMs": 109870,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 18,
+    "rowsCopied": 18,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "bb5c8129-b4a8-4dfa-a65e-6c0e5bb24fd9",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-18T00:00:00Z"
+   },
+   "runStart": "2026-11-18T01:05:24.1955965Z",
+   "runEnd": "2026-11-18T01:07:00.5878483Z",
+   "durationInMs": 96865,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 30,
+    "rowsCopied": 30,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "a4a7a3e6-6e79-4bc3-afa0-98d8de59e00b",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T23:00:00Z"
+   },
+   "runStart": "2026-11-18T00:05:09.2553350Z",
+   "runEnd": "2026-11-18T00:06:24.1361455Z",
+   "durationInMs": 75444,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 72,
+    "rowsCopied": 72,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "aa19cb3e-2a44-4e77-a54a-f05e393cdaa7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T22:00:00Z"
+   },
+   "runStart": "2026-11-17T23:05:06.2902635Z",
+   "runEnd": "2026-11-17T23:07:02.4318931Z",
+   "durationInMs": 116587,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 42,
+    "rowsCopied": 42,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "5462d8af-7c2c-473b-a752-1d95ad13d9c8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T21:00:00Z"
+   },
+   "runStart": "2026-11-17T22:05:17.2304219Z",
+   "runEnd": "2026-11-17T22:07:10.4465035Z",
+   "durationInMs": 113779,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 120,
+    "rowsCopied": 120,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "e4687254-ea38-4aa4-a875-9b31148a0e6a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T20:00:00Z"
+   },
+   "runStart": "2026-11-17T21:05:28.5939726Z",
+   "runEnd": "2026-11-17T21:06:44.6186635Z",
+   "durationInMs": 76395,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 210,
+    "rowsCopied": 210,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "fd7912ee-39b8-48ad-a50d-f33ad2344849",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T19:00:00Z"
+   },
+   "runStart": "2026-11-17T20:05:25.5236172Z",
+   "runEnd": "2026-11-17T20:06:54.3470732Z",
+   "durationInMs": 89929,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 150,
+    "rowsCopied": 150,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "9442149d-8160-4d53-a1a9-018a07dd0ad7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T18:00:00Z"
+   },
+   "runStart": "2026-11-17T19:05:14.6196241Z",
+   "runEnd": "2026-11-17T19:06:39.8446046Z",
+   "durationInMs": 85625,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 210,
+    "rowsCopied": 210,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "230564ac-fa50-4ba6-a01d-e47e6e46929e",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T17:00:00Z"
+   },
+   "runStart": "2026-11-17T18:05:13.2571634Z",
+   "runEnd": "2026-11-17T18:06:14.6533595Z",
+   "durationInMs": 61812,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 258,
+    "rowsCopied": 258,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "fcbed10b-11e7-46f0-a284-36dcbcf547cd",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T16:00:00Z"
+   },
+   "runStart": "2026-11-17T17:05:19.0304444Z",
+   "runEnd": "2026-11-17T17:06:37.6521191Z",
+   "durationInMs": 78931,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 204,
+    "rowsCopied": 204,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "63cecb36-8526-4bfb-a590-32d5b34bc006",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T15:00:00Z"
+   },
+   "runStart": "2026-11-17T16:05:23.8905435Z",
+   "runEnd": "2026-11-17T16:06:47.6348018Z",
+   "durationInMs": 84464,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 702,
+    "rowsCopied": 702,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "9b0c53ea-49d3-4adf-aa0d-1f931312815d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T14:00:00Z"
+   },
+   "runStart": "2026-11-17T15:05:05.3576971Z",
+   "runEnd": "2026-11-17T15:06:00.8105633Z",
+   "durationInMs": 55920,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 594,
+    "rowsCopied": 594,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "07004fa5-3118-4a36-afb5-7f5754f8a048",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T13:00:00Z"
+   },
+   "runStart": "2026-11-17T14:05:22.5178948Z",
+   "runEnd": "2026-11-17T14:06:36.7818178Z",
+   "durationInMs": 74979,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 732,
+    "rowsCopied": 732,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "9ce08081-4ea6-49e6-a804-10e2c4317bcd",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T12:00:00Z"
+   },
+   "runStart": "2026-11-17T13:05:04.2429581Z",
+   "runEnd": "2026-11-17T13:06:50.2480962Z",
+   "durationInMs": 106187,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1056,
+    "rowsCopied": 1056,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "28d28860-76e7-4bdb-adc9-15ed78638e9f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T11:00:00Z"
+   },
+   "runStart": "2026-11-17T12:05:11.3722763Z",
+   "runEnd": "2026-11-17T12:06:32.6614143Z",
+   "durationInMs": 81076,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 768,
+    "rowsCopied": 768,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3144e570-810b-4357-a5f6-7cf5e7ba8235",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T10:00:00Z"
+   },
+   "runStart": "2026-11-17T11:05:19.9319792Z",
+   "runEnd": "2026-11-17T11:06:31.7662653Z",
+   "durationInMs": 72466,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 600,
+    "rowsCopied": 600,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "87796013-e04f-47c0-aed7-e97c3e1cd0b1",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T09:00:00Z"
+   },
+   "runStart": "2026-11-17T10:05:29.6521933Z",
+   "runEnd": "2026-11-17T10:07:28.8689984Z",
+   "durationInMs": 119319,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 732,
+    "rowsCopied": 732,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3d04f7a4-1a09-43cf-a5b3-8cf466f87c01",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T08:00:00Z"
+   },
+   "runStart": "2026-11-17T09:05:27.0491733Z",
+   "runEnd": "2026-11-17T09:07:08.3983154Z",
+   "durationInMs": 101410,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 786,
+    "rowsCopied": 786,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "b0890b5f-b8bd-4568-a251-fc4c8402ca53",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T07:00:00Z"
+   },
+   "runStart": "2026-11-17T08:05:18.7778309Z",
+   "runEnd": "2026-11-17T08:06:23.5674733Z",
+   "durationInMs": 65361,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 840,
+    "rowsCopied": 840,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "358a490a-42b0-4994-ab96-a933560ae0a9",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T06:00:00Z"
+   },
+   "runStart": "2026-11-17T07:05:16.6996832Z",
+   "runEnd": "2026-11-17T07:07:07.1360088Z",
+   "durationInMs": 111872,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 642,
+    "rowsCopied": 642,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d17680c8-789c-4aaa-a17f-7f6182a933e3",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T05:00:00Z"
+   },
+   "runStart": "2026-11-17T06:05:29.9147617Z",
+   "runEnd": "2026-11-17T06:06:44.8133460Z",
+   "durationInMs": 75963,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 378,
+    "rowsCopied": 378,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "7537e1ea-7e13-4e5b-a975-14863241a4e3",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T04:00:00Z"
+   },
+   "runStart": "2026-11-17T05:05:05.7511494Z",
+   "runEnd": "2026-11-17T05:06:22.0739062Z",
+   "durationInMs": 77579,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 270,
+    "rowsCopied": 270,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "f4664047-ce8b-44b1-a871-f0a799d36675",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T03:00:00Z"
+   },
+   "runStart": "2026-11-17T04:05:23.0116309Z",
+   "runEnd": "2026-11-17T04:07:10.8735865Z",
+   "durationInMs": 107844,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "23384a42-0f0e-414c-a25f-2a492df048aa",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T02:00:00Z"
+   },
+   "runStart": "2026-11-17T03:05:21.2961651Z",
+   "runEnd": "2026-11-17T03:07:16.9522847Z",
+   "durationInMs": 115647,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 54,
+    "rowsCopied": 54,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "88fd2db3-9b36-4fed-a9dc-bc906831c8cf",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T01:00:00Z"
+   },
+   "runStart": "2026-11-17T02:05:09.1739457Z",
+   "runEnd": "2026-11-17T02:06:45.3006964Z",
+   "durationInMs": 96671,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 54,
+    "rowsCopied": 54,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d3d970b4-6707-453d-a07f-c540550fc7b9",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-17T00:00:00Z"
+   },
+   "runStart": "2026-11-17T01:05:20.3382188Z",
+   "runEnd": "2026-11-17T01:06:42.5013364Z",
+   "durationInMs": 82883,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "6a2fafcd-dca4-4882-ac72-5ab1fc1c0900",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T23:00:00Z"
+   },
+   "runStart": "2026-11-17T00:05:24.7567549Z",
+   "runEnd": "2026-11-17T00:06:52.0885389Z",
+   "durationInMs": 88804,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 78,
+    "rowsCopied": 78,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "b8f403b4-c82a-4e79-a282-a263d690d8ba",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T22:00:00Z"
+   },
+   "runStart": "2026-11-16T23:05:27.0535153Z",
+   "runEnd": "2026-11-16T23:07:24.0672241Z",
+   "durationInMs": 117332,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 60,
+    "rowsCopied": 60,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d333521a-cd0f-4df1-a42d-28d671d8a75b",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T21:00:00Z"
+   },
+   "runStart": "2026-11-16T22:05:21.7744236Z",
+   "runEnd": "2026-11-16T22:07:14.3554590Z",
+   "durationInMs": 113510,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 96,
+    "rowsCopied": 96,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "88505809-9caa-451e-aa12-28aac7e7d0ea",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T20:00:00Z"
+   },
+   "runStart": "2026-11-16T21:05:09.9818034Z",
+   "runEnd": "2026-11-16T21:06:52.4239659Z",
+   "durationInMs": 103783,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 132,
+    "rowsCopied": 132,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "79deaeb2-b0fa-4047-aa3e-84060ccc4861",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T19:00:00Z"
+   },
+   "runStart": "2026-11-16T20:05:23.6785793Z",
+   "runEnd": "2026-11-16T20:06:56.3405917Z",
+   "durationInMs": 93288,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 204,
+    "rowsCopied": 204,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "95702df6-12a4-4677-ab79-713a66e6244c",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T18:00:00Z"
+   },
+   "runStart": "2026-11-16T19:05:09.2954288Z",
+   "runEnd": "2026-11-16T19:07:07.3937892Z",
+   "durationInMs": 118162,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 198,
+    "rowsCopied": 198,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "96b0fb15-2b91-40bd-af54-9b8598977c51",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T17:00:00Z"
+   },
+   "runStart": "2026-11-16T18:05:09.4938826Z",
+   "runEnd": "2026-11-16T18:06:12.6672706Z",
+   "durationInMs": 63541,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 318,
+    "rowsCopied": 318,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2afe4ef8-61ff-4e79-a785-6c107414988a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T16:00:00Z"
+   },
+   "runStart": "2026-11-16T17:05:06.2512748Z",
+   "runEnd": "2026-11-16T17:06:51.3721544Z",
+   "durationInMs": 105854,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 312,
+    "rowsCopied": 312,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "0e47fee4-f4d5-465e-a5d8-b8c5bcb508d8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T15:00:00Z"
+   },
+   "runStart": "2026-11-16T16:05:09.9812240Z",
+   "runEnd": "2026-11-16T16:07:04.6788057Z",
+   "durationInMs": 115893,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 768,
+    "rowsCopied": 768,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "794be106-fe0c-4e5f-a391-d4eaa606b721",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T14:00:00Z"
+   },
+   "runStart": "2026-11-16T15:05:29.5081287Z",
+   "runEnd": "2026-11-16T15:06:21.2990968Z",
+   "durationInMs": 52453,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 540,
+    "rowsCopied": 540,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "64927db1-e817-4c17-a024-9822c13818c9",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T13:00:00Z"
+   },
+   "runStart": "2026-11-16T14:05:22.0747755Z",
+   "runEnd": "2026-11-16T14:06:35.5913522Z",
+   "durationInMs": 73831,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 762,
+    "rowsCopied": 762,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "dd04a436-5f4c-43be-ae28-6b1757c18135",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T12:00:00Z"
+   },
+   "runStart": "2026-11-16T13:05:06.2997356Z",
+   "runEnd": "2026-11-16T13:06:37.6353710Z",
+   "durationInMs": 91953,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 846,
+    "rowsCopied": 846,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "1af0900f-76a3-4d88-a6e3-32686bb3bc98",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T11:00:00Z"
+   },
+   "runStart": "2026-11-16T12:05:10.4606945Z",
+   "runEnd": "2026-11-16T12:06:34.0832922Z",
+   "durationInMs": 84699,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1008,
+    "rowsCopied": 1008,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2d2ca7d9-dbb4-4a29-a641-344569b2c73c",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T10:00:00Z"
+   },
+   "runStart": "2026-11-16T11:05:23.6244409Z",
+   "runEnd": "2026-11-16T11:06:21.3841840Z",
+   "durationInMs": 58648,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 762,
+    "rowsCopied": 762,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "cd06a28c-76b5-4f6d-a9d2-26270898eaf7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T09:00:00Z"
+   },
+   "runStart": "2026-11-16T10:05:07.0952789Z",
+   "runEnd": "2026-11-16T10:06:32.5885262Z",
+   "durationInMs": 85850,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 954,
+    "rowsCopied": 954,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "58087997-ec70-41ab-a8e6-41237b7bcb22",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T08:00:00Z"
+   },
+   "runStart": "2026-11-16T09:05:16.6835438Z",
+   "runEnd": "2026-11-16T09:06:35.3922956Z",
+   "durationInMs": 79044,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1140,
+    "rowsCopied": 1140,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2f2f723e-ffcd-425b-a033-25690aa2f2c4",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T07:00:00Z"
+   },
+   "runStart": "2026-11-16T08:05:08.8695503Z",
+   "runEnd": "2026-11-16T08:06:03.6050856Z",
+   "durationInMs": 55833,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 540,
+    "rowsCopied": 540,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2300efae-6bcc-4c91-a732-6b0d5203d54a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T06:00:00Z"
+   },
+   "runStart": "2026-11-16T07:05:11.9288887Z",
+   "runEnd": "2026-11-16T07:07:02.9714003Z",
+   "durationInMs": 111103,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1140,
+    "rowsCopied": 1140,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ca735fa2-984a-41d9-a8e3-dabdf81ca056",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T05:00:00Z"
+   },
+   "runStart": "2026-11-16T06:05:03.8961959Z",
+   "runEnd": "2026-11-16T06:06:05.6175538Z",
+   "durationInMs": 62917,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 234,
+    "rowsCopied": 234,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "92e095a9-8c87-4923-a76d-3868c01ceb88",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T04:00:00Z"
+   },
+   "runStart": "2026-11-16T05:05:07.7341406Z",
+   "runEnd": "2026-11-16T05:06:37.9929981Z",
+   "durationInMs": 90614,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 324,
+    "rowsCopied": 324,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "072cf326-7cc0-4be6-aeb2-b5cb30213638",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T03:00:00Z"
+   },
+   "runStart": "2026-11-16T04:05:27.5921149Z",
+   "runEnd": "2026-11-16T04:07:09.1730278Z",
+   "durationInMs": 102774,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 30,
+    "rowsCopied": 30,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "11ea9ef8-3ce1-4519-ae03-19e1ad280323",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T02:00:00Z"
+   },
+   "runStart": "2026-11-16T03:05:11.9076451Z",
+   "runEnd": "2026-11-16T03:06:01.7876947Z",
+   "durationInMs": 50407,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "0e10ffdb-b14d-4566-abf0-31aea2165da7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T01:00:00Z"
+   },
+   "runStart": "2026-11-16T02:05:19.2241238Z",
+   "runEnd": "2026-11-16T02:06:21.1068737Z",
+   "durationInMs": 62908,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 54,
+    "rowsCopied": 54,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3f9ca362-7513-4986-a44c-e11eaa17d092",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-16T00:00:00Z"
+   },
+   "runStart": "2026-11-16T01:05:25.4859656Z",
+   "runEnd": "2026-11-16T01:07:13.5432265Z",
+   "durationInMs": 108927,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 72,
+    "rowsCopied": 72,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "6ba8acb0-0fc4-429c-a675-e5d19cae00f6",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T23:00:00Z"
+   },
+   "runStart": "2026-11-16T00:05:19.8218586Z",
+   "runEnd": "2026-11-16T00:06:49.9260178Z",
+   "durationInMs": 90624,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "6d6e0e36-cb0e-4c23-a563-6fe1929994b7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T22:00:00Z"
+   },
+   "runStart": "2026-11-15T23:05:07.2175207Z",
+   "runEnd": "2026-11-15T23:06:49.8379395Z",
+   "durationInMs": 102948,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 30,
+    "rowsCopied": 30,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "a2dd028d-3374-48d6-aef8-c0f204ce61d4",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T21:00:00Z"
+   },
+   "runStart": "2026-11-15T22:05:29.3232956Z",
+   "runEnd": "2026-11-15T22:07:19.4071460Z",
+   "durationInMs": 110559,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 126,
+    "rowsCopied": 126,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ea54f315-a079-4191-a2e7-86766cd16595",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T20:00:00Z"
+   },
+   "runStart": "2026-11-15T21:05:08.4845345Z",
+   "runEnd": "2026-11-15T21:06:11.9116583Z",
+   "durationInMs": 63477,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 114,
+    "rowsCopied": 114,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "81383fe7-01ca-4ae8-ad47-71d73010ffc9",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T19:00:00Z"
+   },
+   "runStart": "2026-11-15T20:05:02.3929627Z",
+   "runEnd": "2026-11-15T20:06:15.8503541Z",
+   "durationInMs": 73261,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 150,
+    "rowsCopied": 150,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ce16c299-56c5-4160-a314-19155b56a8fa",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T18:00:00Z"
+   },
+   "runStart": "2026-11-15T19:05:24.2903974Z",
+   "runEnd": "2026-11-15T19:06:41.8666385Z",
+   "durationInMs": 77062,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 78,
+    "rowsCopied": 78,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "f9388de7-a7b7-4ae4-a667-a9d5d6eabf1b",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T17:00:00Z"
+   },
+   "runStart": "2026-11-15T18:05:03.6312569Z",
+   "runEnd": "2026-11-15T18:06:41.6043470Z",
+   "durationInMs": 98161,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 252,
+    "rowsCopied": 252,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "e68a632b-a4d7-416a-a584-6ae5b5b1dc59",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T16:00:00Z"
+   },
+   "runStart": "2026-11-15T17:05:14.1630007Z",
+   "runEnd": "2026-11-15T17:06:39.0752160Z",
+   "durationInMs": 85891,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 414,
+    "rowsCopied": 414,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "24ce20c9-22fe-4fa2-aebe-49559e9e0271",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T15:00:00Z"
+   },
+   "runStart": "2026-11-15T16:05:19.3900836Z",
+   "runEnd": "2026-11-15T16:06:24.7829780Z",
+   "durationInMs": 65704,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 558,
+    "rowsCopied": 558,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "5e9b8c7f-54e6-48b9-acc0-a471cef7b6d6",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T14:00:00Z"
+   },
+   "runStart": "2026-11-15T15:05:03.4753618Z",
+   "runEnd": "2026-11-15T15:06:51.9655351Z",
+   "durationInMs": 108112,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1074,
+    "rowsCopied": 1074,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "70da8a57-bf0c-4396-a2fe-d0b499789fa5",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T13:00:00Z"
+   },
+   "runStart": "2026-11-15T14:05:04.7431328Z",
+   "runEnd": "2026-11-15T14:06:36.7432531Z",
+   "durationInMs": 92620,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1116,
+    "rowsCopied": 1116,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "95a44d80-74e8-41d1-abd9-1ecf671d5267",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T12:00:00Z"
+   },
+   "runStart": "2026-11-15T13:05:02.3086805Z",
+   "runEnd": "2026-11-15T13:05:55.0966188Z",
+   "durationInMs": 53142,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 762,
+    "rowsCopied": 762,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c8417c93-5898-4b3e-a50f-1dcbf48d17f8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T11:00:00Z"
+   },
+   "runStart": "2026-11-15T12:05:05.8988639Z",
+   "runEnd": "2026-11-15T12:06:15.3008428Z",
+   "durationInMs": 70738,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 870,
+    "rowsCopied": 870,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "eb225ec6-d2b2-47de-a796-53cbab483ae7",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T10:00:00Z"
+   },
+   "runStart": "2026-11-15T11:05:20.4072832Z",
+   "runEnd": "2026-11-15T11:07:12.6605142Z",
+   "durationInMs": 112544,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1128,
+    "rowsCopied": 1128,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "0f6a16e1-f0fa-4dc1-a83d-141ae4362e45",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T09:00:00Z"
+   },
+   "runStart": "2026-11-15T10:05:22.4409233Z",
+   "runEnd": "2026-11-15T10:07:09.1942604Z",
+   "durationInMs": 107620,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 828,
+    "rowsCopied": 828,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "acc40ac0-4977-49d8-a241-8f8e18edd237",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T08:00:00Z"
+   },
+   "runStart": "2026-11-15T09:05:02.8139056Z",
+   "runEnd": "2026-11-15T09:06:44.6211041Z",
+   "durationInMs": 102570,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 798,
+    "rowsCopied": 798,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2e0ca6ff-2d3a-475c-a9d9-e57e5a0edc33",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T07:00:00Z"
+   },
+   "runStart": "2026-11-15T08:05:22.7460258Z",
+   "runEnd": "2026-11-15T08:07:15.2648918Z",
+   "durationInMs": 113991,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 636,
+    "rowsCopied": 636,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d33772c6-4f6b-4c5b-a340-e87737966068",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T06:00:00Z"
+   },
+   "runStart": "2026-11-15T07:05:29.8552571Z",
+   "runEnd": "2026-11-15T07:07:13.2743605Z",
+   "durationInMs": 104823,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1050,
+    "rowsCopied": 1050,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "7203275f-c62c-42b0-a702-a04b3fc31b37",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T05:00:00Z"
+   },
+   "runStart": "2026-11-15T06:05:19.1701961Z",
+   "runEnd": "2026-11-15T06:06:37.1921556Z",
+   "durationInMs": 78861,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 360,
+    "rowsCopied": 360,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "9140bf36-c7fe-4414-a78c-d2fe3e5eadb0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T04:00:00Z"
+   },
+   "runStart": "2026-11-15T05:05:08.8853641Z",
+   "runEnd": "2026-11-15T05:06:59.5376722Z",
+   "durationInMs": 111780,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 180,
+    "rowsCopied": 180,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "e282626f-3dbb-45e5-aa39-73b1865d0a77",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T03:00:00Z"
+   },
+   "runStart": "2026-11-15T04:05:20.5122940Z",
+   "runEnd": "2026-11-15T04:06:30.7059987Z",
+   "durationInMs": 70916,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 54,
+    "rowsCopied": 54,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "72e23089-c579-4424-a2f5-385c66d8197a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T02:00:00Z"
+   },
+   "runStart": "2026-11-15T03:05:15.5817646Z",
+   "runEnd": "2026-11-15T03:06:18.9398126Z",
+   "durationInMs": 63977,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 24,
+    "rowsCopied": 24,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "16e7bf5d-b17c-42ec-af0f-f281f42d159c",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T01:00:00Z"
+   },
+   "runStart": "2026-11-15T02:05:22.8963341Z",
+   "runEnd": "2026-11-15T02:06:33.9929545Z",
+   "durationInMs": 71278,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 78,
+    "rowsCopied": 78,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ee1a2d8d-b788-47d5-a916-aa6deafca89e",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-15T00:00:00Z"
+   },
+   "runStart": "2026-11-15T01:05:24.8404969Z",
+   "runEnd": "2026-11-15T01:06:38.0128130Z",
+   "durationInMs": 74662,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 36,
+    "rowsCopied": 36,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "eedc0333-2047-4449-a498-e1a77abdc81d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T23:00:00Z"
+   },
+   "runStart": "2026-11-15T00:05:09.1522155Z",
+   "runEnd": "2026-11-15T00:06:50.5432100Z",
+   "durationInMs": 101499,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 36,
+    "rowsCopied": 36,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c0de14c4-e0d3-48d4-af1d-34426a7762ca",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T22:00:00Z"
+   },
+   "runStart": "2026-11-14T23:05:28.0460573Z",
+   "runEnd": "2026-11-14T23:06:27.9644436Z",
+   "durationInMs": 59975,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "954a733d-4de5-47fb-a0bd-f8bb5de7ebc0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T21:00:00Z"
+   },
+   "runStart": "2026-11-14T22:05:16.0484599Z",
+   "runEnd": "2026-11-14T22:06:11.8168138Z",
+   "durationInMs": 55149,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 174,
+    "rowsCopied": 174,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "976df905-193f-4244-a929-2fcfef447c68",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T20:00:00Z"
+   },
+   "runStart": "2026-11-14T21:05:14.2293935Z",
+   "runEnd": "2026-11-14T21:07:07.3693482Z",
+   "durationInMs": 113867,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 96,
+    "rowsCopied": 96,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "8fb15fd3-4b46-4a9f-ac76-09d6b6a045f0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T19:00:00Z"
+   },
+   "runStart": "2026-11-14T20:05:07.5217577Z",
+   "runEnd": "2026-11-14T20:06:25.6383422Z",
+   "durationInMs": 78363,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 198,
+    "rowsCopied": 198,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "1b7cee18-0a21-4ae3-ae87-612d71cce861",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T18:00:00Z"
+   },
+   "runStart": "2026-11-14T19:05:04.3658663Z",
+   "runEnd": "2026-11-14T19:06:11.7406935Z",
+   "durationInMs": 67452,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 192,
+    "rowsCopied": 192,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "31a0c049-170e-4932-a48e-5f2e4da572ee",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T17:00:00Z"
+   },
+   "runStart": "2026-11-14T18:05:05.4395931Z",
+   "runEnd": "2026-11-14T18:06:15.6494508Z",
+   "durationInMs": 70320,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 378,
+    "rowsCopied": 378,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d5328446-3641-4a01-afe8-dece156a5a9f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T16:00:00Z"
+   },
+   "runStart": "2026-11-14T17:05:19.2674272Z",
+   "runEnd": "2026-11-14T17:06:29.3663958Z",
+   "durationInMs": 70790,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 294,
+    "rowsCopied": 294,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d6d10a0c-2f41-4919-a9e4-d8658446f810",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T15:00:00Z"
+   },
+   "runStart": "2026-11-14T16:05:09.6420029Z",
+   "runEnd": "2026-11-14T16:05:58.8521091Z",
+   "durationInMs": 49945,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 726,
+    "rowsCopied": 726,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d05b96cf-68af-4c21-a726-e3d6d5b0f591",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T14:00:00Z"
+   },
+   "runStart": "2026-11-14T15:05:21.5664447Z",
+   "runEnd": "2026-11-14T15:06:35.2906685Z",
+   "durationInMs": 74812,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 648,
+    "rowsCopied": 648,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "a05fbd82-f022-4d38-afe9-7f7f33130542",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T13:00:00Z"
+   },
+   "runStart": "2026-11-14T14:05:23.5959219Z",
+   "runEnd": "2026-11-14T14:07:10.0600565Z",
+   "durationInMs": 107041,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 606,
+    "rowsCopied": 606,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "bc098908-8098-4ffb-a85a-97ab99718699",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T12:00:00Z"
+   },
+   "runStart": "2026-11-14T13:05:26.7353710Z",
+   "runEnd": "2026-11-14T13:06:50.3722802Z",
+   "durationInMs": 84792,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1020,
+    "rowsCopied": 1020,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "cf590b53-4fe4-49be-a012-2ed34d668ab0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T11:00:00Z"
+   },
+   "runStart": "2026-11-14T12:05:07.2085476Z",
+   "runEnd": "2026-11-14T12:06:30.7543038Z",
+   "durationInMs": 83217,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 666,
+    "rowsCopied": 666,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2fcbc690-b69b-4bcd-a581-7e862b751724",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T10:00:00Z"
+   },
+   "runStart": "2026-11-14T11:05:24.8558847Z",
+   "runEnd": "2026-11-14T11:06:29.0680755Z",
+   "durationInMs": 65518,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 792,
+    "rowsCopied": 792,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "236c378a-b5f6-4fc1-a929-3a0b6d77bb35",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T09:00:00Z"
+   },
+   "runStart": "2026-11-14T10:05:24.3973871Z",
+   "runEnd": "2026-11-14T10:06:24.8141114Z",
+   "durationInMs": 60247,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 780,
+    "rowsCopied": 780,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3af33103-a548-4698-a521-faf701539003",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T08:00:00Z"
+   },
+   "runStart": "2026-11-14T09:05:08.1135623Z",
+   "runEnd": "2026-11-14T09:06:26.2831080Z",
+   "durationInMs": 78185,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 720,
+    "rowsCopied": 720,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "8fcf7a6b-cb48-411d-a552-4d99b8542fee",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T07:00:00Z"
+   },
+   "runStart": "2026-11-14T08:05:14.9440885Z",
+   "runEnd": "2026-11-14T08:07:10.1471421Z",
+   "durationInMs": 116905,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 954,
+    "rowsCopied": 954,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "8b8afb38-f9ff-4bfa-a66c-a6e2db2262f9",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T06:00:00Z"
+   },
+   "runStart": "2026-11-14T07:05:29.7874648Z",
+   "runEnd": "2026-11-14T07:06:57.2641583Z",
+   "durationInMs": 88046,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 612,
+    "rowsCopied": 612,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "b4d44b61-2a8f-4043-a7c1-d693ce905ec8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T05:00:00Z"
+   },
+   "runStart": "2026-11-14T06:05:09.5016607Z",
+   "runEnd": "2026-11-14T06:07:00.1338407Z",
+   "durationInMs": 111813,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 366,
+    "rowsCopied": 366,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "edaf4db6-4313-41ff-a1e2-973157e22c46",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T04:00:00Z"
+   },
+   "runStart": "2026-11-14T05:05:22.3479561Z",
+   "runEnd": "2026-11-14T05:06:34.9287009Z",
+   "durationInMs": 72454,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 390,
+    "rowsCopied": 390,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "069db7a2-1af0-4d7e-ae3b-34a3d76f670f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T03:00:00Z"
+   },
+   "runStart": "2026-11-14T04:05:07.9638545Z",
+   "runEnd": "2026-11-14T04:06:06.2185655Z",
+   "durationInMs": 59316,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 42,
+    "rowsCopied": 42,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "468211c0-1f8d-4e54-aefc-9b371d9b4592",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T02:00:00Z"
+   },
+   "runStart": "2026-11-14T03:05:06.9228770Z",
+   "runEnd": "2026-11-14T03:06:55.7723559Z",
+   "durationInMs": 109674,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 30,
+    "rowsCopied": 30,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "023a0af5-2667-46dc-a336-d174c7f71ca1",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T01:00:00Z"
+   },
+   "runStart": "2026-11-14T02:05:06.7635340Z",
+   "runEnd": "2026-11-14T02:06:04.5699013Z",
+   "durationInMs": 58062,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 60,
+    "rowsCopied": 60,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "770ca9f6-ca7f-453c-ac54-20db247e8956",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-14T00:00:00Z"
+   },
+   "runStart": "2026-11-14T01:05:19.2295753Z",
+   "runEnd": "2026-11-14T01:07:10.5453778Z",
+   "durationInMs": 111697,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 36,
+    "rowsCopied": 36,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "441f51eb-3e28-4347-ae38-dc981b618475",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T23:00:00Z"
+   },
+   "runStart": "2026-11-14T00:05:13.7375968Z",
+   "runEnd": "2026-11-14T00:06:02.5628092Z",
+   "durationInMs": 49858,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 60,
+    "rowsCopied": 60,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ae6e3a91-c8d3-4bc9-a636-4d78d59c49d8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T22:00:00Z"
+   },
+   "runStart": "2026-11-13T23:05:16.0570761Z",
+   "runEnd": "2026-11-13T23:07:09.7833567Z",
+   "durationInMs": 113844,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "85eb0140-dc9c-47b9-a1e2-e426029d34bb",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T21:00:00Z"
+   },
+   "runStart": "2026-11-13T22:05:17.7697739Z",
+   "runEnd": "2026-11-13T22:06:07.0251123Z",
+   "durationInMs": 50864,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 126,
+    "rowsCopied": 126,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "85d25411-d86f-4a35-a1de-72747b7c87cd",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T20:00:00Z"
+   },
+   "runStart": "2026-11-13T21:05:09.8041469Z",
+   "runEnd": "2026-11-13T21:06:59.1578661Z",
+   "durationInMs": 110752,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 72,
+    "rowsCopied": 72,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "5ed77536-21ff-4e11-ac2d-2ddce727a840",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T19:00:00Z"
+   },
+   "runStart": "2026-11-13T20:05:06.6671530Z",
+   "runEnd": "2026-11-13T20:06:03.1220120Z",
+   "durationInMs": 57619,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 156,
+    "rowsCopied": 156,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c54d51cd-228d-4881-a8cf-05401d330a2a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T18:00:00Z"
+   },
+   "runStart": "2026-11-13T19:05:07.7712243Z",
+   "runEnd": "2026-11-13T19:06:49.2086147Z",
+   "durationInMs": 102485,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 234,
+    "rowsCopied": 234,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c0a99f3d-c923-42fc-ae76-b6d1c86d60fd",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T17:00:00Z"
+   },
+   "runStart": "2026-11-13T18:05:27.8298187Z",
+   "runEnd": "2026-11-13T18:07:00.3336719Z",
+   "durationInMs": 93425,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 420,
+    "rowsCopied": 420,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "4e82731c-12ec-425f-a498-cc42d0df1543",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T16:00:00Z"
+   },
+   "runStart": "2026-11-13T17:05:25.9469087Z",
+   "runEnd": "2026-11-13T17:07:17.5409944Z",
+   "durationInMs": 112777,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 288,
+    "rowsCopied": 288,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "05100cbb-f379-41e0-a87f-d213b3019b85",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T15:00:00Z"
+   },
+   "runStart": "2026-11-13T16:05:23.1715674Z",
+   "runEnd": "2026-11-13T16:06:38.2635125Z",
+   "durationInMs": 75811,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 558,
+    "rowsCopied": 558,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "8b732529-4d5d-4b2a-a2ce-468039cace88",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T14:00:00Z"
+   },
+   "runStart": "2026-11-13T15:05:11.7441979Z",
+   "runEnd": "2026-11-13T15:06:13.8951370Z",
+   "durationInMs": 62016,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 828,
+    "rowsCopied": 828,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ee553d2b-9cc8-425a-ade5-a33d15a073b6",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T13:00:00Z"
+   },
+   "runStart": "2026-11-13T14:05:26.4300307Z",
+   "runEnd": "2026-11-13T14:06:46.5688034Z",
+   "durationInMs": 80647,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 654,
+    "rowsCopied": 654,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "909352ad-3c27-4701-a088-d9b1832dbdc1",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T12:00:00Z"
+   },
+   "runStart": "2026-11-13T13:05:26.0965952Z",
+   "runEnd": "2026-11-13T13:06:54.7435496Z",
+   "durationInMs": 88840,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 900,
+    "rowsCopied": 900,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "b852d0a2-7258-447b-a9d5-b1fb8b5d2596",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T11:00:00Z"
+   },
+   "runStart": "2026-11-13T12:05:26.1266735Z",
+   "runEnd": "2026-11-13T12:06:27.6421694Z",
+   "durationInMs": 61212,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 606,
+    "rowsCopied": 606,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ed508138-ec42-4298-a30e-a7659b152e29",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T10:00:00Z"
+   },
+   "runStart": "2026-11-13T11:05:15.6212044Z",
+   "runEnd": "2026-11-13T11:06:14.0186948Z",
+   "durationInMs": 59103,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 966,
+    "rowsCopied": 966,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "83b0c0d2-4203-4964-a278-df600314c751",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T09:00:00Z"
+   },
+   "runStart": "2026-11-13T10:05:07.0584512Z",
+   "runEnd": "2026-11-13T10:05:58.9069674Z",
+   "durationInMs": 51565,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 726,
+    "rowsCopied": 726,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "60d96f91-5b35-4778-a1ce-f6f3c4f37d1f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T08:00:00Z"
+   },
+   "runStart": "2026-11-13T09:05:16.1509085Z",
+   "runEnd": "2026-11-13T09:06:36.5230563Z",
+   "durationInMs": 80716,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 780,
+    "rowsCopied": 780,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "a834f21f-794e-43a4-a568-f29c4d1d8bd8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T07:00:00Z"
+   },
+   "runStart": "2026-11-13T08:05:08.2070520Z",
+   "runEnd": "2026-11-13T08:05:57.4594243Z",
+   "durationInMs": 49849,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1122,
+    "rowsCopied": 1122,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "7d0dee45-8102-4389-a065-8cdd0de24122",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T06:00:00Z"
+   },
+   "runStart": "2026-11-13T07:05:16.9868033Z",
+   "runEnd": "2026-11-13T07:07:02.6105373Z",
+   "durationInMs": 106585,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 960,
+    "rowsCopied": 960,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "95aebd0e-9a6b-4bc4-a5c2-02eb29607a4a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T05:00:00Z"
+   },
+   "runStart": "2026-11-13T06:05:21.5958420Z",
+   "runEnd": "2026-11-13T06:06:19.3047792Z",
+   "durationInMs": 58027,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 420,
+    "rowsCopied": 420,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "8b708c2c-c6b9-469a-af0f-e7e19d576d8e",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T04:00:00Z"
+   },
+   "runStart": "2026-11-13T05:05:03.6482235Z",
+   "runEnd": "2026-11-13T05:06:03.8964293Z",
+   "durationInMs": 60598,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 312,
+    "rowsCopied": 312,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "1a2eb558-2fac-4739-a69f-ce6d6dc4aa40",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T03:00:00Z"
+   },
+   "runStart": "2026-11-13T04:05:28.1076961Z",
+   "runEnd": "2026-11-13T04:06:25.5421803Z",
+   "durationInMs": 57440,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 36,
+    "rowsCopied": 36,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "858bb53e-d8fb-45f6-a53f-3c848cc54a37",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T02:00:00Z"
+   },
+   "runStart": "2026-11-13T03:05:22.8316069Z",
+   "runEnd": "2026-11-13T03:06:11.6327565Z",
+   "durationInMs": 49710,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 36,
+    "rowsCopied": 36,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "95f73102-80e2-4acf-a9f6-6404810d28d2",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T01:00:00Z"
+   },
+   "runStart": "2026-11-13T02:05:25.4031228Z",
+   "runEnd": "2026-11-13T02:06:40.4784827Z",
+   "durationInMs": 75360,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "10318071-76b7-4a37-a60c-d01972f44b1c",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-13T00:00:00Z"
+   },
+   "runStart": "2026-11-13T01:05:10.8181086Z",
+   "runEnd": "2026-11-13T01:07:04.9574374Z",
+   "durationInMs": 114986,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 66,
+    "rowsCopied": 66,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "020ca61d-4e57-4700-a3d3-f1de82230e02",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T23:00:00Z"
+   },
+   "runStart": "2026-11-13T00:05:23.6202214Z",
+   "runEnd": "2026-11-13T00:06:31.8550493Z",
+   "durationInMs": 68179,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 24,
+    "rowsCopied": 24,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "855c8c71-7a4c-4b85-accc-5475f62a41b0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T22:00:00Z"
+   },
+   "runStart": "2026-11-12T23:05:09.2718876Z",
+   "runEnd": "2026-11-12T23:06:13.6747376Z",
+   "durationInMs": 64317,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 60,
+    "rowsCopied": 60,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "b3b4a568-b027-4842-aafc-5e92fd5466ee",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T21:00:00Z"
+   },
+   "runStart": "2026-11-12T22:05:04.5193345Z",
+   "runEnd": "2026-11-12T22:06:10.5414586Z",
+   "durationInMs": 66553,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 120,
+    "rowsCopied": 120,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "d8a989f0-670a-464a-a9ad-78388faf1420",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T20:00:00Z"
+   },
+   "runStart": "2026-11-12T21:05:12.7033296Z",
+   "runEnd": "2026-11-12T21:06:38.9222848Z",
+   "durationInMs": 86412,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 192,
+    "rowsCopied": 192,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "c2a0cb3f-32c8-47cc-a6f9-36ee03c66d01",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T19:00:00Z"
+   },
+   "runStart": "2026-11-12T20:05:12.7164558Z",
+   "runEnd": "2026-11-12T20:07:03.2771857Z",
+   "durationInMs": 111731,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 204,
+    "rowsCopied": 204,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "840e5228-cced-4b90-ad8e-09ade06c8676",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T18:00:00Z"
+   },
+   "runStart": "2026-11-12T19:05:27.9019121Z",
+   "runEnd": "2026-11-12T19:07:25.1984780Z",
+   "durationInMs": 118027,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 126,
+    "rowsCopied": 126,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "4f34472d-3789-4783-af64-85877f5af74c",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T17:00:00Z"
+   },
+   "runStart": "2026-11-12T18:05:10.3505822Z",
+   "runEnd": "2026-11-12T18:05:59.8961347Z",
+   "durationInMs": 49817,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 330,
+    "rowsCopied": 330,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "4822bef0-7897-4c47-a8dc-c1aeac3320cb",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T16:00:00Z"
+   },
+   "runStart": "2026-11-12T17:05:06.9084060Z",
+   "runEnd": "2026-11-12T17:06:07.2887761Z",
+   "durationInMs": 61566,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 270,
+    "rowsCopied": 270,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "40e0b45e-0c1f-4ead-a9cc-dfe61d45ac11",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T15:00:00Z"
+   },
+   "runStart": "2026-11-12T16:05:21.8502904Z",
+   "runEnd": "2026-11-12T16:07:12.5184420Z",
+   "durationInMs": 111634,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 720,
+    "rowsCopied": 720,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "22d42755-d040-412a-a1ad-2a5959693189",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T14:00:00Z"
+   },
+   "runStart": "2026-11-12T15:05:08.2605106Z",
+   "runEnd": "2026-11-12T15:06:33.0206453Z",
+   "durationInMs": 85837,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 906,
+    "rowsCopied": 906,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "6c12ae3a-fea2-49b1-a65d-a75a7213d9cc",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T13:00:00Z"
+   },
+   "runStart": "2026-11-12T14:05:14.0330173Z",
+   "runEnd": "2026-11-12T14:07:14.2584053Z",
+   "durationInMs": 120439,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 708,
+    "rowsCopied": 708,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2eb54a83-3e3e-413b-a598-c12a21c1b41e",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T12:00:00Z"
+   },
+   "runStart": "2026-11-12T13:05:10.9970795Z",
+   "runEnd": "2026-11-12T13:06:09.1507743Z",
+   "durationInMs": 59714,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1014,
+    "rowsCopied": 1014,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2a6a12e8-76c2-4e36-a7ac-7b823cde7894",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T11:00:00Z"
+   },
+   "runStart": "2026-11-12T12:05:16.2361997Z",
+   "runEnd": "2026-11-12T12:06:25.9874104Z",
+   "durationInMs": 69256,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1062,
+    "rowsCopied": 1062,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "86db1b4b-124e-47e7-a991-9e25cebf9d79",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T10:00:00Z"
+   },
+   "runStart": "2026-11-12T11:05:16.6852023Z",
+   "runEnd": "2026-11-12T11:06:45.9930925Z",
+   "durationInMs": 89534,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1116,
+    "rowsCopied": 1116,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "9a1d9ba1-59af-4bcd-a195-dc56004a900a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T09:00:00Z"
+   },
+   "runStart": "2026-11-12T10:05:15.3030848Z",
+   "runEnd": "2026-11-12T10:06:20.5977962Z",
+   "durationInMs": 65962,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 564,
+    "rowsCopied": 564,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "7019a056-0d15-4b43-ac0e-29b933196ded",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T08:00:00Z"
+   },
+   "runStart": "2026-11-12T09:05:24.5986051Z",
+   "runEnd": "2026-11-12T09:07:08.6829094Z",
+   "durationInMs": 104642,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1056,
+    "rowsCopied": 1056,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "b5023b19-c83c-463f-a0f8-1c8973ace702",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T07:00:00Z"
+   },
+   "runStart": "2026-11-12T08:05:20.7128361Z",
+   "runEnd": "2026-11-12T08:06:54.8051343Z",
+   "durationInMs": 94018,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 948,
+    "rowsCopied": 948,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "70b345ef-bd75-4c95-ac45-11c6971ebb19",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T06:00:00Z"
+   },
+   "runStart": "2026-11-12T07:05:06.1409570Z",
+   "runEnd": "2026-11-12T07:06:57.7376987Z",
+   "durationInMs": 111413,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 738,
+    "rowsCopied": 738,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2f285328-bae9-4205-adfc-f2acb0555c0f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T05:00:00Z"
+   },
+   "runStart": "2026-11-12T06:05:09.6617787Z",
+   "runEnd": "2026-11-12T06:06:57.0285827Z",
+   "durationInMs": 108596,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 258,
+    "rowsCopied": 258,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ba6ae371-ee61-4d7d-a79a-2ba3f0067121",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T04:00:00Z"
+   },
+   "runStart": "2026-11-12T05:05:02.0241651Z",
+   "runEnd": "2026-11-12T05:05:50.7693841Z",
+   "durationInMs": 48595,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 270,
+    "rowsCopied": 270,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "cf168bfd-c5e5-4ccf-abde-9eadaf47c8da",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T03:00:00Z"
+   },
+   "runStart": "2026-11-12T04:05:03.7147759Z",
+   "runEnd": "2026-11-12T04:06:07.8288288Z",
+   "durationInMs": 64150,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "ed087368-d9c9-4aab-a324-726cfe8610dd",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T02:00:00Z"
+   },
+   "runStart": "2026-11-12T03:05:06.1810882Z",
+   "runEnd": "2026-11-12T03:05:54.4008394Z",
+   "durationInMs": 48814,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 18,
+    "rowsCopied": 18,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "1f4402c9-9617-4cc4-ae20-51dcf8650f95",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T01:00:00Z"
+   },
+   "runStart": "2026-11-12T02:05:20.8849239Z",
+   "runEnd": "2026-11-12T02:06:09.9770660Z",
+   "durationInMs": 49063,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "f0e2265f-1e96-48f2-a988-a740e3e9ae83",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-12T00:00:00Z"
+   },
+   "runStart": "2026-11-12T01:05:24.3154614Z",
+   "runEnd": "2026-11-12T01:07:16.5123086Z",
+   "durationInMs": 112273,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 18,
+    "rowsCopied": 18,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "0610137c-9289-4a09-a658-d2823f6552fa",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T23:00:00Z"
+   },
+   "runStart": "2026-11-12T00:05:27.2517872Z",
+   "runEnd": "2026-11-12T00:07:22.9812669Z",
+   "durationInMs": 115180,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "236a152b-e51a-4188-a64c-899eaeeaf9d8",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T22:00:00Z"
+   },
+   "runStart": "2026-11-11T23:05:18.7090308Z",
+   "runEnd": "2026-11-11T23:06:20.9940035Z",
+   "durationInMs": 62236,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "0ad1a098-1c11-4693-aca2-77a8bf99a515",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T21:00:00Z"
+   },
+   "runStart": "2026-11-11T22:05:10.7490582Z",
+   "runEnd": "2026-11-11T22:06:45.6146177Z",
+   "durationInMs": 95735,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 150,
+    "rowsCopied": 150,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "08fc3bb6-755f-4a88-a9ea-b8d2d1de1635",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T20:00:00Z"
+   },
+   "runStart": "2026-11-11T21:05:29.8813368Z",
+   "runEnd": "2026-11-11T21:07:07.8099076Z",
+   "durationInMs": 98995,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 240,
+    "rowsCopied": 240,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3f9ed07c-2887-471a-acd0-97fea0fe1cf1",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T19:00:00Z"
+   },
+   "runStart": "2026-11-11T20:05:25.8006110Z",
+   "runEnd": "2026-11-11T20:07:14.8805486Z",
+   "durationInMs": 109113,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 90,
+    "rowsCopied": 90,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "a2f07702-49f5-4648-a83d-a4d73ef13089",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T18:00:00Z"
+   },
+   "runStart": "2026-11-11T19:05:28.7648657Z",
+   "runEnd": "2026-11-11T19:07:12.8633126Z",
+   "durationInMs": 104466,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 222,
+    "rowsCopied": 222,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2e85c76e-a08d-4b37-acd8-c4d953d42a20",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T17:00:00Z"
+   },
+   "runStart": "2026-11-11T18:05:04.2325566Z",
+   "runEnd": "2026-11-11T18:06:09.8872930Z",
+   "durationInMs": 65763,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 216,
+    "rowsCopied": 216,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "4f73833a-befd-4440-a330-b44b9331ef2a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T16:00:00Z"
+   },
+   "runStart": "2026-11-11T17:05:10.6957591Z",
+   "runEnd": "2026-11-11T17:06:59.1142903Z",
+   "durationInMs": 109753,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 252,
+    "rowsCopied": 252,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "6cb9fd89-44bb-4980-ad81-1e60e611a3d0",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T15:00:00Z"
+   },
+   "runStart": "2026-11-11T16:05:28.2743115Z",
+   "runEnd": "2026-11-11T16:06:32.6883133Z",
+   "durationInMs": 64486,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 852,
+    "rowsCopied": 852,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "018cb182-2089-4d68-a04e-8d57ecf8dd8d",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T14:00:00Z"
+   },
+   "runStart": "2026-11-11T15:05:10.4248450Z",
+   "runEnd": "2026-11-11T15:06:54.2030146Z",
+   "durationInMs": 104227,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 606,
+    "rowsCopied": 606,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "3964629c-b755-4cbf-a945-bb2b55189e66",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T13:00:00Z"
+   },
+   "runStart": "2026-11-11T14:05:23.1437684Z",
+   "runEnd": "2026-11-11T14:06:35.9253564Z",
+   "durationInMs": 72451,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1086,
+    "rowsCopied": 1086,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "15c79b4e-f20a-4a3f-ad7d-d555c48069aa",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T12:00:00Z"
+   },
+   "runStart": "2026-11-11T13:05:15.7855264Z",
+   "runEnd": "2026-11-11T13:06:40.0291717Z",
+   "durationInMs": 85047,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 972,
+    "rowsCopied": 972,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "e2c27800-09e9-4d49-a495-2e782d489e86",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T11:00:00Z"
+   },
+   "runStart": "2026-11-11T12:05:27.9251526Z",
+   "runEnd": "2026-11-11T12:06:20.4968959Z",
+   "durationInMs": 53532,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 990,
+    "rowsCopied": 990,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "9e42f283-a979-4a6d-a9ce-4bec40c437f2",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T10:00:00Z"
+   },
+   "runStart": "2026-11-11T11:05:15.8621718Z",
+   "runEnd": "2026-11-11T11:06:17.5882823Z",
+   "durationInMs": 62900,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 906,
+    "rowsCopied": 906,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "58b32f1d-0e6b-4b36-aa4e-ba7c231e499b",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T09:00:00Z"
+   },
+   "runStart": "2026-11-11T10:05:06.7671477Z",
+   "runEnd": "2026-11-11T10:06:40.0187907Z",
+   "durationInMs": 94440,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 570,
+    "rowsCopied": 570,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "68a64edc-5b05-4ea3-a85f-8c2704f3b722",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T08:00:00Z"
+   },
+   "runStart": "2026-11-11T09:05:10.3305728Z",
+   "runEnd": "2026-11-11T09:07:04.8770315Z",
+   "durationInMs": 114351,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 738,
+    "rowsCopied": 738,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "67e7e25e-04bd-4861-a965-7059e66744d3",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T07:00:00Z"
+   },
+   "runStart": "2026-11-11T08:05:27.4020490Z",
+   "runEnd": "2026-11-11T08:06:42.7330742Z",
+   "durationInMs": 75760,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 858,
+    "rowsCopied": 858,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "f36491eb-9dfb-47c0-abe4-838f4f66cdf4",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T06:00:00Z"
+   },
+   "runStart": "2026-11-11T07:05:18.4223368Z",
+   "runEnd": "2026-11-11T07:06:47.3304279Z",
+   "durationInMs": 89995,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 1098,
+    "rowsCopied": 1098,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "39e5719e-17ab-4a4e-a67b-99db62bc406f",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T05:00:00Z"
+   },
+   "runStart": "2026-11-11T06:05:05.4965572Z",
+   "runEnd": "2026-11-11T06:06:59.0497537Z",
+   "durationInMs": 114491,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 324,
+    "rowsCopied": 324,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "344ecb32-8a86-4b1d-a2c1-382711835bbf",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T04:00:00Z"
+   },
+   "runStart": "2026-11-11T05:05:15.2721788Z",
+   "runEnd": "2026-11-11T05:07:00.9179735Z",
+   "durationInMs": 105749,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 216,
+    "rowsCopied": 216,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "7782bd9d-634f-4102-a881-a98d2bbe7136",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T03:00:00Z"
+   },
+   "runStart": "2026-11-11T04:05:20.0878599Z",
+   "runEnd": "2026-11-11T04:06:35.4567449Z",
+   "durationInMs": 75280,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 66,
+    "rowsCopied": 66,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "362d05dc-78b5-4309-a5d1-ba07612527fc",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T02:00:00Z"
+   },
+   "runStart": "2026-11-11T03:05:10.4650634Z",
+   "runEnd": "2026-11-11T03:07:10.5698650Z",
+   "durationInMs": 120904,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 84,
+    "rowsCopied": 84,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "2c692d64-c373-48e0-a903-e2f1c1d887cd",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T01:00:00Z"
+   },
+   "runStart": "2026-11-11T02:05:06.5069829Z",
+   "runEnd": "2026-11-11T02:07:00.6851761Z",
+   "durationInMs": 114333,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 36,
+    "rowsCopied": 36,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "4b3375b6-5f86-47c8-a00c-92d5c1cce37a",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-11T00:00:00Z"
+   },
+   "runStart": "2026-11-11T01:05:19.9825003Z",
+   "runEnd": "2026-11-11T01:06:07.3082162Z",
+   "durationInMs": 48993,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 24,
+    "rowsCopied": 24,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "f098994a-4d8d-42e0-aa56-e4b0104fd5c5",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-10T23:00:00Z"
+   },
+   "runStart": "2026-11-11T00:05:06.0358027Z",
+   "runEnd": "2026-11-11T00:06:45.8052837Z",
+   "durationInMs": 99907,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 48,
+    "rowsCopied": 48,
+    "rowsSkipped": 0
+   }
+  },
+  {
+   "runId": "0df7d454-b8a2-4c7d-a533-46e3dd6d2f16",
+   "pipelineName": "pl_lab_results_hourly",
+   "invokedBy": {
+    "name": "trg_hourly_05",
+    "invokedByType": "ScheduleTrigger"
+   },
+   "parameters": {
+    "windowStart": "2026-11-10T22:00:00Z"
+   },
+   "runStart": "2026-11-10T23:05:14.1567975Z",
+   "runEnd": "2026-11-10T23:06:02.1597688Z",
+   "durationInMs": 48426,
+   "status": "Succeeded",
+   "message": "",
+   "annotations": [],
+   "output": {
+    "filesRead": 2,
+    "rowsRead": 24,
+    "rowsCopied": 24,
+    "rowsSkipped": 0
+   }
+  }
+ ]
+}

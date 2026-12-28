@@ -1,0 +1,10 @@
+{
+  "incident": "b6_08",
+  "verdict": "incident",
+  "cause": [
+    "7rk2mzq0w4yd"
+  ],
+  "class": "third_party_outage",
+  "explanation": "Address checks answered 200 for 49 minutes after the trust store change and only began to time out or return 503 at 09:41 Sydney time, while the council's own GIS lookups in the same flow kept working. The provider's status page shows a major outage of Verify v3 in Asia Pacific since 22:41 UTC, which is 09:41 in Sydney.",
+  "tempting_wrong_answer": "The new NiFi trust store installed at 08:52 the same morning (C26-1112), or the change of the web form at 09:30."
+}

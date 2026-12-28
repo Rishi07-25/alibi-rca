@@ -1,0 +1,11 @@
+{
+  "incident": "b6_07",
+  "verdict": "incident",
+  "cause": [
+    "e76367f7-0ecc-424e-a1fa-162e8be18049",
+    "2026-11-09T16:31:52"
+  ],
+  "class": "scheduling_time_zone",
+  "explanation": "All runs succeed with normal length, but the offer job has started at 11:20 UTC (12:20 local) since 10 November instead of 10:20 UTC, so the file misses the 12:00 local gate. The audit log's jobs reset of 9 November 16:31 for job 771204 replaced timezone_id Europe/Madrid by UTC while adding a cost tag.",
+  "tempting_wrong_answer": "The instance pool moved to spot instances the same afternoon, with lost executors in the driver log, which only added a few minutes."
+}

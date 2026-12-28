@@ -1,0 +1,11 @@
+{
+  "incident": "b6_12",
+  "verdict": "incident",
+  "cause": [
+    "AUD-772007",
+    "--to-datetime 2026-10-05T09:15:00.000"
+  ],
+  "class": "duplicate_data",
+  "explanation": "Rows exceed distinct tap IDs only for event hours 06 to 09 on 5 October, and the group's committed offsets were moved back by about three hours of taps between the 09:37 and 09:44 snapshots. The audit log shows the offset reset at 09:43 to 09:15 without a time zone, which Kafka reads as UTC (06:15 in Santiago), so the insert-only sink wrote 06:15-09:18 twice.",
+  "tempting_wrong_answer": "The rolling restart of the Kafka brokers at 05:10-05:34, or the unreadable message that killed the sink at 09:18."
+}

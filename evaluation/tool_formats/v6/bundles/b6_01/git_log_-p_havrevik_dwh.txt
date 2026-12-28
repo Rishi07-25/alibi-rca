@@ -1,0 +1,85 @@
+commit e9a832ceea4ed62f71fd34e3cd2498a6c05a1f6b
+Author: Oddvar Lien <oddvar.lien@havrevik.example>
+Date:   Fri Nov 13 09:12:40 2026 +0100
+
+    docs: describe agg_store_day
+
+diff --git a/models/marts/agg_store_day.yml b/models/marts/agg_store_day.yml
+index 26ed92c..0b24410 100644
+--- a/models/marts/agg_store_day.yml
++++ b/models/marts/agg_store_day.yml
+@@ -1,6 +1,6 @@
+ version: 2
+ models:
+   - name: agg_store_day
+-    description: Net sales per store and day.
++    description: Net sales per store and business day, NOK, excl. VAT and deposits.
+     columns:
+       - name: store_no
+
+commit 4a749a278a462ec6b9f4e735b78dd64e185ac239
+Author: Ingrid Sollie <ingrid.sollie@havrevik.example>
+Date:   Thu Nov 12 13:58:03 2026 +0100
+
+    fct_sales_line: simplify, shorter nightly
+
+    The window sort is the slowest part of the model (about 40 s on M) and the
+    key on dim_offer_item is unique, so the select can be flat.
+
+    DWH-1931
+
+diff --git a/models/marts/fct_sales_line.sql b/models/marts/fct_sales_line.sql
+index f38d457..5de8d5c 100644
+--- a/models/marts/fct_sales_line.sql
++++ b/models/marts/fct_sales_line.sql
+@@ -31,9 +31,8 @@
+     left join offer o
+         on  o.item_no = l.item_no
+         and o.chain_code = l.chain_code
+         and l.business_date between o.valid_from and o.valid_to
+-    qualify row_number() over (partition by l.sale_line_id order by o.priority, o.offer_id) = 1
+ 
+ )
+ 
+ select * from joined
+
+commit 27cc13bf90a77b20014edece76d0a51dbcc1851f
+Author: Oddvar Lien <oddvar.lien@havrevik.example>
+Date:   Thu Nov 12 10:21:17 2026 +0100
+
+    marts: run on TRANSFORM_S from tonight
+
+    Cost review, agreed with Ingrid. DWH-1928
+
+diff --git a/dbt_project.yml b/dbt_project.yml
+index 0e3e793..354dfa4 100644
+--- a/dbt_project.yml
++++ b/dbt_project.yml
+@@ -4,6 +4,6 @@
+   business_date: "{{ run_started_at }}"
+ models:
+   havrevik_dwh:
+     marts:
+-      +snowflake_warehouse: TRANSFORM_M
++      +snowflake_warehouse: TRANSFORM_S
+       +tags: ["nightly"]
+
+commit 8f61f9021c0bfc2943d58d7dbb3bfbca524bf6ff
+Author: Marte Aune <marte.aune@havrevik.example>
+Date:   Wed Nov 11 15:40:55 2026 +0100
+
+    seeds: stores 0614 and 0615 open Thursday
+
+    DWH-1925
+
+diff --git a/seeds/store.csv b/seeds/store.csv
+index f9ee4f1..f227312 100644
+--- a/seeds/store.csv
++++ b/seeds/store.csv
+@@ -1,4 +1,6 @@
+ store_no,store_name,chain_code,county,opened
+ 0598,Hommelvik,HV,Trondelag,2024-03-07
+ 0603,Bryne Sor,HV,Rogaland,2025-05-22
+ 0611,Lakselv,HX,Finnmark,2026-02-12
++0614,Orkanger Torg,HV,Trondelag,2026-11-12
++0615,Verdal Moa,HX,Trondelag,2026-11-12

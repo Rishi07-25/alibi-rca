@@ -1,0 +1,82 @@
+{
+  "page": {
+    "id": "h1x4vq7z9d2m",
+    "name": "AddressPoint",
+    "url": "https://status.addresspoint.example",
+    "time_zone": "Etc/UTC",
+    "updated_at": "2026-11-12T00:46:10.221Z"
+  },
+  "incidents": [
+    {
+      "id": "7rk2mzq0w4yd",
+      "name": "Verify v3: elevated error rate, Asia Pacific",
+      "status": "identified",
+      "impact": "major",
+      "created_at": "2026-11-11T22:58:07.310Z",
+      "started_at": "2026-11-11T22:41:00.000Z",
+      "resolved_at": null,
+      "components": [
+        {
+          "name": "Verify API v3 (ap-southeast)",
+          "new_status": "major_outage"
+        }
+      ],
+      "incident_updates": [
+        {
+          "created_at": "2026-11-12T00:31:44.018Z",
+          "status": "identified",
+          "body": "A storage cluster behind the Asia Pacific region is not serving reads. We are moving traffic to a second cluster. Requests to v3 time out or get a 503."
+        },
+        {
+          "created_at": "2026-11-11T22:58:07.310Z",
+          "status": "investigating",
+          "body": "We see a high number of failed requests to Verify v3 in Asia Pacific since 22:41 UTC. Other regions are not affected."
+        }
+      ]
+    },
+    {
+      "id": "n5t8xc3bjf61",
+      "name": "Customer console: invoices load slowly",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-11-11T07:12:30.000Z",
+      "started_at": "2026-11-11T07:00:00.000Z",
+      "resolved_at": "2026-11-11T09:40:12.000Z",
+      "components": [
+        {
+          "name": "Customer console",
+          "new_status": "operational"
+        }
+      ],
+      "incident_updates": [
+        {
+          "created_at": "2026-11-11T09:40:12.000Z",
+          "status": "resolved",
+          "body": "Invoices load normally again."
+        }
+      ]
+    },
+    {
+      "id": "c2v9plw6gh0s",
+      "name": "Autocomplete latency, Europe",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-10-22T13:20:00.000Z",
+      "started_at": "2026-10-22T13:05:00.000Z",
+      "resolved_at": "2026-10-22T14:02:00.000Z",
+      "components": [
+        {
+          "name": "Autocomplete API (eu-west)",
+          "new_status": "operational"
+        }
+      ],
+      "incident_updates": [
+        {
+          "created_at": "2026-10-22T14:02:00.000Z",
+          "status": "resolved",
+          "body": "Latency is back to normal."
+        }
+      ]
+    }
+  ]
+}

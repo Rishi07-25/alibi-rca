@@ -1,0 +1,61 @@
+$ date
+Thu Dec 10 12:14:31 EST 2026
+$ helm -n ads history ad-sessionizer --max 5
+REVISION	UPDATED                 	STATUS    	CHART                 	APP VERSION	DESCRIPTION
+55      	Tue Nov  3 11:20:44 2026	superseded	ad-sessionizer-2.12.0 	4.8.1      	Upgrade complete
+56      	Mon Nov 16 10:02:19 2026	superseded	ad-sessionizer-2.12.3 	4.8.2      	Upgrade complete
+57      	Tue Dec  1 13:47:08 2026	superseded	ad-sessionizer-2.13.0 	4.8.2      	Upgrade complete
+58      	Wed Dec  9 14:05:12 2026	superseded	ad-sessionizer-2.14.0 	4.8.2      	Upgrade complete
+59      	Wed Dec  9 16:41:07 2026	deployed  	ad-sessionizer-2.14.1 	4.8.2      	Upgrade complete
+
+$ helm -n ads diff revision ad-sessionizer 57 58
+ads, ad-sessionizer, StatefulSet (apps) has changed:
+    metadata:
+      labels:
+-       helm.sh/chart: ad-sessionizer-2.13.0
++       helm.sh/chart: ad-sessionizer-2.14.0
+    spec:
+      serviceName: ad-sessionizer
+-     replicas: 6
++     replicas: 8
+      template:
+        spec:
+          containers:
+            - name: sessionizer
+              image: registry.cadencenorth.example/ads/sessionizer:4.8.2
+              resources:
+                requests:
+-                 memory: 3Gi
++                 memory: 4Gi
+                  cpu: "1"
+
+$ helm -n ads diff revision ad-sessionizer 58 59
+ads, ad-sessionizer-env, ConfigMap (v1) has changed:
+    metadata:
+      labels:
+-       helm.sh/chart: ad-sessionizer-2.14.0
++       helm.sh/chart: ad-sessionizer-2.14.1
+      annotations:
+-       cadence/notes: "add two replicas for the holiday season"
++       cadence/notes: "quote all numbers, drop unused keys (ADS-3307)"
+    data:
+      APPLICATION_ID: ad-sessionizer
+      INPUT_TOPIC: ads.playback.events.v4
+      OUTPUT_TOPIC: ads.impressions.sessions.v2
+-     COMMIT_INTERVAL_MS: 30000
+-     LEGACY_METRICS: false
+-     NUM_STREAM_THREADS: 2
+-     SESSION_GAP_MS: 30000
+-     SESSION_GRACE_MS: 900000
++     COMMIT_INTERVAL_MS: "30000"
++     NUM_STREAM_THREADS: "2"
++     SESSION_GAP_MS: "30000"
++     SESSION_GRACE_MS: "90000"
+      SESSION_STORE: rocksdb
+ads, ad-sessionizer, StatefulSet (apps) has changed:
+    spec:
+      template:
+        metadata:
+          annotations:
+-           checksum/env: 5c1fd0a1be
++           checksum/env: b07722c9e4

@@ -48,7 +48,7 @@ def diagnosis(
             what=f"Symptom: {symptom}. No suspect is supported by the evidence.",
             where="unknown",
             why=f"No root cause named: {level_rule}",
-            causal_chain=[ChainStep(text=f"Symptom observed: {symptom}", evidence_ids=[signal_evidence])],
+            causal_chain=[ChainStep(text=f"Symptom observed: {symptom}"[:500], evidence_ids=[signal_evidence])],
         )
     support = "; ".join(f"{k}: {c.detail}" for k, c in leader.checks.items() if c.result == "for")
     return DiagnosisOut(
@@ -57,6 +57,6 @@ def diagnosis(
         where=leader.component or "unknown component",
         why=(f"{support}." if support else "") + f" Confidence rule: {level_rule}"[:800],
         root_cause_evidence_ids=leader.evidence[:2],
-        causal_chain=[ChainStep(text=t, evidence_ids=ids) for t, ids in chain_evidence if ids],
-        rejected=[{"suspect_id": sid, "reason": r, "evidence_ids": ids} for sid, r, ids in rejected],  # type: ignore[misc]
+        causal_chain=[ChainStep(text=t[:500], evidence_ids=ids) for t, ids in chain_evidence if ids],
+        rejected=[{"suspect_id": sid, "reason": r[:400], "evidence_ids": ids} for sid, r, ids in rejected],  # type: ignore[misc]
     )

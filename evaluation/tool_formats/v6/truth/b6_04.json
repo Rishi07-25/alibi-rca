@@ -1,0 +1,10 @@
+{
+  "incident": "b6_04",
+  "verdict": "incident",
+  "cause": [
+    "LC-8.4.0-R2"
+  ],
+  "class": "schema_or_contract_change",
+  "explanation": "Only site NOORD jumps, only from 24 November, and creatinine goes up by about 88 while glucose drops by about 18, which are unit conversion factors; the HL7 samples before and after 06:00 show mg/dL becoming umol/L and mmol/L. The supplier mail announces SI units with package LC-8.4.0-R2 at that hour, and the copy mapping loads OBX-5 without the unit in OBX-6.",
+  "tempting_wrong_answer": "The new kidney alert rule v12 switched on the afternoon before, or the integration runtime outage that evening."
+}

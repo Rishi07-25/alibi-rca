@@ -1,0 +1,83 @@
+{
+  "name": "cp_hl7_to_silver",
+  "type": "Copy",
+  "dependsOn": [],
+  "typeProperties": {
+    "source": {
+      "type": "JsonSource",
+      "storeSettings": {
+        "type": "FileServerReadSettings",
+        "recursive": true
+      }
+    },
+    "sink": {
+      "type": "AzureSqlSink",
+      "writeBehavior": "insert",
+      "tableOption": "none"
+    },
+    "enableStaging": false,
+    "translator": {
+      "type": "TabularTranslator",
+      "mappings": [
+        {
+          "source": {
+            "path": "$['MSH']['4']"
+          },
+          "sink": {
+            "name": "lab_site",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "path": "$['PID']['3.1']"
+          },
+          "sink": {
+            "name": "patient_key",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "path": "$['OBR']['7']"
+          },
+          "sink": {
+            "name": "collected_at",
+            "type": "DateTimeOffset"
+          }
+        },
+        {
+          "source": {
+            "path": "$['OBX']['3.1']"
+          },
+          "sink": {
+            "name": "analyte_code",
+            "type": "String"
+          }
+        },
+        {
+          "source": {
+            "path": "$['OBX']['5']"
+          },
+          "sink": {
+            "name": "value_num",
+            "type": "Decimal"
+          }
+        },
+        {
+          "source": {
+            "path": "$['OBX']['11']"
+          },
+          "sink": {
+            "name": "result_status",
+            "type": "String"
+          }
+        }
+      ]
+    }
+  },
+  "policy": {
+    "timeout": "0.00:20:00",
+    "retry": 1
+  }
+}

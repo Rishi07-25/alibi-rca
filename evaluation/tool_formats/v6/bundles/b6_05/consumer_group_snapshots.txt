@@ -1,0 +1,84 @@
+### 2026-12-09T18:30:02Z
+$ kafka-consumer-groups.sh --bootstrap-server kafka-ads-0:9092 --describe --group ad-sessionizer
+
+GROUP          TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG      CONSUMER-ID                                                   HOST            CLIENT-ID
+ad-sessionizer ads.playback.events.v4    0          918227316       918227510       194      ad-sessionizer-0-StreamThread-1-consumer-0da1eebd-077c-4084-  /10.12.30.17    ad-sessionizer-0
+ad-sessionizer ads.playback.events.v4    1          920014939       920015252       313      ad-sessionizer-1-StreamThread-1-consumer-104a6362-adb8-4a38-  /10.12.31.17    ad-sessionizer-1
+ad-sessionizer ads.playback.events.v4    2          921807653       921807688       35       ad-sessionizer-2-StreamThread-1-consumer-029d23bc-ae71-4b05-  /10.12.32.17    ad-sessionizer-2
+ad-sessionizer ads.playback.events.v4    3          920366111       920366217       106      ad-sessionizer-3-StreamThread-1-consumer-0045f0bd-be72-4fc1-  /10.12.33.17    ad-sessionizer-3
+ad-sessionizer ads.playback.events.v4    4          921796985       921797289       304      ad-sessionizer-4-StreamThread-1-consumer-4aed5821-c427-45ec-  /10.12.34.17    ad-sessionizer-4
+ad-sessionizer ads.playback.events.v4    5          919632593       919632990       397      ad-sessionizer-5-StreamThread-1-consumer-24a7c493-6e62-448e-  /10.12.35.17    ad-sessionizer-5
+ad-sessionizer ads.playback.events.v4    6          920482155       920482456       301      ad-sessionizer-0-StreamThread-1-consumer-0da1eebd-077c-4084-  /10.12.30.17    ad-sessionizer-0
+ad-sessionizer ads.playback.events.v4    7          919502682       919503061       379      ad-sessionizer-1-StreamThread-1-consumer-104a6362-adb8-4a38-  /10.12.31.17    ad-sessionizer-1
+ad-sessionizer ads.playback.events.v4    8          918277664       918277958       294      ad-sessionizer-2-StreamThread-1-consumer-029d23bc-ae71-4b05-  /10.12.32.17    ad-sessionizer-2
+ad-sessionizer ads.playback.events.v4    9          920370054       920370314       260      ad-sessionizer-3-StreamThread-1-consumer-0045f0bd-be72-4fc1-  /10.12.33.17    ad-sessionizer-3
+ad-sessionizer ads.playback.events.v4    10         918611097       918611411       314      ad-sessionizer-4-StreamThread-1-consumer-4aed5821-c427-45ec-  /10.12.34.17    ad-sessionizer-4
+ad-sessionizer ads.playback.events.v4    11         918879234       918879273       39       ad-sessionizer-5-StreamThread-1-consumer-24a7c493-6e62-448e-  /10.12.35.17    ad-sessionizer-5
+ad-sessionizer ads.playback.events.v4    12         920963654       920963730       76       ad-sessionizer-0-StreamThread-1-consumer-0da1eebd-077c-4084-  /10.12.30.17    ad-sessionizer-0
+ad-sessionizer ads.playback.events.v4    13         919631465       919631836       371      ad-sessionizer-1-StreamThread-1-consumer-104a6362-adb8-4a38-  /10.12.31.17    ad-sessionizer-1
+ad-sessionizer ads.playback.events.v4    14         920782929       920783259       330      ad-sessionizer-2-StreamThread-1-consumer-029d23bc-ae71-4b05-  /10.12.32.17    ad-sessionizer-2
+ad-sessionizer ads.playback.events.v4    15         919815247       919815347       100      ad-sessionizer-3-StreamThread-1-consumer-0045f0bd-be72-4fc1-  /10.12.33.17    ad-sessionizer-3
+
+### 2026-12-09T19:09:44Z
+$ kafka-consumer-groups.sh --bootstrap-server kafka-ads-0:9092 --describe --group ad-sessionizer
+
+Warning: Consumer group 'ad-sessionizer' is rebalancing.
+GROUP          TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG      CONSUMER-ID                                                   HOST            CLIENT-ID
+ad-sessionizer ads.playback.events.v4    0          918241833       918269658       27825    ad-sessionizer-0-StreamThread-1-consumer-2b187261-cfaf-4e4a-  /10.12.30.17    ad-sessionizer-0
+ad-sessionizer ads.playback.events.v4    1          920030004       920058243       28239    ad-sessionizer-1-StreamThread-1-consumer-48e4e082-29dc-4622-  /10.12.31.17    ad-sessionizer-1
+ad-sessionizer ads.playback.events.v4    2          921821246       921849698       28452    ad-sessionizer-2-StreamThread-1-consumer-cda31fb5-76bb-4130-  /10.12.32.17    ad-sessionizer-2
+ad-sessionizer ads.playback.events.v4    3          920377756       920408585       30829    ad-sessionizer-3-StreamThread-1-consumer-e293a926-2cf8-4f0d-  /10.12.33.17    ad-sessionizer-3
+ad-sessionizer ads.playback.events.v4    4          921817201       921840618       23417    ad-sessionizer-4-StreamThread-1-consumer-6ddb3479-3f1f-4eaf-  /10.12.34.17    ad-sessionizer-4
+ad-sessionizer ads.playback.events.v4    5          919664648       919675024       10376    ad-sessionizer-5-StreamThread-1-consumer-4cce338d-5d2b-4b91-  /10.12.35.17    ad-sessionizer-5
+ad-sessionizer ads.playback.events.v4    6          920512813       920523902       11089    ad-sessionizer-6-StreamThread-1-consumer-20066eac-f8c5-44f9-  /10.12.36.17    ad-sessionizer-6
+ad-sessionizer ads.playback.events.v4    7          919537160       919546967       9807     ad-sessionizer-7-StreamThread-1-consumer-41e51547-0ed3-4daa-  /10.12.37.17    ad-sessionizer-7
+ad-sessionizer ads.playback.events.v4    8          918297431       918321491       24060    ad-sessionizer-0-StreamThread-1-consumer-2b187261-cfaf-4e4a-  /10.12.30.17    ad-sessionizer-0
+ad-sessionizer ads.playback.events.v4    9          920387498       920411872       24374    ad-sessionizer-1-StreamThread-1-consumer-48e4e082-29dc-4622-  /10.12.31.17    ad-sessionizer-1
+ad-sessionizer ads.playback.events.v4    10         918627948       918654933       26985    ad-sessionizer-2-StreamThread-1-consumer-cda31fb5-76bb-4130-  /10.12.32.17    ad-sessionizer-2
+ad-sessionizer ads.playback.events.v4    11         918910860       918920945       10085    ad-sessionizer-3-StreamThread-1-consumer-e293a926-2cf8-4f0d-  /10.12.33.17    ad-sessionizer-3
+ad-sessionizer ads.playback.events.v4    12         920985855       921007118       21263    ad-sessionizer-4-StreamThread-1-consumer-6ddb3479-3f1f-4eaf-  /10.12.34.17    ad-sessionizer-4
+ad-sessionizer ads.playback.events.v4    13         919663778       919675404       11626    ad-sessionizer-5-StreamThread-1-consumer-4cce338d-5d2b-4b91-  /10.12.35.17    ad-sessionizer-5
+ad-sessionizer ads.playback.events.v4    14         920806781       920824368       17587    ad-sessionizer-6-StreamThread-1-consumer-20066eac-f8c5-44f9-  /10.12.36.17    ad-sessionizer-6
+ad-sessionizer ads.playback.events.v4    15         919834397       919857991       23594    ad-sessionizer-7-StreamThread-1-consumer-41e51547-0ed3-4daa-  /10.12.37.17    ad-sessionizer-7
+
+### 2026-12-09T20:25:10Z
+$ kafka-consumer-groups.sh --bootstrap-server kafka-ads-0:9092 --describe --group ad-sessionizer
+
+GROUP          TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG      CONSUMER-ID                                                   HOST            CLIENT-ID
+ad-sessionizer ads.playback.events.v4    0          918359781       918360090       309      ad-sessionizer-0-StreamThread-1-consumer-adcb37e0-a31b-400d-  /10.12.30.17    ad-sessionizer-0
+ad-sessionizer ads.playback.events.v4    1          920147492       920147589       97       ad-sessionizer-1-StreamThread-1-consumer-f3cacd0e-b0e0-4c37-  /10.12.31.17    ad-sessionizer-1
+ad-sessionizer ads.playback.events.v4    2          921940112       921940212       100      ad-sessionizer-2-StreamThread-1-consumer-8717e30b-ad33-4a8b-  /10.12.32.17    ad-sessionizer-2
+ad-sessionizer ads.playback.events.v4    3          920498575       920498810       235      ad-sessionizer-3-StreamThread-1-consumer-3c36d1d4-d833-486d-  /10.12.33.17    ad-sessionizer-3
+ad-sessionizer ads.playback.events.v4    4          921931258       921931423       165      ad-sessionizer-4-StreamThread-1-consumer-b46debae-97da-4fd5-  /10.12.34.17    ad-sessionizer-4
+ad-sessionizer ads.playback.events.v4    5          919765325       919765581       256      ad-sessionizer-5-StreamThread-1-consumer-d61e72e4-08c0-4048-  /10.12.35.17    ad-sessionizer-5
+ad-sessionizer ads.playback.events.v4    6          920612770       920612954       184      ad-sessionizer-6-StreamThread-1-consumer-94ad66ef-2879-4c06-  /10.12.36.17    ad-sessionizer-6
+ad-sessionizer ads.playback.events.v4    7          919637454       919637793       339      ad-sessionizer-7-StreamThread-1-consumer-42424949-e210-4fd0-  /10.12.37.17    ad-sessionizer-7
+ad-sessionizer ads.playback.events.v4    8          918409862       918410009       147      ad-sessionizer-0-StreamThread-1-consumer-adcb37e0-a31b-400d-  /10.12.30.17    ad-sessionizer-0
+ad-sessionizer ads.playback.events.v4    9          920501642       920501687       45       ad-sessionizer-1-StreamThread-1-consumer-f3cacd0e-b0e0-4c37-  /10.12.31.17    ad-sessionizer-1
+ad-sessionizer ads.playback.events.v4    10         918742735       918743054       319      ad-sessionizer-2-StreamThread-1-consumer-8717e30b-ad33-4a8b-  /10.12.32.17    ad-sessionizer-2
+ad-sessionizer ads.playback.events.v4    11         919009829       919009952       123      ad-sessionizer-3-StreamThread-1-consumer-3c36d1d4-d833-486d-  /10.12.33.17    ad-sessionizer-3
+ad-sessionizer ads.playback.events.v4    12         921096675       921096901       226      ad-sessionizer-4-StreamThread-1-consumer-b46debae-97da-4fd5-  /10.12.34.17    ad-sessionizer-4
+ad-sessionizer ads.playback.events.v4    13         919765564       919765867       303      ad-sessionizer-5-StreamThread-1-consumer-d61e72e4-08c0-4048-  /10.12.35.17    ad-sessionizer-5
+ad-sessionizer ads.playback.events.v4    14         920913441       920913598       157      ad-sessionizer-6-StreamThread-1-consumer-94ad66ef-2879-4c06-  /10.12.36.17    ad-sessionizer-6
+ad-sessionizer ads.playback.events.v4    15         919946796       919946914       118      ad-sessionizer-7-StreamThread-1-consumer-42424949-e210-4fd0-  /10.12.37.17    ad-sessionizer-7
+
+### 2026-12-10T17:02:55Z
+$ kafka-consumer-groups.sh --bootstrap-server kafka-ads-0:9092 --describe --group ad-sessionizer
+
+GROUP          TOPIC                     PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG      CONSUMER-ID                                                   HOST            CLIENT-ID
+ad-sessionizer ads.playback.events.v4    0          919247237       919247475       238      ad-sessionizer-0-StreamThread-1-consumer-c1c19253-4512-47cc-  /10.12.30.17    ad-sessionizer-0
+ad-sessionizer ads.playback.events.v4    1          921054357       921054486       129      ad-sessionizer-1-StreamThread-1-consumer-6860087d-c34c-4aa4-  /10.12.31.17    ad-sessionizer-1
+ad-sessionizer ads.playback.events.v4    2          922842494       922842695       201      ad-sessionizer-2-StreamThread-1-consumer-6282837d-d7de-4569-  /10.12.32.17    ad-sessionizer-2
+ad-sessionizer ads.playback.events.v4    3          921404593       921404837       244      ad-sessionizer-3-StreamThread-1-consumer-8d35e244-46fe-465b-  /10.12.33.17    ad-sessionizer-3
+ad-sessionizer ads.playback.events.v4    4          922820728       922820897       169      ad-sessionizer-4-StreamThread-1-consumer-fbeca3f4-e8f3-4194-  /10.12.34.17    ad-sessionizer-4
+ad-sessionizer ads.playback.events.v4    5          920667412       920667752       340      ad-sessionizer-5-StreamThread-1-consumer-79fe0ebc-957b-46de-  /10.12.35.17    ad-sessionizer-5
+ad-sessionizer ads.playback.events.v4    6          921495999       921496236       237      ad-sessionizer-6-StreamThread-1-consumer-6facd4fc-e507-4f47-  /10.12.36.17    ad-sessionizer-6
+ad-sessionizer ads.playback.events.v4    7          920533622       920533833       211      ad-sessionizer-7-StreamThread-1-consumer-6c7b3a1b-e2c4-48d5-  /10.12.37.17    ad-sessionizer-7
+ad-sessionizer ads.playback.events.v4    8          919291111       919291332       221      ad-sessionizer-0-StreamThread-1-consumer-c1c19253-4512-47cc-  /10.12.30.17    ad-sessionizer-0
+ad-sessionizer ads.playback.events.v4    9          921390422       921390695       273      ad-sessionizer-1-StreamThread-1-consumer-6860087d-c34c-4aa4-  /10.12.31.17    ad-sessionizer-1
+ad-sessionizer ads.playback.events.v4    10         919625521       919625851       330      ad-sessionizer-2-StreamThread-1-consumer-6282837d-d7de-4569-  /10.12.32.17    ad-sessionizer-2
+ad-sessionizer ads.playback.events.v4    11         919914430       919914624       194      ad-sessionizer-3-StreamThread-1-consumer-8d35e244-46fe-465b-  /10.12.33.17    ad-sessionizer-3
+ad-sessionizer ads.playback.events.v4    12         921999417       921999778       361      ad-sessionizer-4-StreamThread-1-consumer-fbeca3f4-e8f3-4194-  /10.12.34.17    ad-sessionizer-4
+ad-sessionizer ads.playback.events.v4    13         920672868       920673049       181      ad-sessionizer-5-StreamThread-1-consumer-79fe0ebc-957b-46de-  /10.12.35.17    ad-sessionizer-5
+ad-sessionizer ads.playback.events.v4    14         921802032       921802273       241      ad-sessionizer-6-StreamThread-1-consumer-6facd4fc-e507-4f47-  /10.12.36.17    ad-sessionizer-6
+ad-sessionizer ads.playback.events.v4    15         920846586       920846886       300      ad-sessionizer-7-StreamThread-1-consumer-6c7b3a1b-e2c4-48d5-  /10.12.37.17    ad-sessionizer-7

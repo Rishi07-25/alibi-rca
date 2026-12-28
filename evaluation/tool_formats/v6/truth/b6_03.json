@@ -1,0 +1,10 @@
+{
+  "incident": "b6_03",
+  "verdict": "incident",
+  "cause": [
+    "RDM-2291"
+  ],
+  "class": "capacity",
+  "explanation": "From 22:06 on 2 December the log switches go from about one an hour to one every two minutes until the 2 TB recovery area is full, archiving stops (ORA-19809) and the GL load cannot log on (ORA-00257). The redo per service shows EXTRATOS_HIST writing almost all of it, which is the 2018-2023 statement reprocessing started at 22:05 under RDM-2291.",
+  "tempting_wrong_answer": "The PGA change with an instance restart at 21:30 the same evening (RDM-2284), or the ORA-07445 core dump."
+}

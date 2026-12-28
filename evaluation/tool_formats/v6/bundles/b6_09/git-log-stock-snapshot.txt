@@ -1,0 +1,109 @@
+commit a2c86fa6e7c4d43de5b3ed842094984a0c90eb24
+Author: Harlan Voss <harlan.voss@morrowfinch.example>
+Date:   Tue Oct 20 11:02:36 2026 -0400
+
+    Jenkinsfile: stop runs that hang
+
+diff --git a/Jenkinsfile b/Jenkinsfile
+index 3f04d79..9b731ce 100644
+--- a/Jenkinsfile
++++ b/Jenkinsfile
+@@ -1,4 +1,4 @@
+ pipeline {
+   agent { label 'etl' }
+   triggers { cron('TZ=America/New_York\n15 2 * * *') }
+-  options { buildDiscarder(logRotator(numToKeepStr: '60')) }
++  options { timeout(time: 40, unit: 'MINUTES'); buildDiscarder(logRotator(numToKeepStr: '60')) }
+
+commit 738734263c25f93beb4b11ab662b7fccad6d1660
+Author: renovate[bot] <renovate@morrowfinch.example>
+Date:   Mon Oct 19 17:20:11 2026 -0400
+
+    Update python packages (#214)
+
+    | Package | From | To |
+    |---|---|---|
+    | boto3 | 1.34.162 | 1.35.41 |
+    | psycopg2-binary | 2.9.9 | 2.9.10 |
+    | requests | 2.32.2 | 2.32.3 |
+    | SQLAlchemy | 1.4.54 | 2.0.36 |
+
+    Checks: unit tests passed (database mocked).
+
+diff --git a/requirements.txt b/requirements.txt
+index baf04c3..bec0da2 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,6 +1,6 @@
+-boto3==1.34.162
+-psycopg2-binary==2.9.9
++boto3==1.35.41
++psycopg2-binary==2.9.10
+ pyarrow==16.1.0
+-requests==2.32.2
+-SQLAlchemy==1.4.54
++requests==2.32.3
++SQLAlchemy==2.0.36
+ tenacity==8.5.0
+
+commit f3b6151f5b7c64bb4b1a74dbe31827ec3db14174
+Author: Delphine Okafor <delphine.okafor@morrowfinch.example>
+Date:   Mon Oct 19 14:41:09 2026 -0400
+
+    Leave out closed stores (#213)
+
+    Stores 118 and 207 closed in September and still show up in the snapshot.
+
+diff --git a/stocksnap/pos.py b/stocksnap/pos.py
+index 8b39905..85f6423 100644
+--- a/stocksnap/pos.py
++++ b/stocksnap/pos.py
+@@ -1,7 +1,8 @@
+ def store_ids(session):
+     rows = session.get(f"{POS_API}/stores", timeout=30).json()
+-    return [s["id"] for s in rows]
++    # closed stores keep answering with their last count
++    return [s["id"] for s in rows if s["status"] != "CLOSED"]
+ 
+ 
+ def read_positions(day, chunk):
+     with pos_session() as session:
+
+commit 07238840109802dbe479d484e345e6a590048035
+Author: Harlan Voss <harlan.voss@morrowfinch.example>
+Date:   Wed Sep 9 10:15:27 2026 -0400
+
+    Load: replace the whole table every night (#197)
+
+diff --git a/stocksnap/load.py b/stocksnap/load.py
+new file mode 100644
+index 0000000..66a962c
+--- /dev/null
++++ b/stocksnap/load.py
+@@ -0,0 +1,26 @@
++import logging
++from datetime import date
++
++from sqlalchemy import create_engine, text
++
++from stocksnap.pos import read_positions
++from stocksnap.settings import DWH_URL
++
++log = logging.getLogger("stocksnap")
++
++INSERT = text(
++    "INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) "
++    "VALUES (:snapshot_date, :store_id, :isbn, :qty)"
++)
++
++
++def load(day: date, chunk: int = 20000) -> int:
++    engine = create_engine(DWH_URL, echo=True)
++    total = 0
++    with engine.connect() as conn:
++        conn.execute(text("DELETE FROM inventory.stock_snapshot"))
++        for rows in read_positions(day, chunk):
++            conn.execute(INSERT, rows)
++            total += len(rows)
++    log.info("wrote %s rows for %s", total, day)
++    return total

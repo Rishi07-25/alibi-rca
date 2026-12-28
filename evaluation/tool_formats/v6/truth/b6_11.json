@@ -1,0 +1,8 @@
+{
+  "incident": "b6_11",
+  "verdict": "unknown",
+  "cause": [],
+  "class": "unknown",
+  "explanation": "About 6.4% of meters stopped arriving from 8 November in every area alike, and three changes in the same night (concentrator firmware, parser release, SIM move) could each do that. The head-end log starts after the event and only counts what is stored, and neither the list of missing meters nor the lists of touched concentrators and SIM cards are in the folder, so no cause can be proven.",
+  "tempting_wrong_answer": "The parser release 3.9, because its text says unknown telegrams are handled in a different way."
+}

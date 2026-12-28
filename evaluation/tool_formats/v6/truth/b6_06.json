@@ -1,0 +1,10 @@
+{
+  "incident": "b6_06",
+  "verdict": "incident",
+  "cause": [
+    "370e3129e4"
+  ],
+  "class": "network_dns",
+  "explanation": "Only the two DWH loaders in 10.62.0.0/16 fail, with UnknownHostException from 14:00, while fraud and billing still reach the same server and the loaders worked at 13:40 and 13:50 after the certificate renewal. The commit applied at 13:52 removed the 10.62 VPC from the private DNS zone's consumers, so the name no longer resolves there.",
+  "tempting_wrong_answer": "The certificate renewal and proxy reload on the mediation gateway at 13:30."
+}

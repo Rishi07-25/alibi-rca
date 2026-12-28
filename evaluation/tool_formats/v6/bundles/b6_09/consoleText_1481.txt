@@ -1,0 +1,470 @@
+Started by timer
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on etl-agent-2 in /var/lib/jenkins/workspace/etl/stock-snapshot-nightly
+[Pipeline] stage
+[Pipeline] { (Checkout)
+Checking out Revision 07238840109802dbe479d484e345e6a590048035 (refs/remotes/origin/main)
+[Pipeline] stage
+[Pipeline] { (Install)
++ python3 -m venv .venv
++ .venv/bin/pip install -q -r requirements.txt
++ .venv/bin/pip freeze
+boto3==1.34.162
+psycopg2-binary==2.9.9
+pyarrow==16.1.0
+requests==2.32.2
+SQLAlchemy==1.4.54
+tenacity==8.5.0
+WARNING: You are using pip version 23.0.1; however, version 24.2 is available.
+[Pipeline] stage
+[Pipeline] { (Load)
++ .venv/bin/python -m stocksnap --day 2026-10-18
+2026-10-19 02:15:53,015 INFO stocksnap reading positions for 2026-10-18, 146 stores
+2026-10-19 02:15:55,037 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-10-19 02:15:55,045 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-10-19 02:15:55,050 INFO sqlalchemy.engine.Engine select current_schema()
+2026-10-19 02:15:55,055 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-10-19 02:15:55,064 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-10-19 02:15:55,067 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-10-19 02:15:55,083 INFO sqlalchemy.engine.Engine DELETE FROM inventory.stock_snapshot
+2026-10-19 02:15:55,102 INFO sqlalchemy.engine.Engine [generated in 0.00021s] {}
+2026-10-19 02:15:56,114 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:15:58,133 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:15:58,148 INFO sqlalchemy.engine.Engine [generated in 0.03768s] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 2, 'isbn': '9782877923861', 'qty': 7}  ... displaying 1 of 2525 total bound parameter sets ...]
+2026-10-19 02:15:58,153 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:00,172 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:00,193 INFO sqlalchemy.engine.Engine [cached since 2.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 3, 'isbn': '9784677135333', 'qty': 1}  ... displaying 1 of 2556 total bound parameter sets ...]
+2026-10-19 02:16:00,203 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:02,208 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:02,227 INFO sqlalchemy.engine.Engine [cached since 4.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 4, 'isbn': '9782754302772', 'qty': 6}  ... displaying 1 of 3467 total bound parameter sets ...]
+2026-10-19 02:16:02,250 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:04,265 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:04,268 INFO sqlalchemy.engine.Engine [cached since 6.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 6, 'isbn': '9782168893715', 'qty': 5}  ... displaying 1 of 2534 total bound parameter sets ...]
+2026-10-19 02:16:04,277 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:06,286 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:06,298 INFO sqlalchemy.engine.Engine [cached since 9.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 7, 'isbn': '9787108029187', 'qty': 6}  ... displaying 1 of 2857 total bound parameter sets ...]
+2026-10-19 02:16:06,309 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:08,316 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:08,321 INFO sqlalchemy.engine.Engine [cached since 11.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 8, 'isbn': '9781025992051', 'qty': 7}  ... displaying 1 of 2451 total bound parameter sets ...]
+2026-10-19 02:16:08,335 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:10,357 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:10,369 INFO sqlalchemy.engine.Engine [cached since 13.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 10, 'isbn': '9785985972975', 'qty': 8}  ... displaying 1 of 2597 total bound parameter sets ...]
+2026-10-19 02:16:10,378 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:12,396 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:12,397 INFO sqlalchemy.engine.Engine [cached since 16.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 11, 'isbn': '9783228313686', 'qty': 8}  ... displaying 1 of 2798 total bound parameter sets ...]
+2026-10-19 02:16:12,402 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:14,407 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:14,413 INFO sqlalchemy.engine.Engine [cached since 18.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 13, 'isbn': '9782915916367', 'qty': 2}  ... displaying 1 of 3202 total bound parameter sets ...]
+2026-10-19 02:16:14,423 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:16,432 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:16,443 INFO sqlalchemy.engine.Engine [cached since 20.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 15, 'isbn': '9789218926105', 'qty': 6}  ... displaying 1 of 3283 total bound parameter sets ...]
+2026-10-19 02:16:16,458 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:18,467 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:18,480 INFO sqlalchemy.engine.Engine [cached since 23s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 16, 'isbn': '9782400274790', 'qty': 1}  ... displaying 1 of 3367 total bound parameter sets ...]
+2026-10-19 02:16:18,498 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:20,519 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:20,533 INFO sqlalchemy.engine.Engine [cached since 25.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 17, 'isbn': '9783156915816', 'qty': 3}  ... displaying 1 of 2814 total bound parameter sets ...]
+2026-10-19 02:16:20,554 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:22,573 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:22,596 INFO sqlalchemy.engine.Engine [cached since 27.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 18, 'isbn': '9782674199035', 'qty': 6}  ... displaying 1 of 2807 total bound parameter sets ...]
+2026-10-19 02:16:22,612 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:24,616 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:24,630 INFO sqlalchemy.engine.Engine [cached since 29.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 20, 'isbn': '9785353449634', 'qty': 3}  ... displaying 1 of 2697 total bound parameter sets ...]
+2026-10-19 02:16:24,636 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:26,655 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:26,678 INFO sqlalchemy.engine.Engine [cached since 32.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 21, 'isbn': '9785642809477', 'qty': 3}  ... displaying 1 of 3013 total bound parameter sets ...]
+2026-10-19 02:16:26,700 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:28,720 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:28,740 INFO sqlalchemy.engine.Engine [cached since 34.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 23, 'isbn': '9788493154056', 'qty': 1}  ... displaying 1 of 2951 total bound parameter sets ...]
+2026-10-19 02:16:28,741 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:30,757 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:30,779 INFO sqlalchemy.engine.Engine [cached since 36.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 24, 'isbn': '9782496984821', 'qty': 2}  ... displaying 1 of 2996 total bound parameter sets ...]
+2026-10-19 02:16:30,796 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:32,805 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:32,814 INFO sqlalchemy.engine.Engine [cached since 39.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 26, 'isbn': '9783987940373', 'qty': 4}  ... displaying 1 of 3438 total bound parameter sets ...]
+2026-10-19 02:16:32,820 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:34,833 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:34,847 INFO sqlalchemy.engine.Engine [cached since 41.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 27, 'isbn': '9784196416932', 'qty': 7}  ... displaying 1 of 3140 total bound parameter sets ...]
+2026-10-19 02:16:34,850 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:36,865 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:36,887 INFO sqlalchemy.engine.Engine [cached since 43.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 28, 'isbn': '9784988801036', 'qty': 5}  ... displaying 1 of 2994 total bound parameter sets ...]
+2026-10-19 02:16:36,897 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:38,917 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:38,931 INFO sqlalchemy.engine.Engine [cached since 46s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 30, 'isbn': '9783044149234', 'qty': 3}  ... displaying 1 of 2729 total bound parameter sets ...]
+2026-10-19 02:16:38,939 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:40,943 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:40,960 INFO sqlalchemy.engine.Engine [cached since 48.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 31, 'isbn': '9784784864208', 'qty': 1}  ... displaying 1 of 3439 total bound parameter sets ...]
+2026-10-19 02:16:40,961 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:42,966 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:42,988 INFO sqlalchemy.engine.Engine [cached since 50.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 32, 'isbn': '9781300139635', 'qty': 4}  ... displaying 1 of 2674 total bound parameter sets ...]
+2026-10-19 02:16:42,999 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:45,004 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:45,022 INFO sqlalchemy.engine.Engine [cached since 52.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 33, 'isbn': '9784731881313', 'qty': 8}  ... displaying 1 of 2431 total bound parameter sets ...]
+2026-10-19 02:16:45,039 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:47,044 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:47,051 INFO sqlalchemy.engine.Engine [cached since 55.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 34, 'isbn': '9781954501700', 'qty': 5}  ... displaying 1 of 2880 total bound parameter sets ...]
+2026-10-19 02:16:47,063 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:49,070 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:49,088 INFO sqlalchemy.engine.Engine [cached since 57.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 35, 'isbn': '9787839805560', 'qty': 2}  ... displaying 1 of 3321 total bound parameter sets ...]
+2026-10-19 02:16:49,099 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:51,121 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:51,122 INFO sqlalchemy.engine.Engine [cached since 59.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 37, 'isbn': '9787604414564', 'qty': 1}  ... displaying 1 of 2360 total bound parameter sets ...]
+2026-10-19 02:16:51,131 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:53,139 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:53,161 INFO sqlalchemy.engine.Engine [cached since 62.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 38, 'isbn': '9782583599800', 'qty': 4}  ... displaying 1 of 3019 total bound parameter sets ...]
+2026-10-19 02:16:53,175 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:55,197 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:55,219 INFO sqlalchemy.engine.Engine [cached since 64.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 40, 'isbn': '9786203288057', 'qty': 7}  ... displaying 1 of 3221 total bound parameter sets ...]
+2026-10-19 02:16:55,223 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:57,237 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:57,249 INFO sqlalchemy.engine.Engine [cached since 66.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 41, 'isbn': '9785081869532', 'qty': 5}  ... displaying 1 of 2525 total bound parameter sets ...]
+2026-10-19 02:16:57,269 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:16:59,292 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:16:59,314 INFO sqlalchemy.engine.Engine [cached since 69s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 43, 'isbn': '9783650110337', 'qty': 7}  ... displaying 1 of 2358 total bound parameter sets ...]
+2026-10-19 02:16:59,327 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:01,338 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:01,350 INFO sqlalchemy.engine.Engine [cached since 71.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 44, 'isbn': '9783051211994', 'qty': 7}  ... displaying 1 of 3092 total bound parameter sets ...]
+2026-10-19 02:17:01,370 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:03,387 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:03,402 INFO sqlalchemy.engine.Engine [cached since 73.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 45, 'isbn': '9784025629079', 'qty': 2}  ... displaying 1 of 2718 total bound parameter sets ...]
+2026-10-19 02:17:03,408 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:05,429 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:05,443 INFO sqlalchemy.engine.Engine [cached since 75.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 46, 'isbn': '9783327402894', 'qty': 5}  ... displaying 1 of 3416 total bound parameter sets ...]
+2026-10-19 02:17:05,466 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:07,470 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:07,473 INFO sqlalchemy.engine.Engine [cached since 78.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 47, 'isbn': '9782070625353', 'qty': 2}  ... displaying 1 of 2859 total bound parameter sets ...]
+2026-10-19 02:17:07,486 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:09,498 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:09,509 INFO sqlalchemy.engine.Engine [cached since 80.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 48, 'isbn': '9782710481997', 'qty': 4}  ... displaying 1 of 2504 total bound parameter sets ...]
+2026-10-19 02:17:09,526 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:11,546 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:11,552 INFO sqlalchemy.engine.Engine [cached since 82.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 49, 'isbn': '9786185495506', 'qty': 6}  ... displaying 1 of 3280 total bound parameter sets ...]
+2026-10-19 02:17:11,561 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:13,565 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:13,568 INFO sqlalchemy.engine.Engine [cached since 85.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 50, 'isbn': '9786924764902', 'qty': 2}  ... displaying 1 of 2527 total bound parameter sets ...]
+2026-10-19 02:17:13,588 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:15,602 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:15,606 INFO sqlalchemy.engine.Engine [cached since 87.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 51, 'isbn': '9789072643302', 'qty': 1}  ... displaying 1 of 2951 total bound parameter sets ...]
+2026-10-19 02:17:15,607 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:17,626 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:17,627 INFO sqlalchemy.engine.Engine [cached since 89.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 52, 'isbn': '9787848978809', 'qty': 4}  ... displaying 1 of 3090 total bound parameter sets ...]
+2026-10-19 02:17:17,628 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:19,637 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:19,646 INFO sqlalchemy.engine.Engine [cached since 92s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 53, 'isbn': '9782265915490', 'qty': 4}  ... displaying 1 of 3412 total bound parameter sets ...]
+2026-10-19 02:17:19,667 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:21,687 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:21,702 INFO sqlalchemy.engine.Engine [cached since 94.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 54, 'isbn': '9788030134059', 'qty': 3}  ... displaying 1 of 2302 total bound parameter sets ...]
+2026-10-19 02:17:21,717 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:23,733 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:23,750 INFO sqlalchemy.engine.Engine [cached since 96.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 55, 'isbn': '9782889421748', 'qty': 4}  ... displaying 1 of 3063 total bound parameter sets ...]
+2026-10-19 02:17:23,751 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:25,762 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:25,774 INFO sqlalchemy.engine.Engine [cached since 98.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 56, 'isbn': '9786779292853', 'qty': 3}  ... displaying 1 of 3146 total bound parameter sets ...]
+2026-10-19 02:17:25,781 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:27,795 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:27,813 INFO sqlalchemy.engine.Engine [cached since 101.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 57, 'isbn': '9782367139903', 'qty': 6}  ... displaying 1 of 2861 total bound parameter sets ...]
+2026-10-19 02:17:27,830 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:29,843 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:29,865 INFO sqlalchemy.engine.Engine [cached since 103.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 58, 'isbn': '9781402921323', 'qty': 6}  ... displaying 1 of 2386 total bound parameter sets ...]
+2026-10-19 02:17:29,885 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:31,901 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:31,914 INFO sqlalchemy.engine.Engine [cached since 105.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 59, 'isbn': '9788192198779', 'qty': 1}  ... displaying 1 of 3483 total bound parameter sets ...]
+2026-10-19 02:17:31,934 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:33,940 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:33,963 INFO sqlalchemy.engine.Engine [cached since 108.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 60, 'isbn': '9784351256418', 'qty': 7}  ... displaying 1 of 2815 total bound parameter sets ...]
+2026-10-19 02:17:33,968 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:35,974 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:35,989 INFO sqlalchemy.engine.Engine [cached since 110.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 61, 'isbn': '9787280568413', 'qty': 5}  ... displaying 1 of 3385 total bound parameter sets ...]
+2026-10-19 02:17:35,991 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:38,006 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:38,014 INFO sqlalchemy.engine.Engine [cached since 112.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 63, 'isbn': '9787160214614', 'qty': 1}  ... displaying 1 of 3263 total bound parameter sets ...]
+2026-10-19 02:17:38,028 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:40,030 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:40,035 INFO sqlalchemy.engine.Engine [cached since 115s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 65, 'isbn': '9782540523309', 'qty': 5}  ... displaying 1 of 2558 total bound parameter sets ...]
+2026-10-19 02:17:40,057 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:42,067 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:42,069 INFO sqlalchemy.engine.Engine [cached since 117.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 66, 'isbn': '9782777770597', 'qty': 1}  ... displaying 1 of 3289 total bound parameter sets ...]
+2026-10-19 02:17:42,072 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:44,081 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:44,095 INFO sqlalchemy.engine.Engine [cached since 119.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 67, 'isbn': '9788111238188', 'qty': 1}  ... displaying 1 of 2608 total bound parameter sets ...]
+2026-10-19 02:17:44,111 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:46,126 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:46,142 INFO sqlalchemy.engine.Engine [cached since 121.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 69, 'isbn': '9782003414878', 'qty': 1}  ... displaying 1 of 2984 total bound parameter sets ...]
+2026-10-19 02:17:46,164 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:48,170 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:48,175 INFO sqlalchemy.engine.Engine [cached since 124.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 70, 'isbn': '9783608666400', 'qty': 5}  ... displaying 1 of 2584 total bound parameter sets ...]
+2026-10-19 02:17:48,193 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:50,200 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:50,213 INFO sqlalchemy.engine.Engine [cached since 126.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 71, 'isbn': '9783745035392', 'qty': 1}  ... displaying 1 of 2387 total bound parameter sets ...]
+2026-10-19 02:17:50,225 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:17:52,238 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:17:52,240 INFO sqlalchemy.engine.Engine [cached since 128.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 72, 'isbn': '9781629173098', 'qty': 5}  ... displaying 1 of 3468 total bound parameter sets ...]
+2026-10-19 02:17:52,242 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:24,261 WARNING urllib3.connectionpool Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='pos-api.morrowfinch.example', port=443): Read timed out. (read timeout=30)")': /stores/73/positions
+2026-10-19 02:18:24,284 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:24,286 INFO sqlalchemy.engine.Engine [cached since 131.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 73, 'isbn': '9788353418323', 'qty': 3}  ... displaying 1 of 3154 total bound parameter sets ...]
+2026-10-19 02:18:24,304 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:26,327 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:26,331 INFO sqlalchemy.engine.Engine [cached since 133.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 74, 'isbn': '9781395164344', 'qty': 7}  ... displaying 1 of 2588 total bound parameter sets ...]
+2026-10-19 02:18:26,348 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:28,359 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:28,367 INFO sqlalchemy.engine.Engine [cached since 135.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 75, 'isbn': '9783586318850', 'qty': 6}  ... displaying 1 of 2841 total bound parameter sets ...]
+2026-10-19 02:18:28,383 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:30,388 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:30,394 INFO sqlalchemy.engine.Engine [cached since 138s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 77, 'isbn': '9783198711518', 'qty': 3}  ... displaying 1 of 2509 total bound parameter sets ...]
+2026-10-19 02:18:30,399 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:32,402 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:32,415 INFO sqlalchemy.engine.Engine [cached since 140.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 79, 'isbn': '9789412453165', 'qty': 6}  ... displaying 1 of 3417 total bound parameter sets ...]
+2026-10-19 02:18:32,423 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:34,445 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:34,458 INFO sqlalchemy.engine.Engine [cached since 142.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 80, 'isbn': '9789560401032', 'qty': 6}  ... displaying 1 of 3471 total bound parameter sets ...]
+2026-10-19 02:18:34,475 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:36,490 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:36,508 INFO sqlalchemy.engine.Engine [cached since 144.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 82, 'isbn': '9786003359707', 'qty': 6}  ... displaying 1 of 2868 total bound parameter sets ...]
+2026-10-19 02:18:36,530 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:38,531 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:38,553 INFO sqlalchemy.engine.Engine [cached since 147.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 84, 'isbn': '9789341677668', 'qty': 7}  ... displaying 1 of 3274 total bound parameter sets ...]
+2026-10-19 02:18:38,556 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:40,579 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:40,594 INFO sqlalchemy.engine.Engine [cached since 149.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 86, 'isbn': '9781390182914', 'qty': 4}  ... displaying 1 of 2580 total bound parameter sets ...]
+2026-10-19 02:18:40,600 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:42,607 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:42,626 INFO sqlalchemy.engine.Engine [cached since 151.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 87, 'isbn': '9787498462342', 'qty': 5}  ... displaying 1 of 2981 total bound parameter sets ...]
+2026-10-19 02:18:42,631 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:44,643 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:44,649 INFO sqlalchemy.engine.Engine [cached since 154.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 88, 'isbn': '9789496761132', 'qty': 5}  ... displaying 1 of 2920 total bound parameter sets ...]
+2026-10-19 02:18:44,659 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:46,663 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:46,664 INFO sqlalchemy.engine.Engine [cached since 156.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 89, 'isbn': '9781950592762', 'qty': 8}  ... displaying 1 of 2824 total bound parameter sets ...]
+2026-10-19 02:18:46,685 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:48,687 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:48,695 INFO sqlalchemy.engine.Engine [cached since 158.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 90, 'isbn': '9783442709176', 'qty': 5}  ... displaying 1 of 2759 total bound parameter sets ...]
+2026-10-19 02:18:48,697 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:50,708 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:50,723 INFO sqlalchemy.engine.Engine [cached since 161s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 91, 'isbn': '9789987477838', 'qty': 3}  ... displaying 1 of 2419 total bound parameter sets ...]
+2026-10-19 02:18:50,744 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:52,754 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:52,757 INFO sqlalchemy.engine.Engine [cached since 163.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 93, 'isbn': '9787811997388', 'qty': 1}  ... displaying 1 of 2398 total bound parameter sets ...]
+2026-10-19 02:18:52,766 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:54,774 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:54,782 INFO sqlalchemy.engine.Engine [cached since 165.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 95, 'isbn': '9789506955852', 'qty': 5}  ... displaying 1 of 3142 total bound parameter sets ...]
+2026-10-19 02:18:54,791 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:56,806 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:56,822 INFO sqlalchemy.engine.Engine [cached since 167.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 97, 'isbn': '9782662542180', 'qty': 1}  ... displaying 1 of 3135 total bound parameter sets ...]
+2026-10-19 02:18:56,841 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:18:58,856 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:18:58,876 INFO sqlalchemy.engine.Engine [cached since 170.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 98, 'isbn': '9784769058192', 'qty': 7}  ... displaying 1 of 3245 total bound parameter sets ...]
+2026-10-19 02:18:58,898 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:00,921 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:00,931 INFO sqlalchemy.engine.Engine [cached since 172.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 99, 'isbn': '9788311912692', 'qty': 1}  ... displaying 1 of 3096 total bound parameter sets ...]
+2026-10-19 02:19:00,946 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:02,957 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:02,970 INFO sqlalchemy.engine.Engine [cached since 174.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 101, 'isbn': '9784320051099', 'qty': 7}  ... displaying 1 of 2571 total bound parameter sets ...]
+2026-10-19 02:19:02,985 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:04,997 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:05,008 INFO sqlalchemy.engine.Engine [cached since 177.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 102, 'isbn': '9787223790352', 'qty': 7}  ... displaying 1 of 2458 total bound parameter sets ...]
+2026-10-19 02:19:05,018 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:07,031 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:07,034 INFO sqlalchemy.engine.Engine [cached since 179.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 103, 'isbn': '9782929283911', 'qty': 3}  ... displaying 1 of 3108 total bound parameter sets ...]
+2026-10-19 02:19:07,057 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:09,076 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:09,087 INFO sqlalchemy.engine.Engine [cached since 181.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 104, 'isbn': '9786834208658', 'qty': 4}  ... displaying 1 of 2515 total bound parameter sets ...]
+2026-10-19 02:19:09,090 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:11,091 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:11,102 INFO sqlalchemy.engine.Engine [cached since 184s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 106, 'isbn': '9789904024741', 'qty': 1}  ... displaying 1 of 2467 total bound parameter sets ...]
+2026-10-19 02:19:11,112 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:13,134 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:13,146 INFO sqlalchemy.engine.Engine [cached since 186.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 108, 'isbn': '9783309165356', 'qty': 2}  ... displaying 1 of 2842 total bound parameter sets ...]
+2026-10-19 02:19:13,153 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:15,158 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:15,179 INFO sqlalchemy.engine.Engine [cached since 188.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 109, 'isbn': '9785761973280', 'qty': 8}  ... displaying 1 of 3235 total bound parameter sets ...]
+2026-10-19 02:19:15,183 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:17,202 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:17,213 INFO sqlalchemy.engine.Engine [cached since 190.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 110, 'isbn': '9788030073892', 'qty': 7}  ... displaying 1 of 3178 total bound parameter sets ...]
+2026-10-19 02:19:17,234 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:19,252 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:19,272 INFO sqlalchemy.engine.Engine [cached since 193.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 111, 'isbn': '9786350047115', 'qty': 1}  ... displaying 1 of 3024 total bound parameter sets ...]
+2026-10-19 02:19:19,293 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:21,302 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:21,320 INFO sqlalchemy.engine.Engine [cached since 195.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 113, 'isbn': '9787169975046', 'qty': 7}  ... displaying 1 of 3076 total bound parameter sets ...]
+2026-10-19 02:19:21,338 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:23,348 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:23,353 INFO sqlalchemy.engine.Engine [cached since 197.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 115, 'isbn': '9786056598489', 'qty': 1}  ... displaying 1 of 3178 total bound parameter sets ...]
+2026-10-19 02:19:23,367 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:25,369 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:25,389 INFO sqlalchemy.engine.Engine [cached since 200.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 116, 'isbn': '9784600830773', 'qty': 1}  ... displaying 1 of 2518 total bound parameter sets ...]
+2026-10-19 02:19:25,409 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:27,410 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:27,424 INFO sqlalchemy.engine.Engine [cached since 202.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 118, 'isbn': '9782306935466', 'qty': 5}  ... displaying 1 of 2310 total bound parameter sets ...]
+2026-10-19 02:19:27,446 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:29,456 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:29,474 INFO sqlalchemy.engine.Engine [cached since 204.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 120, 'isbn': '9785901404570', 'qty': 2}  ... displaying 1 of 2569 total bound parameter sets ...]
+2026-10-19 02:19:29,487 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:31,495 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:31,512 INFO sqlalchemy.engine.Engine [cached since 207s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 121, 'isbn': '9785196263520', 'qty': 7}  ... displaying 1 of 2581 total bound parameter sets ...]
+2026-10-19 02:19:31,535 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:33,546 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:33,551 INFO sqlalchemy.engine.Engine [cached since 209.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 122, 'isbn': '9782610542466', 'qty': 4}  ... displaying 1 of 2690 total bound parameter sets ...]
+2026-10-19 02:19:33,564 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:35,570 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:35,579 INFO sqlalchemy.engine.Engine [cached since 211.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 123, 'isbn': '9781717305830', 'qty': 3}  ... displaying 1 of 2532 total bound parameter sets ...]
+2026-10-19 02:19:35,592 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:37,601 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:37,611 INFO sqlalchemy.engine.Engine [cached since 213.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 124, 'isbn': '9785770767039', 'qty': 4}  ... displaying 1 of 2823 total bound parameter sets ...]
+2026-10-19 02:19:37,612 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:39,625 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:39,644 INFO sqlalchemy.engine.Engine [cached since 216.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 126, 'isbn': '9785625168292', 'qty': 6}  ... displaying 1 of 3292 total bound parameter sets ...]
+2026-10-19 02:19:39,647 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:41,670 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:41,672 INFO sqlalchemy.engine.Engine [cached since 218.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 127, 'isbn': '9785007108124', 'qty': 1}  ... displaying 1 of 3127 total bound parameter sets ...]
+2026-10-19 02:19:41,674 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:43,690 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:43,703 INFO sqlalchemy.engine.Engine [cached since 220.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 128, 'isbn': '9785187343808', 'qty': 7}  ... displaying 1 of 3061 total bound parameter sets ...]
+2026-10-19 02:19:43,721 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:45,741 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:45,752 INFO sqlalchemy.engine.Engine [cached since 223.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 129, 'isbn': '9788038681780', 'qty': 5}  ... displaying 1 of 2423 total bound parameter sets ...]
+2026-10-19 02:19:45,765 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:47,788 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:47,808 INFO sqlalchemy.engine.Engine [cached since 225.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 130, 'isbn': '9785651791069', 'qty': 6}  ... displaying 1 of 2919 total bound parameter sets ...]
+2026-10-19 02:19:47,823 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:49,825 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:49,837 INFO sqlalchemy.engine.Engine [cached since 227.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 131, 'isbn': '9789123579730', 'qty': 7}  ... displaying 1 of 3183 total bound parameter sets ...]
+2026-10-19 02:19:49,857 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:51,877 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:51,883 INFO sqlalchemy.engine.Engine [cached since 230s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 133, 'isbn': '9782636602439', 'qty': 1}  ... displaying 1 of 3275 total bound parameter sets ...]
+2026-10-19 02:19:51,901 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:53,916 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:53,924 INFO sqlalchemy.engine.Engine [cached since 232.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 134, 'isbn': '9786008954141', 'qty': 3}  ... displaying 1 of 3028 total bound parameter sets ...]
+2026-10-19 02:19:53,941 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:55,947 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:55,958 INFO sqlalchemy.engine.Engine [cached since 234.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 136, 'isbn': '9788042520006', 'qty': 2}  ... displaying 1 of 3490 total bound parameter sets ...]
+2026-10-19 02:19:55,959 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:19:57,966 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:19:57,979 INFO sqlalchemy.engine.Engine [cached since 236.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 138, 'isbn': '9788155631049', 'qty': 4}  ... displaying 1 of 3493 total bound parameter sets ...]
+2026-10-19 02:19:58,002 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:00,003 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:00,016 INFO sqlalchemy.engine.Engine [cached since 239.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 139, 'isbn': '9786170991139', 'qty': 3}  ... displaying 1 of 3253 total bound parameter sets ...]
+2026-10-19 02:20:00,032 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:02,036 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:02,041 INFO sqlalchemy.engine.Engine [cached since 241.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 141, 'isbn': '9784306418742', 'qty': 7}  ... displaying 1 of 3265 total bound parameter sets ...]
+2026-10-19 02:20:02,060 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:04,072 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:04,074 INFO sqlalchemy.engine.Engine [cached since 243.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 143, 'isbn': '9785680512770', 'qty': 3}  ... displaying 1 of 3308 total bound parameter sets ...]
+2026-10-19 02:20:04,077 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:06,078 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:06,079 INFO sqlalchemy.engine.Engine [cached since 246.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 144, 'isbn': '9781868255955', 'qty': 7}  ... displaying 1 of 2522 total bound parameter sets ...]
+2026-10-19 02:20:06,091 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:08,098 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:08,121 INFO sqlalchemy.engine.Engine [cached since 248.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 145, 'isbn': '9788322711364', 'qty': 7}  ... displaying 1 of 3038 total bound parameter sets ...]
+2026-10-19 02:20:08,136 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:10,137 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:10,149 INFO sqlalchemy.engine.Engine [cached since 250.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 146, 'isbn': '9788287227817', 'qty': 4}  ... displaying 1 of 2417 total bound parameter sets ...]
+2026-10-19 02:20:10,172 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:12,186 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:12,196 INFO sqlalchemy.engine.Engine [cached since 253s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 148, 'isbn': '9783197526811', 'qty': 5}  ... displaying 1 of 2963 total bound parameter sets ...]
+2026-10-19 02:20:12,219 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:14,231 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:14,240 INFO sqlalchemy.engine.Engine [cached since 255.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 149, 'isbn': '9784293269045', 'qty': 5}  ... displaying 1 of 3369 total bound parameter sets ...]
+2026-10-19 02:20:14,248 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:16,251 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:16,255 INFO sqlalchemy.engine.Engine [cached since 257.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 150, 'isbn': '9783706861259', 'qty': 4}  ... displaying 1 of 3135 total bound parameter sets ...]
+2026-10-19 02:20:16,260 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:18,261 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:18,263 INFO sqlalchemy.engine.Engine [cached since 259.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 151, 'isbn': '9782456466974', 'qty': 6}  ... displaying 1 of 2420 total bound parameter sets ...]
+2026-10-19 02:20:18,269 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:20,275 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:20,286 INFO sqlalchemy.engine.Engine [cached since 262.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 153, 'isbn': '9788200157413', 'qty': 8}  ... displaying 1 of 2757 total bound parameter sets ...]
+2026-10-19 02:20:20,308 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:22,326 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:22,343 INFO sqlalchemy.engine.Engine [cached since 264.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 154, 'isbn': '9784384093545', 'qty': 6}  ... displaying 1 of 2751 total bound parameter sets ...]
+2026-10-19 02:20:22,358 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:24,379 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:24,389 INFO sqlalchemy.engine.Engine [cached since 266.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 156, 'isbn': '9787461741379', 'qty': 4}  ... displaying 1 of 2667 total bound parameter sets ...]
+2026-10-19 02:20:24,409 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:26,428 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:26,432 INFO sqlalchemy.engine.Engine [cached since 269.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 157, 'isbn': '9789732106574', 'qty': 5}  ... displaying 1 of 3229 total bound parameter sets ...]
+2026-10-19 02:20:26,439 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:28,459 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:28,480 INFO sqlalchemy.engine.Engine [cached since 271.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 159, 'isbn': '9781186841956', 'qty': 6}  ... displaying 1 of 2869 total bound parameter sets ...]
+2026-10-19 02:20:28,488 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:30,510 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:30,518 INFO sqlalchemy.engine.Engine [cached since 273.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 161, 'isbn': '9787280795398', 'qty': 6}  ... displaying 1 of 2551 total bound parameter sets ...]
+2026-10-19 02:20:30,526 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:32,547 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:32,555 INFO sqlalchemy.engine.Engine [cached since 276s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 162, 'isbn': '9787340872251', 'qty': 8}  ... displaying 1 of 2536 total bound parameter sets ...]
+2026-10-19 02:20:32,575 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:34,587 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:34,604 INFO sqlalchemy.engine.Engine [cached since 278.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 163, 'isbn': '9785991248977', 'qty': 8}  ... displaying 1 of 2997 total bound parameter sets ...]
+2026-10-19 02:20:34,619 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:36,629 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:36,632 INFO sqlalchemy.engine.Engine [cached since 280.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 164, 'isbn': '9783272867002', 'qty': 5}  ... displaying 1 of 3476 total bound parameter sets ...]
+2026-10-19 02:20:36,651 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:38,665 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:38,671 INFO sqlalchemy.engine.Engine [cached since 282.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 166, 'isbn': '9784676503830', 'qty': 7}  ... displaying 1 of 2965 total bound parameter sets ...]
+2026-10-19 02:20:38,691 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:40,698 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:40,703 INFO sqlalchemy.engine.Engine [cached since 285.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 167, 'isbn': '9787251998977', 'qty': 8}  ... displaying 1 of 3230 total bound parameter sets ...]
+2026-10-19 02:20:40,705 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:42,715 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:42,728 INFO sqlalchemy.engine.Engine [cached since 287.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 168, 'isbn': '9783689036972', 'qty': 2}  ... displaying 1 of 2364 total bound parameter sets ...]
+2026-10-19 02:20:42,746 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:44,765 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:44,777 INFO sqlalchemy.engine.Engine [cached since 289.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 169, 'isbn': '9783600755388', 'qty': 7}  ... displaying 1 of 2859 total bound parameter sets ...]
+2026-10-19 02:20:44,798 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:46,814 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:46,837 INFO sqlalchemy.engine.Engine [cached since 292.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 171, 'isbn': '9782163276013', 'qty': 4}  ... displaying 1 of 2713 total bound parameter sets ...]
+2026-10-19 02:20:46,839 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:48,852 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:48,872 INFO sqlalchemy.engine.Engine [cached since 294.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 172, 'isbn': '9783707781766', 'qty': 1}  ... displaying 1 of 3366 total bound parameter sets ...]
+2026-10-19 02:20:48,888 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:50,903 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:50,912 INFO sqlalchemy.engine.Engine [cached since 296.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 174, 'isbn': '9786664658528', 'qty': 8}  ... displaying 1 of 2787 total bound parameter sets ...]
+2026-10-19 02:20:50,930 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:52,935 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:52,943 INFO sqlalchemy.engine.Engine [cached since 299s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 176, 'isbn': '9788098642421', 'qty': 2}  ... displaying 1 of 2814 total bound parameter sets ...]
+2026-10-19 02:20:52,960 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:54,966 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:54,984 INFO sqlalchemy.engine.Engine [cached since 301.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 177, 'isbn': '9789303495822', 'qty': 6}  ... displaying 1 of 2740 total bound parameter sets ...]
+2026-10-19 02:20:55,000 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:57,009 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:57,022 INFO sqlalchemy.engine.Engine [cached since 303.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 179, 'isbn': '9785171959901', 'qty': 8}  ... displaying 1 of 3321 total bound parameter sets ...]
+2026-10-19 02:20:57,042 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:20:59,065 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:20:59,080 INFO sqlalchemy.engine.Engine [cached since 305.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 181, 'isbn': '9788108328908', 'qty': 7}  ... displaying 1 of 2379 total bound parameter sets ...]
+2026-10-19 02:20:59,095 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:21:01,101 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:21:01,108 INFO sqlalchemy.engine.Engine [cached since 308.2s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 183, 'isbn': '9785068129031', 'qty': 6}  ... displaying 1 of 2991 total bound parameter sets ...]
+2026-10-19 02:21:01,110 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:21:03,129 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:21:03,134 INFO sqlalchemy.engine.Engine [cached since 310.5s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 185, 'isbn': '9788855710063', 'qty': 1}  ... displaying 1 of 2896 total bound parameter sets ...]
+2026-10-19 02:21:03,150 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:21:05,163 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:21:05,176 INFO sqlalchemy.engine.Engine [cached since 312.8s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 186, 'isbn': '9784406694543', 'qty': 7}  ... displaying 1 of 2921 total bound parameter sets ...]
+2026-10-19 02:21:05,192 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:21:07,213 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:21:07,226 INFO sqlalchemy.engine.Engine [cached since 315.1s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 188, 'isbn': '9786016800915', 'qty': 8}  ... displaying 1 of 2722 total bound parameter sets ...]
+2026-10-19 02:21:07,231 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:21:09,250 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:21:09,265 INFO sqlalchemy.engine.Engine [cached since 317.4s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 190, 'isbn': '9783761546564', 'qty': 1}  ... displaying 1 of 2552 total bound parameter sets ...]
+2026-10-19 02:21:09,277 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:21:11,282 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:21:11,301 INFO sqlalchemy.engine.Engine [cached since 319.7s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 192, 'isbn': '9785834950055', 'qty': 4}  ... displaying 1 of 2884 total bound parameter sets ...]
+2026-10-19 02:21:11,321 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:21:13,339 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:21:13,360 INFO sqlalchemy.engine.Engine [cached since 322s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 193, 'isbn': '9787989594018', 'qty': 7}  ... displaying 1 of 2986 total bound parameter sets ...]
+2026-10-19 02:21:13,364 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:21:15,375 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:21:15,380 INFO sqlalchemy.engine.Engine [cached since 324.3s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 195, 'isbn': '9785412851341', 'qty': 2}  ... displaying 1 of 2349 total bound parameter sets ...]
+2026-10-19 02:21:15,384 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:21:17,385 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:21:17,398 INFO sqlalchemy.engine.Engine [cached since 326.6s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 196, 'isbn': '9784836778583', 'qty': 8}  ... displaying 1 of 2880 total bound parameter sets ...]
+2026-10-19 02:21:17,416 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:21:19,437 INFO sqlalchemy.engine.Engine INSERT INTO inventory.stock_snapshot (snapshot_date, store_id, isbn, qty) VALUES (%(snapshot_date)s, %(store_id)s, %(isbn)s, %(qty)s)
+2026-10-19 02:21:19,443 INFO sqlalchemy.engine.Engine [cached since 328.9s ago] [{'snapshot_date': datetime.date(2026, 10, 18), 'store_id': 198, 'isbn': '9787890675353', 'qty': 8}  ... displaying 1 of 194 total bound parameter sets ...]
+2026-10-19 02:21:19,450 INFO sqlalchemy.engine.Engine COMMIT
+2026-10-19 02:21:20,455 INFO stocksnap wrote 414898 rows for 2026-10-18
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

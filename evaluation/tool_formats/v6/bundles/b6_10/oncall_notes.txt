@@ -1,0 +1,8 @@
+Fri 1 May 2026, on call: Valerie Kronsteiner
+
+08:47  page: no bulk file from clearing for 14 h (warning). Snoozed, looked at it from the phone.
+17:00  page: SCT inbound volume low, critical. 1523 transactions today, normally 89k.
+17:06  Gateway was upgraded last night by Leopold, last file came before the upgrade. Suspicious.
+17:09  Leopold not reachable, public holiday.
+17:12  Pulled gateway log, daily table and the release note. Instant payments still coming in, a bit fewer than usual.
+17:15  Roll back to 5.17.3? Would like someone to look before I touch payments on my own.

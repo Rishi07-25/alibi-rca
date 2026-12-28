@@ -1,0 +1,21 @@
+NOC-20714                                             opened 14.10.2026 15:12
+Priority: P2          Queue: Data & Mediation          Reporter: Zdislav Horna
+
+Summary: CDR load to data warehouse stopped
+
+The hourly control says 0 files since about 14:00. Usage reports and the
+roaming cap job run on these tables, the cap job is due at 18:00.
+
+--- 15:20 Zdislav Horna
+Mediation side is healthy. Files are produced and waiting. From my laptop the
+SFTP server answers and the name resolves. Fraud and billing collect as usual.
+
+--- 15:34 Apolena Vitkova (mediation)
+We renewed the certificate on the mediation gateway at 13:30 today (yearly
+renewal) and reloaded the proxy. Could the loaders dislike the new certificate?
+
+--- 15:49 Zdislav Horna
+Restarted the fetch service on dwh-load-01 and -02. Same result.
+
+--- 17:08 Zdislav Horna
+Splunk search, network repository log and the last deploy job attached.

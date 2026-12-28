@@ -1,0 +1,13 @@
+date,service,open,remark
+2026-01-01,SCT bulk settlement,N,New Year's Day
+2026-01-01,SCT Inst,Y,New Year's Day
+2026-04-03,SCT bulk settlement,N,Good Friday
+2026-04-03,SCT Inst,Y,Good Friday
+2026-04-06,SCT bulk settlement,N,Easter Monday
+2026-04-06,SCT Inst,Y,Easter Monday
+2026-05-01,SCT bulk settlement,N,Labour Day
+2026-05-01,SCT Inst,Y,Labour Day
+2026-12-25,SCT bulk settlement,N,Christmas Day
+2026-12-25,SCT Inst,Y,Christmas Day
+2026-12-26,SCT bulk settlement,N,Second Christmas Day
+2026-12-26,SCT Inst,Y,Second Christmas Day

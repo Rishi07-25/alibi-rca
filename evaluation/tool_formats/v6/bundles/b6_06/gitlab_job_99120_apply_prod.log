@@ -1,0 +1,12 @@
+Running with gitlab-runner 17.4.0 on runner-net-02
+Fetching changes with git depth set to 20...
+Checking out 370e3129 as detached HEAD (ref is main)...
+2026-10-14T11:51:58Z $ terraform apply -auto-approve plan.cache
+aws_route53_zone_association.prod_private["bi_old"]: Destroying... [id=Z0471102LQ7XHD0W3KFP:vpc-0a9137ff62d8b0c45]
+aws_route53_zone_association.prod_private["bi_old"]: Still destroying... [id=Z0471102LQ7XHD0W3KFP:vpc-0a9137ff62d8b0c45, 10s elapsed]
+aws_route53_zone_association.prod_private["bi_old"]: Still destroying... [id=Z0471102LQ7XHD0W3KFP:vpc-0a9137ff62d8b0c45, 20s elapsed]
+aws_route53_zone_association.prod_private["bi_old"]: Still destroying... [id=Z0471102LQ7XHD0W3KFP:vpc-0a9137ff62d8b0c45, 30s elapsed]
+aws_route53_zone_association.prod_private["bi_old"]: Destruction complete after 36s
+
+Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
+2026-10-14T11:52:41Z Job succeeded

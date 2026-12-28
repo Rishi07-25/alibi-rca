@@ -1,0 +1,14 @@
+[12/11/2026 10:36 AM] Beatrix Lomax (Planning)
+Morning all, the permit work queue has had nothing new since about quarter to ten. The counter staff can see people submitting on the website.
+
+[12/11/2026 10:49 AM] Callum Everingham
+Looking. NiFi is full of red on the permit flow. I swapped the trust store there this morning, so that may be on me.
+
+[12/11/2026 11:02 AM] Callum Everingham
+Queue in front of the address check is at its limit, so the listener has stopped taking new ones. The web form keeps its own copy, nothing is lost.
+
+[12/11/2026 11:20 AM] Beatrix Lomax (Planning)
+Web team also changed the form at 9:30, just so you know.
+
+[12/11/2026 11:52 AM] Callum Everingham
+Putting old trust store back is an option but I would like a second opinion first. Files are in the folder.

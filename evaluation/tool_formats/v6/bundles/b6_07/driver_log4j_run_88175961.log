@@ -1,0 +1,198 @@
+26/11/10 11:22:50 INFO DAGScheduler: Submitting 145 missing tasks from ResultStage 0
+26/11/10 11:22:57 INFO TaskSetManager: Finished task 66.0 in stage 0.0 (TID 6) in 3232 ms on 10.139.64.7 (executor 1) (62/80)
+26/11/10 11:23:04 INFO DAGScheduler: Submitting 131 missing tasks from ResultStage 1
+26/11/10 11:23:09 INFO TaskSetManager: Finished task 52.0 in stage 1.0 (TID 188) in 6142 ms on 10.139.64.9 (executor 1) (10/80)
+26/11/10 11:23:22 INFO DAGScheduler: Submitting 108 missing tasks from ResultStage 2
+26/11/10 11:23:26 INFO TaskSetManager: Finished task 77.0 in stage 2.0 (TID 352) in 1023 ms on 10.139.64.9 (executor 0) (6/80)
+26/11/10 11:23:32 INFO DAGScheduler: Submitting 47 missing tasks from ResultStage 3
+26/11/10 11:23:35 INFO TaskSetManager: Finished task 75.0 in stage 3.0 (TID 443) in 7157 ms on 10.139.64.5 (executor 2) (60/80)
+26/11/10 11:23:42 INFO DAGScheduler: Submitting 178 missing tasks from ResultStage 4
+26/11/10 11:23:45 INFO TaskSetManager: Finished task 53.0 in stage 4.0 (TID 581) in 5118 ms on 10.139.64.6 (executor 5) (31/80)
+26/11/10 11:23:54 INFO DAGScheduler: Submitting 88 missing tasks from ResultStage 5
+26/11/10 11:24:00 INFO TaskSetManager: Finished task 14.0 in stage 5.0 (TID 662) in 4449 ms on 10.139.64.6 (executor 5) (55/80)
+26/11/10 11:24:11 INFO DAGScheduler: Submitting 168 missing tasks from ResultStage 6
+26/11/10 11:24:16 INFO TaskSetManager: Finished task 0.0 in stage 6.0 (TID 787) in 4690 ms on 10.139.64.9 (executor 4) (23/80)
+26/11/10 11:24:27 INFO DAGScheduler: Submitting 29 missing tasks from ResultStage 7
+26/11/10 11:24:30 INFO TaskSetManager: Finished task 50.0 in stage 7.0 (TID 934) in 4004 ms on 10.139.64.9 (executor 1) (18/80)
+26/11/10 11:24:45 INFO DAGScheduler: Submitting 119 missing tasks from ResultStage 8
+26/11/10 11:24:53 INFO TaskSetManager: Finished task 48.0 in stage 8.0 (TID 1111) in 6485 ms on 10.139.64.7 (executor 1) (13/80)
+26/11/10 11:25:14 INFO DAGScheduler: Submitting 186 missing tasks from ResultStage 9
+26/11/10 11:25:21 INFO TaskSetManager: Finished task 7.0 in stage 9.0 (TID 1263) in 802 ms on 10.139.64.5 (executor 1) (59/80)
+26/11/10 11:25:40 INFO DAGScheduler: Submitting 97 missing tasks from ResultStage 10
+26/11/10 11:25:45 INFO TaskSetManager: Finished task 25.0 in stage 10.0 (TID 1379) in 1066 ms on 10.139.64.4 (executor 5) (45/80)
+26/11/10 11:26:00 INFO DAGScheduler: Submitting 53 missing tasks from ResultStage 11
+26/11/10 11:26:04 INFO TaskSetManager: Finished task 53.0 in stage 11.0 (TID 1449) in 2046 ms on 10.139.64.7 (executor 0) (37/80)
+26/11/10 11:26:11 INFO DAGScheduler: Submitting 186 missing tasks from ResultStage 12
+26/11/10 11:26:19 INFO TaskSetManager: Finished task 39.0 in stage 12.0 (TID 1620) in 7262 ms on 10.139.64.7 (executor 3) (64/80)
+26/11/10 11:26:37 INFO DAGScheduler: Submitting 199 missing tasks from ResultStage 13
+26/11/10 11:26:44 INFO TaskSetManager: Finished task 58.0 in stage 13.0 (TID 1720) in 7843 ms on 10.139.64.4 (executor 5) (71/80)
+26/11/10 11:26:56 INFO DAGScheduler: Submitting 188 missing tasks from ResultStage 14
+26/11/10 11:27:01 INFO TaskSetManager: Finished task 78.0 in stage 14.0 (TID 1862) in 996 ms on 10.139.64.6 (executor 3) (46/80)
+26/11/10 11:27:17 INFO DAGScheduler: Submitting 91 missing tasks from ResultStage 15
+26/11/10 11:27:23 INFO TaskSetManager: Finished task 34.0 in stage 15.0 (TID 2007) in 5868 ms on 10.139.64.9 (executor 2) (48/80)
+26/11/10 11:27:41 INFO DAGScheduler: Submitting 121 missing tasks from ResultStage 16
+26/11/10 11:27:48 INFO TaskSetManager: Finished task 9.0 in stage 16.0 (TID 2178) in 5133 ms on 10.139.64.9 (executor 0) (12/80)
+26/11/10 11:27:57 INFO DAGScheduler: Submitting 16 missing tasks from ResultStage 17
+26/11/10 11:28:02 INFO TaskSetManager: Finished task 19.0 in stage 17.0 (TID 2237) in 3333 ms on 10.139.64.4 (executor 1) (65/80)
+26/11/10 11:28:10 INFO DAGScheduler: Submitting 163 missing tasks from ResultStage 18
+26/11/10 11:28:17 INFO TaskSetManager: Finished task 14.0 in stage 18.0 (TID 2421) in 8414 ms on 10.139.64.5 (executor 5) (70/80)
+26/11/10 11:28:31 INFO DAGScheduler: Submitting 167 missing tasks from ResultStage 19
+26/11/10 11:28:38 INFO TaskSetManager: Finished task 30.0 in stage 19.0 (TID 2565) in 6057 ms on 10.139.64.7 (executor 3) (7/80)
+26/11/10 11:28:50 INFO DAGScheduler: Submitting 55 missing tasks from ResultStage 20
+26/11/10 11:28:54 INFO TaskSetManager: Finished task 36.0 in stage 20.0 (TID 2632) in 6819 ms on 10.139.64.4 (executor 2) (74/80)
+26/11/10 11:29:05 INFO DAGScheduler: Submitting 98 missing tasks from ResultStage 21
+26/11/10 11:29:10 INFO TaskSetManager: Finished task 51.0 in stage 21.0 (TID 2760) in 6233 ms on 10.139.64.4 (executor 0) (9/80)
+26/11/10 11:29:18 INFO DAGScheduler: Submitting 170 missing tasks from ResultStage 22
+26/11/10 11:29:24 INFO TaskSetManager: Finished task 66.0 in stage 22.0 (TID 2916) in 4233 ms on 10.139.64.4 (executor 1) (36/80)
+26/11/10 11:29:43 INFO DAGScheduler: Submitting 166 missing tasks from ResultStage 23
+26/11/10 11:29:48 INFO TaskSetManager: Finished task 70.0 in stage 23.0 (TID 3019) in 8670 ms on 10.139.64.7 (executor 5) (31/80)
+26/11/10 11:29:58 INFO DAGScheduler: Submitting 128 missing tasks from ResultStage 24
+26/11/10 11:30:03 INFO TaskSetManager: Finished task 44.0 in stage 24.0 (TID 3152) in 933 ms on 10.139.64.9 (executor 0) (13/80)
+26/11/10 11:30:19 INFO DAGScheduler: Submitting 37 missing tasks from ResultStage 25
+26/11/10 11:30:25 INFO TaskSetManager: Finished task 48.0 in stage 25.0 (TID 3330) in 7992 ms on 10.139.64.9 (executor 1) (74/80)
+26/11/10 11:30:31 INFO DAGScheduler: Submitting 78 missing tasks from ResultStage 26
+26/11/10 11:30:38 INFO TaskSetManager: Finished task 42.0 in stage 26.0 (TID 3453) in 3259 ms on 10.139.64.6 (executor 3) (12/80)
+26/11/10 11:30:44 INFO DAGScheduler: Submitting 159 missing tasks from ResultStage 27
+26/11/10 11:30:48 INFO TaskSetManager: Finished task 58.0 in stage 27.0 (TID 3600) in 3703 ms on 10.139.64.9 (executor 5) (48/80)
+26/11/10 11:31:07 INFO DAGScheduler: Submitting 136 missing tasks from ResultStage 28
+26/11/10 11:31:15 INFO TaskSetManager: Finished task 17.0 in stage 28.0 (TID 3695) in 5901 ms on 10.139.64.4 (executor 2) (48/80)
+26/11/10 11:31:22 INFO DAGScheduler: Submitting 167 missing tasks from ResultStage 29
+26/11/10 11:31:30 INFO TaskSetManager: Finished task 69.0 in stage 29.0 (TID 3863) in 8694 ms on 10.139.64.7 (executor 1) (44/80)
+26/11/10 11:31:45 INFO DAGScheduler: Submitting 145 missing tasks from ResultStage 30
+26/11/10 11:31:52 INFO TaskSetManager: Finished task 24.0 in stage 30.0 (TID 3955) in 8126 ms on 10.139.64.9 (executor 3) (3/80)
+26/11/10 11:32:11 INFO DAGScheduler: Submitting 102 missing tasks from ResultStage 31
+26/11/10 11:32:17 INFO TaskSetManager: Finished task 21.0 in stage 31.0 (TID 4114) in 7299 ms on 10.139.64.8 (executor 4) (65/80)
+26/11/10 11:32:17 WARN DriverDatabricksEdge: Received spot instance termination notice for 10.139.64.5
+26/11/10 11:32:17 ERROR TaskSchedulerImpl: Lost executor 1 on 10.139.64.5: Remote RPC client disassociated. Likely due to containers exceeding thresholds, or network issues. Check driver logs for WARN messages.
+26/11/10 11:32:17 WARN TaskSetManager: Lost task 11.0 in stage 31.0 (TID 4072) (10.139.64.5 executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: worker lost
+26/11/10 11:32:17 INFO BlockManagerMasterEndpoint: Registering block manager 10.139.64.13:40411 with 21.2 GiB RAM, BlockManagerId(9, 10.139.64.13, 40411, None)
+26/11/10 11:32:34 INFO DAGScheduler: Submitting 163 missing tasks from ResultStage 32
+26/11/10 11:32:37 INFO TaskSetManager: Finished task 76.0 in stage 32.0 (TID 4207) in 1859 ms on 10.139.64.4 (executor 5) (18/80)
+26/11/10 11:32:51 INFO DAGScheduler: Submitting 63 missing tasks from ResultStage 33
+26/11/10 11:32:57 INFO TaskSetManager: Finished task 73.0 in stage 33.0 (TID 4403) in 2968 ms on 10.139.64.4 (executor 2) (29/80)
+26/11/10 11:33:14 INFO DAGScheduler: Submitting 142 missing tasks from ResultStage 34
+26/11/10 11:33:21 INFO TaskSetManager: Finished task 78.0 in stage 34.0 (TID 4543) in 3159 ms on 10.139.64.5 (executor 4) (60/80)
+26/11/10 11:33:30 INFO DAGScheduler: Submitting 199 missing tasks from ResultStage 35
+26/11/10 11:33:38 INFO TaskSetManager: Finished task 75.0 in stage 35.0 (TID 4612) in 2156 ms on 10.139.64.7 (executor 1) (71/80)
+26/11/10 11:33:52 INFO DAGScheduler: Submitting 176 missing tasks from ResultStage 36
+26/11/10 11:33:55 INFO TaskSetManager: Finished task 0.0 in stage 36.0 (TID 4777) in 737 ms on 10.139.64.9 (executor 2) (50/80)
+26/11/10 11:34:02 INFO DAGScheduler: Submitting 29 missing tasks from ResultStage 37
+26/11/10 11:34:10 INFO TaskSetManager: Finished task 70.0 in stage 37.0 (TID 4859) in 2794 ms on 10.139.64.8 (executor 4) (22/80)
+26/11/10 11:34:17 INFO DAGScheduler: Submitting 150 missing tasks from ResultStage 38
+26/11/10 11:34:23 INFO TaskSetManager: Finished task 23.0 in stage 38.0 (TID 5005) in 4148 ms on 10.139.64.5 (executor 5) (49/80)
+26/11/10 11:34:36 INFO DAGScheduler: Submitting 95 missing tasks from ResultStage 39
+26/11/10 11:34:39 INFO TaskSetManager: Finished task 32.0 in stage 39.0 (TID 5110) in 5813 ms on 10.139.64.8 (executor 2) (17/80)
+26/11/10 11:34:51 INFO DAGScheduler: Submitting 115 missing tasks from ResultStage 40
+26/11/10 11:34:59 INFO TaskSetManager: Finished task 25.0 in stage 40.0 (TID 5283) in 8568 ms on 10.139.64.8 (executor 2) (55/80)
+26/11/10 11:35:07 INFO DAGScheduler: Submitting 40 missing tasks from ResultStage 41
+26/11/10 11:35:11 INFO TaskSetManager: Finished task 40.0 in stage 41.0 (TID 5400) in 1024 ms on 10.139.64.8 (executor 4) (33/80)
+26/11/10 11:35:26 INFO DAGScheduler: Submitting 91 missing tasks from ResultStage 42
+26/11/10 11:35:31 INFO TaskSetManager: Finished task 22.0 in stage 42.0 (TID 5578) in 4137 ms on 10.139.64.9 (executor 5) (77/80)
+26/11/10 11:35:43 INFO DAGScheduler: Submitting 42 missing tasks from ResultStage 43
+26/11/10 11:35:47 INFO TaskSetManager: Finished task 72.0 in stage 43.0 (TID 5707) in 1684 ms on 10.139.64.5 (executor 0) (54/80)
+26/11/10 11:36:07 INFO DAGScheduler: Submitting 132 missing tasks from ResultStage 44
+26/11/10 11:36:11 INFO TaskSetManager: Finished task 51.0 in stage 44.0 (TID 5776) in 530 ms on 10.139.64.7 (executor 5) (40/80)
+26/11/10 11:36:28 INFO DAGScheduler: Submitting 196 missing tasks from ResultStage 45
+26/11/10 11:36:31 INFO TaskSetManager: Finished task 28.0 in stage 45.0 (TID 5987) in 4923 ms on 10.139.64.4 (executor 5) (73/80)
+26/11/10 11:36:46 INFO DAGScheduler: Submitting 169 missing tasks from ResultStage 46
+26/11/10 11:36:51 INFO TaskSetManager: Finished task 59.0 in stage 46.0 (TID 6081) in 2436 ms on 10.139.64.8 (executor 0) (4/80)
+26/11/10 11:36:57 INFO DAGScheduler: Submitting 8 missing tasks from ResultStage 47
+26/11/10 11:37:03 INFO TaskSetManager: Finished task 45.0 in stage 47.0 (TID 6174) in 7042 ms on 10.139.64.8 (executor 5) (29/80)
+26/11/10 11:37:11 INFO DAGScheduler: Submitting 24 missing tasks from ResultStage 48
+26/11/10 11:37:17 INFO TaskSetManager: Finished task 21.0 in stage 48.0 (TID 6353) in 625 ms on 10.139.64.4 (executor 0) (2/80)
+26/11/10 11:37:29 INFO DAGScheduler: Submitting 106 missing tasks from ResultStage 49
+26/11/10 11:37:35 INFO TaskSetManager: Finished task 20.0 in stage 49.0 (TID 6464) in 4048 ms on 10.139.64.6 (executor 1) (43/80)
+26/11/10 11:37:46 INFO DAGScheduler: Submitting 184 missing tasks from ResultStage 50
+26/11/10 11:37:51 INFO TaskSetManager: Finished task 64.0 in stage 50.0 (TID 6627) in 6393 ms on 10.139.64.9 (executor 4) (21/80)
+26/11/10 11:38:06 INFO DAGScheduler: Submitting 79 missing tasks from ResultStage 51
+26/11/10 11:38:14 INFO TaskSetManager: Finished task 77.0 in stage 51.0 (TID 6748) in 5953 ms on 10.139.64.8 (executor 5) (37/80)
+26/11/10 11:38:24 INFO DAGScheduler: Submitting 124 missing tasks from ResultStage 52
+26/11/10 11:38:31 INFO TaskSetManager: Finished task 44.0 in stage 52.0 (TID 6851) in 8251 ms on 10.139.64.9 (executor 0) (42/80)
+26/11/10 11:38:37 INFO DAGScheduler: Submitting 171 missing tasks from ResultStage 53
+26/11/10 11:38:43 INFO TaskSetManager: Finished task 77.0 in stage 53.0 (TID 7004) in 801 ms on 10.139.64.9 (executor 5) (36/80)
+26/11/10 11:38:49 INFO DAGScheduler: Submitting 190 missing tasks from ResultStage 54
+26/11/10 11:38:56 INFO TaskSetManager: Finished task 23.0 in stage 54.0 (TID 7166) in 2102 ms on 10.139.64.5 (executor 4) (8/80)
+26/11/10 11:39:14 INFO DAGScheduler: Submitting 109 missing tasks from ResultStage 55
+26/11/10 11:39:19 INFO TaskSetManager: Finished task 12.0 in stage 55.0 (TID 7218) in 2888 ms on 10.139.64.9 (executor 1) (51/80)
+26/11/10 11:39:34 INFO DAGScheduler: Submitting 162 missing tasks from ResultStage 56
+26/11/10 11:39:42 INFO TaskSetManager: Finished task 13.0 in stage 56.0 (TID 7363) in 2784 ms on 10.139.64.6 (executor 3) (34/80)
+26/11/10 11:39:58 INFO DAGScheduler: Submitting 54 missing tasks from ResultStage 57
+26/11/10 11:40:05 INFO TaskSetManager: Finished task 34.0 in stage 57.0 (TID 7562) in 7864 ms on 10.139.64.7 (executor 3) (7/80)
+26/11/10 11:40:23 INFO DAGScheduler: Submitting 186 missing tasks from ResultStage 58
+26/11/10 11:40:28 INFO TaskSetManager: Finished task 24.0 in stage 58.0 (TID 7640) in 5444 ms on 10.139.64.9 (executor 4) (54/80)
+26/11/10 11:40:28 WARN DriverDatabricksEdge: Received spot instance termination notice for 10.139.64.7
+26/11/10 11:40:28 ERROR TaskSchedulerImpl: Lost executor 4 on 10.139.64.7: Remote RPC client disassociated. Likely due to containers exceeding thresholds, or network issues. Check driver logs for WARN messages.
+26/11/10 11:40:28 WARN TaskSetManager: Lost task 11.0 in stage 58.0 (TID 7609) (10.139.64.7 executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: worker lost
+26/11/10 11:40:28 INFO BlockManagerMasterEndpoint: Registering block manager 10.139.64.15:40411 with 21.2 GiB RAM, BlockManagerId(8, 10.139.64.15, 40411, None)
+26/11/10 11:40:48 INFO DAGScheduler: Submitting 41 missing tasks from ResultStage 59
+26/11/10 11:40:55 INFO TaskSetManager: Finished task 13.0 in stage 59.0 (TID 7814) in 2977 ms on 10.139.64.9 (executor 4) (77/80)
+26/11/10 11:41:07 INFO DAGScheduler: Submitting 13 missing tasks from ResultStage 60
+26/11/10 11:41:10 INFO TaskSetManager: Finished task 1.0 in stage 60.0 (TID 7868) in 5170 ms on 10.139.64.9 (executor 3) (11/80)
+26/11/10 11:41:26 INFO DAGScheduler: Submitting 153 missing tasks from ResultStage 61
+26/11/10 11:41:30 INFO TaskSetManager: Finished task 16.0 in stage 61.0 (TID 8030) in 1116 ms on 10.139.64.4 (executor 3) (35/80)
+26/11/10 11:41:36 INFO DAGScheduler: Submitting 154 missing tasks from ResultStage 62
+26/11/10 11:41:42 INFO TaskSetManager: Finished task 7.0 in stage 62.0 (TID 8168) in 935 ms on 10.139.64.9 (executor 1) (51/80)
+26/11/10 11:41:48 INFO DAGScheduler: Submitting 133 missing tasks from ResultStage 63
+26/11/10 11:41:55 INFO TaskSetManager: Finished task 78.0 in stage 63.0 (TID 8297) in 4458 ms on 10.139.64.4 (executor 5) (35/80)
+26/11/10 11:42:04 INFO DAGScheduler: Submitting 35 missing tasks from ResultStage 64
+26/11/10 11:42:08 INFO TaskSetManager: Finished task 74.0 in stage 64.0 (TID 8459) in 2000 ms on 10.139.64.6 (executor 2) (47/80)
+26/11/10 11:42:24 INFO DAGScheduler: Submitting 17 missing tasks from ResultStage 65
+26/11/10 11:42:31 INFO TaskSetManager: Finished task 5.0 in stage 65.0 (TID 8583) in 2888 ms on 10.139.64.9 (executor 4) (57/80)
+26/11/10 11:42:40 INFO DAGScheduler: Submitting 136 missing tasks from ResultStage 66
+26/11/10 11:42:48 INFO TaskSetManager: Finished task 26.0 in stage 66.0 (TID 8736) in 3774 ms on 10.139.64.5 (executor 3) (67/80)
+26/11/10 11:42:58 INFO DAGScheduler: Submitting 66 missing tasks from ResultStage 67
+26/11/10 11:43:01 INFO TaskSetManager: Finished task 55.0 in stage 67.0 (TID 8813) in 8949 ms on 10.139.64.7 (executor 0) (71/80)
+26/11/10 11:43:09 INFO DAGScheduler: Submitting 14 missing tasks from ResultStage 68
+26/11/10 11:43:15 INFO TaskSetManager: Finished task 5.0 in stage 68.0 (TID 8925) in 1059 ms on 10.139.64.7 (executor 1) (21/80)
+26/11/10 11:43:27 INFO DAGScheduler: Submitting 105 missing tasks from ResultStage 69
+26/11/10 11:43:33 INFO TaskSetManager: Finished task 59.0 in stage 69.0 (TID 9096) in 7041 ms on 10.139.64.7 (executor 4) (61/80)
+26/11/10 11:43:43 INFO DAGScheduler: Submitting 62 missing tasks from ResultStage 70
+26/11/10 11:43:50 INFO TaskSetManager: Finished task 55.0 in stage 70.0 (TID 9240) in 2338 ms on 10.139.64.5 (executor 5) (12/80)
+26/11/10 11:44:08 INFO DAGScheduler: Submitting 74 missing tasks from ResultStage 71
+26/11/10 11:44:14 INFO TaskSetManager: Finished task 43.0 in stage 71.0 (TID 9396) in 2141 ms on 10.139.64.9 (executor 0) (66/80)
+26/11/10 11:44:32 INFO DAGScheduler: Submitting 111 missing tasks from ResultStage 72
+26/11/10 11:44:36 INFO TaskSetManager: Finished task 57.0 in stage 72.0 (TID 9471) in 1544 ms on 10.139.64.8 (executor 1) (28/80)
+26/11/10 11:44:52 INFO DAGScheduler: Submitting 10 missing tasks from ResultStage 73
+26/11/10 11:44:55 INFO TaskSetManager: Finished task 47.0 in stage 73.0 (TID 9616) in 1638 ms on 10.139.64.9 (executor 2) (39/80)
+26/11/10 11:45:07 INFO DAGScheduler: Submitting 37 missing tasks from ResultStage 74
+26/11/10 11:45:10 INFO TaskSetManager: Finished task 55.0 in stage 74.0 (TID 9739) in 8805 ms on 10.139.64.7 (executor 5) (57/80)
+26/11/10 11:45:24 INFO DAGScheduler: Submitting 127 missing tasks from ResultStage 75
+26/11/10 11:45:29 INFO TaskSetManager: Finished task 32.0 in stage 75.0 (TID 9859) in 942 ms on 10.139.64.5 (executor 0) (14/80)
+26/11/10 11:45:37 INFO DAGScheduler: Submitting 108 missing tasks from ResultStage 76
+26/11/10 11:45:41 INFO TaskSetManager: Finished task 75.0 in stage 76.0 (TID 10035) in 4919 ms on 10.139.64.6 (executor 3) (28/80)
+26/11/10 11:45:51 INFO DAGScheduler: Submitting 193 missing tasks from ResultStage 77
+26/11/10 11:45:55 INFO TaskSetManager: Finished task 22.0 in stage 77.0 (TID 10185) in 2862 ms on 10.139.64.6 (executor 1) (66/80)
+26/11/10 11:46:11 INFO DAGScheduler: Submitting 130 missing tasks from ResultStage 78
+26/11/10 11:46:14 INFO TaskSetManager: Finished task 70.0 in stage 78.0 (TID 10260) in 8976 ms on 10.139.64.4 (executor 2) (41/80)
+26/11/10 11:46:24 INFO DAGScheduler: Submitting 157 missing tasks from ResultStage 79
+26/11/10 11:46:30 INFO TaskSetManager: Finished task 30.0 in stage 79.0 (TID 10393) in 6854 ms on 10.139.64.5 (executor 2) (40/80)
+26/11/10 11:46:49 INFO DAGScheduler: Submitting 146 missing tasks from ResultStage 80
+26/11/10 11:46:56 INFO TaskSetManager: Finished task 17.0 in stage 80.0 (TID 10574) in 4567 ms on 10.139.64.5 (executor 1) (18/80)
+26/11/10 11:47:03 INFO DAGScheduler: Submitting 20 missing tasks from ResultStage 81
+26/11/10 11:47:09 INFO TaskSetManager: Finished task 19.0 in stage 81.0 (TID 10623) in 7913 ms on 10.139.64.6 (executor 4) (36/80)
+26/11/10 11:47:30 INFO DAGScheduler: Submitting 104 missing tasks from ResultStage 82
+26/11/10 11:47:35 INFO TaskSetManager: Finished task 6.0 in stage 82.0 (TID 10828) in 8441 ms on 10.139.64.6 (executor 5) (35/80)
+26/11/10 11:47:51 INFO DAGScheduler: Submitting 57 missing tasks from ResultStage 83
+26/11/10 11:47:56 INFO TaskSetManager: Finished task 32.0 in stage 83.0 (TID 10892) in 5422 ms on 10.139.64.5 (executor 5) (52/80)
+26/11/10 11:48:11 INFO DAGScheduler: Submitting 91 missing tasks from ResultStage 84
+26/11/10 11:48:14 INFO TaskSetManager: Finished task 45.0 in stage 84.0 (TID 11060) in 2989 ms on 10.139.64.7 (executor 4) (32/80)
+26/11/10 11:48:27 INFO DAGScheduler: Submitting 134 missing tasks from ResultStage 85
+26/11/10 11:48:35 INFO TaskSetManager: Finished task 11.0 in stage 85.0 (TID 11217) in 6797 ms on 10.139.64.9 (executor 5) (58/80)
+26/11/10 11:48:56 INFO DAGScheduler: Submitting 42 missing tasks from ResultStage 86
+26/11/10 11:49:01 INFO TaskSetManager: Finished task 30.0 in stage 86.0 (TID 11298) in 4922 ms on 10.139.64.6 (executor 3) (41/80)
+26/11/10 11:49:18 INFO DAGScheduler: Submitting 140 missing tasks from ResultStage 87
+26/11/10 11:49:24 INFO TaskSetManager: Finished task 24.0 in stage 87.0 (TID 11440) in 957 ms on 10.139.64.8 (executor 4) (33/80)
+26/11/10 11:49:35 INFO DAGScheduler: Submitting 151 missing tasks from ResultStage 88
+26/11/10 11:49:40 INFO TaskSetManager: Finished task 33.0 in stage 88.0 (TID 11533) in 1551 ms on 10.139.64.4 (executor 1) (18/80)
+26/11/10 11:49:46 INFO DAGScheduler: Submitting 72 missing tasks from ResultStage 89
+26/11/10 11:49:51 INFO TaskSetManager: Finished task 36.0 in stage 89.0 (TID 11678) in 5635 ms on 10.139.64.6 (executor 0) (10/80)
+26/11/10 11:50:11 INFO DAGScheduler: Submitting 193 missing tasks from ResultStage 90
+26/11/10 11:50:16 INFO TaskSetManager: Finished task 52.0 in stage 90.0 (TID 11868) in 2840 ms on 10.139.64.6 (executor 4) (47/80)
+26/11/10 11:50:36 INFO DAGScheduler: Submitting 170 missing tasks from ResultStage 91
+26/11/10 11:50:40 INFO TaskSetManager: Finished task 68.0 in stage 91.0 (TID 11993) in 5250 ms on 10.139.64.8 (executor 3) (19/80)
+26/11/10 11:51:00 INFO DAGScheduler: Submitting 96 missing tasks from ResultStage 92
+26/11/10 11:51:04 INFO TaskSetManager: Finished task 32.0 in stage 92.0 (TID 12078) in 7939 ms on 10.139.64.9 (executor 2) (58/80)
+26/11/10 11:51:23 INFO DAGScheduler: Submitting 38 missing tasks from ResultStage 93
+26/11/10 11:51:27 INFO TaskSetManager: Finished task 56.0 in stage 93.0 (TID 12274) in 3871 ms on 10.139.64.5 (executor 1) (58/80)
+26/11/10 11:51:52 INFO send: wrote GIRASOL_DA_20261111.xml (24 periods, 38 units)
+26/11/10 11:52:11 INFO send: upload finished, HTTP 202

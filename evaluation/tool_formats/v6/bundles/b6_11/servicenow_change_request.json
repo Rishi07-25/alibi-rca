@@ -1,0 +1,52 @@
+{
+  "records": [
+    {
+      "number": "CHG0005561",
+      "short_description": "Data concentrators: firmware 4.2.1, wave 2",
+      "type": "normal",
+      "state": "Closed",
+      "start_date": "2026-11-07 22:00:00",
+      "end_date": "2026-11-08 02:30:00",
+      "assigned_to": "Aksel Brandt",
+      "description": "Wave 2 of 3. Units are picked by the supplier from their portal, spread over the whole network. Wave 1 was in September.",
+      "close_notes": "Supplier reports wave 2 done. List of units: see supplier portal.",
+      "work_notes": ""
+    },
+    {
+      "number": "CHG0005564",
+      "short_description": "Head-end service: parser release 3.9",
+      "type": "standard",
+      "state": "Closed",
+      "start_date": "2026-11-07 23:40:00",
+      "end_date": "2026-11-07 23:52:00",
+      "assigned_to": "Signe Toftegaard",
+      "description": "Minor fixes, support for a new telegram layout, unknown telegrams are handled in a different way.",
+      "close_notes": "Service up, first readings of the night arrive.",
+      "work_notes": ""
+    },
+    {
+      "number": "CHG0005566",
+      "short_description": "Mobile operator moves part of our SIM cards to a new access point",
+      "type": "normal",
+      "state": "Closed",
+      "start_date": "2026-11-08 00:00:00",
+      "end_date": "2026-11-08 04:00:00",
+      "assigned_to": "Mobile operator",
+      "description": "Operator's own change, for our information. Cards are chosen by number range. Short loss of contact possible.",
+      "close_notes": "Closed automatically.",
+      "work_notes": ""
+    },
+    {
+      "number": "CHG0005570",
+      "short_description": "Billing portal: new invoice layout",
+      "type": "standard",
+      "state": "Closed",
+      "start_date": "2026-11-05 09:00:00",
+      "end_date": "2026-11-05 09:20:00",
+      "assigned_to": "Web team",
+      "description": "Layout only.",
+      "close_notes": "OK",
+      "work_notes": ""
+    }
+  ]
+}

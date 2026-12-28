@@ -1,0 +1,40 @@
+{
+  "receiver": "payments-data-oncall",
+  "status": "firing",
+  "groupKey": "{}:{alertname=\"SctInboundVolumeLow\"}",
+  "externalURL": "https://alerts.hofgart.example",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SctInboundVolumeLow",
+        "severity": "critical",
+        "stream": "sct_inbound",
+        "team": "payments-data"
+      },
+      "annotations": {
+        "summary": "SCT inbound transactions far below normal",
+        "description": "1523 transactions booked for 2026-05-01 at 17:00, 1.7% of the median of the last eight same weekdays (88712). Threshold 40%."
+      },
+      "startsAt": "2026-05-01T17:00:00+02:00",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "https://prometheus.hofgart.example/graph?g0.expr=sct_inbound_tx_day"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SctInboundNoBulkFile",
+        "severity": "warning",
+        "stream": "sct_inbound",
+        "team": "payments-data"
+      },
+      "annotations": {
+        "summary": "No bulk file from clearing for 14 h",
+        "description": "Last bulk file received 2026-04-30T18:47:12+02:00."
+      },
+      "startsAt": "2026-05-01T08:47:12+02:00",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "https://prometheus.hofgart.example/graph?g0.expr=sct_last_bulk_age"
+    }
+  ]
+}

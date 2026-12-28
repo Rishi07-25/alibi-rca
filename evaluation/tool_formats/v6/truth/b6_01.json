@@ -1,0 +1,10 @@
+{
+  "incident": "b6_01",
+  "verdict": "incident",
+  "cause": [
+    "4a749a278a"
+  ],
+  "class": "sql_code_bug",
+  "explanation": "From business date 12 November the fact table has 8-9% more lines than staging while staging and the till ledger still agree, and the insert text in the query history lost its 'qualify row_number() ... = 1' that same night. The commit of 12 November 13:58 removed that window, so a sale line matching several overlapping offers is now written once per offer.",
+  "tempting_wrong_answer": "The switch to a smaller warehouse the same day, with the daily 600 s query timeouts, or the two new stores being counted twice."
+}

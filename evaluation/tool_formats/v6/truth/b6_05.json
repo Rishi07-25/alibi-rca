@@ -1,0 +1,11 @@
+{
+  "incident": "b6_05",
+  "verdict": "incident",
+  "cause": [
+    "ad-sessionizer-2.14.1",
+    "SESSION_GRACE_MS"
+  ],
+  "class": "configuration",
+  "explanation": "Events still arrive in full, but expired records jump from 0.2% to about 14-15% on iOS and Android (which send in delayed batches) from 21:42 UTC, not at the 19:05 scale-out. Helm revision 59 (chart 2.14.1, 16:41 local time) cut SESSION_GRACE_MS from 900000 to 90000 while only claiming to quote numbers.",
+  "tempting_wrong_answer": "The scale-out from 6 to 8 replicas at 14:05 with its burst of rebalance errors and lag (revision 58)."
+}

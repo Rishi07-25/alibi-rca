@@ -1,0 +1,50 @@
+[
+  {
+    "type": "message",
+    "user": "dmitri.falk",
+    "text": "adding two sessionizer pods for the holiday traffic now, expect some lag for a few minutes",
+    "ts": "1796842980.814067"
+  },
+  {
+    "type": "message",
+    "user": "dmitri.falk",
+    "text": "all 8 up, lag is back to nothing",
+    "ts": "1796844660.040891"
+  },
+  {
+    "type": "message",
+    "user": "noor.ellison",
+    "text": "cleaning up the chart a bit, no functional change, going out now",
+    "ts": "1796852280.348519"
+  },
+  {
+    "type": "message",
+    "user": "priya.castell",
+    "text": "Morning. Pacing is off for app campaigns since last night. Client Bramwell Tea bought 1.2M in-app and we are 13-15% under plan on both iOS and Android. Web campaigns are on plan.",
+    "ts": "1796915820.782259"
+  },
+  {
+    "type": "message",
+    "user": "priya.castell",
+    "text": "The players do show the ads, I checked with the app team. Ad server request counts are normal.",
+    "ts": "1796916240.421519"
+  },
+  {
+    "type": "message",
+    "user": "dmitri.falk",
+    "text": "there was a pile of rebalance errors yesterday afternoon when I scaled out. maybe we lost events then",
+    "ts": "1796917260.062040"
+  },
+  {
+    "type": "message",
+    "user": "lucas.wren",
+    "text": "App release is unchanged since Nov 23. The apps still queue playback events and send them in batches every few minutes, same as always.",
+    "ts": "1796918700.111935"
+  },
+  {
+    "type": "message",
+    "user": "dmitri.falk",
+    "text": "collected group snapshots, pod logs of yesterday (UTC), helm output and the hourly panel export",
+    "ts": "1796923200.059355"
+  }
+]

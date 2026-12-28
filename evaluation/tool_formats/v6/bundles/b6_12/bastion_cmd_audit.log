@@ -1,0 +1,307 @@
+2026-10-02T00:03:00-0300 bast-01 AUD-771244 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T00:23:13-0300 bast-01 AUD-771246 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T00:40:58-0300 bast-01 AUD-771248 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T00:50:34-0300 bast-01 AUD-771250 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T01:03:22-0300 bast-01 AUD-771253 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T01:28:41-0300 bast-01 AUD-771257 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T01:48:03-0300 bast-01 AUD-771261 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T02:11:28-0300 bast-01 AUD-771262 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T02:20:21-0300 bast-01 AUD-771264 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T02:30:32-0300 bast-01 AUD-771266 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T02:47:46-0300 bast-01 AUD-771268 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T03:09:00-0300 bast-01 AUD-771272 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T03:19:58-0300 bast-01 AUD-771273 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T03:39:12-0300 bast-01 AUD-771277 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T03:57:57-0300 bast-01 AUD-771278 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T04:10:38-0300 bast-01 AUD-771279 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T04:30:43-0300 bast-01 AUD-771282 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T04:56:01-0300 bast-01 AUD-771283 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T05:05:15-0300 bast-01 AUD-771284 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T05:25:08-0300 bast-01 AUD-771287 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T05:43:50-0300 bast-01 AUD-771291 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T05:53:00-0300 bast-01 AUD-771294 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T06:11:10-0300 bast-01 AUD-771295 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T06:35:58-0300 bast-01 AUD-771299 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T06:45:05-0300 bast-01 AUD-771303 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T07:06:41-0300 bast-01 AUD-771304 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T07:28:14-0300 bast-01 AUD-771308 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T07:46:16-0300 bast-01 AUD-771309 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T08:06:11-0300 bast-01 AUD-771310 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T08:30:29-0300 bast-01 AUD-771313 user=jpvaldes tty=pts/1 cwd=/home/jpvaldes cmd=tail -n 200 /var/log/connect/worker.log
+2026-10-02T08:56:13-0300 bast-01 AUD-771316 user=jpvaldes tty=pts/3 cwd=/home/jpvaldes cmd=psql -h dwh.metrocordillera.example -U ro -c "select count(*) from fares.tap where event_hour >= current_date"
+2026-10-02T09:09:03-0300 bast-01 AUD-771320 user=ialarcon tty=pts/4 cwd=/home/ialarcon cmd=ls -l /var/log/kafka
+2026-10-02T09:17:06-0300 bast-01 AUD-771323 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T09:33:18-0300 bast-01 AUD-771324 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T09:45:59-0300 bast-01 AUD-771327 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T09:56:26-0300 bast-01 AUD-771329 user=ialarcon tty=pts/3 cwd=/home/ialarcon cmd=ls -l /var/log/kafka
+2026-10-02T10:09:40-0300 bast-01 AUD-771331 user=jpvaldes tty=pts/5 cwd=/home/jpvaldes cmd=psql -h dwh.metrocordillera.example -U ro -c "select count(*) from fares.tap where event_hour >= current_date"
+2026-10-02T10:32:39-0300 bast-01 AUD-771333 user=root tty=pts/4 cwd=/home/root cmd=systemctl status node_exporter
+2026-10-02T10:56:40-0300 bast-01 AUD-771335 user=ialarcon tty=pts/5 cwd=/home/ialarcon cmd=ls -l /var/log/kafka
+2026-10-02T11:15:17-0300 bast-01 AUD-771336 user=ialarcon tty=pts/2 cwd=/home/ialarcon cmd=ls -l /var/log/kafka
+2026-10-02T11:24:00-0300 bast-01 AUD-771337 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T11:43:21-0300 bast-01 AUD-771340 user=root tty=pts/5 cwd=/home/root cmd=systemctl status node_exporter
+2026-10-02T11:55:55-0300 bast-01 AUD-771341 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T12:11:56-0300 bast-01 AUD-771342 user=ialarcon tty=pts/5 cwd=/home/ialarcon cmd=ls -l /var/log/kafka
+2026-10-02T12:21:13-0300 bast-01 AUD-771346 user=jpvaldes tty=pts/4 cwd=/home/jpvaldes cmd=tail -n 200 /var/log/connect/worker.log
+2026-10-02T12:29:29-0300 bast-01 AUD-771349 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T12:44:44-0300 bast-01 AUD-771350 user=jpvaldes tty=pts/4 cwd=/home/jpvaldes cmd=tail -n 200 /var/log/connect/worker.log
+2026-10-02T12:53:18-0300 bast-01 AUD-771351 user=ialarcon tty=pts/1 cwd=/home/ialarcon cmd=df -h /data/kafka
+2026-10-02T13:01:43-0300 bast-01 AUD-771354 user=cmoraga tty=pts/4 cwd=/home/cmoraga cmd=kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --list
+2026-10-02T13:23:01-0300 bast-01 AUD-771358 user=ialarcon tty=pts/1 cwd=/home/ialarcon cmd=df -h /data/kafka
+2026-10-02T13:32:52-0300 bast-01 AUD-771362 user=root tty=pts/1 cwd=/home/root cmd=systemctl status node_exporter
+2026-10-02T13:41:59-0300 bast-01 AUD-771364 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T13:59:33-0300 bast-01 AUD-771366 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T14:09:30-0300 bast-01 AUD-771367 user=jpvaldes tty=pts/5 cwd=/home/jpvaldes cmd=tail -n 200 /var/log/connect/worker.log
+2026-10-02T14:28:17-0300 bast-01 AUD-771370 user=cmoraga tty=pts/1 cwd=/home/cmoraga cmd=kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --list
+2026-10-02T14:48:32-0300 bast-01 AUD-771371 user=ialarcon tty=pts/1 cwd=/home/ialarcon cmd=df -h /data/kafka
+2026-10-02T15:07:55-0300 bast-01 AUD-771374 user=ialarcon tty=pts/3 cwd=/home/ialarcon cmd=df -h /data/kafka
+2026-10-02T15:20:09-0300 bast-01 AUD-771375 user=jpvaldes tty=pts/2 cwd=/home/jpvaldes cmd=kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --group connect-fare-sink-test --topic fare.taps.test --reset-offsets --to-latest --execute
+2026-10-02T15:22:24-0300 bast-01 AUD-771376 user=root tty=pts/3 cwd=/home/root cmd=systemctl status node_exporter
+2026-10-02T15:38:16-0300 bast-01 AUD-771380 user=cmoraga tty=pts/2 cwd=/home/cmoraga cmd=kafka-topics.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --topic fare.taps.v2
+2026-10-02T15:51:16-0300 bast-01 AUD-771383 user=cmoraga tty=pts/2 cwd=/home/cmoraga cmd=kafka-topics.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --topic fare.taps.v2
+2026-10-02T16:12:11-0300 bast-01 AUD-771385 user=cmoraga tty=pts/4 cwd=/home/cmoraga cmd=kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --list
+2026-10-02T16:34:19-0300 bast-01 AUD-771388 user=ialarcon tty=pts/3 cwd=/home/ialarcon cmd=df -h /data/kafka
+2026-10-02T16:51:54-0300 bast-01 AUD-771391 user=ialarcon tty=pts/2 cwd=/home/ialarcon cmd=df -h /data/kafka
+2026-10-02T17:10:10-0300 bast-01 AUD-771395 user=root tty=pts/5 cwd=/home/root cmd=systemctl status node_exporter
+2026-10-02T17:33:15-0300 bast-01 AUD-771396 user=ialarcon tty=pts/3 cwd=/home/ialarcon cmd=ls -l /var/log/kafka
+2026-10-02T17:47:47-0300 bast-01 AUD-771398 user=cmoraga tty=pts/4 cwd=/home/cmoraga cmd=kafka-topics.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --topic fare.taps.v2
+2026-10-02T18:10:39-0300 bast-01 AUD-771401 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T18:22:46-0300 bast-01 AUD-771402 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T18:33:56-0300 bast-01 AUD-771406 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T18:57:20-0300 bast-01 AUD-771408 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T19:22:33-0300 bast-01 AUD-771412 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T19:45:05-0300 bast-01 AUD-771413 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T19:58:34-0300 bast-01 AUD-771416 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T20:17:35-0300 bast-01 AUD-771417 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T20:38:45-0300 bast-01 AUD-771418 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T21:03:58-0300 bast-01 AUD-771420 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T21:21:07-0300 bast-01 AUD-771423 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T21:46:55-0300 bast-01 AUD-771427 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T21:58:15-0300 bast-01 AUD-771430 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T22:15:28-0300 bast-01 AUD-771433 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T22:27:18-0300 bast-01 AUD-771436 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T22:35:24-0300 bast-01 AUD-771438 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T22:50:45-0300 bast-01 AUD-771439 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T23:12:00-0300 bast-01 AUD-771441 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-02T23:27:02-0300 bast-01 AUD-771442 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-02T23:46:37-0300 bast-01 AUD-771446 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T00:11:53-0300 bast-01 AUD-771448 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T00:32:37-0300 bast-01 AUD-771451 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T00:54:23-0300 bast-01 AUD-771452 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T01:19:25-0300 bast-01 AUD-771456 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T01:45:00-0300 bast-01 AUD-771458 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T02:04:47-0300 bast-01 AUD-771460 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T02:21:23-0300 bast-01 AUD-771463 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T02:43:22-0300 bast-01 AUD-771464 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T02:52:49-0300 bast-01 AUD-771468 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T03:16:36-0300 bast-01 AUD-771469 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T03:29:57-0300 bast-01 AUD-771472 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T03:40:35-0300 bast-01 AUD-771474 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T03:52:46-0300 bast-01 AUD-771478 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T04:11:24-0300 bast-01 AUD-771480 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T04:23:07-0300 bast-01 AUD-771484 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T04:35:28-0300 bast-01 AUD-771488 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T04:52:01-0300 bast-01 AUD-771491 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T05:13:17-0300 bast-01 AUD-771493 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T05:38:37-0300 bast-01 AUD-771496 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T05:59:40-0300 bast-01 AUD-771499 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T06:07:49-0300 bast-01 AUD-771500 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T06:27:02-0300 bast-01 AUD-771504 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T06:51:28-0300 bast-01 AUD-771507 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T07:11:15-0300 bast-01 AUD-771509 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T07:24:51-0300 bast-01 AUD-771513 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T07:38:24-0300 bast-01 AUD-771516 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T07:46:58-0300 bast-01 AUD-771519 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T07:58:49-0300 bast-01 AUD-771520 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T08:23:13-0300 bast-01 AUD-771523 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T08:36:36-0300 bast-01 AUD-771527 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T09:01:56-0300 bast-01 AUD-771529 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T09:18:45-0300 bast-01 AUD-771532 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T09:39:50-0300 bast-01 AUD-771534 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T09:53:48-0300 bast-01 AUD-771537 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T10:07:42-0300 bast-01 AUD-771539 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T10:23:26-0300 bast-01 AUD-771540 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T10:36:16-0300 bast-01 AUD-771541 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T10:48:47-0300 bast-01 AUD-771542 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T11:00:10-0300 bast-01 AUD-771546 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T11:14:35-0300 bast-01 AUD-771550 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T11:34:47-0300 bast-01 AUD-771552 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T11:57:15-0300 bast-01 AUD-771556 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T12:15:18-0300 bast-01 AUD-771557 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T12:37:14-0300 bast-01 AUD-771560 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T12:54:17-0300 bast-01 AUD-771562 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T13:06:08-0300 bast-01 AUD-771566 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T13:25:51-0300 bast-01 AUD-771569 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T13:38:19-0300 bast-01 AUD-771572 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T13:59:32-0300 bast-01 AUD-771575 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T14:17:56-0300 bast-01 AUD-771579 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T14:26:58-0300 bast-01 AUD-771582 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T14:46:09-0300 bast-01 AUD-771586 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T15:11:57-0300 bast-01 AUD-771590 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T15:29:01-0300 bast-01 AUD-771592 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T15:39:03-0300 bast-01 AUD-771594 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T15:52:05-0300 bast-01 AUD-771596 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T16:16:41-0300 bast-01 AUD-771598 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T16:32:49-0300 bast-01 AUD-771602 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T16:51:03-0300 bast-01 AUD-771604 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T17:12:09-0300 bast-01 AUD-771605 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T17:29:08-0300 bast-01 AUD-771608 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T17:40:03-0300 bast-01 AUD-771611 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T18:03:35-0300 bast-01 AUD-771615 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T18:28:37-0300 bast-01 AUD-771617 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T18:44:29-0300 bast-01 AUD-771618 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T18:53:58-0300 bast-01 AUD-771620 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T19:06:36-0300 bast-01 AUD-771624 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T19:20:38-0300 bast-01 AUD-771626 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T19:36:13-0300 bast-01 AUD-771627 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T20:00:36-0300 bast-01 AUD-771628 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T20:18:03-0300 bast-01 AUD-771631 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T20:26:20-0300 bast-01 AUD-771635 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T20:46:24-0300 bast-01 AUD-771637 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T20:57:49-0300 bast-01 AUD-771641 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T21:17:13-0300 bast-01 AUD-771643 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T21:37:21-0300 bast-01 AUD-771646 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T21:54:13-0300 bast-01 AUD-771650 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T22:18:03-0300 bast-01 AUD-771654 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T22:42:18-0300 bast-01 AUD-771656 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-03T23:05:54-0300 bast-01 AUD-771660 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T23:14:35-0300 bast-01 AUD-771664 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T23:27:22-0300 bast-01 AUD-771666 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-03T23:45:28-0300 bast-01 AUD-771668 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T00:03:45-0300 bast-01 AUD-771672 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T00:19:34-0300 bast-01 AUD-771674 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T00:33:22-0300 bast-01 AUD-771678 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T00:44:54-0300 bast-01 AUD-771682 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T00:55:59-0300 bast-01 AUD-771685 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T01:05:39-0300 bast-01 AUD-771688 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T01:20:05-0300 bast-01 AUD-771691 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T01:39:40-0300 bast-01 AUD-771694 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T01:49:24-0300 bast-01 AUD-771697 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T02:09:35-0300 bast-01 AUD-771698 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T02:30:00-0300 bast-01 AUD-771699 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T02:46:24-0300 bast-01 AUD-771703 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T02:58:05-0300 bast-01 AUD-771705 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T03:17:25-0300 bast-01 AUD-771708 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T03:26:27-0300 bast-01 AUD-771710 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T03:43:02-0300 bast-01 AUD-771712 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T03:52:18-0300 bast-01 AUD-771715 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T04:13:56-0300 bast-01 AUD-771716 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T04:33:35-0300 bast-01 AUD-771720 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T04:57:55-0300 bast-01 AUD-771724 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T05:18:10-0300 bast-01 AUD-771726 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T05:30:30-0300 bast-01 AUD-771727 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T05:48:33-0300 bast-01 AUD-771731 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T06:07:52-0300 bast-01 AUD-771734 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T06:28:46-0300 bast-01 AUD-771736 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T06:46:15-0300 bast-01 AUD-771738 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T07:08:27-0300 bast-01 AUD-771739 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T07:20:00-0300 bast-01 AUD-771743 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T07:45:27-0300 bast-01 AUD-771746 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T08:02:41-0300 bast-01 AUD-771748 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T08:20:15-0300 bast-01 AUD-771749 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T08:43:25-0300 bast-01 AUD-771751 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T08:55:51-0300 bast-01 AUD-771753 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T09:12:17-0300 bast-01 AUD-771755 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T09:28:28-0300 bast-01 AUD-771756 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T09:53:28-0300 bast-01 AUD-771758 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T10:19:19-0300 bast-01 AUD-771762 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T10:30:47-0300 bast-01 AUD-771764 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T10:43:32-0300 bast-01 AUD-771766 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T10:58:11-0300 bast-01 AUD-771769 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T11:06:42-0300 bast-01 AUD-771773 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T11:27:22-0300 bast-01 AUD-771775 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T11:44:47-0300 bast-01 AUD-771776 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T11:58:20-0300 bast-01 AUD-771779 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T12:23:02-0300 bast-01 AUD-771781 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T12:44:46-0300 bast-01 AUD-771783 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T12:57:48-0300 bast-01 AUD-771785 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T13:14:41-0300 bast-01 AUD-771789 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T13:40:18-0300 bast-01 AUD-771791 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T13:48:27-0300 bast-01 AUD-771793 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T13:57:49-0300 bast-01 AUD-771794 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T14:09:34-0300 bast-01 AUD-771798 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T14:31:10-0300 bast-01 AUD-771801 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T14:40:43-0300 bast-01 AUD-771805 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T14:53:47-0300 bast-01 AUD-771806 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T15:11:23-0300 bast-01 AUD-771809 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T15:20:12-0300 bast-01 AUD-771812 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T15:35:11-0300 bast-01 AUD-771815 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T15:51:54-0300 bast-01 AUD-771819 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T16:00:41-0300 bast-01 AUD-771822 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T16:24:06-0300 bast-01 AUD-771825 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T16:47:08-0300 bast-01 AUD-771827 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T17:08:23-0300 bast-01 AUD-771831 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T17:24:49-0300 bast-01 AUD-771833 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T17:34:43-0300 bast-01 AUD-771836 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T17:50:53-0300 bast-01 AUD-771838 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T18:08:22-0300 bast-01 AUD-771842 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T18:17:56-0300 bast-01 AUD-771846 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T18:39:06-0300 bast-01 AUD-771850 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T18:58:38-0300 bast-01 AUD-771852 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T19:22:03-0300 bast-01 AUD-771856 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T19:46:55-0300 bast-01 AUD-771858 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T20:06:41-0300 bast-01 AUD-771861 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T20:32:23-0300 bast-01 AUD-771864 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T20:51:13-0300 bast-01 AUD-771867 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T21:13:37-0300 bast-01 AUD-771870 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T21:38:46-0300 bast-01 AUD-771871 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T22:01:40-0300 bast-01 AUD-771875 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T22:19:12-0300 bast-01 AUD-771879 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T22:42:54-0300 bast-01 AUD-771883 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T23:05:48-0300 bast-01 AUD-771886 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T23:14:51-0300 bast-01 AUD-771889 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-04T23:35:57-0300 bast-01 AUD-771890 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-04T23:49:57-0300 bast-01 AUD-771892 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T00:13:33-0300 bast-01 AUD-771896 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T00:25:43-0300 bast-01 AUD-771900 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T00:36:50-0300 bast-01 AUD-771901 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T01:00:50-0300 bast-01 AUD-771905 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T01:16:02-0300 bast-01 AUD-771909 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T01:31:04-0300 bast-01 AUD-771913 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T01:55:36-0300 bast-01 AUD-771915 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T02:07:33-0300 bast-01 AUD-771918 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T02:28:05-0300 bast-01 AUD-771921 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T02:42:30-0300 bast-01 AUD-771924 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T03:05:31-0300 bast-01 AUD-771928 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T03:24:52-0300 bast-01 AUD-771931 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T03:40:40-0300 bast-01 AUD-771934 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T04:05:38-0300 bast-01 AUD-771935 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T04:19:41-0300 bast-01 AUD-771938 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T04:37:04-0300 bast-01 AUD-771941 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T05:00:20-0300 bast-01 AUD-771945 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T05:10:04-0300 bast-01 AUD-771947 user=ialarcon tty=pts/5 cwd=/home/ialarcon cmd=ssh kfk-1.metrocordillera.example sudo systemctl restart kafka
+2026-10-05T05:20:26-0300 bast-01 AUD-771949 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T05:22:04-0300 bast-01 AUD-771951 user=ialarcon tty=pts/4 cwd=/home/ialarcon cmd=ssh kfk-2.metrocordillera.example sudo systemctl restart kafka
+2026-10-05T05:32:02-0300 bast-01 AUD-771952 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T05:34:04-0300 bast-01 AUD-771953 user=ialarcon tty=pts/1 cwd=/home/ialarcon cmd=ssh kfk-3.metrocordillera.example sudo systemctl restart kafka
+2026-10-05T05:41:24-0300 bast-01 AUD-771955 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T05:49:30-0300 bast-01 AUD-771956 user=ialarcon tty=pts/3 cwd=/home/ialarcon cmd=kafka-leader-election.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --election-type preferred --all-topic-partitions
+2026-10-05T06:02:09-0300 bast-01 AUD-771960 user=cmoraga tty=pts/3 cwd=/home/cmoraga cmd=kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --group connect-fare-sink-dwh
+2026-10-05T06:04:02-0300 bast-01 AUD-771962 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T06:21:36-0300 bast-01 AUD-771964 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T06:40:50-0300 bast-01 AUD-771968 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T06:57:19-0300 bast-01 AUD-771972 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T07:06:44-0300 bast-01 AUD-771976 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T07:16:34-0300 bast-01 AUD-771977 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T07:38:53-0300 bast-01 AUD-771981 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T07:57:25-0300 bast-01 AUD-771982 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T08:07:32-0300 bast-01 AUD-771984 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T08:28:47-0300 bast-01 AUD-771986 user=cmoraga tty=pts/4 cwd=/home/cmoraga cmd=kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --list
+2026-10-05T08:39:34-0300 bast-01 AUD-771989 user=cmoraga tty=pts/5 cwd=/home/cmoraga cmd=kafka-topics.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --topic fare.taps.v2
+2026-10-05T09:01:52-0300 bast-01 AUD-771991 user=jpvaldes tty=pts/4 cwd=/home/jpvaldes cmd=psql -h dwh.metrocordillera.example -U ro -c "select count(*) from fares.tap where event_hour >= current_date"
+2026-10-05T09:14:12-0300 bast-01 AUD-771994 user=jpvaldes tty=pts/2 cwd=/home/jpvaldes cmd=psql -h dwh.metrocordillera.example -U ro -c "select count(*) from fares.tap where event_hour >= current_date"
+2026-10-05T09:23:51-0300 bast-01 AUD-771995 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T09:37:38-0300 bast-01 AUD-771999 user=cmoraga tty=pts/3 cwd=/home/cmoraga cmd=kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --group connect-fare-sink-dwh
+2026-10-05T09:39:02-0300 bast-01 AUD-772002 user=cmoraga tty=pts/5 cwd=/home/cmoraga cmd=curl -s http://connect-1.metrocordillera.example:8083/connectors/fare-sink-dwh/status
+2026-10-05T09:40:12-0300 bast-01 AUD-772005 user=cmoraga tty=pts/4 cwd=/home/cmoraga cmd=curl -s -X PUT http://connect-1.metrocordillera.example:8083/connectors/fare-sink-dwh/stop
+2026-10-05T09:43:02-0300 bast-01 AUD-772007 user=cmoraga tty=pts/5 cwd=/home/cmoraga cmd=kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --group connect-fare-sink-dwh --topic fare.taps.v2 --reset-offsets --to-datetime 2026-10-05T09:15:00.000 --execute
+2026-10-05T09:44:03-0300 bast-01 AUD-772008 user=cmoraga tty=pts/1 cwd=/home/cmoraga cmd=kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --group connect-fare-sink-dwh
+2026-10-05T09:45:37-0300 bast-01 AUD-772010 user=cmoraga tty=pts/1 cwd=/home/cmoraga cmd=curl -s -X PUT -H "Content-Type: application/json" -d @fare-sink-dwh.json http://connect-1.metrocordillera.example:8083/connectors/fare-sink-dwh/config
+2026-10-05T09:46:20-0300 bast-01 AUD-772012 user=cmoraga tty=pts/5 cwd=/home/cmoraga cmd=curl -s -X PUT http://connect-1.metrocordillera.example:8083/connectors/fare-sink-dwh/resume
+2026-10-05T09:49:24-0300 bast-01 AUD-772015 user=ialarcon tty=pts/5 cwd=/home/ialarcon cmd=df -h /data/kafka
+2026-10-05T10:15:19-0300 bast-01 AUD-772019 user=jpvaldes tty=pts/1 cwd=/home/jpvaldes cmd=tail -n 200 /var/log/connect/worker.log
+2026-10-05T10:21:31-0300 bast-01 AUD-772021 user=cmoraga tty=pts/1 cwd=/home/cmoraga cmd=kafka-consumer-groups.sh --bootstrap-server kfk-1.metrocordillera.example:9092 --describe --group connect-fare-sink-dwh
+2026-10-05T10:26:30-0300 bast-01 AUD-772024 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_disk -w 15% -c 8% -p /data
+2026-10-05T10:36:07-0300 bast-01 AUD-772026 user=jpvaldes tty=pts/4 cwd=/home/jpvaldes cmd=tail -n 200 /var/log/connect/worker.log
+2026-10-05T10:59:05-0300 bast-01 AUD-772027 user=monitor tty=? cwd=/home/monitor cmd=/usr/lib/nagios/plugins/check_procs -c 1: -C java
+2026-10-05T11:14:53-0300 bast-01 AUD-772031 user=jpvaldes tty=pts/4 cwd=/home/jpvaldes cmd=tail -n 200 /var/log/connect/worker.log

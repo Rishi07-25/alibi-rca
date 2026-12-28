@@ -1,0 +1,10 @@
+{
+  "incident": "b6_02",
+  "verdict": "incident",
+  "cause": [
+    "CHG0048817"
+  ],
+  "class": "permissions",
+  "explanation": "POD_Load_Deliveries fails with error 229 (SELECT denied on PODStore.dbo.tblDelivery) from the 18:30 run on 17 November, three and a half hours before the patch, while jobs under other accounts keep working. The access recertification closed at 18:10 lists KESTREL\\svc_etl_pod among the accounts removed from GRP-SQL-POD-READ.",
+  "tempting_wrong_answer": "The SQL Server CU21 patch and restart at 22:00 the same evening, with lock and slow I/O errors after it (CHG0048811)."
+}

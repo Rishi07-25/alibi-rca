@@ -1,0 +1,6 @@
+Nº;Título;Descrição;Sistema;Tipo;Início;Fim;Responsável;Estado
+RDM-2279;Renovação do certificado do portal de reporting;Certificado anual do Oracle Analytics.;OBI-PRD;Normal;25/11/2026 20:00;25/11/2026 20:25;Telmo Varandas;Fechada
+RDM-2284;Aumento do PGA no LITDWH;pga_aggregate_target de 64G para 96G. Obriga a reinício da instância.;LITDWH;Normal;02/12/2026 21:30;02/12/2026 21:33;Celeste Mourinha;Fechada
+RDM-2288;Novo relatório de cartões por comerciante;Publicação de relatório, sem alteração de modelo.;OBI-PRD;Padrão;02/12/2026 17:15;02/12/2026 17:20;Telmo Varandas;Fechada
+RDM-2291;Reprocessamento de extratos 2018-2023;Pedido da Auditoria. INSERT em DWH.FT_EXTRATO_MOV com 16 sessões paralelas a partir do arquivo, serviço EXTRATOS_HIST. Estimativa 3,1 mil milhões de movimentos. Correr durante a noite até terminar.;LITDWH;Normal;02/12/2026 22:05;;Baltazar Quintela;Em execução
+RDM-2293;Atualização do agente de backup;Novo agente nos nós de backup do ambiente de testes.;BKP-TST;Padrão;03/12/2026 10:00;03/12/2026 12:00;Noémia Travassos;Agendada

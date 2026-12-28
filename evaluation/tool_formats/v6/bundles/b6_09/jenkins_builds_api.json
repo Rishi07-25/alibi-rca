@@ -1,0 +1,719 @@
+{
+ "_class": "org.jenkinsci.plugins.workflow.job.WorkflowJob",
+ "fullName": "etl/stock-snapshot-nightly",
+ "builds": [
+  {
+   "number": 1484,
+   "displayName": "#1484",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1792649704000,
+   "duration": 414312,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "a2c86fa6e7c4d43de5b3ed842094984a0c90eb24"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1483,
+   "displayName": "#1483",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1792563304000,
+   "duration": 473276,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "a2c86fa6e7c4d43de5b3ed842094984a0c90eb24"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1482,
+   "displayName": "#1482",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1792476907000,
+   "duration": 453005,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "738734263c25f93beb4b11ab662b7fccad6d1660"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1481,
+   "displayName": "#1481",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1792390502000,
+   "duration": 424915,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1480,
+   "displayName": "#1480",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1792304104000,
+   "duration": 430277,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1479,
+   "displayName": "#1479",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1792217708000,
+   "duration": 411507,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1478,
+   "displayName": "#1478",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1792131301000,
+   "duration": 486886,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1477,
+   "displayName": "#1477",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1792044905000,
+   "duration": 465800,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1476,
+   "displayName": "#1476",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791958505000,
+   "duration": 445558,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1475,
+   "displayName": "#1475",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791872105000,
+   "duration": 411431,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1474,
+   "displayName": "#1474",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791785701000,
+   "duration": 485194,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1473,
+   "displayName": "#1473",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791699305000,
+   "duration": 461531,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1472,
+   "displayName": "#1472",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791612901000,
+   "duration": 436290,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1471,
+   "displayName": "#1471",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791526503000,
+   "duration": 411338,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1470,
+   "displayName": "#1470",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791440104000,
+   "duration": 490841,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1469,
+   "displayName": "#1469",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791353707000,
+   "duration": 440585,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1468,
+   "displayName": "#1468",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791267305000,
+   "duration": 444542,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1467,
+   "displayName": "#1467",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791180904000,
+   "duration": 415661,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1466,
+   "displayName": "#1466",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791094504000,
+   "duration": 498750,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1465,
+   "displayName": "#1465",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1791030601000,
+   "duration": 441000,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by user Harlan Voss"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1464,
+   "displayName": "#1464",
+   "result": "FAILURE",
+   "building": false,
+   "timestamp": 1791008101000,
+   "duration": 32000,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1463,
+   "displayName": "#1463",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1790921706000,
+   "duration": 427252,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1462,
+   "displayName": "#1462",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1790835301000,
+   "duration": 410473,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1461,
+   "displayName": "#1461",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1790748903000,
+   "duration": 495757,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1460,
+   "displayName": "#1460",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1790662507000,
+   "duration": 428033,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1459,
+   "displayName": "#1459",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1790576107000,
+   "duration": 418414,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1458,
+   "displayName": "#1458",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1790489704000,
+   "duration": 491262,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1457,
+   "displayName": "#1457",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1790403307000,
+   "duration": 473957,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1456,
+   "displayName": "#1456",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1790316905000,
+   "duration": 498285,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1455,
+   "displayName": "#1455",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1790230504000,
+   "duration": 411258,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  },
+  {
+   "number": 1454,
+   "displayName": "#1454",
+   "result": "SUCCESS",
+   "building": false,
+   "timestamp": 1790144104000,
+   "duration": 495094,
+   "builtOn": "etl-agent-2",
+   "actions": [
+    {
+     "causes": [
+      {
+       "shortDescription": "Started by timer"
+      }
+     ]
+    },
+    {
+     "lastBuiltRevision": {
+      "SHA1": "07238840109802dbe479d484e345e6a590048035"
+     }
+    }
+   ]
+  }
+ ]
+}
