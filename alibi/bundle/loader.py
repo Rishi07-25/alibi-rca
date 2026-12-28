@@ -11,11 +11,12 @@ from datetime import UTC, datetime
 from pathlib import PurePosixPath
 from typing import Any
 
-from alibi.bundle import formats
+from alibi.bundle import formats, prose, tables
 from alibi.bundle.parse import ParseError, Record, as_float, as_list, get, get_ending, raw_structure, structured
 from alibi.bundle.records import (
     Alert,
     Bundle,
+    CalendarEntry,
     CatalogEntry,
     Change,
     ExternalEvent,
@@ -27,6 +28,7 @@ from alibi.bundle.records import (
     RunRecord,
     Signal,
 )
+from alibi.clock import find_time, month_first, stated_zone
 from alibi.evidence import EvidenceItem
 from alibi.gateway import AccessDenied, ReadOnlyGateway
 from alibi.investigate.lineage import norm
@@ -48,6 +50,7 @@ COMPONENT_KEYS += (
     "container",
     "function",
 )
+CHANGE_ID_KEYS = ("id", "change_id", "sha", "commit", "hash", "number", "key")
 VERSION_KEYS = ("revision", "version", "image_tag", "tag", "release")
 READ_ONLY_ACTIONS = ("read", "get", "list", "describe", "login", "lookup")
 SEGMENT_KEYS = ("segment", "hub", "region", "partition", "dimension", "label", "site", "tenant")
@@ -92,6 +95,10 @@ _PLAIN_FILE_NAMES = (
 _PLAIN_FILE_NAMES += ("schema", "export", "deployment", "encoder", "writer", "reader", "fetch", "client", "service", "model")
 _PLAIN_FILE_NAMES += ("requirements", "package", "pyproject", "pom", "build", "dockerfile", "chart", "main_test")
 SAME_RUN_SECONDS = 120
+MAX_CONTEXT = 1500  # characters of a stack trace kept with its error line
+_INNER_ERROR = re.compile(
+    r"(?<![\w=\"'])(?:ERROR|FATAL)(?![\w=])|\b[A-Z]\w+ Error in\b"
+)  # another tool's line inside an INFO line
 
 CHANGE_KIND_WORDS = {
     "permission": ("permission", "iam", "role", "acl", "access", "credential", "grant", "revoke", "service account", "key rotat"),
@@ -133,6 +140,7 @@ def load_bundle(gateway: ReadOnlyGateway, name: str) -> Bundle:
         except (AccessDenied, FileNotFoundError, OSError) as exc:
             bundle.problems.append(f"{relpath}: could not read ({exc})")
             continue
+        bundle.time_styles[relpath] = (stated_zone(text), month_first(text))
         try:
             kind, reason = _ingest(bundle, gateway, relpath, text, signal_candidates, diffs)
             code_lineage += _code_lineage(gateway, relpath, text)
@@ -151,6 +159,8 @@ def load_bundle(gateway: ReadOnlyGateway, name: str) -> Bundle:
         bundle.problems.append("no lineage file; lineage was read from the SQL and workflow code")
     if not bundle.runs:
         _runs_from_logs(bundle)
+    if not bundle.metrics:
+        bundle.metrics = bundle.run_numbers
     _name_after_tables(bundle, built)
     _choose_signal(bundle, gateway, signal_candidates)
     bundle.logs.sort(key=lambda r: r.ts or _EPOCH0)
@@ -166,13 +176,18 @@ def _hint(relpath: str) -> str | None:
     lower = relpath.lower()
     stem = PurePosixPath(lower).name
     for kind, words in NAME_HINTS:
-        if any(w in stem for w in words):
+        if any(_names(w, stem) for w in words):
             return kind
     parent = "/".join(PurePosixPath(lower).parts[:-1])
     for kind, words in NAME_HINTS:
-        if any(w in parent for w in words):
+        if any(_names(w, parent) for w in words):
             return kind
     return None
+
+
+def _names(word: str, text: str) -> bool:
+    """A short word has to stand at the start of a part of the name, so "slo" is not found inside a longer word."""
+    return re.search(rf"(?<![a-z]){word}", text) is not None if len(word) <= 3 else word in text
 
 
 def _ingest(
@@ -207,9 +222,26 @@ def _ingest(
         if known is not None:
             name, items = known
             return _dispatch_known(bundle, gw, relpath, items, signal_candidates), f"{fmt}; {name}"
+        records = tables.zoned(records)
         kind = _structured_kind(hint, records, relpath, text)
+        shape = _by_columns(bundle, gw, relpath, kind, hint, records)
+        if shape is not None:
+            return shape, f"{fmt}; column contents"
         _dispatch(bundle, gw, relpath, text, kind, records, signal_candidates)
         return kind, f"{fmt}; {'name hint' if kind == hint else 'content'}"
+    entries = prose.calendar_entries(text) if "BEGIN:VCALENDAR" in text[:200] else []
+    if entries:
+        for first, last, title, start, end in entries:
+            bundle.calendar.append(
+                CalendarEntry(gw.store.line_id(relpath, first, last), title, start.replace(tzinfo=UTC), end.replace(tzinfo=UTC))
+            )
+        return "calendar", f"calendar file ({len(entries)} entries)"
+    applied = formats.infra_output(text)
+    if applied:
+        when = prose.reported_at(text)
+        for rec, first, last in applied:
+            _change(bundle, relpath, gw.store.line_id(relpath, first, last), rec | {"applied_at": when})
+        return "changes", f"Terraform output ({len(applied)} resources)"
     if _is_log(text):
         n = _parse_text_log(bundle, relpath, text)
         return "logs", f"text log ({n} timestamped lines)"
@@ -220,6 +252,9 @@ def _ingest(
     ):
         signal_candidates.append((0 if hint == "signal" else 1, relpath, text))
         return "signal", "name hint, plain text"
+    drawn = [(rec, line) for rec, line in tables.zoned(tables.text_tables(text))]  # type: ignore[arg-type]
+    if drawn and (shape := _by_columns(bundle, gw, relpath, "unknown", None, drawn)) is not None:
+        return shape, "table in plain text"
     if hint == "lineage" and "->" in text:
         _parse_arrow_lineage(bundle, relpath, text)
         return "lineage", "arrow edges"
@@ -230,6 +265,95 @@ def _ingest(
         bundle.config_files.append(relpath)
         return "config", "config file extension"
     return "unknown", "not recognised; available to search"
+
+
+_READABLE = ("runs", "changes", "metrics")
+
+
+def _by_columns(
+    bundle: Bundle, gw: ReadOnlyGateway, relpath: str, kind: str, hint: str | None, records: list[tuple[Record, int | None]]
+) -> str | None:
+    """Load a table by what its columns hold, when its names did not say it all. None leaves it to the usual readers."""
+    if records and any(isinstance(v, list) for v in records[0][0].values()):  # the time may sit in a list of targets
+        records = [(rec | {"first_time": t} if (t := _time_inside(rec)) else rec, line) for rec, line in records]
+    rows = [rec for rec, _ in records]
+    if kind not in (*_READABLE, "unknown", "catalog", "schema", "maintenance") or len(rows) < 2:
+        return None
+    if kind in _READABLE and _reads_well(kind, rows):
+        return None
+    shape = tables.profile(rows, bundle.time_styles.get(relpath, (None, False))[1])
+    found = shape.kind()
+    if found is None or (kind in ("catalog", "maintenance", "schema") and not (found == "changes" or found == "metrics")):
+        return None
+    if kind in ("runs", "changes") and found != kind:
+        return None
+    if found == "metrics":
+        _wide_table(bundle, gw, relpath, records, shape)
+        return "metrics"
+    columns = tables.named_columns(found, shape)
+    if get(rows[0], *COMPONENT_KEYS) is not None:
+        columns.pop("component", None)
+    for i, (rec, line) in enumerate(records):
+        eid = _rid(gw, relpath, rec, line, i)
+        full = tables.fill(rec, columns)
+        if found == "changes" and not shape.sentences:  # a list of releases: every cell together says what changed
+            full |= {"summary": _all_text(rec)}
+        _HANDLERS[found](bundle, relpath, eid, full)
+    if found == "runs":
+        for column in shape.numbers:
+            for i, (rec, line) in enumerate(records):
+                value, (ts, _) = as_float(rec.get(column)), _ts(bundle, relpath, rec.get(columns["ts"]))
+                if value is not None and ts is not None:
+                    job = _str(rec.get(columns.get("job", ""))) or _stem(relpath)
+                    bundle.run_numbers.append(MetricPoint(_rid(gw, relpath, rec, line, i), ts, column, value, job))
+    return found
+
+
+def _reads_well(kind: str, rows: list[Record]) -> bool:
+    """Do the usual field names already give what this kind of record needs?"""
+    probe = Bundle(name="probe")
+    sample = rows[:: max(1, len(rows) // 5)][:5]
+    if kind == "metrics":
+        labelled = {str(k).lower() for k in (*SEGMENT_KEYS, *COMPONENT_KEYS)}
+        if any(get(r, "value", "val", "y") is not None and get(r, "metric", "metric_name", "name", "series") for r in sample):
+            return True
+        shape = tables.profile(rows)
+        split = tables.label_columns(rows, shape) if shape.times else []
+        return bool(shape.times) and shape.times[0].lower() in TS_KEYS and all(c.lower() in labelled for c in split)
+    for rec in sample:
+        _HANDLERS[kind](probe, "probe", "probe", rec)
+    if kind == "runs":
+        return any(r.started_at and r.status != "unknown" and r.job != "probe" for r in probe.runs)
+    return bool(probe.changes) and any(c.ts and c.summary for c in probe.changes)
+
+
+def _wide_table(
+    bundle: Bundle, gw: ReadOnlyGateway, relpath: str, records: list[tuple[Record, int | None]], shape: tables.Profile
+) -> None:
+    """A column of times and several columns of numbers, perhaps split by a label. Each column and label is a series.
+
+    With a split, the total over all labels is a series as well, because a label that vanishes leaves no row behind.
+    """
+    split = tables.label_columns([rec for rec, _ in records], shape)
+    component = re.sub(r"[\W_]*\d{4,}[\d\W_]*$", "", _stem(relpath)) or _stem(relpath)
+    totals: dict[tuple[str, datetime], tuple[float, list[int]]] = {}
+    for i, (rec, line) in enumerate(records):
+        ts, _ = _ts(bundle, relpath, rec.get(shape.times[0]))
+        if ts is None:
+            continue
+        eid = _rid(gw, relpath, rec, line, i)
+        segment = " / ".join(str(rec.get(c)) for c in split) or None
+        for column in shape.numbers:
+            value = as_float(rec.get(column))
+            if value is None:
+                continue
+            bundle.metrics.append(MetricPoint(eid, ts, column, value, component, segment))
+            if split:
+                before, where = totals.get((column, ts), (0.0, []))
+                totals[(column, ts)] = (before + value, [*where, line or 0])
+    for (column, ts), (value, where) in totals.items():
+        eid = gw.store.line_id(relpath, min(where), max(where)) if min(where) else f"{relpath}#r0"
+        bundle.metrics.append(MetricPoint(eid, ts, column, value, component, None))
 
 
 def _whole(relpath: str, text: str) -> Any:
@@ -283,11 +407,27 @@ def _dispatch_known(
     return max(kinds, key=lambda k: kinds[k]) if kinds else "unknown"
 
 
+_MAYBE_TIME = re.compile(r"^\[?(?:\d{1,4}[/.\- ]|[A-Z][a-z]{2}[ ,])")
+
+
+def _leading_time(line: str) -> tuple[str, int] | None:
+    """The time that a log line starts with, and where the rest of the line begins."""
+    m = LEADING_TS.match(line)
+    if m:
+        return m.group("ts"), m.end()
+    if not _MAYBE_TIME.match(line):
+        return None
+    found = find_time(line[:48])
+    if found is None or found[2] > 5 or ":" not in line[found[2] : found[3]]:
+        return None
+    return line[found[2] : found[3]], found[3]
+
+
 def _is_log(text: str) -> bool:
     lines = [ln for ln in text.splitlines() if ln.strip()][:200]
     if not lines:
         return False
-    stamped = sum(1 for ln in lines if LEADING_TS.match(ln.strip()))
+    stamped = sum(1 for ln in lines if _leading_time(ln.strip()) is not None)
     return stamped / len(lines) >= 0.3
 
 
@@ -374,8 +514,9 @@ def _rid(gw: ReadOnlyGateway, relpath: str, rec: Record, line: int | None, index
 
 
 def _ts(bundle: Bundle, relpath: str, value: Any) -> tuple[datetime | None, str | None]:
-    dt, assumed = parse_ts(value)
-    if assumed and relpath not in bundle.assumed_utc_sources:
+    zone, us_dates = bundle.time_styles.get(relpath.split("#", 1)[0], (None, False))
+    dt, assumed = parse_ts(value, zone or UTC, us_dates)
+    if assumed and zone is None and relpath not in bundle.assumed_utc_sources:
         bundle.assumed_utc_sources.append(relpath)
     return dt, (str(value) if value is not None else None)
 
@@ -403,6 +544,10 @@ def _dispatch(
     if kind != "metrics" and kind not in _HANDLERS:
         return
     numeric = _numeric_columns(records) if kind == "metrics" and records else []
+    if kind == "changes" and len(records) > 1 and get(records[0][0], *CHANGE_ID_KEYS) is None:
+        own = tables.profile([rec for rec, _ in records]).ids[:1]  # the tool's own number, whatever its column is called
+        columns = {"id": own[0]} if own else {}
+        records = [(tables.fill(rec, columns), line) for rec, line in records]
     for i, (rec, line) in enumerate(records):
         eid = _rid(gw, relpath, rec, line, i)
         if kind == "metrics":
@@ -436,6 +581,9 @@ def _log_record(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
             level=_level(str(get(rec, "level", "severity", "lvl") or "INFO")),
             component=_str(get(rec, *COMPONENT_KEYS, "logger")) or _stem(relpath),
             message=str(get(rec, "message", "msg", "text", "event") or ""),
+            context=" ".join(f"{k}={v}" for k, v in rec.items() if isinstance(v, str | int) and str(k).lower() not in TS_KEYS)[
+                :MAX_CONTEXT
+            ],
         )
     )
 
@@ -469,6 +617,7 @@ def _run(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
             status=str(
                 get(rec, "status", "state", "result")
                 or get_ending(rec, "status", "statename", "conclusion", "outcome")
+                or _from_exit_code(get(rec, "exit_code", "return_code", "exitcode", "rc"))
                 or "unknown"
             ).lower(),
             error=str(get(rec, "error", "message", "reason") or get_ending(rec, "errormessage", "message", "exception") or ""),
@@ -476,6 +625,21 @@ def _run(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
             segment=_str(get(rec, *SEGMENT_KEYS)),
         )
     )
+
+
+def _from_exit_code(value: Any) -> str | None:
+    code = as_float(value)
+    return None if code is None else "success" if code == 0 else f"failed (exit code {value})"
+
+
+def _time_inside(rec: Record) -> Any:
+    """The earliest time in the lists of a record, such as the first target that a rollout reached."""
+    found = []
+    for v in rec.values():
+        for item in v if isinstance(v, list) else []:
+            if isinstance(item, dict) and (t := get_ending(item, "timestamp", "date", "time", "at")):
+                found.append(t)
+    return min(found, key=str, default=None)
 
 
 def _change(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
@@ -486,11 +650,12 @@ def _change(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
         bundle,
         relpath,
         get(rec, "deployed_at", "applied_at", "committed_at", "merged_at", "start_date", "implemented_at", *TS_KEYS)
-        or get_ending(rec, "timestamp", "date", "time", "at"),
+        or get_ending(rec, "timestamp", "date", "time", "at")
+        or _time_inside(rec),
     )
     inline = str(get(rec, "diff", "patch") or "").strip()
     inline = "" if "\n" in inline else inline
-    summary = str(get(rec, "summary", "message", "description", "title", "subject") or get(rec, "change") or "")
+    summary = str(get(rec, "summary", "message", "description", "title", "subject") or get(rec, "change", "notes") or "")
     if inline and not get(rec, "summary", "message", "description"):
         summary = f"{summary}: {inline}".strip(": ")
     brief = str(get(rec, "short_description") or "")
@@ -502,9 +667,7 @@ def _change(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
         earlier = next((c.after for c in reversed(bundle.changes) if c.component == component and c.after), None)
     summary = summary or _all_text(rec)
     moved = _OLD_TO_NEW.match(inline) or _FROM_TO.search(summary)
-    cid = str(
-        get(rec, "id", "change_id", "sha", "commit", "hash", "number", "key") or f"{_stem(relpath)}-{len(bundle.changes) + 1}"
-    )
+    cid = str(get(rec, *CHANGE_ID_KEYS) or f"{_stem(relpath)}-{len(bundle.changes) + 1}")
     raw_kind = str(get(rec, "kind", "type", "change_type", "category") or "")
     files = as_list(get(rec, "files", "paths", "changed_files"))
     bundle.changes.append(
@@ -640,14 +803,18 @@ def _parse_text_log(bundle: Bundle, relpath: str, text: str) -> int:
     count = 0
     for i, line in enumerate(text.splitlines(), start=1):
         s = line.strip()
-        m = LEADING_TS.match(s)
-        if not m:
+        stamp = _leading_time(s)
+        if stamp is None:
+            if count and s and len(bundle.logs[-1].context) < MAX_CONTEXT:
+                bundle.logs[-1].context += f" {s}"
             continue
-        ts, raw = _ts(bundle, relpath, m.group("ts"))
-        rest = _LOG_SOURCE.sub("", s[m.end() :].strip(" -|]"))
+        ts, raw = _ts(bundle, relpath, stamp[0])
+        rest = _LOG_SOURCE.sub("", s[stamp[1] :].strip(" -|]"))
         lm = _LEVEL.search(rest[:40])
         level = _level(lm.group(1)) if lm else "INFO"
         after_level = rest[lm.end() :].strip(" -|:]") if lm else rest
+        if level == "INFO" and _INNER_ERROR.search(after_level):
+            level = "ERROR"
         component = default_component if _THREAD_THEN_LOGGER.match(after_level) else None
         for rx, target in (
             ()
@@ -822,7 +989,7 @@ def _parse_arrow_lineage(bundle: Bundle, relpath: str, text: str) -> None:
 def _choose_signal(bundle: Bundle, gw: ReadOnlyGateway, candidates: list[tuple[int, str, Any]]) -> None:
     candidates.sort(key=lambda c: (c[0], c[1]))
     if not candidates and len(bundle.alerts) <= 1:
-        candidates = _lone_notifications(bundle, gw)
+        candidates = _lone_notifications(bundle, gw) or _reports(bundle, gw)
     for _, eid, rec in candidates:
         signal = _signal_from(bundle, eid, rec)
         if signal is not None:
@@ -856,10 +1023,27 @@ def _lone_notifications(bundle: Bundle, gw: ReadOnlyGateway) -> list[tuple[int, 
     return out
 
 
+_PROSE = ("", ".txt", ".md", ".eml", ".msg", ".text")
+
+
+def _reports(bundle: Bundle, gw: ReadOnlyGateway) -> list[tuple[int, str, Any]]:
+    """Without an alert, the text that reads most like someone reporting a problem."""
+    found = []
+    for note in bundle.files:
+        path = PurePosixPath(note.path.lower())
+        if note.kind in ("unknown", "logs") and path.suffix in _PROSE and not any(w in path.name for w in _NOT_A_TICKET):
+            text = gw.read_text(note.path)
+            strength = prose.report_strength(text)
+            if strength and not (note.kind == "logs" and strength < 6):
+                found.append((-strength, note.path, text))
+    return [(2, path, text) for _, path, text in sorted(found)[:1]]
+
+
 def _signal_from(bundle: Bundle, eid: str, rec: Any) -> Signal | None:
     if isinstance(rec, str):
         m = re.search(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:?\d{2})?", rec)
-        ts, raw = _ts(bundle, eid, m.group(0) if m else None)
+        styles = bundle.time_styles.get(eid, (None, False))
+        ts, raw = _ts(bundle, eid, m.group(0) if m else prose.reported_at(rec, styles[1]))
         return Signal(eid, "error_alert", ts, raw, message=rec.strip()[:1000], name="text signal", free_text=True)
     if not isinstance(rec, dict):
         return None

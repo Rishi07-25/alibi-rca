@@ -30,6 +30,9 @@ def recognise(obj: Any, records: list[tuple[Record, int | None]]) -> tuple[str, 
             items = shape(obj)
             if items is not None:
                 return name, [(kind, rec, orig, None) for kind, rec, orig in items]
+    firing = [rec for rec, _ in records if _is_firing_alert(rec)]
+    if firing and len(firing) == len(records):
+        return "Alertmanager alerts", [(kind, rec, orig, None) for kind, rec, orig in _alert_list(firing)]
     for name, matches, convert in _PER_RECORD:
         hits = [(rec, line) for rec, line in records if matches(rec)]
         if hits and len(hits) * 2 >= len(records):
@@ -115,6 +118,39 @@ def _alertmanager(obj: Record) -> list[Item] | None:
         )
         out.append(("signal" if not out else "alerts", rec | {"fired_at": a.get("startsAt")}, a))
     return out
+
+
+def _is_firing_alert(r: Record) -> bool:
+    return isinstance(r.get("labels"), dict) and "startsAt" in r
+
+
+def _alert_list(rows: list[Record]) -> list[Item]:
+    """What the Alertmanager API returns: a bare list. An alert that is silenced or over is not the one to investigate."""
+    rows = sorted(rows, key=lambda r: (_d(r.get("status")).get("state") == "suppressed", _is_over(r)))
+    items = _alertmanager({"alerts": rows}) or []
+    first = rows[0]
+    return [("signal" if orig is first else "alerts", rec, orig) for _, rec, orig in items]
+
+
+def _is_over(r: Record) -> bool:
+    end = str(r.get("endsAt") or "")
+    return bool(end) and not end.startswith("0001") and str(r.get("updatedAt") or "") >= end
+
+
+def _is_monitor_event(r: Record) -> bool:
+    return "date_happened" in r and "title" in r
+
+
+def _monitor_event(r: Record) -> list[Item]:
+    tags = dict(t.split(":", 1) for t in r.get("tags") or [] if isinstance(t, str) and ":" in t)
+    rec = {
+        "name": r.get("title"),
+        "message": r.get("text"),
+        "fired_at": r.get("date_happened"),
+        "severity": r.get("alert_type"),
+        "component": component_from_labels(tags) or tags.get("host"),
+    }
+    return [("alerts", _compact(rec), r)]
 
 
 # --- metrics --------------------------------------------------------------------------------------------------
@@ -330,6 +366,47 @@ def _audit_entry(r: Record, proto: Record, ts: Any, component: str | None) -> li
     return [("changes", _compact(rec), r)]
 
 
+def _is_cloud_api_call(r: Record) -> bool:
+    return "eventSource" in r and "eventName" in r
+
+
+def _cloud_api_call(r: Record) -> list[Item]:
+    """One line of an API audit trail. A write is a change, a refusal is an error, and reading is neither."""
+    who = _d(r.get("userIdentity"))
+    actor = _first(who, "userName", "arn", "principalId", "type")
+    asked = _d(r.get("requestParameters"))
+    names = [str(v) for v in asked.values() if isinstance(v, str | int)]
+    text = f"{r.get('eventName')} on {str(r.get('eventSource')).split('.')[0]}: {' '.join(names)[:300]} by {_tail(actor)}"
+    if r.get("userAgent"):
+        text += f" ({str(r['userAgent'])[:60]})"
+    where = _tail(_first(asked, "bucketName", "tableName", "functionName", "roleName", "dBInstanceIdentifier", "name"))
+    rec = {"ts": r.get("eventTime"), "component": where or _tail(actor)}
+    if r.get("errorCode"):
+        text += f": {r['errorCode']} {r.get('errorMessage') or ''}".rstrip()
+        return [("logs", _compact(rec | {"level": "ERROR", "message": text}), r)]
+    if r.get("readOnly") in (True, "true"):
+        return [("logs", _compact(rec | {"level": "INFO", "message": text}), r)]
+    kind = "permission" if "iam" in str(r["eventSource"]) else "data" if names and "Object" in str(r["eventName"]) else "infra"
+    return [("changes", _compact(rec | {"id": r.get("eventID"), "kind": kind, "summary": text, "author": _tail(actor)}), r)]
+
+
+def _is_schema_version(r: Record) -> bool:
+    return "subject" in r and "schema" in r and "version" in r
+
+
+def _schema_version(r: Record) -> list[Item]:
+    schema = r["schema"] if isinstance(r["schema"], str) else str(r["schema"])
+    rec = {
+        "id": r.get("id") or f"{r['subject']}@{r['version']}",
+        "ts": next((v for k, v in r.items() if re.search(r"(?i)(at|time|date|timestamp)$", str(k)) and v), None),
+        "kind": "schema",
+        "component": r["subject"],
+        "summary": f"schema {r['subject']} version {r['version']}: {schema}"[:1500],
+        "author": next((v for k, v in r.items() if str(k).lower().endswith("by")), None),
+    }
+    return [("changes", _compact(rec), r)]
+
+
 def _policy_changes(proto: Record) -> str:
     """Role bindings that an audit entry added or removed, wherever the entry keeps them."""
     out = []
@@ -447,6 +524,43 @@ def _infra_plan(obj: Record) -> list[Item] | None:
     return out
 
 
+_RESOURCE = re.compile(r"^\s*# (\S+) (?:will be|must be|has been) (.{3,60}?)\s*$")
+_ATTRIBUTE = re.compile(r"^\s*([~+-])(?:/[+-])?\s+(\"?[\w.\-/]+\"?)\s*=\s*(.+?)\s*$")
+
+
+def infra_output(text: str) -> list[tuple[Record, int, int]]:
+    """Resources that a Terraform plan or apply output says it changes, with their first and last line."""
+    lines = text.splitlines()
+    starts = [(i, m) for i, ln in enumerate(lines) if (m := _RESOURCE.match(ln))]
+    out = []
+    for n, (i, m) in enumerate(starts):
+        end = starts[n + 1][0] if n + 1 < len(starts) else len(lines)
+        moved, last = [], i
+        for j in range(i + 1, end):
+            if lines[j].startswith("Plan:") or lines[j].startswith("Apply complete"):
+                break
+            a = _ATTRIBUTE.match(lines[j])
+            if a and "->" in a.group(3):
+                moved.append(f"{a.group(2)} {a.group(3)}".replace('"', ""))
+            last = j if lines[j].strip() else last
+        rec = {
+            "id": m.group(1),
+            "kind": "infra",
+            "component": _component_of_address(m.group(1)),
+            "summary": f"{m.group(1)} {m.group(2)}" + (f": {'; '.join(moved[:8])}" if moved else ""),
+        }
+        if len(moved) == 1 and " -> " in moved[0]:
+            before, after = moved[0].split(" -> ", 1)
+            rec |= {"before": before.split(" ", 1)[-1], "after": after}
+        out.append((rec, i + 1, last + 1))
+    return out
+
+
+def _component_of_address(address: str) -> str:
+    key = re.search(r"\[\"?([^\"\]]+)\"?\]", address)
+    return key.group(1) if key else address.rsplit(".", 1)[-1]
+
+
 # --- tickets --------------------------------------------------------------------------------------------------
 
 
@@ -477,6 +591,9 @@ _PER_RECORD = (
     ("OpenLineage events", _is_openlineage, _openlineage),
     ("Kubernetes events", _is_cluster_event, _cluster_event),
     ("GitHub commits", _is_hosted_commit, _hosted_commit),
+    ("CloudTrail events", _is_cloud_api_call, _cloud_api_call),
+    ("schema registry versions", _is_schema_version, _schema_version),
+    ("Datadog events", _is_monitor_event, _monitor_event),
 )
 
 

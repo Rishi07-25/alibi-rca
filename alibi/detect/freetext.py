@@ -11,6 +11,7 @@ import re
 from dataclasses import replace
 from datetime import datetime
 
+from alibi.bundle.prose import plain, quoted_numbers
 from alibi.bundle.records import Bundle, Signal
 from alibi.detect.stats import MetricIndex, SeriesKey
 from alibi.evidence import EvidenceStore
@@ -21,6 +22,7 @@ DROP_WORDS = {"drop", "dropped", "dropping", "fall", "fell", "falling", "fallen"
 DROP_WORDS |= {"below", "decline", "declined", "decrease", "decreased", "down", "missing", "fewer"}
 RISE_WORDS = {"spike", "spiked", "rise", "rose", "rising", "risen", "high", "higher", "above", "increase", "increased", "surge"}
 FAIL_WORDS = {"fail", "failed", "failing", "failure", "crash", "crashed", "timeout", "aborted", "killed"}
+FAR_OFF = 2.0  # how many times the usual alarm threshold a series must exceed to be picked without being named
 MIN_NAME_MATCH = 0.5  # share of a metric name's words that the text must contain
 
 
@@ -28,9 +30,18 @@ def resolve_free_text(sig: Signal, bundle: Bundle, index: MetricIndex, graph: Li
     words = _words(sig.message)
     direction = _direction(words)
     component = _component(words, bundle, graph)
-    key, observed_at = _series(sig, words, index, component, direction)
+    how = "named in the text"
+    key, observed_at = _quoted_value(sig, index), sig.observed_at
+    if key is not None:
+        how = "whose value the text quotes"
+    else:
+        key, observed_at = _series(sig, words, index, component, direction)
+    job = _failed_job(words, bundle) if key is None else None
+    if key is None and job is None:
+        key, observed_at = _furthest_off(sig, index, direction), sig.observed_at
+        how = "not named in the text, but the figure furthest from its usual value at that time"
     if key is not None and observed_at is not None:
-        point = index.point_at(key, observed_at)
+        point = index.latest(key, observed_at)
         time_basis = "time given in the text" if sig.observed_at else "no time in the text, so the latest data point is assumed"
         resolved = replace(
             sig,
@@ -43,9 +54,8 @@ def resolve_free_text(sig: Signal, bundle: Bundle, index: MetricIndex, graph: Li
             value=point.value if point else None,
             direction=direction,
         )
-        _record(store, sig, f"free text read as {key.label()} at {iso(observed_at)} ({time_basis})")
+        _record(store, sig, f"free text read as {key.label()} at {iso(observed_at)} ({time_basis}); {how}")
         return resolved
-    job = _failed_job(words, bundle)
     if job is not None:
         name, started = job
         _record(store, sig, f"free text read as a failure of job {name}")
@@ -63,15 +73,16 @@ def resolve_named_metric(sig: Signal, index: MetricIndex, store: EvidenceStore) 
     if sig.observed_at is None:
         return sig
     text = f"{sig.name} {sig.message}"
+    direction = _direction(_words(text))
     keys = [k for k in index.series_keys() if "_" in k.metric and re.search(rf"(?<!\w){re.escape(k.metric)}(?!\w)", text)]
+    keys = keys or _by_rare_word(text, index, sig.observed_at, direction)
     same = [k for k in keys if norm(k.component) == norm(sig.component)] or keys
     if not same:
         return sig
     if sig.segment:
         same = [k for k in same if norm(k.segment) == norm(sig.segment)] or same
-    direction = _direction(_words(text))
     key = max(same, key=lambda k: (_abnormality(index, k, sig.observed_at, direction), k.label()))
-    point = index.point_at(key, sig.observed_at)
+    point = index.latest(key, sig.observed_at)
     if point is None:
         return sig
     _record(store, sig, f"the alert names {key.label()}, whose value at {iso(sig.observed_at)} is {point.value:.4g}")
@@ -86,8 +97,42 @@ def resolve_named_metric(sig: Signal, index: MetricIndex, store: EvidenceStore) 
     )
 
 
+def _by_rare_word(text: str, index: MetricIndex, at: datetime, direction: str | None) -> list[SeriesKey]:
+    """Series that share an unusual word with the alert, such as a mount point or a queue, and are clearly off."""
+    spoken = {w for w in _words(text) if len(w) >= 5}
+    metrics = {k.metric for k in index.series_keys()}
+    words = {m: {w for w in norm(plain(m)).split("_") if len(w) >= 5} for m in metrics}
+    rare = {w for w in spoken if 0 < sum(w in ws for ws in words.values()) * 2 <= len(metrics)}
+    named = [k for k in index.series_keys() if words[k.metric] & rare]
+    return [k for k in named if _abnormality(index, k, at, direction) >= FAR_OFF * index.cfg.robust_z_threshold]
+
+
 def _words(text: str) -> set[str]:
-    return set(norm(text).split("_"))
+    return set(norm(plain(text)).split("_"))
+
+
+def _quoted_value(sig: Signal, index: MetricIndex) -> SeriesKey | None:
+    """The series that holds a number written in the text. The number only points at the data, which is then tested."""
+    if sig.observed_at is None:
+        return None
+    found: dict[SeriesKey, int] = {}
+    for value, decimals in quoted_numbers(sig.message):
+        for key in index.series_keys():
+            recent = index.series(key)[-14:]
+            if any(p.ts <= sig.observed_at and round(p.value, decimals) == value for p in recent):
+                found[key] = found.get(key, 0) + 1
+    if not found:
+        return None
+    return max(found, key=lambda k: (found[k], _abnormality(index, k, sig.observed_at, None), k.label()))
+
+
+def _furthest_off(sig: Signal, index: MetricIndex, direction: str | None) -> SeriesKey | None:
+    """For a report that names no figure: the one that is clearly and by far out of line at the time of the report."""
+    if sig.observed_at is None:
+        return None
+    ranked = [(_abnormality(index, k, sig.observed_at, direction), k.label(), k) for k in index.series_keys()]
+    best = max(ranked, key=lambda r: r[:2], default=None)
+    return best[2] if best and best[0] >= FAR_OFF * index.cfg.robust_z_threshold else None
 
 
 def _direction(words: set[str]) -> str | None:
@@ -113,8 +158,9 @@ def _series(
     for key in keys:
         if segments and key.segment not in segments:
             continue
-        parts = norm(key.metric).split("_")
-        name_match = sum(p in words for p in parts) / len(parts)
+        parts = norm(plain(key.metric)).split("_")
+        with_table = [*parts, *norm(plain(key.component or "")).split("_")]
+        name_match = max(sum(p in words for p in names) / len(names) for names in (parts, with_table))
         same_component = component is not None and norm(key.component) == norm(component)
         if name_match < MIN_NAME_MATCH:
             continue
@@ -133,7 +179,8 @@ def _names_segment(segment: str, text: str) -> bool:
 
 
 def _abnormality(index: MetricIndex, key: SeriesKey, at: datetime, direction: str | None) -> float:
-    point, baseline = index.point_at(key, at), index.baseline(key, at)
+    point = index.latest(key, at)
+    baseline = index.baseline(key, point.ts) if point else None
     if point is None or baseline is None:
         return 0.0
     z = baseline.z(point.value)

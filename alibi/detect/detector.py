@@ -5,7 +5,7 @@ Statistics and rules only. No LLM.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 
 from alibi.bundle.records import Bundle, LogLine, RunRecord, Signal
@@ -45,6 +45,14 @@ def detect(bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceSt
     elif sig.kind in ("other", "error_alert") and sig.metric is None:
         sig = bundle.signal = resolve_named_metric(sig, index, store)
     node = _signal_node(sig, graph, bundle)
+    if sig.kind == "metric" and not index.find(sig.metric, sig.component, sig.segment):
+        job = _job_named_by(sig, bundle)
+        if job is not None:  # an alert that counts failures of a job, without the history of that count
+            store.derived(
+                "signal:resolved", f"no history of {sig.metric}, so the runs of {job} are judged instead", [sig.evidence_id]
+            )
+            sig = bundle.signal = replace(sig, kind="job_failure", component=job)
+            node = _signal_node(sig, graph, bundle)
     if sig.kind == "metric":
         det = _metric(sig, bundle, index, store, cfg)
     elif sig.kind == "job_failure":
@@ -60,6 +68,17 @@ def detect(bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceSt
     if sig.evidence_id not in det.evidence:
         det.evidence.insert(0, sig.evidence_id)
     return det
+
+
+def _job_named_by(sig: Signal, bundle: Bundle) -> str | None:
+    """The job with a recent failure whose full name stands in the alert."""
+    text = f"_{norm(f'{sig.component} {sig.name} {sig.message} {sig.segment}')}_"
+    if sig.observed_at is None:
+        return None
+    since = sig.observed_at - timedelta(hours=48)
+    broken = [r for r in bundle.runs if failed(r.status) and r.started_at and since <= r.started_at <= sig.observed_at]
+    named = [r for r in broken if f"_{norm(r.job)}_" in text]
+    return max(named, key=lambda r: (len(r.job), r.started_at)).job if named else None
 
 
 def _signal_node(sig: Signal, graph: Lineage, bundle: Bundle) -> str | None:
@@ -84,15 +103,17 @@ def _metric(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStor
             symptom=_symptom(sig),
             notes=[f"missing: {missing}"],
         )
-    key = keys[0]
+    key = next((k for k in keys if norm(k.segment) == norm(sig.segment)), keys[0])
     value = sig.value
-    point = index.point_at(key, sig.observed_at)
+    point = index.latest(key, sig.observed_at)
+    sparse = point is not None and index.is_sparse(key)
+    at = point.ts if sparse else sig.observed_at
     if value is None and point is not None:
         value = point.value
     if value is None:
         return Detection("insufficient_data", "the signal carries no value and no matching data point", symptom=_symptom(sig))
-    hour_bl = index.baseline(key, sig.observed_at)
-    week_bl = index.baseline(key, sig.observed_at, weekday=True)
+    hour_bl = index.baseline(key, at)
+    week_bl = index.baseline(key, at, weekday=True)
     if hour_bl is None:
         return Detection(
             "insufficient_data",
@@ -104,13 +125,18 @@ def _metric(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStor
     thr = cfg.robust_z_threshold
     z_hour = hour_bl.z(value)
     z_week = week_bl.z(value) if week_bl else None
-    base_id = _baseline_evidence(store, key, sig.observed_at, hour_bl, week_bl, value)
+    base_id = _baseline_evidence(store, key, at, hour_bl, week_bl, value)
     evidence = [sig.evidence_id, base_id] + ([point.evidence_id] if point else [])
     bl_info = _bl_dict(hour_bl, z_hour, week_bl, z_week)
     deviation = (value - hour_bl.median) / abs(hour_bl.median) if hour_bl.median else None
-    finding = index.analyse(key, sig.observed_at - timedelta(hours=24), sig.observed_at, direction)
-    onset = finding.onset or sig.observed_at
+    finding = index.analyse(key, at - (timedelta(days=21) if sparse else timedelta(hours=24)), at, direction)
+    onset = finding.onset or at
+    if sparse:  # the row of a day is complete at the end of that day
+        onset = min(onset + index.cadence(key), sig.observed_at)
     if is_anomalous(z_hour, direction, thr):
+        marked = _marked_days(bundle, index, key, at, value, hour_bl) if sparse else None
+        if marked is not None:
+            return Detection("false_alarm", marked[0], [*evidence, *marked[1]], None, _symptom(sig), key, bl_info, deviation)
         if z_week is not None and not is_anomalous(z_week, direction, thr):
             return Detection(
                 "false_alarm",
@@ -144,6 +170,26 @@ def _metric(sig: Signal, bundle: Bundle, index: MetricIndex, store: EvidenceStor
         bl_info,
         deviation,
     )
+
+
+def _marked_days(
+    bundle: Bundle, index: MetricIndex, key: SeriesKey, at: datetime, value: float, usual: Baseline
+) -> tuple[str, list[str]] | None:
+    """A day that a calendar marks is normal when the earlier days with the same mark had the same unusual level."""
+    points = {p.ts.date(): p for p in index.series(key)}
+    for entry in bundle.calendar:
+        if not entry.start <= at < entry.end:
+            continue
+        same = [e for e in bundle.calendar if e.title == entry.title and e.start < entry.start]
+        earlier = [points[e.start.date()] for e in same if e.start.date() in points]
+        # Closer to the earlier marked days than a quarter of the distance to a usual day.
+        close = [p for p in earlier if abs(p.value - value) <= 0.25 * abs(usual.median - value)]
+        if len(close) >= 2 and len(close) == len(earlier):
+            days = ", ".join(str(p.ts.date()) for p in close)
+            text = f"value {value:.4g} is far from a usual day (median {usual.median:.4g}), but the calendar marks this day "
+            text += f"'{entry.title}', and the figure had the same level on every earlier day with that mark ({days})"
+            return text, [entry.evidence_id, *(p.evidence_id for p in close[-3:])]
+    return None
 
 
 def _direction_from_threshold(sig: Signal, value: float) -> str | None:
@@ -181,7 +227,7 @@ def _runs_for(job: str | None, bundle: Bundle) -> list[RunRecord]:
     if not job:
         return []
     n = norm(job)
-    return sorted((r for r in bundle.runs if norm(r.job) == n), key=lambda r: r.started_at or datetime.min)
+    return sorted((r for r in bundle.runs if norm(r.job) == n), key=lambda r: r.started_at or datetime.min.replace(tzinfo=UTC))
 
 
 def failed(status: str) -> bool:

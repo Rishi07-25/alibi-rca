@@ -67,4 +67,7 @@ def level_for(s: Suspect | None, replay: ReplayResult, threshold: float, pair: d
                 "contradictory evidence: timing and lineage match but the component's output stayed normal after the change",
             )
         return Confidence("SUSPECTED", "only timing and lineage match; not replayed and no control comparison")
+    output = s.checks.get("output")
+    if timing and timing.result == "for" and output and output.result == "for" and not s.against():
+        return Confidence("SUSPECTED", f"not replayed and no lineage was given, but {output.detail}")
     return Confidence("UNKNOWN", "evidence is missing: timing and lineage do not both support any suspect")

@@ -9,6 +9,7 @@ burst, a shift in a component's output data, or a run of job failures. Each susp
 * control       for a change with a declared scope, did peers outside the scope stay healthy?
 * runs          did jobs on its component start failing after it?
 * model         only when nothing else named a cause: did a model link its line of evidence to the failure?
+* effect        without lineage: can the SQL of this change do what the figure did?
 * wording       without a control group: do the new errors name exactly what this change altered?
 
 The number of error lines attached to a suspect is recorded as ``loudness`` and deliberately not scored.
@@ -25,6 +26,7 @@ from alibi.config import AlibiConfig
 from alibi.detect.detector import Detection, failed
 from alibi.detect.stats import ONSET_SHARE, Finding, MetricIndex
 from alibi.evidence import EvidenceStore
+from alibi.investigate import links
 from alibi.investigate.lineage import Lineage, norm
 from alibi.timeutil import iso, template
 
@@ -36,6 +38,7 @@ WEIGHTS = {
     "runs": (1.0, 0.0),
     "wording": (2.0, 0.0),
     "model": (2.0, 0.0),
+    "effect": (1.0, 0.0),
 }
 EXPLAINED_PENALTY = 3.0
 SYMPTOM_SOURCES = ("error_burst", "run_failures")  # suspects that are the failure's own errors
@@ -350,9 +353,43 @@ def run_checks(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, index
     s.checks["output"] = _output(s, det, graph, index, observed)
     s.checks["control"] = _control(s, bundle, det, index, observed)
     s.checks["runs"] = _runs(s, bundle, graph, observed)
+    if graph.empty and s.source in ("change", "event"):
+        _without_lineage(s, bundle, det, index, observed, cfg)
     if graph.empty or not bundle.metrics or s.checks["control"].result == "unknown":  # nothing stronger, so read the errors
         s.checks["wording"] = _wording(s, bundle, det, graph, observed)
     s.score = score(s)
+
+
+def _without_lineage(
+    s: Suspect, bundle: Bundle, det: Detection, index: MetricIndex, observed: datetime | None, cfg: AlibiConfig
+) -> None:
+    """Nobody said what feeds what, so use names, the figures of runs, and the SQL itself."""
+    change = next((c for c in bundle.changes if c.id == s.id), None)
+    names = links.change_names(s.component, change)
+    pair = links.shared_name(names, links.symptom_names(bundle, det)) if s.checks["lineage"].result == "unknown" else None
+    if pair:
+        s.checks["lineage"] = Check("for", f"no lineage was given, but {pair[0]} and {pair[1]} share their name", s.evidence[:1])
+    if s.ts is None or observed is None or s.checks["timing"].result != "for":
+        return
+    moved = links.moved_after(bundle, cfg.detect, names, s.summary, s.ts, observed)
+    if moved:
+        label, onset, ids, last, first = moved
+        text = f"{label} left its usual range at the first run after this change ({last.value:g}, then {first.value:g} at {iso(onset)})"
+        s.checks["output"] = Check("for", text, [last.evidence_id, *ids])
+    elif s.checks["output"].result == "unknown" and det.series and det.onset and not index.is_sparse(det.series):
+        lag = (det.onset - s.ts).total_seconds() / 3600
+        steps = lag / max(index.cadence(det.series).total_seconds() / 3600, 1 / 60)
+        if lag >= -0.25 and steps <= 2:
+            s.checks["output"] = Check(
+                "for", f"{det.series.label()} began to move within {max(lag, 0):.1f} h of it", s.evidence[:1]
+            )
+        elif lag > 6:
+            s.checks["output"] = Check("against", f"{det.series.label()} stayed normal for {lag:.0f} h after it", s.evidence[:1])
+    value = (det.deviation or 0.0) if det.series else 0.0
+    direction = "drop" if value < 0 else "rise" if value > 0 else None
+    effect = links.sql_effect(change.diff, direction) if change else None
+    if effect:
+        s.checks["effect"] = Check("for", effect, [change.diff_evidence_id or change.evidence_id])
 
 
 def score(s: Suspect) -> float:
@@ -538,6 +575,7 @@ def _runs(s: Suspect, bundle: Bundle, graph: Lineage, observed: datetime | None)
 _WORD = re.compile(r"<[A-Z_]+_\d+>|[A-Za-z0-9][\w]*")
 _NUMBER = re.compile(r"(?<![\w.])(?:\d{4,6}|[45]\d\d|\d+\.\d+\.\d+)(?![\w.])")  # ports, HTTP errors, versions
 _QUOTED = re.compile(r"[\"'`](\w+)[\"'`]")  # what a parser quotes back, as in: no column named "x"
+_REGION = re.compile(r"(?<![\w-])[a-z]{2,}(?:-[a-z]+)?-\d(?![\w-])", re.I)  # us-east-1, eu-1
 _YEAR = re.compile(r"^(?:19|20)\d\d$")
 _CHANGED_LINE = re.compile(r"^[+-](?![+-]{2}).*$", re.M)
 
@@ -547,6 +585,7 @@ def _specific(text: str) -> dict[str, str]:
     words = {w for w in _WORD.findall(text) if len(w) >= 4}
     named = {w for w in words if w.startswith("<") or "_" in w or (re.search(r"\d", w) and re.search(r"[A-Za-z]", w))}
     named |= {w for w in _QUOTED.findall(text) if len(w) >= 3}
+    named |= set(_REGION.findall(text))
     named |= {w for w in _NUMBER.findall(text) if not _YEAR.match(w)}
     return {w.lower(): w for w in sorted(named)}
 
@@ -576,6 +615,15 @@ def _squash(text: str) -> str:
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
+def _still_working(s: Suspect, bundle: Bundle, det: Detection, observed: datetime) -> str:
+    """What the log still reports without an error after the failure began. A thing that goes on working did not break."""
+    since = max(s.ts, det.onset) if s.ts and det.onset else s.ts
+    if since is None:
+        return ""
+    lines = (ln for ln in bundle.logs if ln.ts and since <= ln.ts <= observed and ln.level == "INFO")
+    return " ".join(f"{ln.message} {ln.context}" for ln in lines).lower()[:2_000_000]
+
+
 def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observed: datetime | None) -> Check:
     if s.source not in ("change", "event") or s.ts is None or observed is None:
         return Check("unknown", "")
@@ -598,16 +646,23 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
         if ln.ts and s.ts <= ln.ts <= observed and ln.level in ("ERROR", "CRITICAL") and template(ln.message) not in before
     ]
     new = [ln for ln in new if not feeds or graph.resolve(ln.component) in feeds]
+    pointed = links.quoted_lines(bundle) if graph.empty else []  # the lines with the very figure that was reported
+    new += [ln for ln in pointed if ln.ts and s.ts <= ln.ts <= observed and ln not in new]
+    works = _still_working(s, bundle, det, observed) if graph.empty else ""
     parts = {norm(x) for x in (*graph.names, *(ln.component for ln in new), *(r.job for r in bundle.runs))}
     for ln in new:
-        named, touched = _specific(ln.message), _specific(text) | {w.lower(): w for w in _WORD.findall(edited)}
+        named, touched = _specific(f"{ln.message} {ln.context}"), _specific(text) | {w.lower(): w for w in _WORD.findall(edited)}
         shared = [named[w] for w in sorted(named) if w in touched and (norm(w) not in parts or w.startswith("<"))]
         provider = (s.component, s.summary.split(":")[0]) if s.source == "event" else ()
         provider = tuple(p for p in provider if p and len(norm(p)) >= 5 and norm(p) not in parts)
         shared += [p for p in provider if norm(p).replace("_", "") in _squash(ln.message)][:1]
+        shared = [w for w in shared if w.lower() not in works]
         shared += [f for f in (change.files if change else []) if "/" in f and f.lower() in ln.message.lower()][:1]
         if not shared:
             continue
+        if ln in pointed:
+            detail = f"the line with the reported figure names {', '.join(shared[:3])}, which this change touched"
+            return Check("for", detail, [ln.evidence_id, *s.evidence[:1]], ln.component)
         runs = [r for r in bundle.runs if r.started_at and r.started_at <= observed and norm(r.job) == norm(ln.component)]
         worked = [r for r in runs if r.started_at < s.ts and not failed(r.status)]
         broke = [r for r in runs if r.started_at >= s.ts and failed(r.status)]

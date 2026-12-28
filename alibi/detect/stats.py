@@ -58,6 +58,7 @@ def _robust(values: list[float]) -> tuple[float, float]:
 
 
 ONSET_SHARE = 0.1
+SPARSE = timedelta(hours=5)
 
 
 def _scale(med: float, mad: float) -> float:
@@ -78,6 +79,7 @@ class MetricIndex:
         self._series: dict[SeriesKey, list[MetricPoint]] = {}
         for p in points:
             self._series.setdefault(SeriesKey(p.metric, p.component, p.segment), []).append(p)
+        self._cadence: dict[SeriesKey, timedelta] = {}
         self._by_slot: dict[SeriesKey, dict[tuple[int, int], list[MetricPoint]]] = {}
         for key, pts in self._series.items():
             pts.sort(key=lambda x: x.ts)
@@ -136,6 +138,26 @@ class MetricIndex:
             if d <= tolerance_minutes and (best is None or d < abs((best.ts - ts).total_seconds()) / 60):
                 best = p
         return best
+
+    def cadence(self, key: SeriesKey) -> timedelta:
+        """The usual time between two points of a series."""
+        if key not in self._cadence:
+            times = sorted({p.ts for p in self._series.get(key, [])})[-60:]
+            gaps = [b - a for a, b in zip(times, times[1:], strict=False)]
+            self._cadence[key] = statistics.median(gaps) if gaps else timedelta(0)
+        return self._cadence[key]
+
+    def is_sparse(self, key: SeriesKey) -> bool:
+        """Figures per day or per shift. A row then stands for the time until the next one, not for a moment."""
+        return self.cadence(key) >= SPARSE
+
+    def latest(self, key: SeriesKey, ts: datetime) -> MetricPoint | None:
+        """The value that was current at a time. For a daily figure that is the last row, even if it is a day old."""
+        near = self.point_at(key, ts)
+        if near is not None or not self.is_sparse(key):
+            return near
+        past = [p for p in self._series[key] if p.ts <= ts and ts - p.ts <= 2.5 * self.cadence(key)]
+        return past[-1] if past else None
 
     def _usual_for_weekday(self, key: SeriesKey, p: MetricPoint, direction: str | None) -> bool:
         """True for a value that is odd for the hour but usual for this day of the week, such as a quiet Sunday.

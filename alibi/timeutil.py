@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import re
-from datetime import UTC, datetime, timezone
+from datetime import UTC, datetime, tzinfo
 from email.utils import parsedate_to_datetime
+
+from alibi.clock import read_time
 
 _EPOCH = re.compile(r"^\d{10}(\.\d+)?$|^\d{13}$")
 _OFFSET_SUFFIX = re.compile(r"\s*(UTC|GMT|Z)$", re.IGNORECASE)
@@ -26,8 +28,10 @@ LEADING_TS = re.compile(
 )
 
 
-def parse_ts(value: object, default_tz: timezone = UTC) -> tuple[datetime | None, bool]:
-    """Return (utc datetime, zone_was_assumed). None when the value is not a timestamp."""
+def parse_ts(value: object, default_tz: tzinfo = UTC, us_dates: bool = False) -> tuple[datetime | None, bool]:
+    """Return (utc datetime, zone_was_assumed). None when the value is not a timestamp.
+
+    ``us_dates`` reads 04/05/2026 as April 5. The loader sets it for files whose other dates only make sense that way."""
     if value is None:
         return None, False
     if isinstance(value, datetime):
@@ -41,7 +45,7 @@ def parse_ts(value: object, default_tz: timezone = UTC) -> tuple[datetime | None
         return None, False
     if _EPOCH.match(text):
         return _from_epoch(float(text)), False
-    zone: timezone | None = None
+    zone: tzinfo | None = None
     m = _OFFSET_SUFFIX.search(text)
     if m and not re.search(r"[+-]\d{2}:?\d{2}$", text):
         zone = _NAMED_ZONES[m.group(1).upper()]
@@ -51,17 +55,21 @@ def parse_ts(value: object, default_tz: timezone = UTC) -> tuple[datetime | None
         dt = datetime.fromisoformat(candidate)
     except ValueError:
         dt = None
-        for fmt in _FORMATS:
+        for fmt in () if us_dates else _FORMATS:
             try:
                 dt = datetime.strptime(candidate.split(".")[0], fmt)
                 break
             except ValueError:
                 continue
         if dt is None:  # mail and patch files: Wed, 21 Oct 2026 05:31:00 +0000
-            try:
-                dt = parsedate_to_datetime(text)
-            except (TypeError, ValueError, IndexError):
-                return None, False
+            other = read_time(str(value).strip(), us_dates)
+            if other is not None:
+                dt, zone = other[0], None
+            else:
+                try:
+                    dt = parsedate_to_datetime(text)
+                except (TypeError, ValueError, IndexError):
+                    return None, False
     if dt.tzinfo is None:
         if zone is not None:
             return dt.replace(tzinfo=zone).astimezone(UTC), False

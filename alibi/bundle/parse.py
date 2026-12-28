@@ -22,12 +22,12 @@ def structured(relpath: str, text: str) -> tuple[list[tuple[Record, int | None]]
     lower = relpath.lower()
     stripped = text.lstrip()
     if lower.endswith(".csv") or lower.endswith(".tsv"):
-        return _csv(text, "\t" if lower.endswith(".tsv") else ","), "csv"
+        return _csv(text, "\t" if lower.endswith(".tsv") else _delimiter(text)), "csv"
     if lower.endswith(".jsonl") or lower.endswith(".ndjson"):
         return _jsonl(text), "jsonl"
     if lower.endswith(".json") or stripped.startswith(("{", "[")):
         try:
-            return _records(json.loads(text)), "json"
+            return _records(_loads(text)), "json"
         except json.JSONDecodeError as exc:
             lines = _jsonl_or_none(text)
             if lines is not None:
@@ -41,8 +41,28 @@ def structured(relpath: str, text: str) -> tuple[list[tuple[Record, int | None]]
         except yaml.YAMLError as exc:
             raise ParseError(f"invalid YAML: {str(exc).splitlines()[0]}") from exc
     if _looks_like_csv(text):
-        return _csv(text, ","), "csv"
+        return _csv(text, _delimiter(text)), "csv"
     return None
+
+
+_BARE_PLACEHOLDER = re.compile(r"([:\[,]\s*)(<[A-Z_]+_\d+>)(?=\s*[,}\]])")
+
+
+def _loads(text: str) -> Any:
+    """JSON as the gateway hands it over. Masking can put a placeholder where a bare number was, so it gets its quotes."""
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        repaired = _BARE_PLACEHOLDER.sub(r'\1"\2"', text)
+        if repaired == text:
+            raise
+        return json.loads(repaired)
+
+
+def _delimiter(text: str) -> str:
+    """The separator of the header line: a comma, or what tools write where the comma is the decimal sign."""
+    header = next((ln for ln in text.splitlines() if ln.strip()), "")
+    return max(",;\t|", key=lambda d: (header.count(d), d == ","))
 
 
 def raw_structure(relpath: str, text: str) -> Any:
@@ -50,7 +70,7 @@ def raw_structure(relpath: str, text: str) -> Any:
     lower = relpath.lower()
     if lower.endswith((".yaml", ".yml")):
         return yaml.safe_load(text)
-    return json.loads(text)
+    return _loads(text)
 
 
 def _records(obj: Any) -> list[tuple[Record, int | None]]:
@@ -71,7 +91,7 @@ def _jsonl(text: str) -> list[tuple[Record, int | None]]:
         if not line:
             continue
         try:
-            obj = json.loads(line)
+            obj = _loads(line)
         except json.JSONDecodeError:
             continue
         if isinstance(obj, dict):
@@ -102,7 +122,7 @@ def _looks_like_csv(text: str) -> bool:
     lines = [ln for ln in text.splitlines()[:6] if ln.strip()]
     if len(lines) < 2:
         return False
-    counts = {ln.count(",") for ln in lines}
+    counts = {ln.count(_delimiter(text)) for ln in lines}
     return len(counts) == 1 and next(iter(counts)) >= 2
 
 
@@ -137,10 +157,20 @@ def get_ending(record: Record, *endings: str) -> Any:
 def as_float(value: Any) -> float | None:
     if value is None or isinstance(value, bool):
         return None
+    text = str(value).strip().rstrip("%").strip()
+    if "," in text:
+        if _THOUSANDS.fullmatch(text):  # 31,165,740.49
+            text = text.replace(",", "")
+        elif _DECIMAL_COMMA.fullmatch(text):  # 320.209,30 and 320209,30
+            text = text.replace(".", "").replace(",", ".")
     try:
-        return float(str(value).strip().rstrip("%"))
+        return float(text)
     except ValueError:
         return None
+
+
+_THOUSANDS = re.compile(r"[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?")
+_DECIMAL_COMMA = re.compile(r"[+-]?(?:\d{1,3}(?:\.\d{3})+|\d+),\d+")
 
 
 def as_list(value: Any) -> list[str]:

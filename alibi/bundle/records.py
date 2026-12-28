@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, tzinfo
+from typing import Any
 
 
 @dataclass
@@ -42,6 +43,7 @@ class LogLine:
     level: str
     component: str | None
     message: str
+    context: str = ""  # lines of a stack trace, or the other fields of a structured record
 
 
 @dataclass
@@ -129,6 +131,16 @@ class CatalogEntry:
 
 
 @dataclass
+class CalendarEntry:
+    """A day or time that a calendar marks, such as a public holiday. It says nothing about systems by itself."""
+
+    evidence_id: str
+    title: str
+    start: datetime
+    end: datetime
+
+
+@dataclass
 class FileNote:
     path: str
     kind: str
@@ -149,6 +161,10 @@ class Bundle:
     maintenance: list[Maintenance] = field(default_factory=list)
     incidents: list[PastIncident] = field(default_factory=list)
     catalog: list[CatalogEntry] = field(default_factory=list)
+    calendar: list[CalendarEntry] = field(default_factory=list)
+    run_numbers: list[MetricPoint] = field(default_factory=list)  # figures in a run history, such as rows loaded
+    run_index: Any = None  # the same figures as a metric index, built when first needed
+    time_styles: dict[str, tuple[tzinfo | None, bool]] = field(default_factory=dict)  # per file: stated zone, month first
     config_files: list[str] = field(default_factory=list)
     schema_files: list[str] = field(default_factory=list)
     sql_files: list[str] = field(default_factory=list)
