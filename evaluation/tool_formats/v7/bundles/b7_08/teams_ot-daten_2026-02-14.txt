@@ -1,0 +1,11 @@
+Kanal: OT-Daten / Störungen          Samstag, 14. Februar 2026
+
+[13:19] Grafana: ALERT OEE Brno - keine Daten seit 15 Minuten (alle 22 Linien)
+[13:31] Schichtleitung Brno (Zdenka Kralova): Linien laufen normal, nur die OEE-Tafeln sind leer.
+[13:44] Magnus Feldhaus: Bin dran. Regensburg und Györ kommen an, broker01 und broker02 sind ok.
+[13:52] Magnus Feldhaus: Petr, du hast gestern Abend an der Firewall in Brno gearbeitet?
+[14:20] Petr Sedlak: Ja, 21 Uhr, nur ungenutzte Regeln. Port 8883 steht noch drin. Danach lief es doch die ganze Nacht?
+[14:26] Magnus Feldhaus: Stimmt, bis kurz vor eins. Der edge-brq-01 läuft, Uptime 97 Tage, CPU 9 %, Platte 41 %, NTP synchron.
+[14:41] Magnus Feldhaus: opcua-brq-03 meldet auch ständig verspätete Subscriptions, press_07 vor allem. Das sehe ich aber seit Wochen.
+[15:05] Zdenka Kralova: Weiß jemand, wer den Edge damals eingerichtet hat? War das nicht Jiri Havranek? Der ist seit Oktober nicht mehr bei uns.
+[18:50] Magnus Feldhaus: Immer noch die gleiche Meldung im Bridge-Log. Der Puffer auf dem Edge fasst 600.000 Nachrichten, das reicht bis etwa morgen früh um zehn.

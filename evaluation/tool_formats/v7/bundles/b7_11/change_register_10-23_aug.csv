@@ -1,0 +1,8 @@
+change_id,window_start,window_end,ci,summary,risk,outcome,assignee
+C-26-1874,10/08/2026 19:00,10/08/2026 19:30,ediagt01,Renew supplier AS2 certificates,low,successful,Oisin Farrelly
+C-26-1881,11/08/2026 18:00,11/08/2026 18:20,STK_LEDGER_CLOSE,ledger_close.sh 4.3: write shrinkage per department,medium,successful,Ciara Maguire
+C-26-1889,13/08/2026 20:00,13/08/2026 21:00,posagt02,OS security patches,low,successful,Rafferty Nolan
+C-26-1893,17/08/2026 21:00,17/08/2026 22:10,san-b (file shares),Controller firmware 9.4.2,medium,successful,Rafferty Nolan
+C-26-1897,18/08/2026 20:00,18/08/2026 20:45,crmdb01,Oracle PSU July 2026,medium,successful,Hollis Bray
+C-26-1902,20/08/2026 19:00,20/08/2026 19:15,intranet,New canteen menu page,low,successful,Oisin Farrelly
+C-26-1905,22/08/2026 21:00,22/08/2026 23:00,dwhdb01,Yearly tablespace reorganisation,medium,successful,Hollis Bray

@@ -1,0 +1,38 @@
+--- vee-prod-2026-09-14.yaml
++++ vee-prod-2026-09-28.yaml
+@@ -1,5 +1,5 @@
+-# exported from vee-admin.brightmoor.example  PROD  2026-09-14 09:00
+-rule_pack: "7.3"
++# exported from vee-admin.brightmoor.example  PROD  2026-09-28 09:00
++rule_pack: "7.4"
+ timezone: Europe/London
+ defaults:
+   reject_negative: true
+@@ -10,21 +10,21 @@
+     max_interval_kwh: 25
+     spike_multiplier: 12
+   SME_SMART:
+-    max_interval_kwh: 120
++    max_interval_kwh: 100
+     spike_multiplier: 10
+   HH_CT:
+-    max_interval_kwh: 2500
++    max_interval_kwh: 250
+     spike_multiplier: 8
+     ct_ratio_source: asset_register
+   EXPORT_PV:
+-    max_interval_kwh: 60
++    max_interval_kwh: 50
+     spike_multiplier: 20
+ gap_fill:
+-  max_periods: 6
++  max_periods: 4
+   method: linear
+ head_end:
+-  north: { endpoint: he-north.brightmoor.example, timeout_s: 45 }
++  north: { endpoint: he-north.brightmoor.example, timeout_s: 90 }
+   south: { endpoint: he-south.brightmoor.example, timeout_s: 45 }
+ reporting:
+   publish_summary: true
+-  owners: [vee-support]
++  owners: [vee-support, metering-data]

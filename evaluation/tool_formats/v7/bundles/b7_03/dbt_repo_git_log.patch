@@ -1,0 +1,123 @@
+commit 02000490863e1f4890f133d637e4c6a686ae9bb2
+Author: Rhoswen Blythe <rhoswen.blythe@tannery-finch.example>
+Date:   Wed Mar 11 16:32:09 2026 +0000
+
+    docs: describe funded_by on fct_order_lines
+
+diff --git a/models/marts/_marts.yml b/models/marts/_marts.yml
+index 99da327..c7042cd 100644
+--- a/models/marts/_marts.yml
++++ b/models/marts/_marts.yml
+@@ -6,6 +6,8 @@
+           - unique:
+               config:
+                 severity: warn
++      - name: funded_by
++        description: Supplier or Tannery & Finch
+       - name: net_amount_gbp
+         tests:
+           - not_null
+
+commit 5e29b1373aa899f6426fc33e5d7b84f27438a287
+Author: Callum Adeyemi <callum.adeyemi@tannery-finch.example>
+Date:   Tue Mar 10 17:48:31 2026 +0000
+
+    stg fx: cast rate_to_gbp to numeric (#1184)
+
+    Float rounding made the ledger check differ by pennies.
+
+diff --git a/models/staging/treasury/stg_treasury__fx_daily.sql b/models/staging/treasury/stg_treasury__fx_daily.sql
+index a04a07f..6c8c1d3 100644
+--- a/models/staging/treasury/stg_treasury__fx_daily.sql
++++ b/models/staging/treasury/stg_treasury__fx_daily.sql
+@@ -1,5 +1,5 @@
+ select
+     rate_date,
+     currency,
+-    rate_to_gbp
++    cast(rate_to_gbp as numeric) as rate_to_gbp
+ from {{ source('treasury', 'fx_daily') }}
+
+commit aa37c5c81e78c29f727a6e61688a82af3aa75531
+Author: Nadia Sørensen <nadia.sorensen@tannery-finch.example>
+Date:   Tue Mar 10 15:20:57 2026 +0000
+
+    perf: read promotions straight from the dimension (#1181)
+
+    int_promotions_by_country is only used here and adds four minutes to the
+    nightly run. Removes the model.
+
+diff --git a/models/intermediate/int_promotions_by_country.sql b/models/intermediate/int_promotions_by_country.sql
+deleted file mode 100644
+index c5e1c6c..0000000
+--- a/models/intermediate/int_promotions_by_country.sql
++++ /dev/null
+@@ -1,8 +0,0 @@
+-select
+-    p.promotion_id,
+-    c.country_code,
+-    p.promo_code,
+-    p.discount_type,
+-    p.funded_by
+-from {{ ref('dim_promotions') }} p
+-join {{ ref('stg_shop__promotion_countries') }} c using (promotion_id)
+diff --git a/models/marts/fct_order_lines.sql b/models/marts/fct_order_lines.sql
+index ba4258b..b76bf22 100644
+--- a/models/marts/fct_order_lines.sql
++++ b/models/marts/fct_order_lines.sql
+@@ -4,9 +4,9 @@
+     select * from {{ ref('stg_shop__order_lines') }}
+ ),
+ 
+-promo_lookup as (
+-    select promotion_id, country_code, promo_code, discount_type, funded_by
+-    from {{ ref('int_promotions_by_country') }}
++promotions as (
++    select promotion_id, promo_code, discount_type, funded_by
++    from {{ ref('dim_promotions') }}
+ )
+ 
+ select
+@@ -21,6 +21,5 @@
+     p.discount_type,
+     p.funded_by
+ from lines l
+-left join promo_lookup p
++left join promotions p
+     on l.promo_code = p.promo_code
+-   and l.country_code = p.country_code
+
+commit e3e7087fe09ff245e5e2318473af47604705e700
+Author: Rhoswen Blythe <rhoswen.blythe@tannery-finch.example>
+Date:   Thu Mar 5 11:02:40 2026 +0000
+
+    add campaign spend mart for spring event (#1176)
+
+diff --git a/models/marts/fct_campaign_spend.sql b/models/marts/fct_campaign_spend.sql
+new file mode 100644
+index 0000000..b04b16e
+--- /dev/null
++++ b/models/marts/fct_campaign_spend.sql
+@@ -0,0 +1,6 @@
++select
++    campaign_id,
++    channel,
++    spend_date,
++    spend_gbp
++from {{ ref('stg_ads__spend') }}
+
+commit a8945dec6a0db580a49203b29da718eb175ac79f
+Author: Callum Adeyemi <callum.adeyemi@tannery-finch.example>
+Date:   Mon Mar 2 09:41:18 2026 +0000
+
+    bump dbt-bigquery 1.8.2 -> 1.8.3 (#1170)
+
+diff --git a/requirements.txt b/requirements.txt
+index 2a227db..004c392 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,3 +1,3 @@
+ dbt-core==1.8.7
+-dbt-bigquery==1.8.2
++dbt-bigquery==1.8.3
+ sqlfluff==3.1.0

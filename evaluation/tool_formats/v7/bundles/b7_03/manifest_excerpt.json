@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "dbt_version": "1.8.7",
+    "generated_at": "2026-03-13T04:18:44Z",
+    "project_name": "tannery_finch"
+  },
+  "parent_map": {
+    "model.tannery_finch.rpt_daily_revenue": [
+      "model.tannery_finch.fct_order_lines",
+      "model.tannery_finch.fct_refunds"
+    ],
+    "model.tannery_finch.fct_order_lines": [
+      "model.tannery_finch.stg_shop__order_lines",
+      "model.tannery_finch.dim_promotions"
+    ],
+    "model.tannery_finch.fct_refunds": [
+      "model.tannery_finch.stg_shop__refunds",
+      "model.tannery_finch.stg_treasury__fx_daily"
+    ],
+    "model.tannery_finch.stg_shop__order_lines": [
+      "source.tannery_finch.shop.order_lines",
+      "model.tannery_finch.stg_treasury__fx_daily"
+    ],
+    "model.tannery_finch.dim_promotions": [
+      "source.tannery_finch.shop.promotions"
+    ],
+    "model.tannery_finch.fct_campaign_spend": [
+      "model.tannery_finch.stg_ads__spend"
+    ]
+  },
+  "exposures": {
+    "exposure.tannery_finch.trading_dashboard": {
+      "label": "Trading dashboard",
+      "owner": {
+        "name": "Commercial"
+      },
+      "depends_on": {
+        "nodes": [
+          "model.tannery_finch.rpt_daily_revenue",
+          "model.tannery_finch.fct_campaign_spend"
+        ]
+      }
+    }
+  }
+}

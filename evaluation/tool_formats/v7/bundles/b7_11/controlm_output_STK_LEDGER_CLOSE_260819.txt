@@ -1,0 +1,23 @@
++ ctm listing for order 0k3fq   job STK_LEDGER_CLOSE   application STOCK   sub-application NIGHTLY   printed 24/08/2026 10:32
+------------------------------------------------------------------------------------------------
+ JOB LOG
+ 020505  ORDERED JOB:0k3fq; ORDERED BY DAILY STOCK_NIGHTLY, ODATE 20260819
+ 020505  SUBMITTED TO dwhagt01
+ 020506  STARTED AT '20260819020506' ON dwhagt01  PID 30418
+ 020918  ENDED AT '20260819020918'. OSCOMPSTAT 255. RUNCNT 1
+ 020918  ENDED NOTOK
+ 020918  SENT MAIL TO dwh-nightshift@pemberton-grocers.example
+ 074112  RERUN BY USER cmaguire
+ 074112  STARTED AT '20260819074112' ON dwhagt01  PID 11872
+ 081254  ENDED AT '20260819081254'. OSCOMPSTAT 0. RUNCNT 2
+ 081254  ENDED OK
+------------------------------------------------------------------------------------------------
+ OUTPUT RUN 1
+ *** CTM5021 OUTPUT NOT AVAILABLE, SYSOUT RETENTION OF 3 DAYS EXCEEDED ***
+------------------------------------------------------------------------------------------------
+ OUTPUT RUN 2
+ *** CTM5021 OUTPUT NOT AVAILABLE, SYSOUT RETENTION OF 3 DAYS EXCEEDED ***
+------------------------------------------------------------------------------------------------
+ JOB DEFINITION
+ COMMAND   /opt/stock/bin/ledger_close.sh %%ODATE
+ RUN AS    stkbatch      MAX RERUN 0      ON NOTOK: SHOUT, MAIL

@@ -1,0 +1,12 @@
+[QF-4419] Tarn Express on-time rate collapsed
+Type: Incident    Status: Open    Reporter: Saoirse Whitlam (Carrier Performance)    Created: 20 Jul 2026 09:05 AEST
+
+Tarn Express shows 68.7 % on time for 14 to 17 July, the same days a week earlier were 93.7 %.
+I have a penalty letter to Tarn ready to go out on Wednesday. Before I send it: is the number right?
+
+Comments
+  20 Jul 09:22  Edmund Teo: tracking-consumer has had no failed messages for Tarn all week. NorthStar had timeouts.
+  20 Jul 09:40  Saoirse Whitlam: Tarn's account manager says they delivered normally. There is bad weather up north of course.
+  20 Jul 10:11  Edmund Teo: We released tracking-consumer 1.22.0 on Monday 13 July at 19:30, connection pooling only.
+                sla-report 5.2 went live on 14 July, it changes how public holidays are counted.
+  20 Jul 10:18  Customer care: more people than usual asking why a parcel they already picked up is "out for delivery".

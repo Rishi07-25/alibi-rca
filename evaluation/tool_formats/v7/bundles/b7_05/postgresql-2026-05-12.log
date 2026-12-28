@@ -1,0 +1,29 @@
+2026-05-12 03:00:00.114 UTC [18233] settle@ledger LOG:  statement: CALL settlement.close_day('2026-05-11')
+2026-05-12 03:09:41.507 UTC [18233] settle@ledger LOG:  duration: 581392.771 ms  statement: CALL settlement.close_day('2026-05-11')
+2026-05-12 03:12:21.434 UTC [19004] app_ledger@ledger ERROR:  canceling statement due to lock timeout
+        STATEMENT:  UPDATE account_hold SET released_at = now() WHERE hold_id = $1
+2026-05-12 03:13:59.443 UTC [19007] app_ledger@ledger ERROR:  canceling statement due to lock timeout
+        STATEMENT:  UPDATE account_hold SET released_at = now() WHERE hold_id = $1
+2026-05-12 03:15:18.415 UTC [19010] app_ledger@ledger ERROR:  canceling statement due to lock timeout
+        STATEMENT:  UPDATE account_hold SET released_at = now() WHERE hold_id = $1
+2026-05-12 03:18:32.985 UTC [19013] app_ledger@ledger ERROR:  canceling statement due to lock timeout
+        STATEMENT:  UPDATE account_hold SET released_at = now() WHERE hold_id = $1
+2026-05-12 03:21:50.223 UTC [19016] app_ledger@ledger ERROR:  canceling statement due to lock timeout
+        STATEMENT:  UPDATE account_hold SET released_at = now() WHERE hold_id = $1
+2026-05-12 03:26:22.116 UTC [19019] app_ledger@ledger ERROR:  canceling statement due to lock timeout
+        STATEMENT:  UPDATE account_hold SET released_at = now() WHERE hold_id = $1
+2026-05-12 03:30:02.001 UTC [901] @ LOG:  checkpoint starting: time
+2026-05-12 03:38:47.310 UTC [901] @ LOG:  checkpoint complete: wrote 48210 buffers (2.3%); 58 WAL file(s) added, 0 removed, 0 recycled; write=520.114 s, sync=0.402 s, total=525.300 s
+2026-05-12 03:41:07.882 UTC [2201] @ PANIC:  could not write to file "pg_wal/xlogtemp.2201": No space left on device
+2026-05-12 03:41:07.990 UTC [880] @ LOG:  WAL writer process (PID 2201) was terminated by signal 6: Aborted
+2026-05-12 03:41:07.991 UTC [880] @ LOG:  terminating any other active server processes
+2026-05-12 03:41:09.447 UTC [880] @ LOG:  all server processes terminated; reinitializing
+2026-05-12 03:41:09.902 UTC [19377] @ LOG:  database system was interrupted; last known up at 2026-05-12 03:38:47 UTC
+2026-05-12 03:41:28.664 UTC [19441] app_ledger@ledger FATAL:  the database system is in recovery mode
+2026-05-12 03:42:48.513 UTC [19442] app_ledger@ledger FATAL:  the database system is in recovery mode
+2026-05-12 03:44:38.390 UTC [19444] app_ledger@ledger FATAL:  the database system is in recovery mode
+2026-05-12 03:47:33.173 UTC [19447] app_ledger@ledger FATAL:  the database system is in recovery mode
+2026-05-12 03:48:13.026 UTC [19377] @ FATAL:  could not write to file "pg_wal/xlogtemp.19377": No space left on device
+2026-05-12 03:48:13.120 UTC [880] @ LOG:  aborting startup due to startup process failure
+2026-05-12 04:34:50.310 UTC [311] @ LOG:  starting PostgreSQL 15.8 on x86_64-pc-linux-gnu, compiled by gcc, 64-bit
+2026-05-12 04:36:02.771 UTC [311] @ LOG:  database system is ready to accept connections

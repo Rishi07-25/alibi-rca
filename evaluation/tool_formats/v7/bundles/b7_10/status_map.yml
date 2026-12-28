@@ -1,0 +1,32 @@
+# carrier event code -> Quayline status
+# used by tracking-consumer, reloaded on deploy
+default: ignore
+carriers:
+  tarn_express:
+    MAN: manifested
+    PUP: picked_up
+    ARR: at_depot
+    OFD: out_for_delivery
+    DLV: delivered
+    ATT: delivery_attempted
+    RTS: returned
+    DMG: exception
+  billabong_parcel:
+    "10": manifested
+    "20": picked_up
+    "30": at_depot
+    "40": out_for_delivery
+    "50": delivered
+    "51": delivered
+    "90": exception
+  corelline:
+    CREATED: manifested
+    TRANSIT: at_depot
+    WITH_DRIVER: out_for_delivery
+    DELIVERED: delivered
+    FAILED: exception
+  northstar:
+    M: manifested
+    T: at_depot
+    D: delivered
+    X: exception

@@ -1,0 +1,12 @@
+{
+  "incident": "b7_05",
+  "verdict": "incident",
+  "cause": [
+    "dbz_ledger_poc",
+    "DATA-1187",
+    "ledger-poc-source"
+  ],
+  "class": "capacity",
+  "explanation": "pg_wal grew in a straight line from about 12 GiB on 29 April to over 300 GiB, starting in the hour the trial Debezium connector was deleted. The weekly reports show its replication slot dbz_ledger_poc still present but inactive, holding all WAL since then with max_slot_wal_keep_size at -1, until the volume was full.",
+  "tempting_wrong_answer": "The new settlement.close_day procedure (PAY-3391), which ran for the first time 40 minutes before the crash and caused lock timeouts."
+}

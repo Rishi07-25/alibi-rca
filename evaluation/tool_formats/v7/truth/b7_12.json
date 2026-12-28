@@ -1,0 +1,11 @@
+{
+  "incident": "b7_12",
+  "verdict": "incident",
+  "cause": [
+    "ng-4427",
+    "Delay in Nordic high resolution set"
+  ],
+  "class": "third_party_outage",
+  "explanation": "The temperature forecast stayed near -4 °C while it was down to -17 °C, and the flow log shows the weather API answering 200 with the same model_run of 17 January 00 UTC every day since. The provider status page explains it: no new nordic-hires runs since 18 January, with the API serving the last completed one, and the old model v46 is just as wrong on those days.",
+  "tempting_wrong_answer": "The promotion of load model v47 on 14 January, just before the first cold spell."
+}

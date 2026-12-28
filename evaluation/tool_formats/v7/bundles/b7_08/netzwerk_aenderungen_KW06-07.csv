@@ -1,0 +1,6 @@
+Nr;Datum;Uhrzeit (MEZ);Standort;Beschreibung;Durchgeführt von;Ergebnis
+NET-5521;03.02.2026;19:00-19:20;Regensburg;Switch-Tausch Halle 4;F. Obermaier;ok
+NET-5524;05.02.2026;10:05-10:50;Brno;Leitungstest Provider, Umschaltung auf Backup und zurück;P. Sedlak;ok, kurze Unterbrechung wie angekündigt
+NET-5530;10.02.2026;18:30-18:45;Györ;Neues WLAN für Besucher;F. Obermaier;ok
+NET-5533;13.02.2026;21:00-21:25;Brno;Firewall fw-brq: Regelwerk bereinigt, 41 ungenutzte Regeln entfernt, Policy neu geladen;P. Sedlak;ok, Verbindungen einmal zurückgesetzt
+NET-5537;16.02.2026;19:00-19:30;Regensburg;Firmware fw-rgb;F. Obermaier;geplant

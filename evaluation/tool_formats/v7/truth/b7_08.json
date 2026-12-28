@@ -1,0 +1,12 @@
+{
+  "incident": "b7_08",
+  "verdict": "incident",
+  "cause": [
+    "3A:91:0C:7E:44:D2:5B:08",
+    "edge-brq-01.ostermann.example",
+    "2026-02-14 11:59:59"
+  ],
+  "class": "certificate_expiry",
+  "explanation": "Brno telemetry stops at 13:00 local time while TCP to the broker still connects and only the TLS handshake fails after the client certificate is sent. The PKI inventory lists the certificate of edge-brq-01 (manual renewal, owner has left) as valid until 2026-02-14 11:59:59 UTC, which is exactly that moment.",
+  "tempting_wrong_answer": "The firewall clean-up in Brno the evening before (NET-5533), although the bridge reconnected at once and sent data for 16 hours afterwards."
+}

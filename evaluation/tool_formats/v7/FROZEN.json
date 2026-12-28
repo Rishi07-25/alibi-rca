@@ -1,0 +1,5 @@
+{
+ "sha256": "e3e8b98dd1013cc6d425ccacb15203b0b04103520356b84130dc28f65fadf6b3",
+ "frozen_on": "2026-12-28",
+ "note": "Written by a separate AI session (Claude) that was told not to open Alibi's code or the earlier sets. The project's rules file (CLAUDE.md) and some progress messages with earlier scores were loaded into it. Frozen before the first run."
+}

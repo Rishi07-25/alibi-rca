@@ -1,0 +1,27 @@
+From: Lorcan Whitby, Academic Scheduling
+Sent: Friday, September 4, 2026 8:47 AM
+To: Data Services
+Subject: RE: Section capacity report
+
+Now it's 42,218 in your report and 40,433 on the SIS screen. We were about to open more than
+two hundred extra sections because of this report, so please tell me which one is right.
+
+-----
+From: Bram Okonjo, Data Services
+Sent: Thursday, September 3, 2026 4:31 PM
+To: Lorcan Whitby
+Subject: RE: Section capacity report
+
+Late adds are counted since last night, that was the request in REG-88. That would raise the number
+a bit. The pipeline itself is green. The roster sync to the LMS broke at 11 but that is a different job
+and it worked on the retry.
+
+-----
+From: Lorcan Whitby, Academic Scheduling
+Sent: Thursday, September 3, 2026 2:12 PM
+To: Data Services
+Subject: Section capacity report
+
+Hi, the report lists far more sections over capacity than this morning. When I looked at 8 it was normal
+and it matched the SIS. Same total since then on the SIS side. The first week is busy, but not that busy.
+Imogen in the Registrar's office says their export went out as usual.

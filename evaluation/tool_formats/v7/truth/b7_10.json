@@ -1,0 +1,11 @@
+{
+  "incident": "b7_10",
+  "verdict": "incident",
+  "cause": [
+    "TX-2026-031",
+    "DLP"
+  ],
+  "class": "contract_change",
+  "explanation": "From about 13 July only the Tarn Express rate falls, matched by thousands of events a day counted as ignored in the consumer log. The samples show parcel point deliveries now end with DLP instead of DLV, as announced in notice TX-2026-031, and status_map.yml has no DLP entry so it falls to the default ignore.",
+  "tempting_wrong_answer": "The sla-report 5.2 or tracking-consumer 1.22.0 release in the same two days, or the weather in Far North Queensland."
+}

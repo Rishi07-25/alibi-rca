@@ -1,0 +1,122 @@
+20-Sep-2026 04:30:02 INFO  [vee-batch] start settlement_date=19/09/2026 rule_pack=7.3
+20-Sep-2026 04:30:22 ERROR [vee-batch] head-end north: poll group 397 timed out after 45000 ms, will retry
+20-Sep-2026 04:30:33 ERROR [vee-batch] head-end north: poll group 252 timed out after 45000 ms, will retry
+20-Sep-2026 04:30:44 ERROR [vee-batch] head-end north: poll group 451 timed out after 45000 ms, will retry
+20-Sep-2026 04:30:55 ERROR [vee-batch] head-end north: poll group 280 timed out after 45000 ms, will retry
+20-Sep-2026 04:31:06 ERROR [vee-batch] head-end north: poll group 275 timed out after 45000 ms, will retry
+20-Sep-2026 04:31:17 ERROR [vee-batch] head-end north: poll group 235 timed out after 45000 ms, will retry
+20-Sep-2026 04:31:28 ERROR [vee-batch] head-end north: poll group 247 timed out after 45000 ms, will retry
+20-Sep-2026 04:31:39 ERROR [vee-batch] head-end north: poll group 108 timed out after 45000 ms, will retry
+20-Sep-2026 04:31:50 ERROR [vee-batch] head-end north: poll group 387 timed out after 45000 ms, will retry
+20-Sep-2026 04:32:01 ERROR [vee-batch] head-end north: poll group 206 timed out after 45000 ms, will retry
+20-Sep-2026 04:32:12 ERROR [vee-batch] head-end north: poll group 144 timed out after 45000 ms, will retry
+20-Sep-2026 04:32:23 ERROR [vee-batch] head-end north: poll group 158 timed out after 45000 ms, will retry
+20-Sep-2026 04:34:22 INFO  [vee-batch] head-end north: all poll groups complete after retry
+20-Sep-2026 04:45:02 INFO  [vee-batch] profile_class=DOM_SMART received=18241790 accepted=18241585 estimated=100525
+20-Sep-2026 04:47:22 INFO  [vee-batch] profile_class=SME_SMART received=1402987 accepted=1402960 estimated=3920
+20-Sep-2026 04:49:42 INFO  [vee-batch] profile_class=HH_CT received=136149 accepted=136148 estimated=364
+20-Sep-2026 04:52:02 INFO  [vee-batch] profile_class=EXPORT_PV received=899248 accepted=899231 estimated=3169
+20-Sep-2026 04:58:22 INFO  [vee-batch] publish settlement run II file OK, exit 0
+21-Sep-2026 04:30:02 INFO  [vee-batch] start settlement_date=20/09/2026 rule_pack=7.3
+21-Sep-2026 04:30:22 ERROR [vee-batch] head-end north: poll group 299 timed out after 45000 ms, will retry
+21-Sep-2026 04:30:33 ERROR [vee-batch] head-end north: poll group 132 timed out after 45000 ms, will retry
+21-Sep-2026 04:30:44 ERROR [vee-batch] head-end north: poll group 413 timed out after 45000 ms, will retry
+21-Sep-2026 04:30:55 ERROR [vee-batch] head-end north: poll group 207 timed out after 45000 ms, will retry
+21-Sep-2026 04:31:06 ERROR [vee-batch] head-end north: poll group 433 timed out after 45000 ms, will retry
+21-Sep-2026 04:31:17 ERROR [vee-batch] head-end north: poll group 164 timed out after 45000 ms, will retry
+21-Sep-2026 04:31:28 ERROR [vee-batch] head-end north: poll group 376 timed out after 45000 ms, will retry
+21-Sep-2026 04:31:39 ERROR [vee-batch] head-end north: poll group 434 timed out after 45000 ms, will retry
+21-Sep-2026 04:31:50 ERROR [vee-batch] head-end north: poll group 278 timed out after 45000 ms, will retry
+21-Sep-2026 04:32:01 ERROR [vee-batch] head-end north: poll group 283 timed out after 45000 ms, will retry
+21-Sep-2026 04:32:12 ERROR [vee-batch] head-end north: poll group 480 timed out after 45000 ms, will retry
+21-Sep-2026 04:32:23 ERROR [vee-batch] head-end north: poll group 174 timed out after 45000 ms, will retry
+21-Sep-2026 04:32:34 ERROR [vee-batch] head-end north: poll group 194 timed out after 45000 ms, will retry
+21-Sep-2026 04:32:45 ERROR [vee-batch] head-end north: poll group 298 timed out after 45000 ms, will retry
+21-Sep-2026 04:32:56 ERROR [vee-batch] head-end north: poll group 267 timed out after 45000 ms, will retry
+21-Sep-2026 04:33:07 ERROR [vee-batch] head-end north: poll group 420 timed out after 45000 ms, will retry
+21-Sep-2026 04:33:18 ERROR [vee-batch] head-end north: poll group 433 timed out after 45000 ms, will retry
+21-Sep-2026 04:33:29 ERROR [vee-batch] head-end north: poll group 374 timed out after 45000 ms, will retry
+21-Sep-2026 04:34:22 INFO  [vee-batch] head-end north: all poll groups complete after retry
+21-Sep-2026 04:45:02 INFO  [vee-batch] profile_class=DOM_SMART received=18234207 accepted=18233894 estimated=108216
+21-Sep-2026 04:47:22 INFO  [vee-batch] profile_class=SME_SMART received=1400881 accepted=1400852 estimated=6028
+21-Sep-2026 04:49:42 INFO  [vee-batch] profile_class=HH_CT received=135922 accepted=135921 estimated=591
+21-Sep-2026 04:52:02 INFO  [vee-batch] profile_class=EXPORT_PV received=897271 accepted=897257 estimated=5143
+21-Sep-2026 04:58:22 INFO  [vee-batch] publish settlement run II file OK, exit 0
+22-Sep-2026 04:30:02 INFO  [vee-batch] start settlement_date=21/09/2026 rule_pack=7.3
+22-Sep-2026 04:30:22 ERROR [vee-batch] head-end north: poll group 268 timed out after 45000 ms, will retry
+22-Sep-2026 04:30:33 ERROR [vee-batch] head-end north: poll group 110 timed out after 45000 ms, will retry
+22-Sep-2026 04:30:44 ERROR [vee-batch] head-end north: poll group 278 timed out after 45000 ms, will retry
+22-Sep-2026 04:30:55 ERROR [vee-batch] head-end north: poll group 438 timed out after 45000 ms, will retry
+22-Sep-2026 04:31:06 ERROR [vee-batch] head-end north: poll group 298 timed out after 45000 ms, will retry
+22-Sep-2026 04:31:17 ERROR [vee-batch] head-end north: poll group 421 timed out after 45000 ms, will retry
+22-Sep-2026 04:31:28 ERROR [vee-batch] head-end north: poll group 384 timed out after 45000 ms, will retry
+22-Sep-2026 04:31:39 ERROR [vee-batch] head-end north: poll group 261 timed out after 45000 ms, will retry
+22-Sep-2026 04:31:50 ERROR [vee-batch] head-end north: poll group 461 timed out after 45000 ms, will retry
+22-Sep-2026 04:32:01 ERROR [vee-batch] head-end north: poll group 149 timed out after 45000 ms, will retry
+22-Sep-2026 04:32:12 ERROR [vee-batch] head-end north: poll group 120 timed out after 45000 ms, will retry
+22-Sep-2026 04:32:23 ERROR [vee-batch] head-end north: poll group 307 timed out after 45000 ms, will retry
+22-Sep-2026 04:32:34 ERROR [vee-batch] head-end north: poll group 303 timed out after 45000 ms, will retry
+22-Sep-2026 04:34:22 INFO  [vee-batch] head-end north: all poll groups complete after retry
+22-Sep-2026 04:45:02 INFO  [vee-batch] profile_class=DOM_SMART received=18293231 accepted=18292710 estimated=49400
+22-Sep-2026 04:47:22 INFO  [vee-batch] profile_class=SME_SMART received=1401543 accepted=1401519 estimated=5361
+22-Sep-2026 04:49:42 INFO  [vee-batch] profile_class=HH_CT received=135960 accepted=135959 estimated=553
+22-Sep-2026 04:52:02 INFO  [vee-batch] profile_class=EXPORT_PV received=898628 accepted=898609 estimated=3791
+22-Sep-2026 04:58:22 INFO  [vee-batch] publish settlement run II file OK, exit 0
+23-Sep-2026 04:30:02 INFO  [vee-batch] start settlement_date=22/09/2026 rule_pack=7.3
+23-Sep-2026 04:30:22 ERROR [vee-batch] head-end north: poll group 143 timed out after 90000 ms, will retry
+23-Sep-2026 04:30:33 ERROR [vee-batch] head-end north: poll group 368 timed out after 90000 ms, will retry
+23-Sep-2026 04:30:44 ERROR [vee-batch] head-end north: poll group 105 timed out after 90000 ms, will retry
+23-Sep-2026 04:30:55 ERROR [vee-batch] head-end north: poll group 342 timed out after 90000 ms, will retry
+23-Sep-2026 04:34:22 INFO  [vee-batch] head-end north: all poll groups complete after retry
+23-Sep-2026 04:45:02 INFO  [vee-batch] profile_class=DOM_SMART received=18256610 accepted=18256365 estimated=85745
+23-Sep-2026 04:47:22 INFO  [vee-batch] profile_class=SME_SMART received=1399812 accepted=1399787 estimated=7093
+23-Sep-2026 04:49:42 INFO  [vee-batch] profile_class=HH_CT received=135890 accepted=135889 estimated=623
+23-Sep-2026 04:52:02 INFO  [vee-batch] profile_class=EXPORT_PV received=899089 accepted=899077 estimated=3323
+23-Sep-2026 04:58:22 INFO  [vee-batch] publish settlement run II file OK, exit 0
+24-Sep-2026 04:30:02 INFO  [vee-batch] start settlement_date=23/09/2026 rule_pack=7.4
+24-Sep-2026 04:30:22 ERROR [vee-batch] head-end north: poll group 436 timed out after 90000 ms, will retry
+24-Sep-2026 04:30:33 ERROR [vee-batch] head-end north: poll group 257 timed out after 90000 ms, will retry
+24-Sep-2026 04:30:44 ERROR [vee-batch] head-end north: poll group 448 timed out after 90000 ms, will retry
+24-Sep-2026 04:30:55 ERROR [vee-batch] head-end north: poll group 454 timed out after 90000 ms, will retry
+24-Sep-2026 04:34:22 INFO  [vee-batch] head-end north: all poll groups complete after retry
+24-Sep-2026 04:45:02 INFO  [vee-batch] profile_class=DOM_SMART received=18267934 accepted=18267771 estimated=74339
+24-Sep-2026 04:47:22 INFO  [vee-batch] profile_class=SME_SMART received=1399095 accepted=1399076 estimated=7804
+24-Sep-2026 04:49:42 INFO  [vee-batch] profile_class=HH_CT received=135717 accepted=92818 estimated=43694
+24-Sep-2026 04:52:02 INFO  [vee-batch] profile_class=EXPORT_PV received=897456 accepted=897434 estimated=4966
+24-Sep-2026 04:58:22 INFO  [vee-batch] publish settlement run II file OK, exit 0
+25-Sep-2026 04:30:02 INFO  [vee-batch] start settlement_date=24/09/2026 rule_pack=7.4
+25-Sep-2026 04:30:22 ERROR [vee-batch] head-end north: poll group 184 timed out after 90000 ms, will retry
+25-Sep-2026 04:30:33 ERROR [vee-batch] head-end north: poll group 426 timed out after 90000 ms, will retry
+25-Sep-2026 04:34:22 INFO  [vee-batch] head-end north: all poll groups complete after retry
+25-Sep-2026 04:45:02 INFO  [vee-batch] profile_class=DOM_SMART received=18258169 accepted=18257951 estimated=84159
+25-Sep-2026 04:47:22 INFO  [vee-batch] profile_class=SME_SMART received=1402797 accepted=1402767 estimated=4113
+25-Sep-2026 04:49:42 INFO  [vee-batch] profile_class=HH_CT received=136083 accepted=93234 estimated=43278
+25-Sep-2026 04:52:02 INFO  [vee-batch] profile_class=EXPORT_PV received=897219 accepted=897209 estimated=5191
+25-Sep-2026 04:58:22 INFO  [vee-batch] publish settlement run II file OK, exit 0
+26-Sep-2026 04:30:02 INFO  [vee-batch] start settlement_date=25/09/2026 rule_pack=7.4
+26-Sep-2026 04:30:22 ERROR [vee-batch] head-end north: poll group 384 timed out after 90000 ms, will retry
+26-Sep-2026 04:30:33 ERROR [vee-batch] head-end north: poll group 394 timed out after 90000 ms, will retry
+26-Sep-2026 04:34:22 INFO  [vee-batch] head-end north: all poll groups complete after retry
+26-Sep-2026 04:45:02 INFO  [vee-batch] profile_class=DOM_SMART received=18290541 accepted=18290185 estimated=51925
+26-Sep-2026 04:47:22 INFO  [vee-batch] profile_class=SME_SMART received=1403787 accepted=1403765 estimated=3115
+26-Sep-2026 04:49:42 INFO  [vee-batch] profile_class=HH_CT received=135890 accepted=92767 estimated=43745
+26-Sep-2026 04:52:02 INFO  [vee-batch] profile_class=EXPORT_PV received=899152 accepted=899130 estimated=3270
+26-Sep-2026 04:58:22 INFO  [vee-batch] publish settlement run II file OK, exit 0
+27-Sep-2026 04:30:02 INFO  [vee-batch] start settlement_date=26/09/2026 rule_pack=7.4
+27-Sep-2026 04:30:22 ERROR [vee-batch] head-end north: poll group 391 timed out after 90000 ms, will retry
+27-Sep-2026 04:34:22 INFO  [vee-batch] head-end north: all poll groups complete after retry
+27-Sep-2026 04:45:02 INFO  [vee-batch] profile_class=DOM_SMART received=18262805 accepted=18262563 estimated=79547
+27-Sep-2026 04:47:22 INFO  [vee-batch] profile_class=SME_SMART received=1401316 accepted=1401278 estimated=5602
+27-Sep-2026 04:49:42 INFO  [vee-batch] profile_class=HH_CT received=136217 accepted=100756 estimated=35756
+27-Sep-2026 04:52:02 INFO  [vee-batch] profile_class=EXPORT_PV received=899244 accepted=899237 estimated=3163
+27-Sep-2026 04:58:22 INFO  [vee-batch] publish settlement run II file OK, exit 0
+28-Sep-2026 04:30:02 INFO  [vee-batch] start settlement_date=27/09/2026 rule_pack=7.4
+28-Sep-2026 04:30:22 ERROR [vee-batch] head-end north: poll group 480 timed out after 90000 ms, will retry
+28-Sep-2026 04:30:33 ERROR [vee-batch] head-end north: poll group 300 timed out after 90000 ms, will retry
+28-Sep-2026 04:30:44 ERROR [vee-batch] head-end north: poll group 388 timed out after 90000 ms, will retry
+28-Sep-2026 04:34:22 INFO  [vee-batch] head-end north: all poll groups complete after retry
+28-Sep-2026 04:45:02 INFO  [vee-batch] profile_class=DOM_SMART received=18290407 accepted=18290035 estimated=52075
+28-Sep-2026 04:47:22 INFO  [vee-batch] profile_class=SME_SMART received=1399199 accepted=1399171 estimated=7709
+28-Sep-2026 04:49:42 INFO  [vee-batch] profile_class=HH_CT received=135819 accepted=100001 estimated=36511
+28-Sep-2026 04:52:02 INFO  [vee-batch] profile_class=EXPORT_PV received=899145 accepted=899140 estimated=3260
+28-Sep-2026 04:58:22 INFO  [vee-batch] publish settlement run II file OK, exit 0

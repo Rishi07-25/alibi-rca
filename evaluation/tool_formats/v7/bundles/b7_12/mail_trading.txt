@@ -1,0 +1,15 @@
+Fra: Sindre Aasheim (Trading)
+Til: Prognose
+Sendt: torsdag 22. januar 2026 09:05
+Emne: Forecast far too low this week
+
+Hi all,
+
+We were heavily short on 19, 20 and 21 January. Imbalance cost for the three days is 21 161 kNOK, the same
+three weekdays last week cost 869 kNOK. The forecast is under actual load on all three days and the gap grows.
+
+You put a new model into production last week, and it is the first cold spell it sees. Can we go back to v46
+before the auction closes at noon?
+
+Sindre
+Solhavn Kraft

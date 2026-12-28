@@ -1,0 +1,11 @@
+{
+  "incident": "b7_02",
+  "verdict": "incident",
+  "cause": [
+    "CHG0048213",
+    "VEE rule pack 7.4"
+  ],
+  "class": "configuration",
+  "explanation": "From settlement date 23 September nearly a third of HH_CT intervals are rejected as above maximum, while received counts are normal and the extract shows ordinary readings (such as 300 to 1,900 kWh) that were accepted a week earlier. The config diff shows the HH_CT limit fell from 2500 to 250 kWh, which came in with rule pack 7.4 under CHG0048213 on the evening of 23 September.",
+  "tempting_wrong_answer": "The over-the-air firmware push to the same industrial meters on 21 September (CHG0048197), though settlement date 22 September was still clean and the readings themselves did not change."
+}

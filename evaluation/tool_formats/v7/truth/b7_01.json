@@ -1,0 +1,10 @@
+{
+  "incident": "b7_01",
+  "verdict": "incident",
+  "cause": [
+    "04f1ccb1aa"
+  ],
+  "class": "scheduling_timezone",
+  "explanation": "The job history shows day-close never started on 17 June although all other jobs ran, and the last sync before that was the commit adding timeZone America/Vancouver. In that diff every other fixed-hour job had its schedule converted from UTC to local time, but day-close kept \"30 9 * * *\", so it now waits until 09:30 Pacific.",
+  "tempting_wrong_answer": "The reservations-db failover at 02:08 Pacific, which broke one sailing-manifest-load run but was over before day-close would have started at 02:30."
+}

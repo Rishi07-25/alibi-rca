@@ -1,0 +1,59 @@
+{
+  "incident": {
+    "incident_number": 20417,
+    "title": "[FIRING] WarehouseTableStale finance.day_close age > 26h",
+    "status": "acknowledged",
+    "urgency": "high",
+    "service": {
+      "summary": "Data warehouse"
+    },
+    "created_at": "2026-06-17T11:45:50Z",
+    "assignments": [
+      {
+        "assignee": {
+          "summary": "Ines Aldworth"
+        }
+      }
+    ],
+    "body": {
+      "details": {
+        "table": "finance.day_close",
+        "last_loaded_at": "2026-06-16T09:40:50Z",
+        "threshold": "26h",
+        "runbook": "https://wiki.saltspan.example/runbooks/freshness",
+        "consumers": "Morning takings dashboard (07:00 Pacific), bank reconciliation"
+      }
+    }
+  },
+  "log_entries": [
+    {
+      "type": "trigger_log_entry",
+      "created_at": "2026-06-17T11:45:50Z"
+    },
+    {
+      "type": "acknowledge_log_entry",
+      "created_at": "2026-06-17T13:52:20Z",
+      "agent": "Ines Aldworth"
+    },
+    {
+      "type": "annotate_log_entry",
+      "created_at": "2026-06-17T14:41:07Z",
+      "agent": "Ines Aldworth",
+      "note": "Yesterday's takings blank for all 11 routes. No failed day-close pod in the namespace. Finance waiting."
+    }
+  ],
+  "related": [
+    {
+      "incident_number": 20416,
+      "title": "[RESOLVED] KubeJobFailed sailing-manifest-load",
+      "created_at": "2026-06-17T09:14:00Z",
+      "resolved_at": "2026-06-17T10:15:00Z"
+    },
+    {
+      "incident_number": 20415,
+      "title": "[RESOLVED] PostgresFailover reservations-db primary a -> b",
+      "created_at": "2026-06-17T09:08:30Z",
+      "resolved_at": "2026-06-17T09:13:00Z"
+    }
+  ]
+}

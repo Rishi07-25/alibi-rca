@@ -1,0 +1,671 @@
+{
+  "exportedAt": "2026-09-04T09:05:00-06:00",
+  "deployment": "prod",
+  "runs": [
+    {
+      "runId": "6a11e099",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-09-04T05:13:00-06:00",
+      "endTime": "2026-09-04T05:13:50-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260904.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 2080,
+            "source_key": "sis/enrolment/enrol_delta_20260904.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 42218
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 239
+          }
+        }
+      ]
+    },
+    {
+      "runId": "eef44703",
+      "jobName": "lms_roster_sync",
+      "status": "SUCCESS",
+      "startTime": "2026-09-03T11:10:02-06:00",
+      "endTime": "2026-09-03T11:13:47-06:00",
+      "tags": {
+        "dagster/schedule_name": "lms_every_4h",
+        "dagster/parent_run_id": "b5138244"
+      }
+    },
+    {
+      "runId": "b5138244",
+      "jobName": "lms_roster_sync",
+      "status": "FAILURE",
+      "startTime": "2026-09-03T11:00:04-06:00",
+      "endTime": "2026-09-03T11:04:31-06:00",
+      "tags": {
+        "dagster/schedule_name": "lms_every_4h"
+      },
+      "error": {
+        "className": "requests.exceptions.HTTPError",
+        "message": "502 Server Error: Bad Gateway for url: https://lms.ridgeline.example/api/v1/rosters/bulk"
+      }
+    },
+    {
+      "runId": "6e307237",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-09-03T10:29:14-06:00",
+      "endTime": "2026-09-03T10:30:11-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260903 (1).csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 2389,
+            "source_key": "sis/enrolment/enrol_delta_20260903 (1).csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 40710
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 239
+          }
+        }
+      ]
+    },
+    {
+      "runId": "b21971d1",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-09-03T05:15:09-06:00",
+      "endTime": "2026-09-03T05:16:02-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260903.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 2389,
+            "source_key": "sis/enrolment/enrol_delta_20260903.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 38925
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 21
+          }
+        }
+      ]
+    },
+    {
+      "runId": "21eeca7d",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-09-02T05:11:43-06:00",
+      "endTime": "2026-09-02T05:12:55-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260902.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 3265,
+            "source_key": "sis/enrolment/enrol_delta_20260902.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 37140
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 23
+          }
+        }
+      ]
+    },
+    {
+      "runId": "f86f3a06",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-09-01T05:12:24-06:00",
+      "endTime": "2026-09-01T05:13:32-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260901.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 3442,
+            "source_key": "sis/enrolment/enrol_delta_20260901.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 34857
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 30
+          }
+        }
+      ]
+    },
+    {
+      "runId": "f0dafa70",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-31T05:12:16-06:00",
+      "endTime": "2026-08-31T05:13:16-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260831.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 3028,
+            "source_key": "sis/enrolment/enrol_delta_20260831.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 32313
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 23
+          }
+        }
+      ]
+    },
+    {
+      "runId": "ec5a2378",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-30T05:12:58-06:00",
+      "endTime": "2026-08-30T05:13:56-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260830.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 597,
+            "source_key": "sis/enrolment/enrol_delta_20260830.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 30065
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 25
+          }
+        }
+      ]
+    },
+    {
+      "runId": "36aa7f96",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-29T05:11:50-06:00",
+      "endTime": "2026-08-29T05:12:56-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260829.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 515,
+            "source_key": "sis/enrolment/enrol_delta_20260829.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 29646
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 22
+          }
+        }
+      ]
+    },
+    {
+      "runId": "b1147251",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-28T05:14:21-06:00",
+      "endTime": "2026-08-28T05:15:17-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260828.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 1651,
+            "source_key": "sis/enrolment/enrol_delta_20260828.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 29259
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 23
+          }
+        }
+      ]
+    },
+    {
+      "runId": "285dceb1",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-27T05:13:06-06:00",
+      "endTime": "2026-08-27T05:14:03-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260827.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 1142,
+            "source_key": "sis/enrolment/enrol_delta_20260827.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 28108
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 21
+          }
+        }
+      ]
+    },
+    {
+      "runId": "792339be",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-26T05:13:22-06:00",
+      "endTime": "2026-08-26T05:14:26-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260826.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 941,
+            "source_key": "sis/enrolment/enrol_delta_20260826.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 27252
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 22
+          }
+        }
+      ]
+    },
+    {
+      "runId": "413f1ded",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-25T05:12:31-06:00",
+      "endTime": "2026-08-25T05:13:24-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260825.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 865,
+            "source_key": "sis/enrolment/enrol_delta_20260825.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 26593
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 18
+          }
+        }
+      ]
+    },
+    {
+      "runId": "e0aa7453",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-24T05:12:06-06:00",
+      "endTime": "2026-08-24T05:12:57-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260824.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 819,
+            "source_key": "sis/enrolment/enrol_delta_20260824.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 25934
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 23
+          }
+        }
+      ]
+    },
+    {
+      "runId": "4a3bd3ec",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-23T05:15:14-06:00",
+      "endTime": "2026-08-23T05:16:07-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260823.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 204,
+            "source_key": "sis/enrolment/enrol_delta_20260823.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 25337
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 26
+          }
+        }
+      ]
+    },
+    {
+      "runId": "7e214511",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-22T05:11:02-06:00",
+      "endTime": "2026-08-22T05:12:05-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260822.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 199,
+            "source_key": "sis/enrolment/enrol_delta_20260822.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 25193
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 21
+          }
+        }
+      ]
+    },
+    {
+      "runId": "ea588a8b",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-21T05:11:13-06:00",
+      "endTime": "2026-08-21T05:12:15-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260821.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 875,
+            "source_key": "sis/enrolment/enrol_delta_20260821.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 25040
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 24
+          }
+        }
+      ]
+    },
+    {
+      "runId": "6122eb11",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-20T05:11:31-06:00",
+      "endTime": "2026-08-20T05:12:25-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260820.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 815,
+            "source_key": "sis/enrolment/enrol_delta_20260820.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 24385
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 21
+          }
+        }
+      ]
+    },
+    {
+      "runId": "95cd30ce",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-19T05:15:15-06:00",
+      "endTime": "2026-08-19T05:16:12-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260819.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 841,
+            "source_key": "sis/enrolment/enrol_delta_20260819.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 23768
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 27
+          }
+        }
+      ]
+    },
+    {
+      "runId": "e2229cc0",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-18T05:11:33-06:00",
+      "endTime": "2026-08-18T05:12:40-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260818.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 873,
+            "source_key": "sis/enrolment/enrol_delta_20260818.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 23121
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 18
+          }
+        }
+      ]
+    },
+    {
+      "runId": "52c2fb2b",
+      "jobName": "enrolment_job",
+      "status": "SUCCESS",
+      "startTime": "2026-08-17T05:12:03-06:00",
+      "endTime": "2026-08-17T05:13:06-06:00",
+      "tags": {
+        "dagster/sensor_name": "new_enrolment_file",
+        "dagster/partition": "sis/enrolment/enrol_delta_20260817.csv"
+      },
+      "materializations": [
+        {
+          "asset": "enrolment_event",
+          "metadata": {
+            "rows": 874,
+            "source_key": "sis/enrolment/enrol_delta_20260817.csv"
+          }
+        },
+        {
+          "asset": "seat_count_daily",
+          "metadata": {
+            "seats_total": 22492
+          }
+        },
+        {
+          "asset": "section_capacity_report",
+          "metadata": {
+            "sections_over_capacity": 22
+          }
+        }
+      ]
+    }
+  ]
+}

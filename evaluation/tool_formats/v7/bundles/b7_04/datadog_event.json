@@ -1,0 +1,37 @@
+{
+  "id": "7719340118265530112",
+  "title": "[Triggered] Handheld scan volume dropped sharply",
+  "alert_type": "error",
+  "priority": "P2",
+  "date_happened": "2026-11-11T09:02:00+01:00",
+  "monitor": {
+    "id": 88213407,
+    "type": "query alert",
+    "query": "week_before(cumsum_today(sum:hopline.scans.accepted{env:prod}.as_count())) pct < -60",
+    "created": "2026-08-26T14:20:11+02:00",
+    "creator": "oskar.wielgosz@hopline.example",
+    "options": {
+      "thresholds": {
+        "critical": -60
+      },
+      "notify_no_data": true,
+      "evaluation_window": "hourly 09:00-20:00 Europe/Warsaw"
+    }
+  },
+  "text": "Scans since midnight 23137 vs 520703 same day last week (-96%). All five sorting hubs affected. @pagerduty-dataplatform",
+  "tags": [
+    "env:prod",
+    "team:data-platform",
+    "service:scan-gateway"
+  ],
+  "status_history": [
+    {
+      "at": "2026-11-11T09:02:00+01:00",
+      "status": "Alert"
+    },
+    {
+      "at": "2026-11-12T09:02:00+01:00",
+      "status": "OK"
+    }
+  ]
+}

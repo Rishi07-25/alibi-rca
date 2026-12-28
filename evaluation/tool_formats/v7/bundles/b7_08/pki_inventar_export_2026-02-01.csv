@@ -1,0 +1,10 @@
+host;common_name;issuer;serial;not_before_utc;not_after_utc;renewal;owner
+broker01.ostermann.example;broker01.ostermann.example;Ostermann Issuing CA 2;5C:10:9A:EE:21:07:B3:4F;2025-11-03 08:00:00;2026-11-03 07:59:59;ACME;it-plattform
+broker02.ostermann.example;broker02.ostermann.example;Ostermann Issuing CA 2;5C:10:9A:EE:21:07:B3:50;2025-11-03 08:00:00;2026-11-03 07:59:59;ACME;it-plattform
+edge-rgb-01.ostermann.example;edge-rgb-01.ostermann.example;Ostermann Issuing CA 2;61:44:F0:2D:8B:13:C9:76;2025-09-17 06:00:00;2026-09-17 05:59:59;ACME;ot-regensburg
+edge-brq-01.ostermann.example;edge-brq-01.ostermann.example;Ostermann Issuing CA 1;3A:91:0C:7E:44:D2:5B:08;2024-02-15 12:00:00;2026-02-14 11:59:59;manual;j.havranek
+edge-gyr-01.ostermann.example;edge-gyr-01.ostermann.example;Ostermann Issuing CA 2;61:44:F0:2D:8B:13:C9:91;2025-10-08 06:00:00;2026-10-08 05:59:59;ACME;ot-gyor
+historian.ostermann.example;historian.ostermann.example;Ostermann Issuing CA 2;5C:10:9A:EE:21:07:C0:02;2025-12-01 08:00:00;2026-12-01 07:59:59;ACME;it-plattform
+oee.ostermann.example;oee.ostermann.example;Ostermann Issuing CA 2;5C:10:9A:EE:21:07:C0:19;2026-01-12 08:00:00;2027-01-12 07:59:59;ACME;mes-team
+opcua-brq-03.ostermann.example;opcua-brq-03.ostermann.example;Ostermann Issuing CA 1;2F:07:B1:63:90:AA:14:E5;2024-06-20 12:00:00;2026-06-20 11:59:59;manual;ot-brno
+vpn-brq.ostermann.example;vpn-brq.ostermann.example;Ostermann Issuing CA 2;5C:10:9A:EE:21:07:C1:77;2025-08-28 08:00:00;2026-08-28 07:59:59;ACME;netzwerk

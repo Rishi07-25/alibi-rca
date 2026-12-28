@@ -1,0 +1,97 @@
+{"schema": "tarn.tracking/2.4", "eventId": "TX7960320F04B5EB", "consignment": "QF7308148", "seq": 1, "code": "PUP", "eventTime": "2026-07-07T14:14:31+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXB210A630BDAAC3", "consignment": "QF7308037", "seq": 1, "code": "PUP", "eventTime": "2026-07-07T14:37:12+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXBE9800AD9248CD", "consignment": "QF7308111", "seq": 1, "code": "PUP", "eventTime": "2026-07-07T14:42:04+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXC330E2F84D4429", "consignment": "QF7308074", "seq": 1, "code": "PUP", "eventTime": "2026-07-07T14:49:51+10:00", "location": "Truganina VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX28359FA708790C", "consignment": "QF7308000", "seq": 1, "code": "PUP", "eventTime": "2026-07-07T14:54:18+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX810876CC5055F1", "consignment": "QF7308185", "seq": 1, "code": "PUP", "eventTime": "2026-07-07T14:54:24+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX7195452667449D", "consignment": "QF7308148", "seq": 2, "code": "ARR", "eventTime": "2026-07-07T22:40:31+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX35A1DA0D9660E6", "consignment": "QF7308185", "seq": 2, "code": "ARR", "eventTime": "2026-07-07T22:57:24+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXA4C0A1CC1EEE31", "consignment": "QF7308074", "seq": 2, "code": "ARR", "eventTime": "2026-07-07T23:02:51+10:00", "location": "Truganina VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXAADB8FE13A5BF8", "consignment": "QF7308000", "seq": 2, "code": "ARR", "eventTime": "2026-07-07T23:07:18+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX4992A379A5E57C", "consignment": "QF7308037", "seq": 2, "code": "ARR", "eventTime": "2026-07-07T23:08:12+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX770B3FE8540B93", "consignment": "QF7308111", "seq": 2, "code": "ARR", "eventTime": "2026-07-07T23:26:04+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXD4A9EABFA649D2", "consignment": "QF7308000", "seq": 3, "code": "OFD", "eventTime": "2026-07-08T07:07:03+10:00", "location": "Toowoomba QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXA4F61C4AF6AD3F", "consignment": "QF7308037", "seq": 3, "code": "OFD", "eventTime": "2026-07-08T07:25:59+10:00", "location": "Ipswich QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXEE166131DAD965", "consignment": "QF7308148", "seq": 3, "code": "OFD", "eventTime": "2026-07-08T07:26:14+10:00", "location": "Caboolture QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXE8F3B87AEDA33B", "consignment": "QF7308074", "seq": 3, "code": "OFD", "eventTime": "2026-07-08T07:35:55+10:00", "location": "Geelong VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX156C276AA6C20D", "consignment": "QF7308185", "seq": 3, "code": "OFD", "eventTime": "2026-07-08T07:45:06+10:00", "location": "Wollongong NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXC525FB0E13A212", "consignment": "QF7308111", "seq": 3, "code": "OFD", "eventTime": "2026-07-08T07:50:17+10:00", "location": "Penrith NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX8AA9B26B324B13", "consignment": "QF7308037", "seq": 4, "code": "DLV", "eventTime": "2026-07-08T09:57:59+10:00", "location": "Parcel point Ipswich QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXA67F438FEA60FC", "consignment": "QF7308148", "seq": 4, "code": "DLV", "eventTime": "2026-07-08T11:27:14+10:00", "location": "Caboolture QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX96E106043CDB4B", "consignment": "QF7308074", "seq": 4, "code": "DLV", "eventTime": "2026-07-08T13:00:55+10:00", "location": "Geelong VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXB75C8BC74C4C9D", "consignment": "QF7308111", "seq": 4, "code": "DLV", "eventTime": "2026-07-08T14:04:17+10:00", "location": "Penrith NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXC0C196C70603A5", "consignment": "QF7309185", "seq": 1, "code": "PUP", "eventTime": "2026-07-08T14:10:12+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX41B212B335610D", "consignment": "QF7309037", "seq": 1, "code": "PUP", "eventTime": "2026-07-08T14:23:20+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX610F2BDA76B01F", "consignment": "QF7309148", "seq": 1, "code": "PUP", "eventTime": "2026-07-08T14:24:59+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXCD08E0874F1307", "consignment": "QF7309000", "seq": 1, "code": "PUP", "eventTime": "2026-07-08T14:25:20+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX6B24AF201CD9AE", "consignment": "QF7308000", "seq": 4, "code": "DLV", "eventTime": "2026-07-08T14:35:03+10:00", "location": "Toowoomba QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX2DAB0A71FB1455", "consignment": "QF7308185", "seq": 4, "code": "DLV", "eventTime": "2026-07-08T14:48:06+10:00", "location": "Wollongong NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXFBEF6D860A19B5", "consignment": "QF7309074", "seq": 1, "code": "PUP", "eventTime": "2026-07-08T14:50:30+10:00", "location": "Truganina VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXBB22D354E9707A", "consignment": "QF7309111", "seq": 1, "code": "PUP", "eventTime": "2026-07-08T14:53:32+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXCDD88F69C794EB", "consignment": "QF7309185", "seq": 2, "code": "ARR", "eventTime": "2026-07-08T22:26:12+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXFA82FCBFF9C18A", "consignment": "QF7309000", "seq": 2, "code": "ARR", "eventTime": "2026-07-08T22:28:20+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX1B03BBCBB6637F", "consignment": "QF7309037", "seq": 2, "code": "ARR", "eventTime": "2026-07-08T22:56:20+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXA8BF5145616526", "consignment": "QF7309148", "seq": 2, "code": "ARR", "eventTime": "2026-07-08T23:06:59+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXA7A93630C6815F", "consignment": "QF7309111", "seq": 2, "code": "ARR", "eventTime": "2026-07-08T23:08:32+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXB594CC3650CD41", "consignment": "QF7309074", "seq": 2, "code": "ARR", "eventTime": "2026-07-08T23:16:30+10:00", "location": "Truganina VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX42CA4DC4AD4FCB", "consignment": "QF7309148", "seq": 3, "code": "OFD", "eventTime": "2026-07-09T07:04:43+10:00", "location": "Caboolture QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX3B33D99EFAD46F", "consignment": "QF7309037", "seq": 3, "code": "OFD", "eventTime": "2026-07-09T07:05:19+10:00", "location": "Ipswich QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXDDEB816E233EA1", "consignment": "QF7309000", "seq": 3, "code": "OFD", "eventTime": "2026-07-09T07:14:42+10:00", "location": "Toowoomba QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX900D97A3BC924A", "consignment": "QF7309111", "seq": 3, "code": "OFD", "eventTime": "2026-07-09T07:17:58+10:00", "location": "Penrith NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXE41558F2B7FCCC", "consignment": "QF7309185", "seq": 3, "code": "OFD", "eventTime": "2026-07-09T07:25:52+10:00", "location": "Wollongong NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX080F84D238E094", "consignment": "QF7309074", "seq": 3, "code": "OFD", "eventTime": "2026-07-09T07:29:12+10:00", "location": "Geelong VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXBC82C7F92EFDB7", "consignment": "QF7309185", "seq": 4, "code": "DLV", "eventTime": "2026-07-09T09:44:52+10:00", "location": "Wollongong NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXE53F6F2BF8FF49", "consignment": "QF7309000", "seq": 4, "code": "DLV", "eventTime": "2026-07-09T10:16:42+10:00", "location": "Toowoomba QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX888A1191BB5B96", "consignment": "QF7309111", "seq": 4, "code": "ATT", "eventTime": "2026-07-09T10:25:58+10:00", "location": "Penrith NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX759FB7965FFC94", "consignment": "QF7309074", "seq": 4, "code": "DLV", "eventTime": "2026-07-09T10:38:12+10:00", "location": "Geelong VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX1380DCCCC0442E", "consignment": "QF7309037", "seq": 4, "code": "DLV", "eventTime": "2026-07-09T11:28:19+10:00", "location": "Ipswich QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXB1260A1EAF78FD", "consignment": "QF7309111", "seq": 5, "code": "DLV", "eventTime": "2026-07-09T11:37:58+10:00", "location": "Parcel point Penrith NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXFFE487154FCE09", "consignment": "QF7309148", "seq": 4, "code": "DLV", "eventTime": "2026-07-09T13:01:43+10:00", "location": "Caboolture QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX220F44AAEAB2D8", "consignment": "QF7315111", "seq": 1, "code": "PUP", "eventTime": "2026-07-14T14:24:32+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXC7BDA40C07B515", "consignment": "QF7315000", "seq": 1, "code": "PUP", "eventTime": "2026-07-14T14:31:59+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXC50359AABD4D60", "consignment": "QF7315148", "seq": 1, "code": "PUP", "eventTime": "2026-07-14T14:46:12+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX5E6C67260C1C25", "consignment": "QF7315037", "seq": 1, "code": "PUP", "eventTime": "2026-07-14T14:47:10+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXA25625F690D3C3", "consignment": "QF7315185", "seq": 1, "code": "PUP", "eventTime": "2026-07-14T14:52:21+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX4DA0E1B314D1A9", "consignment": "QF7315074", "seq": 1, "code": "PUP", "eventTime": "2026-07-14T14:52:50+10:00", "location": "Truganina VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX3BB9FAD052D435", "consignment": "QF7315037", "seq": 2, "code": "ARR", "eventTime": "2026-07-14T22:58:10+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX8613D1ECE37912", "consignment": "QF7315111", "seq": 2, "code": "ARR", "eventTime": "2026-07-14T23:00:32+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXFC72B4958EFFAB", "consignment": "QF7315000", "seq": 2, "code": "ARR", "eventTime": "2026-07-14T23:08:59+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXF6952907D01601", "consignment": "QF7315148", "seq": 2, "code": "ARR", "eventTime": "2026-07-14T23:22:12+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX7A08D03FCE971C", "consignment": "QF7315185", "seq": 2, "code": "ARR", "eventTime": "2026-07-14T23:27:21+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX4E5B7503541A3D", "consignment": "QF7315074", "seq": 2, "code": "ARR", "eventTime": "2026-07-14T23:31:50+10:00", "location": "Truganina VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXDE3EFBCB17B652", "consignment": "QF7315185", "seq": 3, "code": "OFD", "eventTime": "2026-07-15T07:08:49+10:00", "location": "Wollongong NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX9B88144CFB29BC", "consignment": "QF7315074", "seq": 3, "code": "OFD", "eventTime": "2026-07-15T07:14:34+10:00", "location": "Geelong VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXC110CA6101480D", "consignment": "QF7315037", "seq": 3, "code": "OFD", "eventTime": "2026-07-15T07:19:47+10:00", "location": "Ipswich QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX532DD52163ACC6", "consignment": "QF7315148", "seq": 3, "code": "OFD", "eventTime": "2026-07-15T07:29:47+10:00", "location": "Caboolture QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX1C88A43B45FCE4", "consignment": "QF7315000", "seq": 3, "code": "OFD", "eventTime": "2026-07-15T07:37:02+10:00", "location": "Toowoomba QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXF39EB23ABE3829", "consignment": "QF7315111", "seq": 3, "code": "OFD", "eventTime": "2026-07-15T07:40:15+10:00", "location": "Penrith NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX5313CD6C46A1F5", "consignment": "QF7315148", "seq": 4, "code": "DLP", "eventTime": "2026-07-15T09:52:47+10:00", "location": "Parcel point Caboolture QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXEEC966711EFE16", "consignment": "QF7315185", "seq": 4, "code": "DLV", "eventTime": "2026-07-15T12:23:49+10:00", "location": "Wollongong NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX248C1832AE9C80", "consignment": "QF7315074", "seq": 4, "code": "DLV", "eventTime": "2026-07-15T13:07:34+10:00", "location": "Geelong VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX310F9F727B1500", "consignment": "QF7315000", "seq": 4, "code": "DLP", "eventTime": "2026-07-15T13:25:02+10:00", "location": "Parcel point Toowoomba QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXB79B88BD242DE9", "consignment": "QF7315111", "seq": 4, "code": "DLV", "eventTime": "2026-07-15T13:33:15+10:00", "location": "Penrith NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX384636CE507314", "consignment": "QF7316111", "seq": 1, "code": "PUP", "eventTime": "2026-07-15T14:22:36+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX00D5692FDAC899", "consignment": "QF7316037", "seq": 1, "code": "PUP", "eventTime": "2026-07-15T14:23:59+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXB4797C44C30579", "consignment": "QF7316148", "seq": 1, "code": "PUP", "eventTime": "2026-07-15T14:26:44+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX3FEBB56D9E60EE", "consignment": "QF7316000", "seq": 1, "code": "PUP", "eventTime": "2026-07-15T14:30:25+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX15858323DB3749", "consignment": "QF7316074", "seq": 1, "code": "PUP", "eventTime": "2026-07-15T14:31:09+10:00", "location": "Truganina VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX8E1BE4BF0D8A7D", "consignment": "QF7316185", "seq": 1, "code": "PUP", "eventTime": "2026-07-15T14:40:21+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX36A4A4CDE7F254", "consignment": "QF7315037", "seq": 4, "code": "DLP", "eventTime": "2026-07-15T14:55:47+10:00", "location": "Parcel point Ipswich QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX592DD2814F5644", "consignment": "QF7316185", "seq": 2, "code": "ARR", "eventTime": "2026-07-15T22:46:21+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX3EE0111F9747F0", "consignment": "QF7316000", "seq": 2, "code": "ARR", "eventTime": "2026-07-15T22:48:25+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXCF44ECFA0CA689", "consignment": "QF7316148", "seq": 2, "code": "ARR", "eventTime": "2026-07-15T22:50:44+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXBB30516BF93985", "consignment": "QF7316111", "seq": 2, "code": "ARR", "eventTime": "2026-07-15T22:56:36+10:00", "location": "Eastern Creek NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX1E4D384A450EA1", "consignment": "QF7316037", "seq": 2, "code": "ARR", "eventTime": "2026-07-15T23:05:59+10:00", "location": "Rocklea QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX72B3B01C93AB9B", "consignment": "QF7316074", "seq": 2, "code": "ARR", "eventTime": "2026-07-15T23:13:09+10:00", "location": "Truganina VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX80F6D15AEFBE66", "consignment": "QF7316185", "seq": 3, "code": "OFD", "eventTime": "2026-07-16T07:04:02+10:00", "location": "Wollongong NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXE57C12F1603203", "consignment": "QF7316000", "seq": 3, "code": "OFD", "eventTime": "2026-07-16T07:09:19+10:00", "location": "Toowoomba QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX75BF2E0863AF6D", "consignment": "QF7316037", "seq": 3, "code": "OFD", "eventTime": "2026-07-16T07:14:07+10:00", "location": "Ipswich QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXAECCBF69A82F7B", "consignment": "QF7316148", "seq": 3, "code": "OFD", "eventTime": "2026-07-16T07:15:20+10:00", "location": "Caboolture QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXD612915AC3076D", "consignment": "QF7316074", "seq": 3, "code": "OFD", "eventTime": "2026-07-16T07:17:28+10:00", "location": "Geelong VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXBB7E9BFDDA908E", "consignment": "QF7316111", "seq": 3, "code": "OFD", "eventTime": "2026-07-16T07:49:46+10:00", "location": "Penrith NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXEBCC98BF65E91A", "consignment": "QF7316000", "seq": 4, "code": "DLV", "eventTime": "2026-07-16T10:10:19+10:00", "location": "Toowoomba QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX93E1354BF89B85", "consignment": "QF7316074", "seq": 4, "code": "DLP", "eventTime": "2026-07-16T11:47:28+10:00", "location": "Parcel point Geelong VIC"}
+{"schema": "tarn.tracking/2.4", "eventId": "TXE962EA3B83DED1", "consignment": "QF7316185", "seq": 4, "code": "DLP", "eventTime": "2026-07-16T11:50:02+10:00", "location": "Parcel point Wollongong NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX9B6980CB64AB6D", "consignment": "QF7316037", "seq": 4, "code": "DLV", "eventTime": "2026-07-16T12:39:07+10:00", "location": "Ipswich QLD"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX1A8598E104A42B", "consignment": "QF7316111", "seq": 4, "code": "DLV", "eventTime": "2026-07-16T14:32:46+10:00", "location": "Penrith NSW"}
+{"schema": "tarn.tracking/2.4", "eventId": "TX8EAC38CB2160DE", "consignment": "QF7316148", "seq": 4, "code": "DLV", "eventTime": "2026-07-16T15:07:20+10:00", "location": "Caboolture QLD"}

@@ -1,0 +1,11 @@
+{
+  "incident": "b7_09",
+  "verdict": "incident",
+  "cause": [
+    "c6f29ebf-67b4-440e-903b-3ce85b190f10",
+    "enrol_delta_20260903 (1).csv"
+  ],
+  "class": "duplicate_data",
+  "explanation": "The warehouse matched the SIS at 08:00 on 3 September, after the late-adds change was live, and was too high by exactly one day of net adds at 14:00. Between those times a person uploaded \"enrol_delta_20260903 (1).csv\" through the transfer portal with the same size and ETag as the nightly file, the sensor saw a new key, and the append-only asset loaded the same rows a second time.",
+  "tempting_wrong_answer": "The seat count change of 2 September that includes late adds, which went live the evening before and was expected to raise the number."
+}

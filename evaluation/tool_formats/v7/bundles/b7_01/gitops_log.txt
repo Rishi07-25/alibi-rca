@@ -1,0 +1,170 @@
+commit bb53d116d4b3ddcdc57f395af11e8fb3b2c9189c
+Author: Ines Aldworth <ines.aldworth@saltspan.example>
+Date:   Wed Jun 17 07:48:11 2026 -0700
+
+    grafana: raise lag panel max to 48h
+
+diff --git a/dashboards/warehouse-freshness.json b/dashboards/warehouse-freshness.json
+index e2f08b4..cbea1e6 100644
+--- a/dashboards/warehouse-freshness.json
++++ b/dashboards/warehouse-freshness.json
+@@ -1,6 +1,6 @@
+ {
+   "title": "Warehouse freshness",
+   "yaxis": {
+-    "max": 30
++    "max": 48
+   }
+ }
+
+commit bc3a267521084e0c97d2d376f84cdd63e497bbf3
+Author: Dov Marchetti <dov.marchetti@saltspan.example>
+Date:   Tue Jun 16 16:02:40 2026 -0700
+
+    reservations-db: failover priority for replica b
+
+    Replica b sits in the new zone, prefer it over c. PLAT-912
+
+diff --git a/charts/reservations-db/values-prod.yaml b/charts/reservations-db/values-prod.yaml
+index 7b3b4f1..3380469 100644
+--- a/charts/reservations-db/values-prod.yaml
++++ b/charts/reservations-db/values-prod.yaml
+@@ -1,6 +1,6 @@
+ cluster:
+   instances: 3
+   primaryUpdateStrategy: unsupervised
+-  failoverPriority: [a, c, b]
++  failoverPriority: [a, b, c]
+   storage:
+     size: 400Gi
+
+commit 04f1ccb1aab1c18d36771bf9fded8c2674e4bd4f
+Author: Priyanka Oduya <priyanka.oduya@saltspan.example>
+Date:   Tue Jun 16 14:40:03 2026 -0700
+
+    cronjobs: declare timeZone on data charts
+
+    Kubernetes supports spec.timeZone, so we no longer have to do UTC maths
+    twice a year. Applies to all five data cron jobs. PLAT-897
+
+diff --git a/charts/sailing-manifest-load/values-prod.yaml b/charts/sailing-manifest-load/values-prod.yaml
+index a87bc05..68a4420 100644
+--- a/charts/sailing-manifest-load/values-prod.yaml
++++ b/charts/sailing-manifest-load/values-prod.yaml
+@@ -4,6 +4,7 @@
+   tag: "3.18.2"
+ cronjob:
+   schedule: "10 * * * *"
++  timeZone: "America/Vancouver"
+   concurrencyPolicy: Forbid
+   startingDeadlineSeconds: 900
+   successfulJobsHistoryLimit: 5
+diff --git a/charts/day-close/values-prod.yaml b/charts/day-close/values-prod.yaml
+index 6a05ee4..48b3439 100644
+--- a/charts/day-close/values-prod.yaml
++++ b/charts/day-close/values-prod.yaml
+@@ -4,6 +4,7 @@
+   tag: "2.7.0"
+ cronjob:
+   schedule: "30 9 * * *"
++  timeZone: "America/Vancouver"
+   concurrencyPolicy: Forbid
+   startingDeadlineSeconds: 900
+   successfulJobsHistoryLimit: 5
+diff --git a/charts/loyalty-points-sync/values-prod.yaml b/charts/loyalty-points-sync/values-prod.yaml
+index 43ebb91..b7bb356 100644
+--- a/charts/loyalty-points-sync/values-prod.yaml
++++ b/charts/loyalty-points-sync/values-prod.yaml
+@@ -3,7 +3,8 @@
+   repository: registry.saltspan.example/data/loyalty-points-sync
+   tag: "1.9.4"
+ cronjob:
+-  schedule: "15 10 * * *"
++  schedule: "15 3 * * *"
++  timeZone: "America/Vancouver"
+   concurrencyPolicy: Forbid
+   startingDeadlineSeconds: 900
+   successfulJobsHistoryLimit: 5
+diff --git a/charts/berth-utilisation/values-prod.yaml b/charts/berth-utilisation/values-prod.yaml
+index 28f8179..fe4ac38 100644
+--- a/charts/berth-utilisation/values-prod.yaml
++++ b/charts/berth-utilisation/values-prod.yaml
+@@ -3,7 +3,8 @@
+   repository: registry.saltspan.example/data/berth-utilisation
+   tag: "0.14.1"
+ cronjob:
+-  schedule: "0 11 * * *"
++  schedule: "0 4 * * *"
++  timeZone: "America/Vancouver"
+   concurrencyPolicy: Forbid
+   startingDeadlineSeconds: 900
+   successfulJobsHistoryLimit: 5
+diff --git a/charts/crew-hours-export/values-prod.yaml b/charts/crew-hours-export/values-prod.yaml
+index 1223ca4..0c3cd37 100644
+--- a/charts/crew-hours-export/values-prod.yaml
++++ b/charts/crew-hours-export/values-prod.yaml
+@@ -3,7 +3,8 @@
+   repository: registry.saltspan.example/data/crew-hours-export
+   tag: "1.2.0"
+ cronjob:
+-  schedule: "45 12 * * 1"
++  schedule: "45 5 * * 1"
++  timeZone: "America/Vancouver"
+   concurrencyPolicy: Forbid
+   startingDeadlineSeconds: 900
+   successfulJobsHistoryLimit: 5
+
+commit 3433e7e652221327239a18944f04e14ca4d2b37b
+Author: Priyanka Oduya <priyanka.oduya@saltspan.example>
+Date:   Fri Jun 12 10:21:55 2026 -0700
+
+    template: pass timeZone through to the CronJob spec. PLAT-897
+
+diff --git a/charts/_lib/templates/cronjob.yaml b/charts/_lib/templates/cronjob.yaml
+index 29d2416..afe7c9f 100644
+--- a/charts/_lib/templates/cronjob.yaml
++++ b/charts/_lib/templates/cronjob.yaml
+@@ -1,3 +1,6 @@
+ spec:
+   schedule: {{ .Values.cronjob.schedule | quote }}
++  {{- with .Values.cronjob.timeZone }}
++  timeZone: {{ . | quote }}
++  {{- end }}
+   concurrencyPolicy: {{ .Values.cronjob.concurrencyPolicy }}
+
+commit f24b97f9a5ecd311ec0167e02032dd5de6d31214
+Author: Tomasz Reyk <tomasz.reyk@saltspan.example>
+Date:   Wed Jun 10 11:05:19 2026 -0700
+
+    day-close: 2.6.3 -> 2.7.0 (adds vehicle deck surcharge column)
+
+diff --git a/charts/day-close/values-prod.yaml b/charts/day-close/values-prod.yaml
+index f702431..6a05ee4 100644
+--- a/charts/day-close/values-prod.yaml
++++ b/charts/day-close/values-prod.yaml
+@@ -1,7 +1,7 @@
+ name: day-close
+ image:
+   repository: registry.saltspan.example/data/day-close
+-  tag: "2.6.3"
++  tag: "2.7.0"
+ cronjob:
+   schedule: "30 9 * * *"
+   concurrencyPolicy: Forbid
+
+commit ee8ce9f15e43f76c276269f2579cc0aa40b17707
+Author: Ines Aldworth <ines.aldworth@saltspan.example>
+Date:   Thu Jun 4 09:33:00 2026 -0700
+
+    berth-utilisation: more memory for summer timetable
+
+diff --git a/charts/berth-utilisation/values-prod.yaml b/charts/berth-utilisation/values-prod.yaml
+index 94b1be9..28f8179 100644
+--- a/charts/berth-utilisation/values-prod.yaml
++++ b/charts/berth-utilisation/values-prod.yaml
+@@ -11,4 +11,4 @@
+ resources:
+   requests:
+     cpu: 500m
+-    memory: 512Mi
++    memory: 1Gi

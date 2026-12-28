@@ -1,0 +1,114 @@
+## weekly health report ledger-db-1  2026-04-20 06:00 UTC
+
+ledger=# select version();  -- PostgreSQL 15.8 on x86_64-pc-linux-gnu
+ledger=# select pg_size_pretty(pg_database_size('ledger'));  -- 604 GB
+
+ledger=# select slot_name, plugin, slot_type, active, restart_lsn, wal_status, pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn)) as behind from pg_replication_slots order by 1;
+   slot_name    |  plugin  | slot_type | active |  restart_lsn   | wal_status |  behind
+----------------+----------+-----------+--------+----------------+------------+---------
+ dbz_risk_prod  | pgoutput | logical   | t      | 3A52/135BDE64  | reserved   |    30 MB
+ standby_b      |          | physical  | t      | 3A52/1505DA4C  | reserved   |     4 MB
+(2 rows)
+
+ledger=# select relname, n_dead_tup, last_autovacuum::date from pg_stat_user_tables order by 2 desc limit 3;
+      relname      | n_dead_tup | last_autovacuum
+-------------------+------------+-----------------
+ entry             |     878187 | 2026-04-20
+ settlement_line   |     695265 | 2026-04-19
+ account_hold      |     413270 | 2026-04-20
+(3 rows)
+
+ledger=# select name, setting, unit from pg_settings where name in ('max_wal_size','wal_keep_size','max_slot_wal_keep_size');
+          name          | setting | unit
+------------------------+---------+------
+ max_slot_wal_keep_size | -1      | MB
+ max_wal_size           | 8192    | MB
+ wal_keep_size          | 2048    | MB
+(3 rows)
+
+## weekly health report ledger-db-1  2026-04-27 06:00 UTC
+
+ledger=# select version();  -- PostgreSQL 15.8 on x86_64-pc-linux-gnu
+ledger=# select pg_size_pretty(pg_database_size('ledger'));  -- 614 GB
+
+ledger=# select slot_name, plugin, slot_type, active, restart_lsn, wal_status, pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn)) as behind from pg_replication_slots order by 1;
+   slot_name    |  plugin  | slot_type | active |  restart_lsn   | wal_status |  behind
+----------------+----------+-----------+--------+----------------+------------+---------
+ dbz_ledger_poc | pgoutput | logical   | t      | 3A7E/1AE36F2E  | reserved   |    51 MB
+ dbz_risk_prod  | pgoutput | logical   | t      | 3A7E/1C2B1D42  | reserved   |    30 MB
+ standby_b      |          | physical  | t      | 3A7E/1DD51929  | reserved   |     4 MB
+(3 rows)
+
+ledger=# select relname, n_dead_tup, last_autovacuum::date from pg_stat_user_tables order by 2 desc limit 3;
+      relname      | n_dead_tup | last_autovacuum
+-------------------+------------+-----------------
+ account_hold      |     758446 | 2026-04-26
+ entry             |     702644 | 2026-04-26
+ settlement_line   |     609515 | 2026-04-27
+(3 rows)
+
+ledger=# select name, setting, unit from pg_settings where name in ('max_wal_size','wal_keep_size','max_slot_wal_keep_size');
+          name          | setting | unit
+------------------------+---------+------
+ max_slot_wal_keep_size | -1      | MB
+ max_wal_size           | 8192    | MB
+ wal_keep_size          | 2048    | MB
+(3 rows)
+
+## weekly health report ledger-db-1  2026-05-04 06:00 UTC
+
+ledger=# select version();  -- PostgreSQL 15.8 on x86_64-pc-linux-gnu
+ledger=# select pg_size_pretty(pg_database_size('ledger'));  -- 623 GB
+
+ledger=# select slot_name, plugin, slot_type, active, restart_lsn, wal_status, pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn)) as behind from pg_replication_slots order by 1;
+   slot_name    |  plugin  | slot_type | active |  restart_lsn   | wal_status |  behind
+----------------+----------+-----------+--------+----------------+------------+---------
+ dbz_ledger_poc | pgoutput | logical   | f      | 3A8E/37E2634D  | extended   |   118 GB
+ dbz_risk_prod  | pgoutput | logical   | t      | 3AAB/A335BA0C  | reserved   |    30 MB
+ standby_b      |          | physical  | t      | 3AAB/A4DFB5F3  | reserved   |     4 MB
+(3 rows)
+
+ledger=# select relname, n_dead_tup, last_autovacuum::date from pg_stat_user_tables order by 2 desc limit 3;
+      relname      | n_dead_tup | last_autovacuum
+-------------------+------------+-----------------
+ account_hold      |     695765 | 2026-05-04
+ entry             |     628458 | 2026-05-03
+ settlement_line   |     154940 | 2026-05-04
+(3 rows)
+
+ledger=# select name, setting, unit from pg_settings where name in ('max_wal_size','wal_keep_size','max_slot_wal_keep_size');
+          name          | setting | unit
+------------------------+---------+------
+ max_slot_wal_keep_size | -1      | MB
+ max_wal_size           | 8192    | MB
+ wal_keep_size          | 2048    | MB
+(3 rows)
+
+## weekly health report ledger-db-1  2026-05-11 06:00 UTC
+
+ledger=# select version();  -- PostgreSQL 15.8 on x86_64-pc-linux-gnu
+ledger=# select pg_size_pretty(pg_database_size('ledger'));  -- 633 GB
+
+ledger=# select slot_name, plugin, slot_type, active, restart_lsn, wal_status, pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn)) as behind from pg_replication_slots order by 1;
+   slot_name    |  plugin  | slot_type | active |  restart_lsn   | wal_status |  behind
+----------------+----------+-----------+--------+----------------+------------+---------
+ dbz_ledger_poc | pgoutput | logical   | f      | 3A8E/37E2634D  | extended   |   294 GB
+ dbz_risk_prod  | pgoutput | logical   | t      | 3AD7/A64768E0  | reserved   |    30 MB
+ standby_b      |          | physical  | t      | 3AD7/A7F164C8  | reserved   |     4 MB
+(3 rows)
+
+ledger=# select relname, n_dead_tup, last_autovacuum::date from pg_stat_user_tables order by 2 desc limit 3;
+      relname      | n_dead_tup | last_autovacuum
+-------------------+------------+-----------------
+ entry             |     810912 | 2026-05-11
+ settlement_line   |     639777 | 2026-05-11
+ account_hold      |     429068 | 2026-05-10
+(3 rows)
+
+ledger=# select name, setting, unit from pg_settings where name in ('max_wal_size','wal_keep_size','max_slot_wal_keep_size');
+          name          | setting | unit
+------------------------+---------+------
+ max_slot_wal_keep_size | -1      | MB
+ max_wal_size           | 8192    | MB
+ wal_keep_size          | 8192    | MB
+(3 rows)

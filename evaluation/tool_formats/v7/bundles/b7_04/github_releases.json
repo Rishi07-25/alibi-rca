@@ -1,0 +1,47 @@
+[
+  {
+    "repo": "hopline/scan-gateway",
+    "tag_name": "v4.31.0",
+    "published_at": "2026-11-10T19:12:40Z",
+    "author": {
+      "login": "oskar.wielgosz"
+    },
+    "body": "* Drop support for handheld protocol v1 (last v1 device retired in September)\n* Reuse TLS sessions\n* Emit accepted/rejected counters per hub"
+  },
+  {
+    "repo": "hopline/route-planner",
+    "tag_name": "v2.88.1",
+    "published_at": "2026-11-09T12:44:02Z",
+    "author": {
+      "login": "zofia.maj"
+    },
+    "body": "* Fix rounding of stop times"
+  },
+  {
+    "repo": "hopline/scan-gateway",
+    "tag_name": "v4.30.2",
+    "published_at": "2026-10-27T10:05:19Z",
+    "author": {
+      "login": "oskar.wielgosz"
+    },
+    "body": "* Bump netty to 4.1.115"
+  },
+  {
+    "repo": "hopline/label-service",
+    "tag_name": "v1.17.0",
+    "published_at": "2026-10-22T08:31:57Z",
+    "author": {
+      "login": "janek.brzoza"
+    },
+    "body": "* New return label layout"
+  },
+  {
+    "repo": "hopline/scan-gateway",
+    "tag_name": "v4.30.1",
+    "published_at": "2026-10-14T09:20:36Z",
+    "author": {
+      "login": "oskar.wielgosz"
+    },
+    "body": "* Log device model on reject"
+  }
+]

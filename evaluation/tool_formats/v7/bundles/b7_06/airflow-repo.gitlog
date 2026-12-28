@@ -1,0 +1,94 @@
+commit e05fdeb5245a80812cbf58b2e2106bed56e37896
+Author: Solène Garrigue <solene.garrigue@lumenreel.example>
+Date:   Tue Feb 3 16:12:08 2026 +0100
+
+    audience: session gap 30 -> 20 min, agreed with Research (AUD-318)
+
+diff --git a/dags/playback_sessions.py b/dags/playback_sessions.py
+index f77ff24..8253abc 100644
+--- a/dags/playback_sessions.py
++++ b/dags/playback_sessions.py
+@@ -8,7 +8,7 @@
+ from lumen_lib import lake, warehouse
+ 
+ PLATFORMS = ["android", "ios", "tv", "web"]
+-SESSION_GAP = pd.Timedelta(minutes=30)
++SESSION_GAP = pd.Timedelta(minutes=20)
+ 
+ 
+ @dag(
+@@ -33,7 +33,7 @@
+ 
+         events = events.sort_values(["device_id", "title_id", "event_ts"])
+         gap = events.groupby(["device_id", "title_id"])["event_ts"].diff()
+-        events["session_no"] = (gap.isna() | (gap > SESSION_30)).cumsum()
++        events["session_no"] = (gap.isna() | (gap > SESSION_20)).cumsum()
+         out = events.groupby("session_no").agg(
+             device_id=("device_id", "first"),
+             title_id=("title_id", "first"),
+
+commit d4ccd15245ab880356f24cd6a11bb747b54d6850
+Author: lumen-deps[bot] <deps-bot@lumenreel.example>
+Date:   Tue Feb 3 11:30:44 2026 +0100
+
+    Update weekly python dependencies (!902)
+
+    | package  | from   | to     |
+    | pandas   | 1.5.3  | 2.2.3  |
+    | requests | 2.31.0 | 2.32.3 |
+
+    Pipeline passed. Approved-by: Bastien Roche
+
+diff --git a/images/airflow/requirements.txt b/images/airflow/requirements.txt
+index b06db87..e96b6f5 100644
+--- a/images/airflow/requirements.txt
++++ b/images/airflow/requirements.txt
+@@ -1,7 +1,7 @@
+ apache-airflow==2.9.3
+ boto3==1.34.162
+-pandas==1.5.3
++pandas==2.2.3
+ psycopg2-binary==2.9.9
+ pyarrow==14.0.2
+-requests==2.31.0
++requests==2.32.3
+ tenacity==8.5.0
+
+commit 9aaf03c90dd1e871a4748c87f08ca873ba1376fa
+Author: Bastien Roche <bastien.roche@lumenreel.example>
+Date:   Thu Jan 29 09:58:20 2026 +0100
+
+    catalogue sync: skip titles without artwork
+
+diff --git a/sql/catalogue_sync.sql b/sql/catalogue_sync.sql
+index 078e04f..895135f 100644
+--- a/sql/catalogue_sync.sql
++++ b/sql/catalogue_sync.sql
+@@ -1,3 +1,4 @@
+ select title_id, name, kind, artwork_url
+ from raw.catalogue
+ where removed_at is null
++  and artwork_url is not null
+
+commit a4feb9024711d7c390af6df09a968618d3dc702a
+Author: lumen-deps[bot] <deps-bot@lumenreel.example>
+Date:   Tue Jan 20 11:30:40 2026 +0100
+
+    Update weekly python dependencies (!887)
+
+    | package | from     | to       |
+    | boto3   | 1.34.144 | 1.34.162 |
+
+    Pipeline passed. Approved-by: Solène Garrigue
+
+diff --git a/images/airflow/requirements.txt b/images/airflow/requirements.txt
+index 19c1d1a..b06db87 100644
+--- a/images/airflow/requirements.txt
++++ b/images/airflow/requirements.txt
+@@ -1,5 +1,5 @@
+ apache-airflow==2.9.3
+-boto3==1.34.144
++boto3==1.34.162
+ pandas==1.5.3
+ psycopg2-binary==2.9.9
+ pyarrow==14.0.2

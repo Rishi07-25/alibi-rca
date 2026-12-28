@@ -1,0 +1,41 @@
+[
+  {
+    "status": "resolved",
+    "labels": {
+      "alertname": "LedgerDatabaseDown",
+      "instance": "ledger-db-1:9187",
+      "severity": "critical"
+    },
+    "annotations": {
+      "summary": "pg_up == 0 for 1m"
+    },
+    "startsAt": "2026-05-12T03:42:15Z",
+    "endsAt": "2026-05-12T04:36:30Z"
+  },
+  {
+    "status": "resolved",
+    "labels": {
+      "alertname": "AuthDeclineRateHigh",
+      "service": "card-auth",
+      "severity": "critical"
+    },
+    "annotations": {
+      "summary": "Decline rate 100%, reason ledger_unavailable"
+    },
+    "startsAt": "2026-05-12T03:43:00Z",
+    "endsAt": "2026-05-12T04:38:00Z"
+  },
+  {
+    "status": "resolved",
+    "labels": {
+      "alertname": "LockTimeouts",
+      "instance": "ledger-db-1:9187",
+      "severity": "warning"
+    },
+    "annotations": {
+      "summary": "6 lock timeouts in 15m"
+    },
+    "startsAt": "2026-05-12T03:27:00Z",
+    "endsAt": "2026-05-12T03:42:00Z"
+  }
+]

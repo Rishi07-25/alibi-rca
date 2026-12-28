@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hopline Couriers//Network planning//PL
+X-WR-CALNAME:Network operations
+BEGIN:VEVENT
+UID:net-20251101@hopline.example
+DTSTART;VALUE=DATE:20251101
+SUMMARY:Wszystkich Świętych - no linehaul, hubs closed
+END:VEVENT
+BEGIN:VEVENT
+UID:net-20251111@hopline.example
+DTSTART;VALUE=DATE:20251111
+SUMMARY:Święto Niepodległości - no linehaul, hubs closed
+END:VEVENT
+BEGIN:VEVENT
+UID:net-20251225@hopline.example
+DTSTART;VALUE=DATE:20251225
+SUMMARY:Boże Narodzenie - hubs closed
+END:VEVENT
+BEGIN:VEVENT
+UID:net-20260101@hopline.example
+DTSTART;VALUE=DATE:20260101
+SUMMARY:Nowy Rok - hubs closed
+END:VEVENT
+BEGIN:VEVENT
+UID:net-20260106@hopline.example
+DTSTART;VALUE=DATE:20260106
+SUMMARY:Trzech Króli - no linehaul, hubs closed
+END:VEVENT
+BEGIN:VEVENT
+UID:net-20260406@hopline.example
+DTSTART;VALUE=DATE:20260406
+SUMMARY:Poniedziałek Wielkanocny - no linehaul, hubs closed
+END:VEVENT
+BEGIN:VEVENT
+UID:net-20260501@hopline.example
+DTSTART;VALUE=DATE:20260501
+SUMMARY:Święto Pracy - no linehaul, hubs closed
+END:VEVENT
+BEGIN:VEVENT
+UID:net-20260604@hopline.example
+DTSTART;VALUE=DATE:20260604
+SUMMARY:Boże Ciało - no linehaul, hubs closed
+END:VEVENT
+BEGIN:VEVENT
+UID:net-20260815@hopline.example
+DTSTART;VALUE=DATE:20260815
+SUMMARY:Wniebowzięcie NMP - no linehaul, hubs closed
+END:VEVENT
+BEGIN:VEVENT
+UID:net-20261111@hopline.example
+DTSTART;VALUE=DATE:20261111
+SUMMARY:Święto Niepodległości - no linehaul, hubs closed
+END:VEVENT
+BEGIN:VEVENT
+UID:net-20261127@hopline.example
+DTSTART;VALUE=DATE:20261127
+SUMMARY:Peak start, extra night linehaul KTW-WAW
+END:VEVENT
+END:VCALENDAR

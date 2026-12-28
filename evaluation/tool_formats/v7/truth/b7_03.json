@@ -1,0 +1,11 @@
+{
+  "incident": "b7_03",
+  "verdict": "incident",
+  "cause": [
+    "aa37c5c81e",
+    "read promotions straight from the dimension"
+  ],
+  "class": "sql_bug",
+  "explanation": "From the 11 March build fct_order_lines has about 6% more rows than its source, history included, and the uniqueness test on order_line_id starts to warn. The 10 March commit dropped the country condition from the promotions join, and the sample shows the same promo_code used once per country, so each promoted line is repeated.",
+  "tempting_wrong_answer": "The spring event with new promo codes that began on 9 March, or the FX cast commit deployed the same evening."
+}

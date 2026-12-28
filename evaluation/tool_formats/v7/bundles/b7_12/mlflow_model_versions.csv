@@ -1,0 +1,4 @@
+name,version,stage,created,promoted_to_production,backtest_mape_pct,features,author
+load-no,v45,Archived,2025-09-02 13:10,2025-09-08 09:00,2.4,temp,wind,hour,holiday,lag_7d,Eirik Tveter
+load-no,v46,Archived,2025-11-11 10:44,2025-11-17 09:00,2.1,temp,wind,hour,holiday,lag_7d,Eirik Tveter
+load-no,v47,Production,2026-01-07 15:32,2026-01-14 13:00,1.8,temp,wind,hour,holiday,lag_7d,tariff_group,Ragnhild Moe

@@ -1,0 +1,18 @@
+$ argocd app history data-crons
+ID      DATE                           REVISION
+61      2026-06-04 16:36:12 +0000 UTC  main (ee8ce9f)
+62      2026-06-10 18:08:47 +0000 UTC  main (f24b97f)
+63      2026-06-12 17:25:30 +0000 UTC  main (3433e7e)
+64      2026-06-16 21:44:02 +0000 UTC  main (04f1ccb)
+
+$ argocd app get data-crons | head -8
+Name:               argocd/data-crons
+Project:            data
+Sync Policy:        Automated (Prune)
+Sync Status:        Synced to main (04f1ccb)
+Health Status:      Healthy
+
+$ argocd app history reservations-db
+ID      DATE                           REVISION
+17      2026-04-21 15:02:10 +0000 UTC  main (0b9e2d1)
+18      2026-06-16 23:06:31 +0000 UTC  main (bc3a267)

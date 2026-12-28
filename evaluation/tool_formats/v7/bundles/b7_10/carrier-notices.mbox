@@ -1,0 +1,48 @@
+From partners@tarnexpress.example Thu Jun 11 10:02:00 2026
+From: Tarn Express Partner Desk <partners@tarnexpress.example>
+To: carrier-notices@quayline.example
+Date: Thu, 11 Jun 2026 10:02:00 +1000
+Subject: TX-2026-028 Fuel levy from 1 July
+Message-ID: <20260611.028@tarnexpress.example>
+
+Dear partner,
+
+The fuel levy moves from 11.2 % to 11.9 % on 1 July 2026. Rate cards are on the portal.
+
+Tarn Express Partner Desk
+
+From it@corelline.example Wed Jun 17 15:41:00 2026
+From: Corelline Integrations <it@corelline.example>
+To: carrier-notices@quayline.example
+Date: Wed, 17 Jun 2026 15:41:00 +1000
+Subject: Planned maintenance 21 June
+Message-ID: <cl-7718@corelline.example>
+
+Our tracking API is offline Sunday 21 June 01:00 to 03:00 AEST. Events are queued and sent afterwards.
+
+From partners@tarnexpress.example Mon Jun 22 09:15:00 2026
+From: Tarn Express Partner Desk <partners@tarnexpress.example>
+To: carrier-notices@quayline.example
+Date: Mon, 22 Jun 2026 09:15:00 +1000
+Subject: TX-2026-031 Tracking events: parcel point deliveries
+Message-ID: <20260622.031@tarnexpress.example>
+
+Dear partner,
+
+From Monday 13 July 2026, midday AEST, a consignment handed over to a parcel point is reported with
+the final event DLP. DLV remains in use for deliveries to the door. All other codes, the payload and
+the schema version stay as they are.
+
+No action is needed if your system treats all final events alike.
+
+Tarn Express Partner Desk
+
+From ops@northstar.example Tue Jul 14 08:30:00 2026
+From: NorthStar Freight Ops <ops@northstar.example>
+To: carrier-notices@quayline.example
+Date: Tue, 14 Jul 2026 08:30:00 +1000
+Subject: Weather delays Far North Queensland
+Message-ID: <ns-0714@northstar.example>
+
+Bruce Highway is closed north of Townsville. Expect one to two days of delay for Cairns and Mareeba
+until about Thursday.

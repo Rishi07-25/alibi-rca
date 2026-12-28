@@ -1,0 +1,15 @@
+Number;Actual start;Actual end;Area;Type;State;Short description;Implementer
+CHG0048102;01/09/2026 19:00;01/09/2026 19:40;Billing;Normal;Closed successful;Monthly OS patching billing app servers;L. Penhallow
+CHG0048119;03/09/2026 18:00;03/09/2026 18:20;Network;Standard;Closed successful;Add VLAN 412 to depot switches;R. Achterberg
+CHG0048127;07/09/2026 20:00;07/09/2026 21:10;Metering;Normal;Closed successful;Head-end South: database index rebuild;S. Quillfeather
+CHG0048140;09/09/2026 12:00;09/09/2026 12:05;Customer;Standard;Closed successful;Portal banner for tariff change;M. Osei-Tutu
+CHG0048151;10/09/2026 19:30;10/09/2026 20:15;Data;Normal;Closed successful;Settlement warehouse: add partition for Q4;J. Falkirk
+CHG0048166;14/09/2026 18:00;14/09/2026 18:30;Metering;Standard;Closed successful;Asset register nightly export moved to new SFTP host;S. Quillfeather
+CHG0048170;15/09/2026 21:00;15/09/2026 22:40;Billing;Normal;Backed out;Invoice PDF renderer 5.2 - fonts missing;L. Penhallow
+CHG0048188;17/09/2026 18:00;17/09/2026 18:25;Network;Normal;Closed successful;Renew certificate on customer portal;R. Achterberg
+CHG0048197;21/09/2026 20:00;22/09/2026 04:00;Metering;Normal;Closed successful;CT meter firmware 4.6.1 over the air, 2,844 industrial and commercial meters;S. Quillfeather
+CHG0048205;22/09/2026 17:30;22/09/2026 17:45;Metering;Standard;Closed successful;Head-end North: raise poll timeout to 90 s;S. Quillfeather
+CHG0048213;23/09/2026 18:00;23/09/2026 18:20;Metering;Standard;Closed successful;VEE rule pack 7.4 - tidy interval limits per profile class, gap fill 4 periods;T. Abernethy-Cole
+CHG0048220;23/09/2026 19:00;23/09/2026 19:30;Data;Normal;Closed successful;Settlement warehouse: resize reporting node;J. Falkirk
+CHG0048231;24/09/2026 12:00;24/09/2026 12:10;Customer;Standard;Closed successful;Outage map: new icon set;M. Osei-Tutu
+CHG0048244;28/09/2026 18:00;;Billing;Normal;Scheduled;Monthly OS patching billing app servers;L. Penhallow

@@ -57,7 +57,7 @@ def score(package: Package, truth: dict) -> dict[str, object]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", default="v2", help="v1 to v6")
+    ap.add_argument("--set", default="v2", help="v1 to v7")
     ap.add_argument("--config", type=Path, default=None, help="use the model from this config, e.g. config/local.yaml")
     ap.add_argument("--out", type=Path, default=None, help="keep the packages here")
     args = ap.parse_args()

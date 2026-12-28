@@ -1,0 +1,6 @@
+Key,Type,Status,Created,Resolved,Assignee,Summary,Description
+DATA-1187,Story,Done,2026-04-20,2026-04-29,Matteo Zeller,"Trial: stream ledger entries to the lake with Debezium","One week trial against ledger-db-1. Result: works, but we stay with the nightly export this year. Connector ledger-poc-source removed from Connect 29 April, topics deleted."
+DBA-640,Change,Done,2026-05-05,2026-05-06,Yusra Belmonte,"ledger-db-1: wal_keep_size 2 GB to 8 GB","standby_b fell behind twice during network maintenance. Reload only, applied 6 May 09:15 UTC."
+PAY-3391,Change,Done,2026-05-08,2026-05-11,Ikaika Lund,"settlement.close_day: hold release in batches of 5,000","Released 11 May 16:00 UTC, first run in the night of 12 May."
+DBA-643,Task,Open,2026-05-08,,Yusra Belmonte,"Volume alert for ledger-db-1 still points at the old host name","Found while cleaning up rules. Not urgent."
+PAY-3402,Incident,In progress,2026-05-12,,Yusra Belmonte,"Card authorisations declined 03:41 to 04:36 UTC","Database down, disk full. Volume extended by 200 GiB at 04:34 to get going again. Why 1 TB was not enough is open. Suspects so far: new close_day procedure that ran 40 minutes earlier, and last week's WAL setting."

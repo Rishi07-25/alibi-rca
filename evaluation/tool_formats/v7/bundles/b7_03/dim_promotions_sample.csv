@@ -1,0 +1,18 @@
+promotion_id,promo_code,internal_name,discount_type,funded_by
+30117,SPRING10,Spring10 GB,fixed,own
+30124,SPRING10,Spring10 IE,percent,supplier
+30127,SPRING10,Spring10 DE,percent,own
+30129,SPRING10,Spring10 NL,percent,supplier
+30137,WELCOME5,Welcome5 GB,percent,supplier
+30138,WELCOME5,Welcome5 IE,percent,own
+30144,WELCOME5,Welcome5 DE,percent,own
+30153,WELCOME5,Welcome5 NL,fixed,supplier
+30158,FREEDEL,Freedel GB,percent,supplier
+30161,FREEDEL,Freedel IE,fixed,supplier
+30169,LINEN15,Linen15 GB,percent,supplier
+30175,HERBST20,Herbst20 DE,fixed,supplier
+30182,MATES,Mates GB,fixed,own
+30184,MATES,Mates IE,percent,supplier
+30185,VOORJAAR,Voorjaar NL,fixed,supplier
+30193,CLICK5,Click5 GB,fixed,supplier
+30194,CLICK5,Click5 IE,percent,own

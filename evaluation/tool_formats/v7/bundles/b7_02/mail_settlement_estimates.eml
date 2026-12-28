@@ -1,0 +1,23 @@
+From: Harriet Vane-Musgrove <harriet.vanemusgrove@brightmoor.example>
+To: VEE Support <vee-support@brightmoor.example>
+Cc: Jonah Falkirk <jonah.falkirk@brightmoor.example>
+Date: Mon, 28 Sep 2026 10:12:44 +0100
+Subject: Estimated share for half-hourly CT sites
+Message-ID: <7f1c0a92@mail.brightmoor.example>
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+Accepted energy for our half-hourly CT customers (HH_CT) is far too low for last week.
+Wed 23 and Thu 24 September together come to 39,133 MWh of actual reads, against 111,489 MWh
+for the same two days the week before. The rest is being settled on estimates. Two of the
+sites have rung us already because their own check meters agree with the raw reads.
+
+All batches finished green, so nothing was raised overnight. I see plenty of head-end
+North timeouts in the log, and I know Sorcha's team pushed firmware to exactly these
+meters on Monday night. Could either be behind it?
+
+The II run for the 23rd is already submitted. We have until 9 October to correct it at R1.
+
+Harriet
+Settlement Operations, Brightmoor Energy Networks

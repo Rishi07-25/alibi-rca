@@ -1,0 +1,13 @@
+#data-platform  export, times in Pacific
+
+[02:09] alertbot: FIRING PostgresFailover reservations-db: primary a unreachable, promoting b
+[02:14] alertbot: FIRING KubeJobFailed sailing-manifest-load: psycopg2.OperationalError: server closed the connection unexpectedly
+[02:16] Dov Marchetti: failover done in under 4 min, a is rejoining as replica. node kernel panic, ticket open with the hoster
+[03:15] alertbot: RESOLVED KubeJobFailed sailing-manifest-load
+[06:52] Ines Aldworth: on it. day_close stale, last load yesterday
+[07:03] Marguerite Shaw (Finance): takings dashboard is empty for Tuesday again?? we need it for the bank rec by 9
+[07:06] Dov Marchetti: could be fallout from the failover, day-close reads from reservations-db
+[07:19] Ines Aldworth: db is fine now, manifest load has been green since 03:10. I can't find any day-close pod from last night, not even a failed one
+[07:22] Marguerite Shaw (Finance): "again" was me being dramatic, last time was in March
+[07:49] Ines Aldworth: bumped the panel axis so the lag is visible
+[08:20] Tomasz Reyk: 2.7.0 has been running since the 10th so I doubt it's the image

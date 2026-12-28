@@ -1,0 +1,17 @@
+INC0310452                                             State: In Progress
+Opened: 10/07/2026 08:12 BST     Opened by: Winifred Ashdown (Actuarial)
+Configuration item: Loss ratio daily report            Priority: 2
+Short description: Group loss ratio dropped, looks too good
+
+Description
+Group loss ratio on the daily report went from 68.4 % on Wednesday to 48.5 % yesterday
+and 49.5 % today. Earned premium looks as usual. England & Wales is normal. The pricing committee
+meets Monday 13/07 and uses this number.
+
+Work notes
+10/07/2026 08:40  Piotr Lange: All actuarial jobs SUCCESS both nights. There was one failed load on Thursday,
+                  the Penwarden broker file came with an extra column. Loader team has asked the broker.
+10/07/2026 08:55  Piotr Lange: Edinburgh moved to ClaimDesk 9 on Wednesday evening, see release calendar.
+                  Maybe Scottish payments are not coming through any more?
+10/07/2026 09:53  Winifred Ashdown: I switched to CLAIMS_ADMIN and counted CLAIM_PAYMENT for 1 to 8 July.
+                  EW 12,648 / SCO 2,595 / NI 1,171 / ROI 1,373. So Scotland is there.

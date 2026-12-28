@@ -1,0 +1,11 @@
+{
+  "incident": "b7_07",
+  "verdict": "incident",
+  "cause": [
+    "RAP_CLAIM_REGION",
+    "01b71ac4-16cc-5b44-0000-2eb1dbe44bf6"
+  ],
+  "class": "permissions",
+  "explanation": "Loads into CLAIM_PAYMENT stayed normal and an admin still sees every region, but from 9 July the mart rebuild run by ACTUARIAL_ELT writes fewer rows and Scotland, Northern Ireland and Ireland show zero paid claims. The evening before, a row access policy was added to CLAIM_PAYMENT and the entitlement table gives ACTUARIAL_ELT only region EW.",
+  "tempting_wrong_answer": "The ClaimDesk 9 move of the Edinburgh office the same evening, or the failed broker bordereau load that night."
+}

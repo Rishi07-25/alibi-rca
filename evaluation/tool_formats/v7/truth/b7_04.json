@@ -1,0 +1,8 @@
+{
+  "incident": "b7_04",
+  "verdict": "false_alarm",
+  "cause": [],
+  "class": "false_alarm",
+  "explanation": "11 November is a public holiday with the hubs closed in the operations calendar, and scans fell to about 5% of normal just as on 11 November 2025, 6 January, 6 April, 1 May and 4 June. Reject rate, lag and 5xx stayed flat, the few active handhelds worked, and volume returned on 12 November on the same gateway version; the week-over-week monitor was only created in late August.",
+  "tempting_wrong_answer": "Release scan-gateway v4.31.0, deployed the evening before and removing handheld protocol v1."
+}

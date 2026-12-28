@@ -1,0 +1,11 @@
+{
+  "incident": "b7_06",
+  "verdict": "incident",
+  "cause": [
+    "d4ccd15245",
+    "Update weekly python dependencies (!902)"
+  ],
+  "class": "dependency_upgrade",
+  "explanation": "Raw TV events still arrive, but the 3 February run drops as many events for an unusable event_ts as there are TV events, versus 41 the night before. TV timestamps have no fractional seconds in either app version while the platforms read first do, and pandas 2 applies the first format to the whole column and turns the rest into NaT, so the bump from pandas 1.5.3 to 2.2.3 broke it.",
+  "tempting_wrong_answer": "The TV app 8.4.0 rollout that began the same morning, although the still-installed 8.3.4 is missing too and the timestamp format did not change."
+}

@@ -1,0 +1,25 @@
+PRB-0713   STK_LEDGER_CLOSE failed on 19 August, replenishment orders late
+Opened 19/08/2026 09:20 by Ciara Maguire          Assigned to: Data warehouse operations
+
+Impact: ledger close failed at 02:09. Replenishment was calculated at 08:16 instead of 03:00, orders for
+214 stores reached the depots after the 07:00 cut-off.
+
+19/08/2026 09:20  Ciara Maguire
+  Nightshift saw the mail at 07:35. Rerun at 07:41, nothing changed, same parameters, worked first time.
+19/08/2026 11:02  Hollis Bray
+  POS_COLLECT_ALL failed as well that night, 00:30, "ORA-12170 connect timeout" to store 118 whose line was down.
+  It was rerun and complete at 01:03, before the stock jobs started.
+20/08/2026 08:45  Ciara Maguire
+  Moves loaded on the 19th: 1,904,377 rows, the first run and the rerun use the same input. Will look at the output
+  when I'm back from leave on Monday.
+24/08/2026 10:35  Ciara Maguire
+  Output is gone, kept only 3 days. The script writes its messages to stdout and to nowhere else.
+  255 is what ledger_close.sh returns for every error, whatever sqlplus or the shell gave it.
+24/08/2026 11:18  Hollis Bray
+  Alert log of dwhdb01 rolled over on the 22nd with the reorg and the old file was not kept. I have no session
+  history either, we don't license that. I can't say if the database saw anything at 02:09.
+24/08/2026 11:50  Rafferty Nolan
+  dwhagt01 was up the whole time (uptime 143 days). /var/log/messages for that night has cron lines only. No
+  ticket from the network team, their probes run every 15 minutes.
+24/08/2026 14:00  Ciara Maguire
+  It ran fine on the 20th to the 24th. Management still wants an explanation by Friday.

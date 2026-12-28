@@ -1,0 +1,8 @@
+{
+  "incident": "b7_11",
+  "verdict": "unknown",
+  "cause": [],
+  "class": "unknown",
+  "explanation": "The job ended once with a catch-all code 255 after four minutes, ran cleanly on the same input five hours later and has not failed since, and host statistics are flat. The job output, the database alert log and session history for that night no longer exist, and no recorded change touches this job or its host after seven good nights on script 4.3, so no cause can be supported.",
+  "tempting_wrong_answer": "The ledger_close.sh 4.3 change of 11 August (C-26-1881), or the POS_COLLECT_ALL connection timeout earlier that night."
+}

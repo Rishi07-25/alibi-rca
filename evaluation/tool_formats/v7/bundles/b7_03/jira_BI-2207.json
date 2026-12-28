@@ -1,0 +1,45 @@
+{
+  "key": "BI-2207",
+  "fields": {
+    "summary": "Trading dashboard revenue higher than ledger since Tuesday",
+    "issuetype": {
+      "name": "Bug"
+    },
+    "priority": {
+      "name": "High"
+    },
+    "status": {
+      "name": "Open"
+    },
+    "reporter": {
+      "displayName": "Fenella Oakes"
+    },
+    "created": "2026-03-13T09:26:18.000+0000",
+    "description": "Net revenue on the trading dashboard is about 8% above the general ledger for 10, 11 and 12 March. Before that the two were within a pound per thousand. All four countries are off, Ireland the most. Prior-year and February totals on the dashboard also moved up when I refreshed on Wednesday, which I did not expect for closed periods.",
+    "comment": {
+      "comments": [
+        {
+          "author": {
+            "displayName": "Barnaby Kerr"
+          },
+          "created": "2026-03-13T09:41:55.000+0000",
+          "body": "Spring event started Monday 9th with new promo codes in every country. Could the discounts be booked after the event in the ledger?"
+        },
+        {
+          "author": {
+            "displayName": "Fenella Oakes"
+          },
+          "created": "2026-03-13T10:03:12.000+0000",
+          "body": "Ledger takes discounts at order time. Monday the 9th matched fine. dim_promotions sample attached by Rhoswen."
+        },
+        {
+          "author": {
+            "displayName": "Callum Adeyemi"
+          },
+          "created": "2026-03-13T10:30:44.000+0000",
+          "body": "I changed the FX cast on Tuesday evening, but GB is all in pounds and is off too."
+        }
+      ]
+    }
+  }
+}
