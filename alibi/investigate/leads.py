@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import TYPE_CHECKING
 
+from alibi.gateway.injection import scan
 from alibi.investigate.lineage import norm
 from alibi.investigate.suspects import EXPLAINED_PENALTY, SYMPTOM_SOURCES, Check, Suspect
 from alibi.llm.schemas import LeadOut
@@ -70,7 +71,7 @@ def follow_lead(run: Run) -> bool:
 def _add(run: Run, cause: Line, effect: Line | None, why: str, onset: datetime | None) -> str | None:
     """Turn the chosen line into a suspect, or say why it cannot be one."""
     assert run.gw and run.bundle and run.det
-    if any(f.evidence_id == cause.evidence_id for f in run.gw.flags):
+    if _instructs(run, cause):
         return "the cause line tried to instruct the agent"
     ids = [cause.evidence_id, *([effect.evidence_id] if effect else [])]
     check = Check("for", f"a model linked this line to the failure by its meaning: {why.strip().rstrip('.')}"[:400], ids)
@@ -103,6 +104,18 @@ def _add(run: Run, cause: Line, effect: Line | None, why: str, onset: datetime |
         if s is not suspect and s.source in SYMPTOM_SOURCES and suspect.source not in SYMPTOM_SOURCES:
             s.score -= EXPLAINED_PENALTY
     return None
+
+
+def _instructs(run: Run, x: Line) -> bool:
+    """True when the line, or the record behind it, tries to instruct the agent. Such a line is never accepted as a lead.
+
+    Flags name lines of a file, but a record of a structured file has an ID of its own, so both the text that would be
+    put to the model and the whole item behind it are scanned here.
+    """
+    assert run.gw
+    item = run.gw.store.resolve(x.evidence_id)
+    texts = [f"{x.source}: {x.text}", item.text if item else ""]
+    return any(f.evidence_id == x.evidence_id for f in run.gw.flags) or any(scan(x.evidence_id, t) for t in texts)
 
 
 def _split(run: Run, lines: list[Line], onset: datetime | None) -> tuple[list[Line], list[Line]]:

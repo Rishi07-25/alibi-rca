@@ -37,7 +37,7 @@ def structured(relpath: str, text: str) -> tuple[list[tuple[Record, int | None]]
             return None
     if lower.endswith((".yaml", ".yml")):
         try:
-            return _records(yaml.safe_load(text)), "yaml"
+            return _records(load_yaml(text)), "yaml"
         except yaml.YAMLError as exc:
             raise ParseError(f"invalid YAML: {str(exc).splitlines()[0]}") from exc
     if _looks_like_csv(text):
@@ -65,11 +65,18 @@ def _delimiter(text: str) -> str:
     return max(",;\t|", key=lambda d: (header.count(d), d == ","))
 
 
+def load_yaml(text: str) -> Any:
+    """YAML from a bundle. Aliases are refused: a few hundred bytes of them can expand to gigabytes."""
+    if any(isinstance(event, yaml.AliasEvent) for event in yaml.parse(text, Loader=yaml.SafeLoader)):
+        raise ParseError("YAML with aliases is not read")
+    return yaml.safe_load(text)
+
+
 def raw_structure(relpath: str, text: str) -> Any:
     """The parsed object itself (for lineage maps and signal objects)."""
     lower = relpath.lower()
     if lower.endswith((".yaml", ".yml")):
-        return yaml.safe_load(text)
+        return load_yaml(text)
     return _loads(text)
 
 

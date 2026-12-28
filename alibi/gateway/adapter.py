@@ -17,6 +17,24 @@ class AccessDenied(Exception):
     """A path that would leave the bundle, or a link pointing outside it."""
 
 
+def keep_ends(head: bytes, tail: bytes, limit: int) -> bytes:
+    """What is kept of a file over the limit: its first lines (headers) and, mostly, its newest ones.
+
+    ``head`` is the start of the file and ``tail`` its last ``tail_bytes(limit) + 1`` bytes. Only whole lines are
+    kept, so that no half line, which could be the middle of a secret, reaches the masker. A file without line ends
+    in its last part is cut at the limit instead.
+    """
+    first_end = tail.find(b"\n")
+    if first_end < 0 or first_end == len(tail) - 1:
+        return head[:limit]
+    head = head[: limit - tail_bytes(limit)]
+    return head[: head.rfind(b"\n") + 1] + tail[first_end + 1 :]
+
+
+def tail_bytes(limit: int) -> int:
+    return limit - limit // 4
+
+
 class SourceAdapter(Protocol):
     name: str
 
@@ -74,4 +92,8 @@ class LocalDirAdapter:
             raise FileNotFoundError(relpath)
         with real.open("rb") as fh:
             data = fh.read(MAX_FILE_BYTES + 1)
-        return data[:MAX_FILE_BYTES], len(data) > MAX_FILE_BYTES
+            if len(data) <= MAX_FILE_BYTES:
+                return data, False
+            fh.seek(-(tail_bytes(MAX_FILE_BYTES) + 1), os.SEEK_END)
+            tail = fh.read(tail_bytes(MAX_FILE_BYTES) + 1)
+        return keep_ends(data, tail, MAX_FILE_BYTES), True

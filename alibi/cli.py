@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import typer
@@ -45,7 +46,10 @@ def investigate(
     config: Path | None = typer.Option(None, "--config", help="agent config file (default config/alibi.yaml)"),
 ) -> None:
     """Investigate one incident bundle."""
-    pkg = run_investigation(_source(bundle), out, _options(config, no_llm, no_replay))
+    source = _source(bundle)
+    if isinstance(source, Path):
+        _keep_out_of(out, source)
+    pkg = run_investigation(source, out, _options(config, no_llm, no_replay))
     _show(pkg, out)
 
 
@@ -58,6 +62,14 @@ def _source(where: str) -> Path | SourceAdapter:
         return HttpAdapter(where)
     except (OSError, ValueError) as exc:
         raise typer.BadParameter(str(exc)) from exc
+
+
+def _keep_out_of(out: Path, bundle: Path) -> None:
+    """Outputs are never written into the evidence (rule 1), by name or through a link."""
+    real = Path(os.path.realpath(out))
+    # samefile also sees through a different spelling on a file system that ignores case
+    if any(folder.exists() and folder.samefile(bundle) for folder in (real, *real.parents)):
+        raise typer.BadParameter(f"{out} is inside the evidence at {bundle}; choose an output folder outside it")
 
 
 def _show(pkg: Package, out: Path) -> None:
@@ -91,6 +103,8 @@ def review(
             source = _source(bundle) if bundle else example
             if not source.is_dir():
                 raise ReviewError("give the evidence folder with --bundle, so that it can be investigated again")
+            if isinstance(source, Path):
+                _keep_out_of(package, source)
             pkg, new_dir = send_back(package, source, _options(config, no_llm, False), by, ask)
             _show(pkg, new_dir)
             return
@@ -160,6 +174,7 @@ def demo(
         from simulator.sets import write_sets
 
         write_sets(REPO_ROOT / "examples", "examples")
+    _keep_out_of(out, bundle)
     pkg = run_investigation(bundle, out, _options(None, no_llm, False))
     _show(pkg, out)
 
@@ -211,9 +226,11 @@ def ui(
     """Local dashboard: pick an incident, watch the investigation, inspect the evidence. Only reachable from this computer."""
     import webbrowser
 
-    from alibi.ui.server import Dashboard
+    from alibi.ui.server import Dashboard, find_bundles
 
     simulated = REPO_ROOT / "examples" / "bundles"
+    for folder in find_bundles(bundles or [simulated]).values():
+        _keep_out_of(out, folder)
     dash = Dashboard(bundles or [simulated], out, _options(config, not llm, False), port=port, simulated_root=REPO_ROOT)
     typer.echo(f"Dashboard: {dash.url}  (Ctrl+C to stop)")
     if open_browser:

@@ -20,7 +20,7 @@ from alibi.config import AlibiConfig
 from alibi.gateway import AccessDenied, ReadOnlyGateway
 from alibi.investigate.lineage import Lineage, norm
 from alibi.investigate.suspects import Suspect
-from alibi.replay.sandbox import OutOfTime, ReplayState, SandboxError, is_same_error, run_metric
+from alibi.replay.sandbox import LimitReached, OutOfTime, ReplayState, SandboxError, is_same_error, run_metric
 
 HARD_CHECKS = ("timing", "lineage", "control")
 SANDBOX_ERRORS = (SandboxError, duckdb.Error)  # loading a table raises DuckDB's own error
@@ -157,14 +157,16 @@ def _run_replay(
         try:
             res.broken_value = run_metric(kit.state(everything), metric_sql, cfg.replay, deadline)
         except SANDBOX_ERRORS as exc:
-            if observed is not None or not error or not is_same_error(error, str(exc)):
+            stopped = isinstance(exc, LimitReached)  # our limit is not production's error, whatever the words
+            if stopped or observed is not None or not error or not is_same_error(error, str(exc)):
                 raise
             kit.same_error, res.broken_value = error, 0.0
             res.detail = "the pipeline stops with the same error as in production (0), or runs to its end (1)"
         res.healthy_value = run_metric(kit.state(set()), metric_sql, cfg.replay, deadline)
         res.runs = 2
     except SANDBOX_ERRORS as exc:
-        return ReplayResult("failed", f"pipeline did not run in the sandbox: {exc}", unmatched=unmatched)
+        detail = f"pipeline did not run in the sandbox: {exc}"
+        return ReplayResult("failed", detail, unmatched=unmatched, not_replayable=sorted(open_ids))
     res.observed_value = observed
     symptom = res.healthy_value - res.broken_value
     if abs(symptom) < 1e-9:

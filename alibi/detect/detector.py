@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 
-from alibi.bundle.records import Bundle, LogLine, MetricPoint, RunRecord, Signal
+from alibi.bundle.records import Bundle, LogLine, MetricPoint, RunRecord, Signal, unsettled
 from alibi.config import DetectConfig
 from alibi.detect.freetext import quoted_lines, resolve_free_text, resolve_named_metric
 from alibi.detect.stats import Baseline, MetricIndex, SeriesKey, is_anomalous
@@ -280,8 +280,13 @@ def _job_failure(sig: Signal, bundle: Bundle, store: EvidenceStore) -> Detection
     before = [r for r in runs if r.started_at <= sig.observed_at]
     after = [r for r in runs if r.started_at > sig.observed_at]
     history = [r for r in before if r.started_at < sig.observed_at - timedelta(hours=24)]
-    hist_fail = sum(failed(r.status) for r in history) / len(history) if history else 0.0
-    recent_fail = [r for r in before[-6:] if failed(r.status)]
+    finished = [r for r in history if not unsettled(r.status)]  # a running or unknown run is not a success
+    failures = sum(failed(r.status) for r in finished)
+    hist_fail = failures / len(finished) if finished else 0.0
+    # A job is only dismissed as flaky if it would still count as flaky had every unfinished run worked.
+    flaky = bool(history) and failures / len(history) >= 0.1
+    recent = [r for r in before[-6:] if not unsettled(r.status)]
+    recent_fail = [r for r in recent if failed(r.status)]
     onset = _first_of_last_failure_run(before)
     if onset is None:  # the runs show no failure, so the job's own new errors say when it began
         errors = [ln for ln in bundle.logs if ln.ts and ln.level in ("ERROR", "CRITICAL") and norm(ln.component) == norm(job)]
@@ -298,11 +303,12 @@ def _job_failure(sig: Signal, bundle: Bundle, store: EvidenceStore) -> Detection
     evidence = [r.evidence_id for r in recent_fail[-3:]]
     fid = store.derived(
         f"runs:{norm(job)}",
-        f"{job}: {len(recent_fail)} of last {len(before[-6:])} runs failed; "
-        f"historical failure rate {hist_fail:.0%} over {len(history)} runs",
+        f"{job}: {len(recent_fail)} of last {len(recent)} finished runs failed; "
+        f"historical failure rate {hist_fail:.0%} over {len(finished)} finished runs",
         evidence,
     )
-    if after and not failed(after[0].status) and hist_fail >= 0.1 and len(recent_fail) <= 1:
+    pending = bool(after) and unsettled(after[0].status)
+    if after and not pending and not failed(after[0].status) and flaky and len(recent_fail) <= 1:
         return Detection(
             "false_alarm",
             f"isolated failure of a job that fails {hist_fail:.0%} of the time and succeeded on the next run",
@@ -312,16 +318,19 @@ def _job_failure(sig: Signal, bundle: Bundle, store: EvidenceStore) -> Detection
         )
     return Detection(
         "incident",
-        f"{len(recent_fail)} of the last {len(before[-6:])} runs of {job} failed (historical failure rate {hist_fail:.0%})",
+        f"{len(recent_fail)} of the last {len(recent)} finished runs of {job} failed (historical failure rate {hist_fail:.0%})",
         [fid, *evidence],
         onset,
         _symptom(sig),
+        notes=["missing: the outcome of the run that followed the failure"] if pending else [],
     )
 
 
 def _first_of_last_failure_run(runs: list[RunRecord]) -> datetime | None:
     first = None
     for r in reversed(runs):
+        if unsettled(r.status):  # neither ends a run of failures nor adds to it
+            continue
         if failed(r.status):
             first = r.started_at
         else:
@@ -342,9 +351,18 @@ def _error_alert(sig: Signal, bundle: Bundle, graph: Lineage, store: EvidenceSto
     comp = norm(sig.component)
     all_errors = [ln for ln in bundle.logs if ln.ts and ln.level in ("ERROR", "CRITICAL")]
     errors = [ln for ln in all_errors if not comp or norm(ln.component) == comp]
+    feeds = {n for n, _ in graph.upstream(graph.resolve(sig.component) or "")}
+    unreadable = [
+        ln
+        for ln in bundle.logs
+        if not ln.ts
+        and ln.level in ("ERROR", "CRITICAL")
+        and (not comp or norm(ln.component) == comp or graph.resolve(ln.component) in feeds)
+    ]
     if not errors:  # the alert may be on a table while the errors are in the job that builds it
-        feeds = {n for n, _ in graph.upstream(graph.resolve(sig.component) or "")}
         errors = [ln for ln in all_errors if graph.resolve(ln.component) in feeds] if feeds else []
+    if not errors and unreadable:
+        return _times_unreadable(sig, unreadable)
     if not errors:
         return Detection(
             "incident",
@@ -393,10 +411,22 @@ def _error_alert(sig: Signal, bundle: Bundle, graph: Lineage, store: EvidenceSto
                 _symptom(sig),
                 notes=["missing: enough log history to know the usual error rate"],
             )
+        if len(window) + len(unreadable) > max(2, 3 * rate):  # had their times been read, the answer could differ
+            return _times_unreadable(sig, unreadable)
         return Detection(
             "false_alarm", f"error volume ({len(window)}/h) is not above the usual rate ({rate:.1f}/h)", [ev], None, _symptom(sig)
         )
     return Detection("incident", f"error volume {len(window)}/h vs usual {rate:.1f}/h", [ev], window[0].ts, _symptom(sig))
+
+
+def _times_unreadable(sig: Signal, lines: list[LogLine]) -> Detection:
+    return Detection(
+        "insufficient_data",
+        f"the times of {len(lines)} error line(s) could not be read, so the error volume before the alert is not known",
+        [ln.evidence_id for ln in lines[:3]],
+        symptom=_symptom(sig),
+        notes=[f"missing: readable times for {len(lines)} error line(s)"],
+    )
 
 
 NORMAL_STRETCH = timedelta(days=2)

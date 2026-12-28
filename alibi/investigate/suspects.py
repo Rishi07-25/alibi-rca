@@ -713,8 +713,9 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
     new += [ln for ln in pointed if ln.ts and s.ts <= ln.ts <= observed and ln not in new]
     works = _still_working(s, bundle, det, observed) if graph.empty else set()
     parts = {norm(x) for x in (*graph.names, *(ln.component for ln in new), *(r.job for r in bundle.runs))}
+    touched = _specific(text) | {w.lower(): w for w in _WORD.findall(edited)}  # once: it is the same for every line
     for ln in new:
-        named, touched = _specific(f"{ln.message} {ln.context}"), _specific(text) | {w.lower(): w for w in _WORD.findall(edited)}
+        named = _specific(f"{ln.message} {ln.context}")
         shared = [named[w] for w in sorted(named) if w in touched and (norm(w) not in parts or w.startswith("<"))]
         provider = (s.component, s.summary.split(":")[0]) if s.source == "event" else ()
         provider = tuple(p for p in provider if p and len(norm(p)) >= 5 and norm(p) not in parts)
