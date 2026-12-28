@@ -35,7 +35,7 @@ can't. No language model runs in the other scenes. To run the same steps yoursel
 
 No API key or network is needed after setup. All example data is simulated.
 
-**1. Get the code and set it up** (needs Python 3.11 or newer; also runs all tests, which takes a few minutes)
+**1. Get the code and set it up** (needs Python 3.11 or newer; ends with a quick check, about a minute)
 
 ```
 git clone https://github.com/Rishi07-25/alibi-rca.git
@@ -146,7 +146,7 @@ Alibi's code never imports it.
 ```
 
 This uses `uv` when present. It installs pinned versions (`requirements.lock`), generates the simulated bundles and
-runs the tests. With Docker:
+runs a quick check. All 686 tests: `.venv/bin/pytest -q` (several minutes, no network, no key). With Docker:
 
 ```
 docker build -t alibi .
