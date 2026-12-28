@@ -2,8 +2,21 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import datetime
+
+# Statuses that do not say how a run ended: still going, or not read.
+UNSETTLED = frozenset(
+    "unknown none null running inprogress pending queued scheduled started starting submitted waiting working active "
+    "deferred restarting upforretry upforreschedule".split()
+)
+
+
+def unsettled(status: str) -> bool:
+    """True when a run is neither a success nor a failure yet, as far as the bundle shows."""
+    letters = re.sub(r"[^a-z]", "", status.lower())
+    return not letters or letters in UNSETTLED
 
 
 @dataclass

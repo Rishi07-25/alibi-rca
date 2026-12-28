@@ -20,7 +20,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
-from alibi.bundle.records import Bundle, LogLine
+from alibi.bundle.records import Bundle, LogLine, unsettled
 from alibi.config import AlibiConfig
 from alibi.detect.detector import Detection, failed
 from alibi.detect.stats import ONSET_SHARE, Finding, MetricIndex
@@ -425,6 +425,8 @@ def _output(s: Suspect, det: Detection, graph: Lineage, index: MetricIndex, obse
     abnormal, normal, early = [], [], []
     for key in keys:
         f = index.analyse(key, start, observed, None)
+        if f.no_data:
+            continue
         if f.anomalous and f.onset and f.onset < s.ts - timedelta(minutes=30):
             early.append(f)
         elif f.anomalous:
@@ -446,6 +448,8 @@ def _output(s: Suspect, det: Detection, graph: Lineage, index: MetricIndex, obse
         return Check(
             "against", f"{x.key.label()} was already abnormal at {iso(x.onset)}, before this change", list(x.evidence_ids)
         )
+    if not normal:
+        return Check("unknown", f"no output of {s.component} could be compared with a baseline")
     labels = ", ".join(f.key.label() for f in normal[:3])
     return Check(
         "against",
@@ -475,16 +479,25 @@ def _control(s: Suspect, bundle: Bundle, det: Detection, index: MetricIndex, obs
         if sig_seg and sig_seg not in scope:
             return Check("against", f"scope {sorted(s.scope)} does not include the alerting segment {det.series.segment}")
         tf = [index.analyse(k, s.ts, observed, None) for k in treated]
-        cf = [index.analyse(k, s.ts, observed, None) for k in controls]
+        every = [index.analyse(k, s.ts, observed, None) for k in controls]
+        cf = [f for f in every if not f.no_data]
+        unmeasured = ", ".join(f.key.segment for f in every if f.no_data)
+        gap = f"; no data for {unmeasured}, left out" if unmeasured else ""
         t_bad = [f for f in tf if f.anomalous]
         # A peer that only wobbles while the affected segment collapses did not break.
-        c_bad = [f for f in cf if f.anomalous and _moved(f) >= ONSET_SHARE * max(map(_moved, t_bad), default=0.0)]
+        c_bad = [
+            f
+            for f in cf
+            if f.anomalous and (f.baseline_median is None or _moved(f) >= ONSET_SHARE * max(map(_moved, t_bad), default=0.0))
+        ]
         ev = [i for f in (t_bad[:1] + cf[:2]) for i in f.evidence_ids]
+        if t_bad and not cf:
+            return Check("unknown", f"no out-of-scope segment can be compared{gap}", ev)
         if t_bad and not c_bad:
             return Check(
                 "for",
                 f"in-scope {', '.join(f.key.segment for f in t_bad)} broke; out-of-scope "
-                f"{', '.join(f.key.segment for f in cf)} stayed healthy",
+                f"{', '.join(f.key.segment for f in cf)} stayed healthy{gap}",
                 ev,
             )
         if c_bad and len(c_bad) * 2 >= len(cf):
@@ -501,14 +514,24 @@ def _control_runs(s: Suspect, bundle: Bundle, scope: set[str], observed: datetim
     controls = [r for r in runs if norm(r.segment) not in scope]
     if not treated or not controls:
         return Check("unknown", "no jobs outside the change's scope to compare against")
+    skipped = sum(unsettled(r.status) for r in runs)
+    left = f"; {skipped} run(s) with unknown or running status left out" if skipped else ""
+    treated = [r for r in treated if not unsettled(r.status)]
+    controls = [r for r in controls if not unsettled(r.status)]
+    c_rate = sum(failed(r.status) for r in controls) / len(controls) if controls else None
+    if not treated or not controls:
+        if c_rate is not None and c_rate >= 0.5:
+            return Check("against", f"jobs outside scope failed too ({c_rate:.0%}){left}", [controls[0].evidence_id])
+        return Check("unknown", f"no finished runs on both sides of the change's scope to compare{left}")
     t_rate = sum(failed(r.status) for r in treated) / len(treated)
-    c_rate = sum(failed(r.status) for r in controls) / len(controls)
     ev = [r.evidence_id for r in [*(r for r in treated if failed(r.status))][:2]] + [controls[0].evidence_id]
     if t_rate >= 0.5 and c_rate <= 0.1:
-        return Check("for", f"in-scope jobs failed {t_rate:.0%} of runs; similar jobs outside scope failed {c_rate:.0%}", ev)
+        return Check(
+            "for", f"in-scope jobs failed {t_rate:.0%} of runs; similar jobs outside scope failed {c_rate:.0%}{left}", ev
+        )
     if c_rate >= 0.5:
-        return Check("against", f"jobs outside scope failed too ({c_rate:.0%})", ev)
-    return Check("neutral", f"in-scope failure rate {t_rate:.0%} vs {c_rate:.0%} outside scope", ev)
+        return Check("against", f"jobs outside scope failed too ({c_rate:.0%}){left}", ev)
+    return Check("neutral", f"in-scope failure rate {t_rate:.0%} vs {c_rate:.0%} outside scope{left}", ev)
 
 
 def _runs(s: Suspect, bundle: Bundle, graph: Lineage, observed: datetime | None) -> Check:
@@ -609,12 +632,14 @@ def _wording(s: Suspect, bundle: Bundle, det: Detection, graph: Lineage, observe
         if not shared:
             continue
         runs = [r for r in bundle.runs if r.started_at and r.started_at <= observed and norm(r.job) == norm(ln.component)]
+        open_after = any(r.started_at >= s.ts and unsettled(r.status) for r in runs)  # one of these may have worked
+        runs = [r for r in runs if not unsettled(r.status)]
         worked = [r for r in runs if r.started_at < s.ts and not failed(r.status)]
         broke = [r for r in runs if r.started_at >= s.ts and failed(r.status)]
         fine_after = [r for r in runs if r.started_at >= s.ts and not failed(r.status)]
         detail = f"the new error in {ln.component} names {', '.join(shared[:3])}, which this change touched"
         ids = [ln.evidence_id, *s.evidence[:1]]
-        if worked and broke and not fine_after:
+        if worked and broke and not fine_after and not open_after:
             detail += f"; {ln.component} worked in {len(worked)} run(s) before the change and in none after it"
             ids += [worked[-1].evidence_id, broke[0].evidence_id]
             return Check("for", detail, ids, ln.component, decisive=True)

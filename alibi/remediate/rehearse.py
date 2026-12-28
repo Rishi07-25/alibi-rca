@@ -12,6 +12,8 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass, field, replace
 
+import duckdb
+
 from alibi.config import AlibiConfig
 from alibi.remediate.adapt import Adapter
 from alibi.replay.runner import ReplayKit
@@ -83,7 +85,7 @@ class Stage:
             for adapter in adapters:
                 state = with_adapter(state, adapter)
             fixed = self._run(state)
-        except SandboxError as exc:
+        except (SandboxError, duckdb.Error) as exc:
             return Rehearsal("failed", f"the pipeline did not run with this fix: {exc}", runs=self.runs - used)
         return self._judge(fixed, self.runs - used)
 
