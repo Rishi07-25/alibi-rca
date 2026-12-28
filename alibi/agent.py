@@ -33,7 +33,7 @@ from alibi.investigate.timeline import TimelineEntry, build_timeline, describe, 
 from alibi.investigate.tools import TOOL_DESCRIPTIONS, ToolContext, call_tool
 from alibi.llm import heuristic
 from alibi.llm.client import LLMClient
-from alibi.llm.prompts import prompt_hashes
+from alibi.llm.prompts import neutralise, prompt_hashes
 from alibi.llm.provider import Provider
 from alibi.llm.schemas import DiagnosisOut, HypothesesOut, ToolPlanOut
 from alibi.playbooks import PlaybookSet, load_playbooks
@@ -107,6 +107,7 @@ class Run:
     recommendation: Recommendation | None = None
     rehearsal_runs: int = 0
     model_lead: bool = False  # asked as a last resort, the model picked a line that passed every check
+    model_unasked: bool = False  # the model was needed, but no line of evidence could be put to it
     review_request: ReviewRequest | None = None  # set when a person sent an earlier package back
 
     def __post_init__(self) -> None:
@@ -157,6 +158,7 @@ class Run:
         self.model_lead = follow_lead(self)
         if self.llm.calls + self.llm.failures == asked:
             self.trace.step("investigate", "model_not_asked", "no line of evidence could be put to the model")
+            self.model_unasked = True
         if self.model_lead:
             self._diagnose()
 
@@ -648,15 +650,17 @@ class Run:
     def _suspects_text(self, suspects: list[Suspect]) -> str:
         rows = []
         for s in suspects:
-            checks = "; ".join(f"{k}={c.result}: {c.detail}" for k, c in s.checks.items() if c.detail)
+            # Bundle text may sit outside a wrapper here, so none of it may open or close one.
+            checks = neutralise("; ".join(f"{k}={c.result}: {c.detail}" for k, c in s.checks.items() if c.detail))
+            head = neutralise(f"id={s.id} kind={s.kind} component={s.component}")
             rows.append(
-                f"- id={s.id} kind={s.kind} component={s.component} at={iso(s.ts)} evidence={s.all_evidence()[:4]}\n"
-                f"  summary: <untrusted_data>{s.summary[:300]}</untrusted_data>\n  checks: {checks}"
+                f"- {head} at={iso(s.ts)} evidence={s.all_evidence()[:4]}\n"
+                f"  summary: <untrusted_data>{neutralise(s.summary[:300])}</untrusted_data>\n  checks: {checks}"
             )
         return "\n".join(rows)
 
     def _timeline_text(self, n: int) -> str:
-        return "\n".join(f"{describe(e)} ({e.evidence_id})" for e in self.timeline[-n:])
+        return "\n".join(neutralise(f"{describe(e)} ({e.evidence_id})") for e in self.timeline[-n:])
 
     def _replay_text(self) -> str:
         r = self.replay
@@ -824,7 +828,10 @@ class Run:
         h = hashlib.sha256()
         for rel in self.gw.list_files():
             h.update(rel.encode())
-            h.update(self.gw.adapter.read_bytes(rel)[0])
+            try:
+                h.update(self.gw.adapter.read_bytes(rel)[0])
+            except (OSError, ValueError):  # a file that could not be read still changes the digest, and is not fatal
+                h.update(b"\0unreadable")
         return h.hexdigest()[:16]
 
     def blast_radius(self) -> dict[str, object]:

@@ -49,6 +49,8 @@ def _one_line(text: str) -> str:
 def _when_needed_note(run: Run) -> str:
     if run.opts.mode != "model_when_needed":
         return ""
+    if run.model_unasked:
+        return " It was needed for this incident, but no line of evidence could be put to it."
     if run.llm is None or not run.llm.calls + run.llm.failures:
         return " It was not needed for this incident."
     held = "its answer passed the checks" if run.model_lead else "it gave no answer that passed the checks"
