@@ -10,6 +10,9 @@ from typing import Any
 
 import yaml
 
+from alibi.clock import zone_named
+from alibi.timeutil import parse_ts
+
 Record = dict[str, Any]
 
 
@@ -140,6 +143,20 @@ def _looks_like_csv(text: str) -> bool:
 
 def get(record: Record, *names: str) -> Any:
     """First present value among synonym keys, matched case-insensitively."""
+    time_names = {plain_key(n) for n in names if _time_name(n)}
+    if time_names:
+        candidates = []
+        for key, value in record.items():
+            base, suffix = time_key(key)
+            if suffix and plain_key(base) in time_names and value not in (None, ""):
+                candidates.append(
+                    (suffix != "UTC", names.index(next(n for n in names if plain_key(n) == plain_key(base))), value, suffix)
+                )
+        if candidates:
+            _, _, value, suffix = min(candidates, key=lambda c: c[:2])
+            if suffix not in ("ISO", "LOCAL") and parse_ts(value)[1]:
+                return f"{value} {suffix}"
+            return value
     lowered = {str(k).lower().strip(): v for k, v in record.items()}
     for name in names:
         v = lowered.get(name)
@@ -157,9 +174,38 @@ def plain_key(key: Any) -> str:
     return re.sub(r"[^a-z0-9]", "", str(key).lower())
 
 
+def _time_name(name: Any) -> bool:
+    key = plain_key(name)
+    return key in {
+        "ts",
+        "timestamp",
+        "time",
+        "datetime",
+        "date",
+        "at",
+        "start",
+        "end",
+        "hour",
+        "window",
+        "notafter",
+    } or key.endswith(("time", "date", "timestamp", "at", "start", "end"))
+
+
+def time_key(key: Any) -> tuple[str, str | None]:
+    """Split a recognised zone suffix only from a time field name."""
+    match = re.fullmatch(r"(.+)[_\-]([A-Za-z]{2,5})", str(key))
+    if not match or not _time_name(match[1]):
+        return str(key), None
+    suffix = match[2].upper()
+    return (match[1], suffix) if suffix in ("ISO", "LOCAL") or zone_named(suffix) else (str(key), None)
+
+
 def get_ending(record: Record, *endings: str) -> Any:
     """First present value whose key ends in one of these words, such as EXECUTION_STATUS or state_name for "status"."""
     for ending in endings:
+        bases = [time_key(k)[0] for k in record if time_key(k)[1] and plain_key(time_key(k)[0]).endswith(ending)]
+        if bases and (value := get(record, *bases)) is not None:
+            return value
         for k, v in record.items():
             if v not in (None, "") and not isinstance(v, dict | list) and plain_key(k).endswith(ending):
                 return v

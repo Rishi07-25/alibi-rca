@@ -24,6 +24,7 @@ from alibi.bundle.parse import (
     raw_structure,
     skipped_lines,
     structured,
+    time_key,
 )
 from alibi.bundle.records import (
     Alert,
@@ -47,6 +48,7 @@ from alibi.investigate.lineage import norm
 from alibi.timeutil import LEADING_TS, parse_ts
 
 TS_KEYS = ("ts", "timestamp", "time", "datetime", "observed_at", "fired_at", "at", "date", "event_time", "created_at")
+TS_KEYS += ("synced_at", "triggered_at", "not_after")
 SIGNAL_TS_KEYS = (
     "executed_at",
     "occurred_at",
@@ -249,9 +251,16 @@ def _ingest(
         return "replay", "under replay/"
     if not text.strip():
         return "empty", "empty file"
-    if _GITLOG.search(text) and text.lstrip().startswith("commit "):
+    if _GITLOG.search(text) and all(
+        not line.strip() or line.lstrip().startswith("#") for line in text[: _GITLOG.search(text).start()].splitlines()
+    ):
         n = _parse_gitlog(bundle, relpath, text)
         return "changes", f"git log text ({n} commits)"
+    sections = _change_sections(text)
+    if sections:
+        for rec, first, last in sections:
+            _change(bundle, relpath, gw.store.line_id(relpath, first, last), rec)
+        return "changes", f"change sections ({len(sections)} entries)"
     if lower.endswith((".diff", ".patch")) or text.startswith("diff --git") or ("\n+++ " in text and "\n--- " in text):
         diffs.append((relpath, text))
         return "diff", "unified diff content"
@@ -476,6 +485,8 @@ def _dispatch_known(
     signal_candidates: list[tuple[int, str, Any]],
 ) -> str:
     """Load the records of a recognised export. One file can hold several kinds, such as logs and audit changes."""
+    metric_rows = [rec for kind, rec, _, _ in items if kind == "metrics"]
+    varying = _row_identifiers(metric_rows)
     kinds: dict[str, int] = {}
     ids: dict[int, str] = {}
     skipped = 0
@@ -489,7 +500,7 @@ def _dispatch_known(
             if rec.get("from") and rec.get("to"):
                 bundle.lineage.append((_clean(rec["from"]), _clean(rec["to"]), eid))
         elif kind == "metrics":
-            skipped += not _metric(bundle, relpath, eid, rec, [])
+            skipped += not _metric(bundle, relpath, eid, _metric_component(rec, varying, relpath), [])
         else:
             _HANDLERS[kind](bundle, relpath, eid, rec)
     _note_skipped(bundle, relpath, skipped)
@@ -560,6 +571,7 @@ def _structured_kind(hint: str | None, records: list[tuple[Record, int | None]],
     keys: set[str] = set()
     for rec, _ in records[:20]:
         keys |= {str(k).lower() for k in rec} | {_SNAKE.sub("_", str(k)).lower() for k in rec}
+        keys |= {time_key(k)[0].lower() for k in rec}
     if hint == "signal":
         return "signal"
     by_content = _content_kind(keys, records, relpath, text)
@@ -602,7 +614,11 @@ def _content_kind(keys: set[str], records: list[tuple[Record, int | None]], relp
         return "runs"
     if has("value", "val") and has(*TS_KEYS) and has("metric", "name", "metric_name", "series"):
         return "metrics"
-    if has("start", "window_start", "from_time") and has("end", "window_end", "to_time") and has("reason", "description"):
+    if (
+        has("start", "window_start", "planned_start", "from_time")
+        and has("end", "window_end", "planned_end", "to_time")
+        and has("reason", "description")
+    ):
         return "maintenance"
     if has(*CATALOG_KEYS) and has("component", "service", "name", "table", "job") and not has(*TS_KEYS):
         return "catalog"
@@ -671,6 +687,7 @@ def _dispatch(
     if kind != "metrics" and kind not in _HANDLERS:
         return
     numeric = _numeric_columns(records) if kind == "metrics" and records else []
+    varying = _row_identifiers([rec for rec, _ in records]) if kind == "metrics" else set()
     if kind == "changes" and len(records) > 1 and get(records[0][0], *CHANGE_ID_KEYS) is None:
         own = tables.profile([rec for rec, _ in records]).ids[:1]  # the tool's own number, whatever its column is called
         columns = {"id": own[0]} if own else {}
@@ -679,10 +696,31 @@ def _dispatch(
     for i, (rec, line) in enumerate(records):
         eid = _rid(gw, relpath, rec, line, i)
         if kind == "metrics":
-            skipped += not _metric(bundle, relpath, eid, rec, numeric)
+            skipped += not _metric(bundle, relpath, eid, _metric_component(rec, varying, relpath), numeric)
         else:
             _HANDLERS[kind](bundle, relpath, eid, rec)
     _note_skipped(bundle, relpath, skipped)
+
+
+def _row_identifiers(rows: list[Record]) -> set[str]:
+    if len(rows) < 4:
+        return set()
+    return {
+        str(key)
+        for key in rows[0]
+        if plain_key(key) in {plain_key(name) for name in COMPONENT_KEYS}
+        and all(row.get(key) not in (None, "") for row in rows)
+        and len({str(row[key]) for row in rows}) == len(rows)
+    }
+
+
+def _metric_component(rec: Record, varying: set[str], relpath: str) -> Record:
+    if not varying:
+        return rec
+    cleaned = {key: value for key, value in rec.items() if str(key) not in varying}
+    if get(cleaned, *COMPONENT_KEYS) is None:
+        cleaned["component"] = _stem(relpath)
+    return cleaned
 
 
 def _note_skipped(bundle: Bundle, relpath: str, rows: int) -> None:
@@ -698,16 +736,23 @@ def _note_skipped(bundle: Bundle, relpath: str, rows: int) -> None:
 
 
 def _alert(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
-    fired, raw = _ts(bundle, relpath, get(rec, "fired_at", "starts_at", "startsat", *TS_KEYS))
+    rec = _with_nested(rec)
+    fired, raw = _ts(bundle, relpath, get(rec, "fired_at", "triggered_at", "starts_at", "startsat", *TS_KEYS))
     bundle.alerts.append(
         Alert(
             evidence_id=eid,
-            name=_clean(get(rec, "alert", "alertname", "alert_name", "rule", "name", "title") or "alert"),
+            name=_clean(
+                get(rec, "alertname", "alert_name", "rule", "title", "monitor_name", "name", "alert_type")
+                or (rec.get("alert") if isinstance(rec.get("alert"), str) else "alert")
+            ),
             component=_name(get(rec, *COMPONENT_KEYS)),
             fired_at=fired,
             fired_at_raw=raw,
             severity=_str(get(rec, "severity", "priority", "level")),
-            message=str(get(rec, "message", "description", "summary", "text") or ""),
+            message=str(
+                get(rec, "message", "description", "summary", "text")
+                or (rec.get("details") if isinstance(rec.get("details"), str) else "")
+            ),
             over=str(get(rec, "status", "state") or "").lower() in ("closed", "resolved", "ok", "cleared", "inactive"),
         )
     )
@@ -904,8 +949,8 @@ def _catalog(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
 
 
 def _maintenance(bundle: Bundle, relpath: str, eid: str, rec: Record) -> None:
-    start, _ = _ts(bundle, relpath, get(rec, "start", "window_start", "from_time", "starts_at"))
-    end, _ = _ts(bundle, relpath, get(rec, "end", "window_end", "to_time", "ends_at"))
+    start, _ = _ts(bundle, relpath, get(rec, "start", "window_start", "planned_start", "from_time", "starts_at"))
+    end, _ = _ts(bundle, relpath, get(rec, "end", "window_end", "planned_end", "to_time", "ends_at"))
     if start is None or end is None:
         bundle.problems.append(f"{eid}: maintenance window without start/end, ignored")
         return
@@ -923,7 +968,7 @@ def _window_scope(bundle: Bundle, eid: str, rec: Record) -> list[str]:
         if plain_key(key) in SCOPE_KEYS:
             scoped = True
             named += [_clean(v) for v in as_list(value) if _clean(v)]
-        elif plain_key(key) not in WINDOW_KEYS and value not in (None, "", [], {}):
+        elif plain_key(time_key(key)[0]) not in (*WINDOW_KEYS, "plannedstart", "plannedend") and value not in (None, "", [], {}):
             unknown.append(_clean(key))
     if any(n.lower() in PLATFORM_WIDE for n in named):
         return []
@@ -1064,6 +1109,45 @@ def _parse_gitlog(bundle: Bundle, relpath: str, text: str) -> int:
             )
         )
     return len(starts)
+
+
+_SECTION = re.compile(r"^---\s+(.+)$")
+_SECTION_ID = re.compile(r"(?i)\b(?:MR|PR)\s*[#!](\d+)\b|\b([A-Z][A-Z0-9]*-\d+)\b")
+_SECTION_COMMIT = re.compile(r"(?i)\bcommit\s+([0-9a-f]{7,40})\b|\(([0-9a-f]{7,40})\)")
+
+
+def _change_sections(text: str) -> list[tuple[Record, int, int]]:
+    lines = text.splitlines()
+    headers = []
+    for i, line in enumerate(lines):
+        match = _SECTION.match(line)
+        if match and _SECTION_ID.search(match[1]) and find_time(match[1]):
+            headers.append(i)
+    if not headers:
+        return []
+    out = []
+    for n, start in enumerate(headers):
+        end = headers[n + 1] if n + 1 < len(headers) else len(lines)
+        header, body = lines[start], "\n".join(lines[start + 1 : end])
+        ident = _SECTION_ID.search(header)
+        commit = _SECTION_COMMIT.search(header)
+        when = find_time(header)
+        author = re.search(r"(?i)\bauthor:\s*([^|]+)", header)
+        title = re.search(r"(?im)^\s*(?:title|subject|summary):\s*(.+)$", body)
+        files = re.findall(r"^\+\+\+ b/(\S+)", body, re.M)
+        cid = ident.group(0)
+        sha = (commit.group(1) or commit.group(2)) if commit else ""
+        summary = " ".join(filter(None, (sha, title.group(1).strip() if title else "")))
+        rec = {
+            "id": cid,
+            "ts": header[when[2] : when[3]],
+            "summary": summary or header,
+            "author": author.group(1).strip() if author else "",
+            "files": files,
+            "diff": body if files else "",
+        }
+        out.append((rec, start + 1, end))
+    return out
 
 
 def _git_date(raw: str | None) -> str | None:
@@ -1265,7 +1349,7 @@ def _signal_from(bundle: Bundle, eid: str, rec: Any) -> Signal | None:
     value = as_float(get(rec, "value", "observed", "current", "observed_value"))
     metric = _name(get(rec, "metric", "metric_name", "kpi", "series"))
     status = str(get(rec, "status", "state", "result") or "").lower()
-    kind_raw = str(get(rec, "kind", "type", "signal_type") or "").lower()
+    kind_raw = str(get(rec, "kind", "type", "signal_type", "alert_type") or "").lower()
     if "fail" in kind_raw or (status in ("fail", "failed", "failure", "error") and value is None):
         kind = "job_failure"
     elif value is not None and metric:
@@ -1275,8 +1359,14 @@ def _signal_from(bundle: Bundle, eid: str, rec: Any) -> Signal | None:
     else:
         kind = "metric" if value is not None else "other"
     component = _name(formats.dbt_name(rec["unique_id"]) if rec.get("unique_id") else get(rec, *COMPONENT_KEYS))
-    message = str(get(rec, "message", "description", "summary", "error", "short_description") or "")
-    title = _clean(get(rec, "name", "alert", "title", "id") or "signal")
+    message = str(
+        get(rec, "message", "description", "summary", "error", "short_description")
+        or (rec.get("details") if isinstance(rec.get("details"), str) else "")
+    )
+    title = _clean(
+        get(rec, "title", "monitor_name", "name", "alert_type", "id")
+        or (rec.get("alert") if isinstance(rec.get("alert"), str) else "signal")
+    )
     if kind == "other" and component and _FAILURE_WORDS.search(f"{title} {message}"):
         kind = "job_failure"
     condition = str(get(rec, "direction", "condition", "operator", "comparison") or "").lower()

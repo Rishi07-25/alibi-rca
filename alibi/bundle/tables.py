@@ -242,7 +242,8 @@ def label_columns(records: list[Record], p: Profile) -> list[str]:
     for name in [*p.labels, *p.people, *p.versions]:
         if unique():
             break
-        if len({str(r.get(name)) for r in records}) <= 200:
+        distinct = len({str(r.get(name)) for r in records})
+        if distinct < len(records) and distinct <= 200:
             chosen.append(name)
     return chosen
 

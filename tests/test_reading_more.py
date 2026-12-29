@@ -1,10 +1,19 @@
 """Conservative reading of common table conventions."""
 
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from alibi.bundle import tables
 from alibi.bundle.loader import _logfmt, load_bundle
+from alibi.bundle.parse import get
+from alibi.bundle.records import Bundle, MetricPoint, Signal
+from alibi.config import load_config
+from alibi.detect.freetext import resolve_free_text
+from alibi.detect.stats import MetricIndex
+from alibi.evidence import EvidenceStore
 from alibi.gateway import LocalDirAdapter, ReadOnlyGateway
+from alibi.investigate.lineage import Lineage
+from alibi.timeutil import parse_ts
 
 
 def test_table_short_named_month_date_and_invalid_value() -> None:
@@ -33,3 +42,107 @@ def test_key_value_log_requires_time_level_and_message() -> None:
     assert line == 1 and record["msg"] == "disk full" and record["app"] == "collector"
     assert not _logfmt('ts=2026-04-04T10:00:00Z setting=error message="example config"\n')
     assert not _logfmt("ts=2026-04-04T10:00:00Z level=info setting=enabled\n")
+
+
+def test_time_field_zone_suffix_and_utc_preference() -> None:
+    record = {"created_at_cet": "2026-04-04 10:00", "created_at_utc": "2026-04-04 09:00"}
+    assert parse_ts(get(record, "created_at"))[0].hour == 9
+    assert parse_ts(get({"created_at_cet": "2026-04-04 10:00"}, "created_at"))[0].hour == 9
+    assert parse_ts(get({"created_at_cet": "2026-04-04T10:00:00+02:00"}, "created_at"))[0].hour == 8
+    assert get({"not_after_iso": "2026-04-04T10:00:00Z"}, "not_after") == "2026-04-04T10:00:00Z"
+
+
+def test_zoned_maintenance_window(tmp_path: Path) -> None:
+    (tmp_path / "maintenance.json").write_text(
+        '{"planned_start_cet":"2026-04-04 10:00", "planned_end_cet":"2026-04-04 11:00", "reason":"upgrade"}'
+    )
+    bundle = load_bundle(ReadOnlyGateway(LocalDirAdapter(tmp_path)), "example")
+    assert len(bundle.maintenance) == 1
+    assert bundle.maintenance[0].start.hour == 9 and bundle.maintenance[0].end.hour == 10
+    assert bundle.maintenance[0].components == []
+
+
+def test_time_suffix_does_not_match_unrelated_field() -> None:
+    assert get({"created_at_example": "2026-04-04 10:00"}, "created_at") is None
+    assert get({"description_utc": "some text"}, "description") is None
+
+
+def test_multiple_change_sections_and_git_blocks(tmp_path: Path) -> None:
+    (tmp_path / "updates.patch").write_text(
+        "--- PR #41 | commit abc1234 | Merged: 2026-04-04 10:00 UTC | Author: Pat\n"
+        "Title: Adjust buffer\n--- a/job.py\n+++ b/job.py\n+buffer = 4\n"
+        "--- OPS-52 (def5678) | 2026-04-05 10:00 UTC\nTitle: Adjust timeout\n"
+        "--- a/worker.py\n+++ b/worker.py\n+timeout = 8\n"
+    )
+    (tmp_path / "history.txt").write_text(
+        "# export\ncommit 111aaaa\nAuthor: Pat\nDate: 2026-04-01 10:00 UTC\n\n    first change\n"
+        "commit 222bbbb\nAuthor: Pat\nDate: 2026-04-02 10:00 UTC\n\n    second change\n"
+    )
+    bundle = load_bundle(ReadOnlyGateway(LocalDirAdapter(tmp_path)), "example")
+    assert len(bundle.changes) == 4
+    first = next(c for c in bundle.changes if "#41" in c.id)
+    assert first.ts and "abc1234" in first.summary and first.files == ["job.py"] and first.author == "Pat"
+    assert next(c for c in bundle.changes if c.id == "OPS-52").files == ["worker.py"]
+
+
+def test_diff_headers_without_change_id_are_not_sections(tmp_path: Path) -> None:
+    (tmp_path / "example.patch").write_text("--- a/job.py\n+++ b/job.py\n+updated 2026-04-04 10:00 UTC\n")
+    bundle = load_bundle(ReadOnlyGateway(LocalDirAdapter(tmp_path)), "example")
+    assert len(bundle.changes) == 1
+    assert bundle.changes[0].ts is None
+
+
+def test_unique_path_does_not_become_metric_component(tmp_path: Path) -> None:
+    (tmp_path / "measurements.csv").write_text(
+        "timestamp,source,service,metric,value\n"
+        + "".join(f"2026-04-{day:02}T10:00:00Z,archive/{day},worker,records,{day}\n" for day in range(1, 6))
+    )
+    bundle = load_bundle(ReadOnlyGateway(LocalDirAdapter(tmp_path)), "example")
+    assert len(bundle.metrics) == 5
+    assert {p.component for p in bundle.metrics} == {"worker"}
+
+
+def test_repeated_components_remain_distinct(tmp_path: Path) -> None:
+    (tmp_path / "measurements.csv").write_text(
+        "timestamp,component,metric,value\n"
+        + "".join(f"2026-04-{day:02}T10:00:00Z,{part},records,{day}\n" for day in range(1, 4) for part in ("east", "west"))
+    )
+    bundle = load_bundle(ReadOnlyGateway(LocalDirAdapter(tmp_path)), "example")
+    assert {p.component for p in bundle.metrics} == {"east", "west"}
+
+
+def test_nested_notification_signal(tmp_path: Path) -> None:
+    (tmp_path / "alert.json").write_text(
+        '{"incident":{"title":"Low throughput", "details":{"triggered_at_utc":"2026-04-04 10:00",'
+        '"metric":"delivered", "observed_value":3, "expected_range":"20-40"}}}'
+    )
+    bundle = load_bundle(ReadOnlyGateway(LocalDirAdapter(tmp_path)), "example")
+    assert bundle.signal is not None
+    assert bundle.signal.name == "Low throughput" and bundle.signal.metric == "delivered"
+    assert bundle.signal.value == 3 and bundle.signal.observed_at.hour == 10
+
+
+def test_nested_notification_without_measurement_is_not_metric(tmp_path: Path) -> None:
+    (tmp_path / "alert.json").write_text('{"incident":{"title":"Routine notice", "details":"All is well"}}')
+    bundle = load_bundle(ReadOnlyGateway(LocalDirAdapter(tmp_path)), "example")
+    assert bundle.signal is not None and bundle.signal.kind != "metric"
+
+
+def _resolve_message(last_value: float) -> Signal:
+    at = datetime(2026, 4, 20, 10, tzinfo=UTC)
+    points = [
+        MetricPoint(f"figures#L{i}", at - timedelta(days=15 - i), "throughput", value, "worker")
+        for i, value in enumerate([100.0] * 15 + [last_value])
+    ]
+    bundle = Bundle(name="example", metrics=points)
+    signal = Signal("message#L1", "error_alert", at, at.isoformat(), message="Something looks wrong", free_text=True)
+    return resolve_free_text(signal, bundle, MetricIndex(points, load_config().detect), Lineage.build([]), EvidenceStore())
+
+
+def test_message_resolves_a_clearly_abnormal_figure() -> None:
+    signal = _resolve_message(10.0)
+    assert signal.kind == "metric" and signal.metric == "throughput" and signal.value == 10
+
+
+def test_message_does_not_invent_an_abnormal_figure() -> None:
+    assert _resolve_message(100.0).kind == "error_alert"
