@@ -1,0 +1,11 @@
+{
+  "incident": "b9_08",
+  "verdict": "incident",
+  "cause": [
+    "CHG-7704",
+    "burst_balance_pct"
+  ],
+  "class": "capacity",
+  "explanation": "After CHG-7704 onboarded 42,000 BY-SOUTH smart meters onto db-meter-prod-01 (gp2 storage), sustained IOPS exceeded the volume baseline, draining burst_balance_pct steadily from 100.0% down to 0.2% over 46 hours. At 2025-11-19T07:00:00Z (08:00 CET), burst_balance_pct hit 0.0%, throttling write_iops down to ~1,000, driving disk_queue_depth from ~1.5 to ~45, checkpoint sync from 0.8s to 14.9s, and ingestion_latency_p99_ms from ~277ms to ~14245ms.",
+  "tempting_wrong_answer": "CHG-7710 (disabling TLS 1.0/1.1 at 07:30 CET) happened only 30 minutes before the latency spike and produced loud SSL_ERROR_SYSCALL errors in nginx_portal.log. However, those errors affect only legacy browsers hitting the public customer portal, not the internal MQTT collector or database disk I/O."
+}

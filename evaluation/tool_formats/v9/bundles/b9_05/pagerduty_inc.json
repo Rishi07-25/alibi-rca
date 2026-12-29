@@ -1,0 +1,14 @@
+{
+  "incident": {
+    "incident_number": 5521,
+    "title": "[PROD] Customs clearance freshness lag > 4h (Rotterdam Terminal)",
+    "status": "triggered",
+    "created_at": "2026-06-08T03:05:00Z",
+    "service": {
+      "summary": "airflow-maritime-etl"
+    },
+    "body": {
+      "details": "customs_freshness_lag_hrs reached 5.3h. vessel_rows_loaded remains healthy."
+    }
+  }
+}

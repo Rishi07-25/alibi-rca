@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v5.json",
+    "dbt_version": "1.8.4",
+    "generated_at": "2026-02-18T05:14:02Z",
+    "invocation_id": "a71d2c90-4f88-41a2-9e55-08d1129c4b00"
+  },
+  "elapsed_time": 64.21,
+  "results": [
+    {
+      "unique_id": "model.nordvind.stg_policies",
+      "status": "success",
+      "execution_time": 5.25,
+      "adapter_response": {
+        "_message": "SUCCESS 1",
+        "rows_affected": 1841
+      },
+      "message": "SUCCESS 1"
+    },
+    {
+      "unique_id": "model.nordvind.fct_policy_premiums",
+      "status": "success",
+      "execution_time": 20.57,
+      "adapter_response": {
+        "_message": "SUCCESS 1",
+        "rows_affected": 3265
+      },
+      "message": "SUCCESS 1"
+    },
+    {
+      "unique_id": "test.nordvind.source_freshness_ecb_fx_rates",
+      "status": "warn",
+      "execution_time": 1.18,
+      "message": "WARN 1 ecb_fx_rates older than 6h"
+    }
+  ]
+}

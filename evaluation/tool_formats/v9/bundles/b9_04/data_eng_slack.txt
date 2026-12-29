@@ -1,0 +1,4 @@
+#data-platform (CST = UTC-6)
+[10/03/2026 15:02] Sofia Mendoza: heads up!! deploying BREAKING schema logistics.manifest.v2-value v5 (id 1099) at 3:00pm CST (21:00Z).
+[10/03/2026 15:25] Diego Morales: Hey, just noticed an Elementary alert for reefer_readings_raw volume drop (detected 16:05Z). Did your breaking schema deploy hit reefer too?
+[10/03/2026 15:28] Sofia Mendoza: Let's pull bq_ingest_hourly.csv and the schema registry audit log to check exact timestamps and subjects.

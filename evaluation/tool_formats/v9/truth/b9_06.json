@@ -1,0 +1,11 @@
+{
+  "incident": "b9_06",
+  "verdict": "incident",
+  "cause": [
+    "4A:8F:02:D1:7C:33",
+    "svc-lims-bridge-prod"
+  ],
+  "class": "expired credential",
+  "explanation": "The Vault PKI inventory shows client certificate svc-lims-bridge-prod (serial 4A:8F:02:D1:7C:33) had not_after set to 2026-04-01T00:00:00Z (09:00 JST). In lims_bridge.log, requests succeeded with 200 OK at 23:59:41Z and immediately failed with 401 invalid_client_assertion / token_verification_failed at 00:00:08Z, driving lims_sync_success_cnt to 0 at the exact expiry boundary.",
+  "tempting_wrong_answer": "The quarterly key rotation (CHG-9041) and load-balancer reload (CHG-9042) with loud 502 Bad Gateway errors at 08:45 JST look like the culprit. However, those touched only billing-api/svc-billing-export, cleared in 3 minutes, and billing_export_cnt remained steady at ~320/hr."
+}

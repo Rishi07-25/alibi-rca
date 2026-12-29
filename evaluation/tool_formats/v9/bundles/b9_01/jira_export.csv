@@ -1,0 +1,7 @@
+Issue Key,Summary,Status,Assignee,Created,Component
+KST-831,Add nullable locker_id column,Done,Gareth Hughes,11/05/2026,dispatch-schema
+KST-836,Rotate Slack digest webhook secret,Done,Priya Nair,11/05/2026,ops-alerts
+KST-839,Bump postal-zone Redis cache TTL,Done,Tom Bramwell,12/05/2026,dispatch-cache
+KST-842,Remove dead fallback branches in sla_classifier,Done,Gareth Hughes,12/05/2026,dispatch-scorer
+KST-844,Raise thames-maps-api thumbnail timeout,Done,Priya Nair,12/05/2026,ops-portal-maps
+KST-845,Investigate SLA miss spike,In Progress,Hannah Osei,12/05/2026,dispatch-scorer

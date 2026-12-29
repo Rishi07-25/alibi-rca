@@ -1,0 +1,34 @@
+{
+  "application": "order-sink-router-prod",
+  "cluster": "eks-melbourne-prod",
+  "history": [
+    {
+      "id": 881,
+      "change_ticket": "CHG-4411",
+      "revision": "f1902aa",
+      "deployedAt": "2026-01-21T04:10:00Z",
+      "summary": "Bump Prometheus scrape annotation interval"
+    },
+    {
+      "id": 882,
+      "change_ticket": "CHG-4415",
+      "revision": "7a3c81d",
+      "deployedAt": "2026-01-21T22:30:00Z",
+      "summary": "Adjust HPA target CPU utilization 65% -> 70%"
+    },
+    {
+      "id": 883,
+      "change_ticket": "CHG-4417",
+      "revision": "b82e10c",
+      "deployedAt": "2026-01-22T01:45:00Z",
+      "summary": "Rotate Datadog APM sidecar tag version"
+    },
+    {
+      "id": 884,
+      "change_ticket": "CHG-4419",
+      "revision": "c91f44e",
+      "deployedAt": "2026-01-22T02:55:00Z",
+      "summary": "Tighten sink router memory guardrails (values-prod.yaml)"
+    }
+  ]
+}

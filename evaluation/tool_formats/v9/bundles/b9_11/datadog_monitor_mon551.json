@@ -1,0 +1,9 @@
+{
+  "id": "MON-551",
+  "name": "Ticket checkout volume drop > 50% vs prior 24h",
+  "type": "metric alert",
+  "query": "pct_change(avg(last_1h), avg(last_1h_offset_1d)):sum:checkout.tickets_sold{env:prod} < -50",
+  "created_at": "2026-06-30T19:00:00Z",
+  "last_triggered_at": "2026-07-05T09:02:00Z",
+  "message": "Observed 142 tickets/hr at 2026-07-05 03:00 CDT vs 348 tickets/hr 24h earlier (-59.2%)."
+}

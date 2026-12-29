@@ -1,0 +1,77 @@
+{
+  "Records": [
+    {
+      "eventTime": "2026-06-07T21:40:12Z",
+      "eventName": "UpdateSecurityGroupRuleDescriptionsIngress",
+      "eventID": "4a91-2c08-77d3",
+      "userIdentity": {
+        "userName": "netops-bot"
+      },
+      "requestParameters": {
+        "groupId": "sg-0a994411",
+        "ticket": "NET-402"
+      }
+    },
+    {
+      "eventTime": "2026-06-07T21:55:44Z",
+      "eventName": "AttachRolePolicy",
+      "eventID": "7b11-9e02-55a4",
+      "userIdentity": {
+        "userName": "sec-admin-daan"
+      },
+      "requestParameters": {
+        "roleName": "bi-tableau-reader",
+        "policyArn": "arn:aws:iam::482019334102:policy/TableauReadOnlyV3",
+        "changeTicket": "SEC-1179"
+      }
+    },
+    {
+      "eventTime": "2026-06-07T22:18:09Z",
+      "eventName": "PutBucketPolicy",
+      "eventID": "8c2e-4f1a-90b7",
+      "userIdentity": {
+        "userName": "sec-admin-daan"
+      },
+      "requestParameters": {
+        "bucketName": "hl-rotterdam-lake-prod",
+        "changeTicket": "SEC-1182",
+        "policyDiff": [
+          {
+            "effect": "Deny",
+            "principal": "arn:aws:iam::482019334102:role/etl-warehouse-loader",
+            "action": [
+              "s3:ListBucket"
+            ],
+            "resource": "arn:aws:s3:::hl-rotterdam-lake-prod",
+            "condition": {
+              "StringLike": {
+                "s3:prefix": [
+                  "raw/customs_eu/*"
+                ]
+              }
+            }
+          },
+          {
+            "effect": "Deny",
+            "principal": "arn:aws:iam::482019334102:role/etl-warehouse-loader",
+            "action": [
+              "s3:GetObject"
+            ],
+            "resource": "arn:aws:s3:::hl-rotterdam-lake-prod/raw/customs_eu/*"
+          }
+        ]
+      }
+    },
+    {
+      "eventTime": "2026-06-07T22:35:00Z",
+      "eventName": "CreateSnapshot",
+      "eventID": "1d44-0b82-66f9",
+      "userIdentity": {
+        "userName": "aws-backup"
+      },
+      "requestParameters": {
+        "volumeId": "vol-0f12aa33bb44cc55"
+      }
+    }
+  ]
+}

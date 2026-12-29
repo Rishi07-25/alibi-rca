@@ -1,0 +1,19 @@
+{
+  "receiver": "osaka-platform-oncall",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "LimsSyncZeroSuccess",
+        "severity": "critical",
+        "env": "prod",
+        "region": "ap-northeast-1"
+      },
+      "annotations": {
+        "summary": "lims_sync_success_cnt dropped to 0 since 2026/04/01 09:00 JST (00:00 UTC)"
+      },
+      "startsAt": "2026-04-01T00:15:00Z"
+    }
+  ]
+}

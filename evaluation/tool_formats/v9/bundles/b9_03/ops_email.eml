@@ -1,0 +1,16 @@
+From: Liam Gallagher <liam.g@meridianroasters.com.au>
+To: data-oncall@meridianroasters.com.au
+Date: Thu, 22 Jan 2026 15:18:00 +1100
+Subject: Missing wholesale cafe orders since ~2pm AEDT
+
+Hi team,
+
+Several Melbourne and Sydney cafe accounts placed large restock orders (30-60 SKUs) this afternoon
+after 14:00 AEDT (22/01/2026), and they aren't showing up in the fulfillment warehouse table.
+Retail web subscription orders are coming through normally.
+
+Also saw an automated CloudWatch alert about a Redis primary failover around 13:40 AEDT (02:40 UTC) —
+probably worth checking if that wedged the consumer.
+
+Cheers,
+Liam

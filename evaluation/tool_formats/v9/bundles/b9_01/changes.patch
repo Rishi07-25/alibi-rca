@@ -1,0 +1,37 @@
+diff --git a/src/dispatch/sla_classifier.py b/src/dispatch/sla_classifier.py
+index 4a129bc..9e81f02 100644
+--- a/src/dispatch/sla_classifier.py
++++ b/src/dispatch/sla_classifier.py
+@@ -1,14 +1,11 @@
+ # commit d82f1a46e39b7c210f54a88e3d19b60c742e9a11
+-LEGACY_CLOSED_CODES = {"LEFT_SAFE_PLACE", "RECEPTION_SIGNED"}
+-PRIMARY_CLOSED_CODES = {"DELIVERED", "COLLECTED"}
++TERMINAL_OK = {"DELIVERED", "COLLECTED"}
+ 
+ def is_parcel_closed(event: dict) -> bool:
+     code = (event.get("status_code") or "").upper()
+-    if code in PRIMARY_CLOSED_CODES:
+-        return True
+-    if code in LEGACY_CLOSED_CODES and event.get("proof_id"):
++    if code in TERMINAL_OK:
+         return True
+     return False
+ 
+diff --git a/src/gateway/maps_client.py b/src/gateway/maps_client.py
+index 11c8a30..7f4b211 100644
+--- a/src/gateway/maps_client.py
++++ b/src/gateway/maps_client.py
+@@ -18,7 +18,7 @@ class ThamesMapsClient:
+     def fetch_route_thumbnail(self, route_id: str) -> bytes:
+         # commit a11d04e7b52c91f8d3e4a0c6b7f291e8c4d5a302
+-        return self._http.get(f"/tiles/{route_id}", timeout=0.8, retries=2).content
++        return self._http.get(f"/tiles/{route_id}", timeout=1.5, retries=3).content
+
+diff --git a/src/config/cache.py b/src/config/cache.py
+index 8d220a1..3c7e4f9 100644
+--- a/src/config/cache.py
++++ b/src/config/cache.py
+@@ -4,4 +4,4 @@
+ # commit 2c6e5f14a87d39c0b1e2f4a6890d7c3e5f1a2b90
+-POSTAL_ZONE_CACHE_TTL_SEC = 600
++POSTAL_ZONE_CACHE_TTL_SEC = 900

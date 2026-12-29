@@ -1,0 +1,14 @@
+{
+  "incident": {
+    "incident_number": 3104,
+    "title": "[PROD] db-meter-prod-01 ingestion p99 latency > 5000ms",
+    "status": "triggered",
+    "created_at": "2025-11-19T07:18:00Z",
+    "service": {
+      "summary": "smart-meter-collector-de"
+    },
+    "body": {
+      "details": "p99 latency spiked from ~277ms to 14906ms at 08:00 CET (07:00Z). Query queue timeouts at 18.7%."
+    }
+  }
+}

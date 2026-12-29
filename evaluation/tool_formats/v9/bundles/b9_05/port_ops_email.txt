@@ -1,0 +1,14 @@
+From: Pieter de Vries <p.devries@harborline.nl>
+To: data-ops@harborline.nl
+Date: 08-06-2026 07:15 CEST
+Subject: Customs cleared KPI stuck since midnight
+
+Morning team,
+
+Our gate dashboard stopped showing newly cleared containers after midnight CEST (08-06-2026).
+Someone on the night shift wondered if the EU customs agency SFTP feed went down again, or if
+that staging OOM alert on ais_track_backfill_staging spilled over into prod. Vessel AIS numbers
+still look live. Can you check?
+
+Regards,
+Pieter

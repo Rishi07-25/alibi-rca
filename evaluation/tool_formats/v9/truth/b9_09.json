@@ -1,0 +1,11 @@
+{
+  "incident": "b9_09",
+  "verdict": "incident",
+  "cause": [
+    "30 12 * * 1-5",
+    "America/New_York"
+  ],
+  "class": "time zone or calendar",
+  "explanation": "settlement_reconcile_dag is scheduled in UTC with cron `30 12 * * 1-5` (12:30 UTC), while upstream partner Hudson Correspondent Bank posts at 08:00 America/New_York. Through 2025-10-31 (EDT, UTC-4), the file arrived at 12:00 UTC (30 min before the DAG ran). Starting Monday 2025-11-03 after US DST fallback to EST (UTC-5), 08:00 EST shifted to 13:00 UTC — 30 minutes AFTER the 12:30 UTC DAG run — causing usd_matched_pct to drop to 0.0% even though the bank posted on time every day.",
+  "tempting_wrong_answer": "Commit 3a7d91e (fx_rounding_policy.py, merged Friday 2025-10-31 with a loud deprecation warning) and Brazil's Finados holiday on Sunday 2025-11-02 look suspicious. However, BRL matching stayed at ~99.7%, and ny_bank_receipts.log proves the USD files arrived on schedule at 08:00 local time (13:00 UTC), after the DAG had already finished."
+}

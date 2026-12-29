@@ -1,0 +1,41 @@
+commit f51a9942c8b1e70d33a9f10b4c2e8a71d019b4c3
+Author: Gareth Hughes <g.hughes@kestrelparcel.co.uk>
+Date:   Mon May 11 16:42:10 2026 +0100
+
+    Add nullable locker_id column to dispatch event schema (KST-831)
+
+    Deployed to dispatch-scorer-prod at 2026-05-11T16:15:00Z.
+
+commit e03b8d29d1c44b2a90e7f3a115c6d8b92044a7e1
+Author: Priya Nair <p.nair@kestrelparcel.co.uk>
+Date:   Tue May 12 08:18:05 2026 +0100
+
+    Rotate Slack ops digest webhook secret reference (KST-836)
+
+    Deployed to dispatch-scorer-prod at 2026-05-12T07:50:00Z.
+
+commit 2c6e5f14a87d39c0b1e2f4a6890d7c3e5f1a2b90
+Author: Tom Bramwell <t.bramwell@kestrelparcel.co.uk>
+Date:   Tue May 12 09:05:33 2026 +0100
+
+    Increase Redis postal-zone cache TTL from 600s to 900s (KST-839)
+
+    Deployed to dispatch-scorer-prod at 2026-05-12T08:30:00Z.
+
+commit d82f1a46e39b7c210f54a88e3d19b60c742e9a11
+Author: Gareth Hughes <g.hughes@kestrelparcel.co.uk>
+Date:   Tue May 12 09:58:12 2026 +0100
+
+    Clean up dead fallback branches in sla_classifier (KST-842)
+
+    Consolidates terminal parcel states for SLA closure logic.
+    Deployed to dispatch-scorer-prod at 2026-05-12T09:15:00Z.
+
+commit a11d04e7b52c91f8d3e4a0c6b7f291e8c4d5a302
+Author: Priya Nair <p.nair@kestrelparcel.co.uk>
+Date:   Tue May 12 11:22:47 2026 +0100
+
+    Raise thames-maps-api thumbnail timeout from 800ms to 1500ms (KST-844)
+
+    Affects ops portal route-map preview tiles only.
+    Deployed to carrier-webhook-gateway at 2026-05-12T10:45:00Z.

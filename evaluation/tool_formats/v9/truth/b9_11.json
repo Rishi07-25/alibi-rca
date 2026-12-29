@@ -1,0 +1,8 @@
+{
+  "incident": "b9_11",
+  "verdict": "false_alarm",
+  "cause": [],
+  "class": "false_alarm",
+  "explanation": "The alert is a false alarm caused by MON-551 comparing Sunday 03:00 CDT (142 tickets/hr) against the exact same hour 24h earlier (Saturday July 4th 03:00 CDT, 348 tickets/hr from the midnight premiere rush, -59.2%). Across the prior two Sundays in checkout_hourly_metrics.csv, 03:00 CDT volume on the prior Sundays was [143, 142] tickets/hr, and both error_rate_pct (0.2%) and conversion_rate_pct (14.25%) remained completely normal.",
+  "tempting_wrong_answer": "Deploy PR-891 (commit 91e4c2a at 01:30 CDT) logged a WARN cache_miss_ratio=0.71 shortly before MON-551 fired. However, cache_miss_ratio returned to 0.06 within three minutes, 5xx errors stayed at 0.2%, and conversion rate stayed flat at 14.25%."
+}

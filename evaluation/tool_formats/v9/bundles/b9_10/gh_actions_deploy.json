@@ -1,0 +1,22 @@
+{
+  "workflow": "deploy-etl-worker",
+  "runs": [
+    {
+      "run_id": "build-20260203-1104Z",
+      "commit": "2d81f0a",
+      "pr": "#309",
+      "image": "ghcr.io/linden-bio/etl-worker:v2.14.0",
+      "completed_at": "2026-02-03T11:04:00Z",
+      "conclusion": "success"
+    },
+    {
+      "run_id": "build-20260204-0512Z",
+      "commit": "6f02a8b",
+      "pr": "#312",
+      "author": "renovate[bot]",
+      "image": "ghcr.io/linden-bio/etl-worker:v2.15.0",
+      "completed_at": "2026-02-04T05:12:00Z",
+      "conclusion": "success"
+    }
+  ]
+}

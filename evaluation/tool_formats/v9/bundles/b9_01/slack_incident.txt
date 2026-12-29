@@ -1,0 +1,6 @@
+#inc-7419-sla-miss-spike (Times shown in BST / UTC+1)
+[12/05/2026 13:06] Hannah Osei: PagerDuty fired for sla_miss_rate_pct > 6%. Currently 11.66% for 11:00-12:00 UTC (12:00-13:00 BST).
+[12/05/2026 13:08] Tom Bramwell: Whoa, I just saw huge red ERROR lines for thames-maps-api 429s in carrier-webhook-gateway around 11:42 BST. Did Priya's timeout change KST-844 knock something over?
+[12/05/2026 13:10] Priya Nair: Those 429s are only route-map preview PNGs for the internal depot dashboard. I checked - all retries come back 200 OK inside 1.5s, and our mobile courier sync doesn't call thames-maps-api at all.
+[12/05/2026 13:12] Hannah Osei: Weird. Depot managers say drivers ARE completing drops fine. Pulling grafana_sla_hourly.csv, git log, and worker logs now.
+[12/05/2026 13:14] Gareth Hughes: I only did a small cleanup PR this morning to tidy up unused branches. Nothing in courier ingestion changed.

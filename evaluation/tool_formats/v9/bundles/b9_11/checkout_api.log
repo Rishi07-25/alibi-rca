@@ -1,0 +1,4 @@
+2026-07-05T06:30:14Z INFO  kube-rollout checkout-api rev=891 sha=91e4c2a rolling restart started
+2026-07-05T06:31:02Z WARN  checkout-api pod=ca-91e4 cache_miss_ratio=0.71 (cold cache warmup after pod restart)
+2026-07-05T06:33:45Z INFO  checkout-api pod=ca-91e4 cache_miss_ratio=0.06 status=healthy
+2026-07-05T09:00:11Z INFO  checkout-api summary window=08:00Z-09:00Z tickets_sold=142 err_pct=0.2 conv_pct=14.25

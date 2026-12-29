@@ -1,0 +1,11 @@
+{
+  "incident": "b9_01",
+  "verdict": "incident",
+  "cause": [
+    "d82f1a4",
+    "LEFT_SAFE_PLACE"
+  ],
+  "class": "code",
+  "explanation": "Commit d82f1a4 (KST-842, deployed 2026-05-12T09:15:00Z / 10:15 BST) refactored src/dispatch/sla_classifier.py and removed LEGACY_CLOSED_CODES containing LEFT_SAFE_PLACE. In dispatch_worker.log, LEFT_SAFE_PLACE flipped from closed=true (08:55:14Z) to closed=false (09:15:52Z) right at the rollout, while DELIVERED and COLLECTED stayed closed=true. In grafana_sla_hourly.csv, open_left_safe_place_2h jumped sharply starting at 11:00Z (after the 2h SLA window) and drove sla_miss_rate_pct from ~1.62% to 11.66% at 11:00Z and ~17.89% from 12:00Z onward.",
+  "tempting_wrong_answer": "The loud thames-maps-api HTTP 429 ERROR/WARN burst in carrier-webhook-gateway and commit a11d04e (KST-844) look guilty due to proximity to the alert. However, thames-maps-api only fetches ops portal route-map preview thumbnails, retries succeed within 1.5s, and it cannot explain why only LEFT_SAFE_PLACE parcels stopped closing while DELIVERED/COLLECTED remained unaffected."
+}

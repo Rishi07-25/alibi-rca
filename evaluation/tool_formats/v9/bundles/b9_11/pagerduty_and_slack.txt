@@ -1,0 +1,5 @@
+PagerDuty #6022 triggered 07/05/2026 04:02 CDT (09:02Z): MON-551 Ticket checkout volume drop > 50% vs prior 24h (evaluating 03:00-04:00 CDT).
+
+#checkout-oncall (CDT = UTC-5)
+[07/05/2026 04:08] Jordan Brooks: Did PR-891 (91e4c2a) break checkout? Saw a WARN cache_miss_ratio=0.71 right after the 01:30 CDT deploy!
+[07/05/2026 04:11] Maya Chen: Let's compare 03:00 CDT today against the last two Sundays AND check error/conversion rates before rolling back.

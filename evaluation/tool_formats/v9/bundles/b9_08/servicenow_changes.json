@@ -1,0 +1,28 @@
+{
+  "changes": [
+    {
+      "number": "CHG-7701",
+      "implemented_utc": "2025-11-17T07:30:00Z",
+      "ci": "grafana-prod",
+      "description": "Update dashboard alert banner colors"
+    },
+    {
+      "number": "CHG-7704",
+      "implemented_utc": "2025-11-17T09:00:00Z",
+      "ci": "meter-collector-de",
+      "description": "Onboard BY-SOUTH district (42,000 smart meters, 10s telemetry) onto db-meter-prod-01 (gp2 volume)"
+    },
+    {
+      "number": "CHG-7708",
+      "implemented_utc": "2025-11-18T22:00:00Z",
+      "ci": "db-meter-prod-01",
+      "description": "Shift Sunday autovacuum window by 30 minutes"
+    },
+    {
+      "number": "CHG-7710",
+      "implemented_utc": "2025-11-19T06:30:00Z",
+      "ci": "nginx-customer-portal",
+      "description": "Disable TLS 1.0/1.1 ciphers on public customer portal"
+    }
+  ]
+}

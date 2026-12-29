@@ -1,0 +1,9 @@
+{"ts": "2026-01-22T02:39:58Z", "lvl": "INFO", "svc": "order-sink-router", "order_type": "wholesale", "line_items": 38, "payload_bytes": 214520, "status": 200}
+{"ts": "2026-01-22T02:40:12Z", "lvl": "ERROR", "svc": "order-sink-router", "component": "redis-dedup", "err": "ConnectionResetError: failover in progress", "retry_ok": false}
+{"ts": "2026-01-22T02:41:28Z", "lvl": "INFO", "svc": "order-sink-router", "component": "redis-dedup", "msg": "Reconnected to new Redis primary redis-mel-02"}
+{"ts": "2026-01-22T02:42:05Z", "lvl": "INFO", "svc": "order-sink-router", "order_type": "wholesale", "line_items": 41, "payload_bytes": 238900, "status": 200}
+{"ts": "2026-01-22T02:56:10Z", "lvl": "INFO", "svc": "order-sink-router", "order_type": "d2c", "line_items": 2, "payload_bytes": 4820, "status": 200}
+{"ts": "2026-01-22T02:57:04Z", "lvl": "WARN", "svc": "order-sink-router", "order_type": "wholesale", "line_items": 34, "payload_bytes": 192410, "status": 413, "action": "dropped_to_dlq"}
+{"ts": "2026-01-22T02:58:19Z", "lvl": "INFO", "svc": "order-sink-router", "order_type": "wholesale", "line_items": 11, "payload_bytes": 68120, "status": 200}
+{"ts": "2026-01-22T03:02:44Z", "lvl": "WARN", "svc": "order-sink-router", "order_type": "wholesale", "line_items": 52, "payload_bytes": 294110, "status": 413, "action": "dropped_to_dlq"}
+{"ts": "2026-01-22T03:18:11Z", "lvl": "INFO", "svc": "order-sink-router", "order_type": "d2c", "line_items": 3, "payload_bytes": 6190, "status": 200}

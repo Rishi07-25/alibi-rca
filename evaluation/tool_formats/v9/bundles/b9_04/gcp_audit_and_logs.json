@@ -1,0 +1,32 @@
+[
+  {
+    "timestamp": "2026-03-10T14:58:04Z",
+    "severity": "INFO",
+    "resource": "schema-registry",
+    "message": "Registered subject=telemetry.reefer.v1-value version=12 schema_id=1094"
+  },
+  {
+    "timestamp": "2026-03-10T15:01:12Z",
+    "severity": "ERROR",
+    "resource": "bq-loader-v2",
+    "message": "Deserialization failure offset=8814920 schema_id=1094: IllegalArgumentException: Unknown enum value 'PRE_COOLING' for CompressorState; routed to dlq.reefer.v1"
+  },
+  {
+    "timestamp": "2026-03-10T15:01:19Z",
+    "severity": "ERROR",
+    "resource": "bq-loader-v2",
+    "message": "Deserialization failure offset=8814951 schema_id=1094: IllegalArgumentException: Unknown enum value 'PRE_COOLING' for CompressorState; routed to dlq.reefer.v1"
+  },
+  {
+    "timestamp": "2026-03-10T20:44:10Z",
+    "severity": "ERROR",
+    "resource": "weekly_farm_summary",
+    "message": "DEADLINE_EXCEEDED calling GCS export bucket for PDF report (retry succeeded 20:46Z)"
+  },
+  {
+    "timestamp": "2026-03-10T21:00:02Z",
+    "severity": "INFO",
+    "resource": "schema-registry",
+    "message": "Registered subject=logistics.manifest.v2-value version=5 schema_id=1099"
+  }
+]

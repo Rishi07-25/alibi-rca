@@ -1,0 +1,17 @@
+diff --git a/models/marts/fct_policy_premiums.sql b/models/marts/fct_policy_premiums.sql
+index 7a11c02..5c9e0b3 100644
+--- a/models/marts/fct_policy_premiums.sql
++++ b/models/marts/fct_policy_premiums.sql
+@@ -12,9 +12,11 @@ SELECT
+     p.channel,
+     p.currency_code,
+     p.written_premium_nok,
+-    b.tier_code AS legacy_tier
++    b.commission_tier
+ FROM {{ ref('stg_policies') }} p
+-LEFT JOIN {{ ref('dim_broker_tiers') }} b
+-  ON p.broker_id = b.broker_id
+-  AND b.is_current = TRUE
++LEFT JOIN {{ ref('dim_broker_tiers') }} b
++  ON p.broker_id = b.broker_id
+ WHERE p.status = 'BOUND'

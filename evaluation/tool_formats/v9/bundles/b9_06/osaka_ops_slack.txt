@@ -1,0 +1,4 @@
+#sakura-data-ops (JST = UTC+9)
+[2026/04/01 09:20] Kenji Takahashi: Alertmanager woke me up — LIMS analyzer sync hit zero at 09:00 JST sharp!
+[2026/04/01 09:22] Yumi Sato: Didn't infra do CHG-9041 (key rotation) and CHG-9042 (LB reload) right before 09:00? I saw 502 Bad Gateway alerts at 08:45 JST.
+[2026/04/01 09:25] Kenji Takahashi: Billing exports recovered right after the reload and are still fine. LIMS bridge is returning 401 token_verification_failed. Pulling Vault PKI inventory now.

@@ -1,0 +1,23 @@
+{
+  "repo": "marqueebox/checkout-api",
+  "deploys": [
+    {
+      "pr": "PR-888",
+      "sha": "41a2b9c",
+      "deployed_at_utc": "2026-07-03T18:10:00Z",
+      "summary": "Add promo banner copy for July 4th release"
+    },
+    {
+      "pr": "PR-889",
+      "sha": "7c50d1e",
+      "deployed_at_utc": "2026-07-04T04:00:00Z",
+      "summary": "Update seat-map SVG color contrast"
+    },
+    {
+      "pr": "PR-891",
+      "sha": "91e4c2a",
+      "deployed_at_utc": "2026-07-05T06:30:00Z",
+      "summary": "Refactor Redis connection pool warmup logging"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+#de-grid-platform (CET = UTC+1)
+[19.11.2025 08:20] Lukas Weber: Meter ingestion p99 blew past 14 seconds at 08:00 CET!
+[19.11.2025 08:22] Anna Richter: Look at nginx_portal.log — tons of SSL_ERROR_SYSCALL errors right after CHG-7710 disabled TLS 1.1 at 07:30 CET! Did we lock out the meters?
+[19.11.2025 08:25] Lukas Weber: Pulling db-meter-prod-01 CloudWatch metrics, Postgres logs, and ServiceNow changes to check what hits the meter DB.

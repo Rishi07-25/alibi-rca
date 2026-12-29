@@ -1,0 +1,17 @@
+{
+  "dag_id": "settlement_reconcile_dag",
+  "owner": "treasury-data",
+  "schedule": "30 12 * * 1-5",
+  "timezone": "UTC",
+  "upstream_partners": [
+    {
+      "name": "banco_brasil_pix",
+      "expected_local": "08:00 America/Sao_Paulo"
+    },
+    {
+      "name": "hudson_correspondent_bank",
+      "expected_local": "08:00 America/New_York"
+    }
+  ],
+  "missing_file_behavior": "log_warning_and_continue"
+}

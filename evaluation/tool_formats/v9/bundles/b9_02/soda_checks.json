@@ -1,0 +1,31 @@
+{
+  "scan_id": "soda-20260225-0530Z",
+  "data_source": "snowflake_prod",
+  "checks": [
+    {
+      "name": "duplicate_count(policy_id) = 0",
+      "table": "fct_policy_premiums",
+      "outcome": "fail",
+      "metric_value": 1509,
+      "first_failed_at": "2026-02-18T05:30:00Z"
+    },
+    {
+      "name": "row_count within expected range",
+      "table": "fct_policy_premiums",
+      "outcome": "fail",
+      "metric_value": 3449,
+      "expected_range": [
+        1700,
+        2050
+      ],
+      "first_failed_at": "2026-02-18T05:30:00Z"
+    },
+    {
+      "name": "missing_percent(postal_code) < 5",
+      "table": "stg_claims",
+      "outcome": "warn",
+      "metric_value": 5.3,
+      "first_failed_at": "2026-02-12T05:30:00Z"
+    }
+  ]
+}

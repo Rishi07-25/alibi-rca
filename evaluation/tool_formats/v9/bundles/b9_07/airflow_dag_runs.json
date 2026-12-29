@@ -1,0 +1,124 @@
+{
+  "dag_id": "dag_pos_ingest",
+  "schedule": "0 10 * * * (05:00 EST)",
+  "runs": [
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-04T10:00:00Z",
+      "local_cutoff_est": "2026-01-04 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz",
+        "west_store_batch_part2.csv.gz"
+      ]
+    },
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-05T10:00:00Z",
+      "local_cutoff_est": "2026-01-05 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz",
+        "west_store_batch_part2.csv.gz"
+      ]
+    },
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-06T10:00:00Z",
+      "local_cutoff_est": "2026-01-06 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz",
+        "west_store_batch_part2.csv.gz"
+      ]
+    },
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-07T10:00:00Z",
+      "local_cutoff_est": "2026-01-07 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz",
+        "west_store_batch_part2.csv.gz"
+      ]
+    },
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-08T10:00:00Z",
+      "local_cutoff_est": "2026-01-08 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz",
+        "west_store_batch_part2.csv.gz"
+      ]
+    },
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-09T10:00:00Z",
+      "local_cutoff_est": "2026-01-09 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz",
+        "west_store_batch_part2.csv.gz"
+      ]
+    },
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-10T10:00:00Z",
+      "local_cutoff_est": "2026-01-10 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz",
+        "west_store_batch_part2.csv.gz"
+      ]
+    },
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-11T10:00:00Z",
+      "local_cutoff_est": "2026-01-11 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz",
+        "west_store_batch_part2.csv.gz"
+      ]
+    },
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-12T10:00:00Z",
+      "local_cutoff_est": "2026-01-12 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz",
+        "west_store_batch_part2.csv.gz"
+      ]
+    },
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-13T10:00:00Z",
+      "local_cutoff_est": "2026-01-13 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz",
+        "west_store_batch_part2.csv.gz"
+      ]
+    },
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-14T10:00:00Z",
+      "local_cutoff_est": "2026-01-14 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz"
+      ]
+    },
+    {
+      "dag_id": "dag_pos_ingest",
+      "execution_date": "2026-01-15T10:00:00Z",
+      "local_cutoff_est": "2026-01-15 05:00 EST",
+      "state": "success",
+      "west_files_picked_up": [
+        "west_store_batch_part1.csv.gz"
+      ]
+    }
+  ]
+}

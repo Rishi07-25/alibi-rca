@@ -1,0 +1,11 @@
+{
+  "incident": "b9_10",
+  "verdict": "incident",
+  "cause": [
+    "6f02a8b",
+    "boto3==1.36.4"
+  ],
+  "class": "dependency upgrade",
+  "explanation": "Renovate PR #312 (commit 6f02a8b, deployed at 2026-02-04T05:12:00Z / 06:12 CET in image v2.15.0) upgraded boto3 from 1.35.99 to boto3==1.36.4 (with botocore 1.36.4). Starting at 05:14:09Z, etl-worker:v2.15.0 PutObject calls failed with HTTP 400 NotImplemented ('Header x-amz-checksum-crc32 unsupported') against the on-prem Ceph gateway, while legacy-worker still on v2.14.0 (boto3 1.35.99) kept uploading with 200 OK.",
+  "tempting_wrong_answer": "The INFRA-2201 rolling patch of ceph-rgw-02 at 05:00Z (06:00 CET) caused a noisy 503 SlowDown spike right before the outage. However, ceph-rgw-02 recovered at 05:01:03Z, GetObject reads stayed healthy, and legacy-worker:v2.14.0 continued executing PutObject cleanly to the exact same endpoint."
+}
