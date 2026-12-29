@@ -435,10 +435,7 @@ def _wide_table(
             if value is None:
                 continue
             bundle.metrics.append(MetricPoint(eid, ts, column, value, component, segment))
-            # Percentages and ratios cannot be added across groups without their denominators.
-            if split and not re.search(
-                r"(?i)%|\b(?:pct|percent(?:age)?|ratio|rate)\b|(?:^|_)(?:pct|percent|ratio|rate)(?:_|$)", column
-            ):
+            if split and not _NOT_ADDED.search(column):
                 before, where = totals.get((column, ts), (0.0, []))
                 totals[(column, ts)] = (before + value, [*where, line or 0])
     for (column, ts), (value, where) in totals.items():
@@ -527,9 +524,16 @@ def _is_log(text: str) -> bool:
     return stamped / len(lines) >= 0.3
 
 
+_PAIR = re.compile(r"\s*[\w.\-]+=\S")
+# Percentages, ratios and averages can't be added across groups without what they were divided by.
+_NOT_ADDED = re.compile(r"(?i)%|(?<![a-z])(?:pct|percent(?:age)?|ratio|rate|share|avg|average|mean|median|p\d\d)(?![a-z])")
+
+
 def _logfmt(text: str) -> list[tuple[Record, int]]:
     """Read key-value log lines only when they explicitly contain a time, level and message."""
     lines = [(i, line) for i, line in enumerate(text.splitlines(), 1) if line.strip()]
+    if sum(bool(_PAIR.match(line)) for _, line in lines) * 2 < len(lines):
+        return []
     found: list[tuple[Record, int]] = []
     for i, line in lines:
         try:
