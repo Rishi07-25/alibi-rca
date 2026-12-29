@@ -1,0 +1,18 @@
+From: grafana-alerts@pampasolar.com.ar
+To: telemetry-oncall@pampasolar.com.ar
+Date: Tue, 20 Jan 2026 14:25:18 -0300
+Subject: [FIRING:1] GridTelemetryLagHigh (grid-telemetry-ingestor)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Grafana Alerting — Production (Argentina / ART UTC-3)
+Rule: GridTelemetryLagHigh (severity: critical)
+Triggered: 2026-01-20 14:25:18 ART (2026-01-20T17:25:18Z)
+
+Summary:
+Consumer group `grid-telemetry-ingestor` lag crossed 40,000 messages and throughput fell below 5,000 records/5m.
+
+Current Values:
+  consumer_lag_total: 41,280 (threshold: 10,000)
+  records_ingested_5m: 3,410 (normal baseline: ~15,000)
+  rebalance_events_5m: 9

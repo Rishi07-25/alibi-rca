@@ -1,0 +1,11 @@
+Ticket: FLEET-ONB-2026-01
+Project: Customer Success / Enterprise Onboarding
+Updated: 29.01.2026 08:35 CET
+Owner: Stefan Weber
+
+Summary:
+Continental Haulage GmbH production cutover completed — 18,000 connected trucks enabled for live 1-second telemetry streaming at 29.01.2026 08:30 CET (2026-01-29T07:30:00Z).
+
+Notes:
+- Expected additional ingest volume: ~21,000 - 23,000 events/sec
+- Infrastructure capacity-expansion request linked? NONE FILED (assumed existing 3-node ClickHouse cluster had headroom)

@@ -1,0 +1,13 @@
+[2026-01-14T01:00:11.204+0000] {scheduler_job_runner.py:412} INFO - Starting DAG run billing_customs_sync scheduled__2026-01-14T01:00:00+00:00 (14.01.2026 02:00 CET)
+[2026-01-14T01:00:14.881+0000] {fx_loader.py:39} INFO - Loaded norges_bank_fx_20260114.json keys=['USD', 'GBP', 'SEK', 'DKK'] base='EUR'
+[2026-01-14T01:00:52.103+0000] {transform_task.py:118} INFO - Read 1023 rows; converted=1023 skipped_null_fx=0 (EUR=628, USD=253, GBP=80, SEK=62)
+[2026-01-14T01:00:56.442+0000] {taskinstance.py:1395} INFO - Marking task as SUCCESS. dag_id=billing_customs_sync total_eur=151156.37
+[2026-01-14T01:41:02.119+0000] {cd_deployer.py:88} INFO - Synced repo nordkapp-maritime/billing-etl to HEAD=9f4c2a1d7b831c05f2d6e9941a03b2517d8c04ea (PR #482)
+[2026-01-14T02:00:09.115+0000] {scheduler_job_runner.py:412} INFO - Starting DAG run billing_customs_sync scheduled__2026-01-14T02:00:00+00:00 (14.01.2026 03:00 CET)
+[2026-01-14T02:00:13.004+0000] {fx_loader.py:39} INFO - Loaded norges_bank_fx_20260114.json keys=['USD', 'GBP', 'SEK', 'DKK'] base='EUR'
+[2026-01-14T02:00:49.712+0000] {transform_task.py:118} INFO - Read 1000 rows; converted=611 skipped_null_fx=389 (EUR=611, USD=0, GBP=0, SEK=0)
+[2026-01-14T02:00:53.991+0000] {taskinstance.py:1395} INFO - Marking task as SUCCESS. dag_id=billing_customs_sync total_eur=87546.26
+[2026-01-14T02:05:11.408+0000] {email.py:217} ERROR - TimeoutError: SMTP relay smtp.nordkapp.internal:587 unreachable after 30s (digest_mailer task)
+[2026-01-14T02:05:11.409+0000] {digest_mailer.py:64} ERROR - Failed to send ops summary email; retrying in 5m (retry_delay from PR #479)
+[2026-01-14T02:10:15.202+0000] {digest_mailer.py:64} ERROR - TimeoutError: SMTP relay smtp.nordkapp.internal:587 unreachable after 30s
+[2026-01-14T02:15:18.004+0000] {digest_mailer.py:72} INFO - SMTP relay recovered; queued digest delivered

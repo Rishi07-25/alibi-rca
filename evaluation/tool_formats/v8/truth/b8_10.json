@@ -1,0 +1,11 @@
+{
+  "incident": "b8_10",
+  "verdict": "incident",
+  "cause": [
+    "3a7c5d19",
+    "PR #612"
+  ],
+  "class": "dependency_upgrade",
+  "explanation": "Dependabot PR #612 (commit 3a7c5d19, merged 18.02.2026 16:40 CET) upgraded `pandas` from 1.5.3 to 2.2.2. In pandas 2.0+, `Series.str.replace()` changed its default from `regex=True` to `regex=False`. Untouched code in `src/assay_result_parser.py` calls `.str.replace(r\"[^0-9.]\", \"\")` without `regex=True`, so unit strings like `'12.4 ng/uL'` were not stripped and `pd.to_numeric(..., errors=\"coerce\")` turned 98.8% of values into NaN starting on the 18:00 CET run (when pandas==2.2.2 first loaded).",
+  "tempting_wrong_answer": "EKS worker node AMI upgrade CHG-7731 (15:50 CET, before the healthy 17:00 CET run), PR #610 pytest dev bump, and HTTP 404 warning for optional reagent_notes_v1 (already occurring during the healthy 17:00 CET run)."
+}

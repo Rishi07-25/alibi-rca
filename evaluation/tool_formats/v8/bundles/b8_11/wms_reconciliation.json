@@ -1,0 +1,9 @@
+{
+  "hub": "RTM-HUB-01",
+  "date": "2026-01-25",
+  "manifested_parcels_through_1200_cet": 50940,
+  "scanned_parcels_through_1200_cet": 50940,
+  "missing_parcels": 0,
+  "reconciliation_pct": 100.0,
+  "etl_job_failures": 0
+}

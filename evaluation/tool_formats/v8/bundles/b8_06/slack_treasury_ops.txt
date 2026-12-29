@@ -1,0 +1,5 @@
+#treasury-ops — Solstice FinTech (GMT / UTC+0)
+[15-02-2026 12:11 GMT] ciaran.murphy: Did Emerald Clearing's Sunday maintenance spill over into prod? I saw 503 errors on the sandbox mirror starting at 11:30.
+[15-02-2026 12:13 GMT] aoife.byrne: Also we pushed GitHub Actions #1184 (f302a8c1) right before 11:00! Should we roll that back?
+[15-02-2026 12:16 GMT] niamh.gallagher: #1184 was already live for the 11:00 GMT run and that returned HTTP 200 with 445 settlements. The 401 started exactly on the 12:00 GMT run.
+[15-02-2026 12:19 GMT] aoife.byrne: Wait — pulling Vault metadata for our bank API certs now.

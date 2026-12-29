@@ -1,0 +1,30 @@
+{
+  "receiver": "munich-infra-pager",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ClickHouseQueryLatencyCritical",
+        "cluster": "ch-prod-munich",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "p99 query latency exceeded 15s and writes dropping on ch-prod-shard-01..03"
+      },
+      "startsAt": "2026-01-29T07:51:12Z"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ClickHouseMemoryHigh",
+        "instance": "ch-prod-shard-02",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "Memory utilization above 97% on fixed 3-node ClickHouse pool"
+      },
+      "startsAt": "2026-01-29T07:47:05Z"
+    }
+  ]
+}

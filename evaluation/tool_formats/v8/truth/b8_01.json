@@ -1,0 +1,11 @@
+{
+  "incident": "b8_01",
+  "verdict": "incident",
+  "cause": [
+    "9f4c2a1d",
+    "PR #482"
+  ],
+  "class": "code",
+  "explanation": "Commit 9f4c2a1d (PR #482 / NML-1194), deployed at 2026-01-14T01:41:02Z (02:41 CET), changed convert_to_eur() in dags/customs/fx_convert.py from currency_code.strip().upper() to .lower(). IDENTITY_RATES has lowercase 'eur', so EUR rows kept working (611 rows), while norges_bank_fx_20260114.json has uppercase keys ['USD', 'GBP', 'SEK', 'DKK']. Every non-EUR lookup returned None and was skipped starting on the 02:00Z (03:00 CET) run (skipped_null_fx=389).",
+  "tempting_wrong_answer": "Loud SMTP relay TimeoutError lines from digest_mailer at 02:05Z (03:05 CET) and PR #479 (e2b71c90), which bumped retry_delay from 3 to 5 minutes. Those only affected the post-ETL summary email task after transform_task had already written reduced rows at 02:00:49Z."
+}

@@ -1,0 +1,6 @@
+#marine-data-incidents — Pacifica Marine Insurance (NZDT / UTC+13)
+[19 Feb 2026 07:22 NZDT] tama.wilson: PD-9931 fired — AIS pings dropped roughly in half starting at 07:00 NZDT.
+[19 Feb 2026 07:26 NZDT] rachel.tan: Saw an autovacuum canceled error on rpt-ro-02 at 07:08 NZDT. Probably unrelated since rpt-ro-02 is a read-only replica for archived underwriting tables.
+[19 Feb 2026 07:31 NZDT] tama.wilson: Two things hit within 10 minutes before 07:00: OrbitalAIS posted an unconfirmed Southern Hemisphere downlink warning at 06:35 NZDT, AND PMI-704 deployed geo_fence_filter v4.2 at 06:42 NZDT.
+[19 Feb 2026 07:35 NZDT] rachel.tan: I tried checking raw landing files in s3://pmi-ais-raw-vendor/ to see whether pings arrived from OrbitalAIS before filtering, got AccessDenied. And the private repo mirror is down so we can't pull the PMI-704 diff either.
+[19 Feb 2026 07:39 NZDT] tama.wilson: Vendor support in London won't respond for another 6 hours. Leaving root cause open until we get raw packet counts or the git diff.

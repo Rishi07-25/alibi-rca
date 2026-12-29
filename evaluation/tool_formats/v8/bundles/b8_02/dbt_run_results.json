@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "dbt_version": "1.8.7",
+    "generated_at": "2026-02-03T01:02:18Z",
+    "invocation_id": "dbt-cloud-99412",
+    "env": "prod"
+  },
+  "results": [
+    {
+      "unique_id": "model.khs_analytics.stg_rx_claims",
+      "status": "success",
+      "execution_time": 11.4,
+      "adapter_response": {
+        "rows_affected": 15337
+      }
+    },
+    {
+      "unique_id": "model.khs_analytics.dim_payer_plan",
+      "status": "success",
+      "execution_time": 4.2,
+      "adapter_response": {
+        "rows_affected": 1842,
+        "distinct_plan_ids": 761
+      },
+      "note": "SCD2 history table (multiple versions per plan_id; current rows=761)"
+    },
+    {
+      "unique_id": "model.khs_analytics.mart_rx_revenue_daily",
+      "status": "success",
+      "execution_time": 26.8,
+      "adapter_response": {
+        "rows_affected": 36962
+      }
+    },
+    {
+      "unique_id": "test.khs_analytics.not_null_mart_rx_revenue_daily_net_revenue_inr",
+      "status": "pass",
+      "execution_time": 2.1
+    },
+    {
+      "unique_id": "test.khs_analytics.not_null_mart_rx_revenue_daily_claim_id",
+      "status": "pass",
+      "execution_time": 1.9
+    }
+  ]
+}

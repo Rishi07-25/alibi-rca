@@ -1,0 +1,13 @@
+Ticket: KHS-819
+Type: Data Incident (SEV-1)
+Created: 03/02/2026 07:25 IST
+Reporter: Ananya Rao (VP Finance Analytics)
+Assignee: Karthik Subramanian (Analytics Engineering)
+
+Summary:
+Executive outpatient pharmacy revenue dashboard jumped from INR 9,172,452.85 (02/02/2026) to INR 24,157,264.79 (03/02/2026), and 04/02/2026 stayed high at INR 21,818,154.35.
+
+Comments:
+[03/02/2026 07:40 IST] Priya Kulkarni (EMR Ops): Checked source pharmacy dispense counts. EMR settled 15337 distinct claims on 03/02/2026 — completely normal versus 14292 on 02/02/2026. No duplicate postings in EMR.
+[03/02/2026 07:52 IST] Sanjay Patel (BI): Saw an HTTP 429 rateLimitExceeded warning in BigQuery logs at 06:28 IST! Did slot starvation corrupt the retry? Also Meera merged MR !312 touching dispense_fee_inr yesterday evening.
+[03/02/2026 08:05 IST] Meera Iyer: MR !312 only rounds dispense_fee_inr (around INR 20 per claim) to the nearest integer — max drift would be ~INR 7,500 across the whole day, not 2.4x total revenue.

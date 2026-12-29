@@ -1,0 +1,11 @@
+{
+  "incident": "b8_09",
+  "verdict": "incident",
+  "cause": [
+    "billing_tz_offset: -06:00",
+    "DATEADD(hour, -6, event_ts_utc)"
+  ],
+  "class": "time_zone_or_calendar",
+  "explanation": "US Daylight Saving Time began in America/Chicago on 2026-03-08 (CST UTC-6 -> CDT UTC-5). Because `dags/metering/config/prod.yml` hardcodes `billing_tz_offset: -06:00` (unchanged since 2025-07-11) and the Redshift SQL uses `DATEADD(hour, -6, event_ts_utc)` instead of timezone-aware conversion, every assigned hour from 2026-03-08 onward shifted 1 hour earlier (e.g., 16:00 CDT became 15:00 off_peak and 20:00 CDT became 19:00 peak), causing peak kWh variance to jump from -0.03% to -13.68%.",
+  "tempting_wrong_answer": "Commit 6e19a4f0 (MEM-2204) on 2026-03-07 17:40 CST updating a pytest fixture JSON and the Parquet dictionary encoding fallback WARN on meter group G-19. Neither changes timestamp math or production SQL."
+}

@@ -1,0 +1,33 @@
+{
+  "job": "telemetry-platform/prod-release",
+  "builds": [
+    {
+      "number": 738,
+      "commit": "12a8b0f3",
+      "timestamp_cet": "28.01.2026 14:22 CET",
+      "result": "SUCCESS",
+      "summary": "Add German holiday label to SLA report"
+    },
+    {
+      "number": 739,
+      "commit": "44f1c9d2",
+      "timestamp_cet": "28.01.2026 19:05 CET",
+      "result": "SUCCESS",
+      "summary": "Increase unit test timeout in CI"
+    },
+    {
+      "number": 740,
+      "commit": "90e7a2b1",
+      "timestamp_cet": "29.01.2026 06:40 CET",
+      "result": "SUCCESS",
+      "summary": "Update Grafana panel refresh interval from 30s to 15s"
+    },
+    {
+      "number": 741,
+      "commit": "81d4c90e",
+      "timestamp_cet": "29.01.2026 08:15 CET",
+      "result": "SUCCESS",
+      "summary": "Rename Slack alert routing tag from fleet_warn to fleet_ops"
+    }
+  ]
+}

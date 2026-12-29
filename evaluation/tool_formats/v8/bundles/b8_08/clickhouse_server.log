@@ -1,0 +1,6 @@
+2026.01.29 08:11:04.221 [ch-prod-shard-01] <Warning> ntpd: Clock NTP drift 18ms observed against pool.ntp.org
+2026.01.29 08:31:19.884 [ch-prod-shard-02] <Information> HTTPHandler: Ingest rate rose from 4100/s/node to 9260/s/node
+2026.01.29 08:46:42.103 [ch-prod-shard-02] <Error> executeQuery: Code: 241. DB::Exception: MEMORY_LIMIT_EXCEEDED: Memory limit (for total) exceeded: would use 124.81 GiB (attempt to allocate chunk of 4194304 bytes), maximum: 120.00 GiB
+2026.01.29 08:48:03.551 [ch-prod-shard-02] <Error> MergeTreeBackgroundExecutor: Code: 252. DB::Exception: Too many parts (318) in partition '20260129'. Merges are processing significantly slower than inserts.
+2026.01.29 08:52:14.009 [ch-prod-shard-02] <Fatal> kernel: Out of memory: Killed process 21409 (clickhouse-server) total-vm:131920440kB, anon-rss:126480112kB
+2026.01.29 09:04:11.610 [ch-prod-shard-03] <Error> executeQuery: Code: 241. DB::Exception: MEMORY_LIMIT_EXCEEDED: Memory limit (for total) exceeded

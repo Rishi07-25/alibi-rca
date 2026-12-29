@@ -1,0 +1,75 @@
+# Repository: nordkapp-maritime/billing-etl
+# Exported: 14.01.2026 09:15 CET (2026-01-14T08:15:00Z)
+
+commit c731fb058e20aa1d44b0291e7c338b1a9910e411
+Author: Henrik Dalen <henrik.dalen@nordkapp-maritime.no>
+Date:   Tue Jan 13 15:40:12 2026 +0100
+
+    PR #480 (NML-1182): Update port-mapping docstring comments
+
+diff --git a/dags/customs/port_codes.py b/dags/customs/port_codes.py
+--- a/dags/customs/port_codes.py
++++ b/dags/customs/port_codes.py
+@@ -1,4 +1,5 @@
+ # UN/LOCODE mapping table used for Bergen, Stavanger, and Rotterdam terminals.
++# Verified against 2026 port authority annex (no code changes).
+ PORT_REGION_MAP = {
+     "NOBGO": "WEST_NO",
+     "NOSVG": "WEST_NO",
+
+commit e2b71c904c189f31aa47021d0c62e84f18b7320a
+Author: Marte Vik <marte.vik@nordkapp-maritime.no>
+Date:   Tue Jan 13 21:18:45 2026 +0100
+
+    PR #479 (NML-1188): Bump retry backoff delay for billing DAG notifications
+
+diff --git a/dags/billing_customs_sync.py b/dags/billing_customs_sync.py
+--- a/dags/billing_customs_sync.py
++++ b/dags/billing_customs_sync.py
+@@ -22,7 +22,7 @@ default_args = {
+     "owner": "billing-data",
+     "retries": 2,
+-    "retry_delay": timedelta(minutes=3),
++    "retry_delay": timedelta(minutes=5),
+     "email_on_failure": True,
+ }
+
+commit a10d8e229937145cb1b2f0e9911a02c8f432b109
+Author: Ingrid Haugen <ingrid.haugen@nordkapp-maritime.no>
+Date:   Wed Jan 14 01:05:22 2026 +0100
+
+    PR #481 (NML-1190): Add cargo_type tag to warehouse export metadata JSON
+
+diff --git a/dags/customs/metadata.py b/dags/customs/metadata.py
+--- a/dags/customs/metadata.py
++++ b/dags/customs/metadata.py
+@@ -8,4 +8,5 @@ def build_manifest(dag_id, run_id, row_count):
+         "dag_id": dag_id,
+         "run_id": run_id,
+         "row_count": row_count,
++        "cargo_type": "container",
+     }
+
+commit 9f4c2a1d7b831c05f2d6e9941a03b2517d8c04ea
+Author: Jonas Bergstrom <jonas.bergstrom@nordkapp-maritime.no>
+Date:   Wed Jan 14 02:34:09 2026 +0100
+
+    PR #482 (NML-1194): Clean up currency key normalization in fx_convert
+
+diff --git a/dags/customs/fx_convert.py b/dags/customs/fx_convert.py
+--- a/dags/customs/fx_convert.py
++++ b/dags/customs/fx_convert.py
+@@ -12,15 +12,16 @@ IDENTITY_RATES = {"eur": Decimal("1.0000")}
+ def convert_to_eur(amount, currency_code, rate_map):
+     """Convert shipment demurrage amount to EUR using Norges Bank daily feed."""
+-    code = currency_code.strip().upper()
+-    if code == "EUR":
+-        return Decimal(str(amount)).quantize(Decimal("0.01"))
+-    rate = rate_map.get(code)
++    code = currency_code.strip().lower()
++    if code in IDENTITY_RATES:
++        return (Decimal(str(amount)) * IDENTITY_RATES[code]).quantize(Decimal("0.01"))
++    rate = rate_map.get(code)
+     if rate is None:
+         return None
+     return (Decimal(str(amount)) / Decimal(str(rate))).quantize(Decimal("0.01"))

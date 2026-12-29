@@ -1,0 +1,6 @@
+2026-01-24 23:32:10 CET INFO  [deploy] Deployed commit 4d8f21b9 (PR #209) — retry log formatter updated
+2026-01-25 03:59:58 CET INFO  [wms-plc] Conveyor mode NORMAL -> normal throughput 4218 scans/hr
+2026-01-25 04:00:02 CET INFO  [wms-plc] Entering PLC_HALT_MODE=MAINTENANCE (scheduled ref=CRQ-8840)
+2026-01-25 04:12:41 CET WARN  [kafka-producer] Kafka metadata refresh timeout (broker-03); retried on broker-01 in 120ms
+2026-01-25 10:00:05 CET INFO  [wms-plc] Exiting PLC_HALT_MODE=MAINTENANCE -> NORMAL (catch-up queue active)
+2026-01-25 11:58:44 CET INFO  [wms-plc] Buffer queue cleared (buffer_queue_parcels=0)

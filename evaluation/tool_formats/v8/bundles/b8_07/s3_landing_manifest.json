@@ -1,0 +1,48 @@
+{
+  "bucket": "s3://scr-pos-landing-ap-southeast-2",
+  "pipeline_cutoff_aedt": "05:30 AEDT",
+  "exported_at_aedt": "04/03/2026 12:10 AEDT",
+  "objects": [
+    {
+      "key": "pos/20260303/pos_sales_20260303_west.parquet",
+      "last_modified_aedt": "03/03/2026 04:08:11 AEDT",
+      "size_mb": 42.1
+    },
+    {
+      "key": "pos/20260303/pos_sales_20260303_south.parquet",
+      "last_modified_aedt": "03/03/2026 04:19:44 AEDT",
+      "size_mb": 48.3
+    },
+    {
+      "key": "pos/20260303/pos_sales_20260303_east_a.parquet",
+      "last_modified_aedt": "03/03/2026 04:31:02 AEDT",
+      "size_mb": 52.8
+    },
+    {
+      "key": "pos/20260303/pos_sales_20260303_east_b.parquet",
+      "last_modified_aedt": "03/03/2026 04:40:19 AEDT",
+      "size_mb": 99.4
+    },
+    {
+      "key": "pos/20260304/pos_sales_20260304_west.parquet",
+      "last_modified_aedt": "04/03/2026 04:11:05 AEDT",
+      "size_mb": 41.9
+    },
+    {
+      "key": "pos/20260304/pos_sales_20260304_south.parquet",
+      "last_modified_aedt": "04/03/2026 04:22:30 AEDT",
+      "size_mb": 47.6
+    },
+    {
+      "key": "pos/20260304/pos_sales_20260304_east_a.parquet",
+      "last_modified_aedt": "04/03/2026 04:38:41 AEDT",
+      "size_mb": 53.2
+    },
+    {
+      "key": "pos/20260304/pos_sales_20260304_east_b.parquet",
+      "last_modified_aedt": "04/03/2026 11:42:18 AEDT",
+      "last_modified_utc": "2026-03-04T00:42:18Z",
+      "size_mb": 100.1
+    }
+  ]
+}

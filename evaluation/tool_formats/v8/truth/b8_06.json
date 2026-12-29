@@ -1,0 +1,11 @@
+{
+  "incident": "b8_06",
+  "verdict": "incident",
+  "cause": [
+    "bank-api-mtls-cert-v3",
+    "4A:8F:21:09:C3:D1:E7:02"
+  ],
+  "class": "expired_credential",
+  "explanation": "The production mTLS client certificate `bank-api-mtls-cert-v3` (serial `4A:8F:21:09:C3:D1:E7:02`) had `auto_rotate: false` and reached `not_after_iso: 2026-02-15T11:59:59Z`. The 11:00 GMT run succeeded with 445 records, and every run starting at 12:00:03 GMT returned HTTP 401 because the bank rejected the expired certificate.",
+  "tempting_wrong_answer": "Loud HTTP 503 Service Unavailable errors from `sandbox.emerald-clearing.example` during planned Sunday maintenance (11:30–12:15 GMT) and deploy #1184 (f302a8c1) at 10:52 GMT. Deploy #1184 only updated log formatting and succeeded at 11:00 GMT; the 503s were strictly on the sandbox mirror."
+}

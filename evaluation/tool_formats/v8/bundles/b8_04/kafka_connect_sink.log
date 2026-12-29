@@ -1,0 +1,7 @@
+2026-02-10T08:41:02.114+0900 INFO  [inventory-sf-sink] Detected schema_id=212 for topic kfm.inventory; evolving table inventory_silver with nullable column aisle_zone
+2026-02-10T08:45:19.003+0900 WARN  [redis-sidecar-health] Dead connection pool retry on redis-session-04 (attempt 3/5); session cache fallback active
+2026-02-10T08:55:11.441+0900 INFO  [orders-sf-sink] Flushed 2048 records (schema_id=204) to ORDER_ITEMS_SILVER
+2026-02-10T09:00:04.228+0900 ERROR [orders-sf-sink] WorkerSinkTask{id=orders-sf-sink-0} org.apache.kafka.connect.errors.DataException: Failed to coerce field 'discount_amt' from BYTES to FLOAT64 (schema_id=214) — routing message to dlq.kfm.orders
+2026-02-10T09:00:04.231+0900 ERROR [orders-sf-sink] WorkerSinkTask{id=orders-sf-sink-0} org.apache.kafka.connect.errors.DataException: Failed to coerce field 'discount_amt' from BYTES to FLOAT64 (schema_id=214) — routing message to dlq.kfm.orders
+2026-02-10T09:05:19.009+0900 WARN  [redis-sidecar-health] Dead connection pool retry on redis-session-04 (attempt 1/5)
+2026-02-10T09:15:02.881+0900 ERROR [orders-sf-sink] 100% of batch (schema_id=214) sent to dlq.kfm.orders; zero rows staged for ORDER_ITEMS_SILVER

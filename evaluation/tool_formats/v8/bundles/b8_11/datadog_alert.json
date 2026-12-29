@@ -1,0 +1,9 @@
+{
+  "alert_id": "DD-NL-90312",
+  "title": "[CRITICAL] ParcelScanDropCritical — Rotterdam Hub scans_per_hour dropped >50%",
+  "triggered_at": "2026-01-25T04:15:00+01:00",
+  "triggered_at_utc": "2026-01-25T03:15:00Z",
+  "recovery_at": "2026-01-25T10:15:00+01:00",
+  "downtime_suppression_rule": null,
+  "note": "No active Datadog mute rule matched host:rotterdam-sorter-prod"
+}

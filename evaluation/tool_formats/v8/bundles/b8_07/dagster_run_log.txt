@@ -1,0 +1,6 @@
+2026-03-04 05:30:01 +1100 - dagster - INFO - run_id=dgr-20260304-0530 - Launching job daily_store_sales_mart (2026-03-03T18:30:01Z)
+2026-03-04 05:30:08 +1100 - dagster - INFO - op=load_pos_shards - Found 3 matching files under s3://scr-pos-landing-ap-southeast-2/pos/20260304/ [west, south, east_a]
+2026-03-04 05:30:08 +1100 - dagster - WARN - op=load_pos_shards - Expected 4 shards, proceeding with 3 available objects at cutoff 05:30 AEDT
+2026-03-04 05:36:44 +1100 - dagster - INFO - op=dbt_build_sales_mart - Built mart rows for 287 distinct stores (west=86, south=96, east_a=105) total_aud=2462551.05
+2026-03-04 05:37:01 +1100 - dagster - ERROR - op=notify_slack_digest - HTTPError: Slack webhook timed out after 10s (retry skipped; non-blocking op)
+2026-03-04 05:37:02 +1100 - dagster - INFO - run_id=dgr-20260304-0530 - Job finished with status SUCCESS

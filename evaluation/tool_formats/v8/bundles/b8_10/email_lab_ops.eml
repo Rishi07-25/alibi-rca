@@ -1,0 +1,16 @@
+From: dr.elena.keller@vektorgenomics.ch
+To: data-eng@vektorgenomics.ch
+Date: Wed, 18 Feb 2026 18:28:00 +0100
+Subject: Blank concentration values in 18:00 CET assay batch
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi Data Engineering,
+
+Almost every sample in the 18:00 CET automated assay batch arrived in the LIMS portal with blank concentration_ng_ul (98.8% null, compared to 0.6% at 17:00 CET).
+
+Note: I saw infra sent an email about EKS worker node AMI maintenance (CHG-7731) at 15:50 CET — could that have corrupted the numeric parser?
+
+Best,
+Dr. Elena Keller
+Director of Lab Operations, Zurich

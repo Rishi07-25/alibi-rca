@@ -1,0 +1,8 @@
+Repo: meridian-energy/metering-warehouse
+Recent commits (2026-03-04 to 2026-03-09):
+- 6e19a4f0 | 2026-03-07 17:40 CST | MEM-2204 | Update pytest fixture JSON sample for meter group G-12
+- 92b1a0c4 | 2026-03-06 11:15 CST | MEM-2198 | Add column comment for meter_fw_version in dbt docs
+- 11a4f78d | 2026-03-05 09:02 CST | MEM-2191 | Bump pre-commit black formatter version
+
+git blame dags/metering/config/prod.yml:
+  1c90bb42 (2025-07-11) billing_tz_offset: -06:00

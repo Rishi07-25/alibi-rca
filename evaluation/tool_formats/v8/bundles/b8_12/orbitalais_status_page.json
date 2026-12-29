@@ -1,0 +1,13 @@
+{
+  "provider": "OrbitalAIS Satellite Feed",
+  "status_url": "https://status.orbitalais.example",
+  "updates": [
+    {
+      "posted_at_utc": "2026-02-18T17:35:00Z",
+      "posted_at_nzdt": "19 Feb 2026 06:35 NZDT",
+      "status": "investigating",
+      "message": "Intermittent downlink delay observed at Southern Hemisphere ground station. Impact on live customer AIS API coverage is unconfirmed; no regional packet metrics available yet."
+    }
+  ],
+  "resolved": false
+}

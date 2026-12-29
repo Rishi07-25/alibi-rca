@@ -1,0 +1,136 @@
+{
+  "registry_url": "https://sr-prod.kansaifresh.internal",
+  "exported_at_utc": "2026-02-10T00:55:00Z",
+  "subjects": [
+    {
+      "subject": "kfm.inventory.value",
+      "compatibility_mode": "BACKWARD",
+      "versions": [
+        {
+          "version": 8,
+          "schema_id": 199,
+          "registered_at_jst": "2026/01/18 14:20 JST",
+          "change_ref": "KFM-4290",
+          "fields": [
+            {
+              "name": "sku_id",
+              "type": "string"
+            },
+            {
+              "name": "qty_on_hand",
+              "type": "int"
+            }
+          ]
+        },
+        {
+          "version": 9,
+          "schema_id": 212,
+          "registered_at_jst": "2026/02/10 08:40 JST",
+          "registered_at_utc": "2026-02-09T23:40:00Z",
+          "change_ref": "KFM-4418",
+          "fields": [
+            {
+              "name": "sku_id",
+              "type": "string"
+            },
+            {
+              "name": "qty_on_hand",
+              "type": "int"
+            },
+            {
+              "name": "aisle_zone",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "kfm.orders.value",
+      "compatibility_mode": "NONE",
+      "compatibility_override_note": "Overridden on 2026/02/09 for checkout precision rollout",
+      "versions": [
+        {
+          "version": 14,
+          "schema_id": 204,
+          "registered_at_jst": "2026/01/22 10:05 JST",
+          "change_ref": "KFM-4312",
+          "fields": [
+            {
+              "name": "order_id",
+              "type": "string"
+            },
+            {
+              "name": "line_no",
+              "type": "int"
+            },
+            {
+              "name": "unit_price_jpy",
+              "type": "double"
+            },
+            {
+              "name": "discount_amt",
+              "type": "double"
+            }
+          ]
+        },
+        {
+          "version": 15,
+          "schema_id": 214,
+          "registered_at_jst": "2026/02/10 08:58 JST",
+          "registered_at_utc": "2026-02-09T23:58:00Z",
+          "change_ref": "KFM-4421",
+          "fields": [
+            {
+              "name": "order_id",
+              "type": "string"
+            },
+            {
+              "name": "line_no",
+              "type": "int"
+            },
+            {
+              "name": "unit_price_jpy",
+              "type": "double"
+            },
+            {
+              "name": "discount_amt",
+              "type": {
+                "type": "bytes",
+                "logicalType": "decimal",
+                "precision": 12,
+                "scale": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": "kfm.customers.value",
+      "compatibility_mode": "BACKWARD",
+      "versions": [
+        {
+          "version": 5,
+          "schema_id": 188,
+          "registered_at_jst": "2026/01/09 16:00 JST",
+          "change_ref": "KFM-4201",
+          "fields": [
+            {
+              "name": "customer_id",
+              "type": "string"
+            },
+            {
+              "name": "prefecture",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

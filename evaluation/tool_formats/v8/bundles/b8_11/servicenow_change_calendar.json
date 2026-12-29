@@ -1,0 +1,19 @@
+{
+  "site": "RTM-HUB-01",
+  "changes": [
+    {
+      "number": "CRQ-8837",
+      "state": "Closed",
+      "window_cet": "2026-01-24 23:30 - 23:45 CET",
+      "summary": "Deploy PR #209 (commit 4d8f21b9): conveyor scanner retry log format cleanup"
+    },
+    {
+      "number": "CRQ-8840",
+      "state": "Approved",
+      "window_cet": "2026-01-25 04:00 - 10:00 CET",
+      "window_utc": "2026-01-25T03:00:00Z - 2026-01-25T09:00:00Z",
+      "summary": "WMS v6.4 conveyor PLC firmware upgrade — planned main-belt halt (express manual chute stays active)",
+      "monitoring_mute_checked": false
+    }
+  ]
+}

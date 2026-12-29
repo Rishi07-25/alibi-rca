@@ -1,0 +1,5 @@
+MS Teams — #grid-telemetry-ops (ART / UTC-3)
+[2026-01-20 14:26 ART] Diego Morales: Grafana lag alert fired! Seeing CommitFailedException and rebalances nonstop.
+[2026-01-20 14:28 ART] Sofia Herrera: Remember infra did the kernel patch restart on broker-02 at 14:00 ART. And the exporter SSL cert warning is spamming logs.
+[2026-01-20 14:30 ART] Diego Morales: Checking Prometheus — broker-02 finished shifting leaders in <2s and both 14:05 and 14:10 flushed cleanly with lag ~300. The lag cliff starts right around 14:15 ART.
+[2026-01-20 14:33 ART] Sofia Herrera: Notice p95_batch_flush_ms has been 33–38 seconds all day long even when everything was healthy! Let's inspect the Argo CD syncs between 14:00 and 14:20.

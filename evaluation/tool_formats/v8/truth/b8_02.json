@@ -1,0 +1,11 @@
+{
+  "incident": "b8_02",
+  "verdict": "incident",
+  "cause": [
+    "7c1e90ab",
+    "MR !314"
+  ],
+  "class": "SQL",
+  "explanation": "MR !314 (commit 7c1e90ab, merged 02/02/2026 22:45 IST) removed `AND p.is_current = TRUE` from the LEFT JOIN to dim_payer_plan in mart_rx_revenue_daily.sql. Because dim_payer_plan is an SCD2 table (1842 total rows for 761 distinct plan_ids, avg ~2.42 versions per plan), every claim fanned out across historical plan versions: emr_distinct_claims stayed 15337 while mart_output_rows jumped to 36962 and revenue spiked ~2.63x starting 03/02/2026. No uniqueness test caught duplicate claim_ids.",
+  "tempting_wrong_answer": "BigQuery HTTP 429 rateLimitExceeded error on sandbox.adhoc_claims_export at 06:28 IST (different query/pool, succeeded cleanly on attempt 2) and MR !312 (9a08cc14) rounding dispense_fee_inr, which can only shift totals by ~INR 0.50/claim."
+}

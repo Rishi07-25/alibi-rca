@@ -1,0 +1,8 @@
+{
+  "test_id": "elem_peak_tariff_reconciliation_01",
+  "status": "fail",
+  "severity": "error",
+  "detected_at_utc": "2026-03-09T11:20:00Z",
+  "model": "prod.billing.hourly_usage_rollup",
+  "message": "peak_kwh_variance_pct exceeded +/-2.0% threshold starting 2026-03-08 (-13.68%) and persisted 2026-03-09 (-15.41%). Prior day 2026-03-07 was -0.03%."
+}

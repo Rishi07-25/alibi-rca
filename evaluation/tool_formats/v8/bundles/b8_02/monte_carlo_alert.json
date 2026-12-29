@@ -1,0 +1,19 @@
+{
+  "alert_id": "mc-khs-20260203-01",
+  "alert_type": "metric_anomaly",
+  "severity": "SEV-1",
+  "created_at_ist": "03/02/2026 07:18 IST",
+  "created_at_utc": "2026-02-03T01:48:00Z",
+  "table": "khs-prod-dw.finance_marts.mart_rx_revenue_daily",
+  "metric": "SUM(net_revenue_inr)",
+  "service_date": "03/02/2026",
+  "observed_value": 24157264.79,
+  "expected_range": [
+    8200000.0,
+    11200000.0
+  ],
+  "prior_day_value": 9172452.85,
+  "observed_row_count": 36962,
+  "prior_day_row_count": 14292,
+  "note": "Observed revenue is 2.63x prior day; table still flagged updated normally."
+}

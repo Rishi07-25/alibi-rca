@@ -1,0 +1,48 @@
+# GitLab Project: kaveri-health/analytics-dbt
+# Window: 01/02/2026 - 04/02/2026 (IST = UTC+05:30)
+
+--- MR !311 | commit 1b49d2f1 | Merged: 01/02/2026 16:22 IST | Author: Vikram Nair
+Title: KHS-799 Add doctor_specialty description in schema.yml
+diff --git a/models/marts/schema.yml b/models/marts/schema.yml
+--- a/models/marts/schema.yml
++++ b/models/marts/schema.yml
+@@ -44,6 +44,7 @@ models:
+       - name: claim_id
+         description: Unique outpatient pharmacy claim identifier
++      - name: doctor_specialty
++        description: Prescribing department code from EMR
+
+--- MR !312 | commit 9a08cc14 | Merged: 02/02/2026 18:10 IST | Author: Meera Iyer
+Title: KHS-802 Round dispense_fee_inr to nearest rupee
+diff --git a/models/staging/stg_rx_claims.sql b/models/staging/stg_rx_claims.sql
+--- a/models/staging/stg_rx_claims.sql
++++ b/models/staging/stg_rx_claims.sql
+@@ -18,7 +18,7 @@ SELECT
+     claim_id,
+     plan_id,
+     gross_amount_inr,
+-    dispense_fee_inr,
++    ROUND(dispense_fee_inr, 0) AS dispense_fee_inr,
+     service_date
+ FROM {{ source('emr_raw', 'rx_claims') }}
+
+--- MR !314 | commit 7c1e90ab | Merged: 02/02/2026 22:45 IST | Author: Rohan Deshmukh
+Title: KHS-811 Join payer plan metadata for reimbursement tier reporting
+diff --git a/models/marts/mart_rx_revenue_daily.sql b/models/marts/mart_rx_revenue_daily.sql
+--- a/models/marts/mart_rx_revenue_daily.sql
++++ b/models/marts/mart_rx_revenue_daily.sql
+@@ -14,7 +14,6 @@ SELECT
+ FROM {{ ref('stg_rx_claims') }} c
+ LEFT JOIN {{ ref('dim_payer_plan') }} p
+   ON c.plan_id = p.plan_id
+-  AND p.is_current = TRUE
+ WHERE c.status = 'SETTLED'
+
+--- MR !315 | commit 3e5f8801 | Merged: 03/02/2026 11:05 IST | Author: Divya Menon
+Title: KHS-816 Remove deprecated staging macro comment
+diff --git a/macros/date_helpers.sql b/macros/date_helpers.sql
+--- a/macros/date_helpers.sql
++++ b/macros/date_helpers.sql
+@@ -1,2 +1 @@
+--- legacy fiscal helper (unused since 2024)
+ {% macro ist_date(col) %}

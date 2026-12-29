@@ -1,0 +1,11 @@
+{
+  "number": "INC0049123",
+  "short_description": "export_cohort_features_s3 wrote 0 parquet files on Jan 28, 2026",
+  "state": "In Progress",
+  "priority": "2 - High",
+  "opened_at_est": "Jan 28, 2026 01:18 EST",
+  "opened_at_utc": "2026-01-28T06:18:00Z",
+  "caller_id": "clinical-partner-ops@redwoodbio.ca",
+  "assignment_group": "Data Engineering - Toronto",
+  "affected_ci": "export_cohort_features_s3"
+}

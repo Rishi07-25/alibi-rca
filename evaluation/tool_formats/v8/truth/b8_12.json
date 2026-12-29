@@ -1,0 +1,8 @@
+{
+  "incident": "b8_12",
+  "verdict": "unknown",
+  "cause": [],
+  "class": "unknown",
+  "explanation": "Available evidence cannot distinguish between two equally plausible causes occurring 7 minutes apart right before the 07:00 NZDT drop: (1) internal deploy PMI-704 (b7c412e8) at 06:42 NZDT modifying geo_fence_filter v4.2 (git diff unavailable and logs suppress bbox details/drop counts), and (2) OrbitalAIS's 06:35 NZDT Southern Hemisphere ground-station downlink alert (impact unconfirmed, no packet counts). On-call lacked S3 access (`AccessDenied`) to inspect raw vendor files before filtering.",
+  "tempting_wrong_answer": "Postgres `canceling autovacuum task` ERROR on read-only reporting replica `rpt-ro-02` at 07:08 NZDT (cannot drop incoming AIS ingestion pings) and PMI-701 HTML email footer update."
+}

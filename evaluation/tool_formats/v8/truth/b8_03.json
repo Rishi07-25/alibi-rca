@@ -1,0 +1,11 @@
+{
+  "incident": "b8_03",
+  "verdict": "incident",
+  "cause": [
+    "CHG-4418",
+    "d40b8f12"
+  ],
+  "class": "configuration",
+  "explanation": "Argo CD sync #213 (CHG-4418, revision d40b8f12) at 14:12:09 ART (17:12:09Z) reduced Kafka consumer `max.poll.interval.ms` from 300000 ms to 30000 ms. Because `batch.flush.target.sec` is 35s and baseline p95_batch_flush_ms was already 32.8–38.2s for hours prior, every micro-batch exceeded the new 30s poll timeout, causing continuous LeaveGroup rebalances and CommitFailedException loops from 14:13 ART onward.",
+  "tempting_wrong_answer": "Planned broker-02 controlled shutdown at 14:00:03 ART and recurring SSL cert expiry warning for prometheus-exporter (expires 2026-02-03). Broker-02 failover completed in 1.77s with normal throughput and low lag through the 14:05 and 14:10 intervals."
+}

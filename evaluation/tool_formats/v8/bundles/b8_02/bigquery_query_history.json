@@ -1,0 +1,48 @@
+{
+  "export_source": "region-asia-south1.INFORMATION_SCHEMA.JOBS_BY_PROJECT",
+  "project": "khs-prod-dw",
+  "jobs": [
+    {
+      "job_id": "bquxjob_20260202_0104_mart",
+      "creation_time_utc": "2026-02-02T01:00:14Z",
+      "creation_time_ist": "02/02/2026 06:30 IST",
+      "user_email": "dbt-cloud-prod@khs-prod-dw.iam.gserviceaccount.com",
+      "destination_table": "finance_marts.mart_rx_revenue_daily",
+      "num_dml_affected_rows": 14292,
+      "state": "DONE",
+      "error_result": null
+    },
+    {
+      "job_id": "bquxjob_20260203_0058_adhoc",
+      "creation_time_utc": "2026-02-03T00:58:02Z",
+      "creation_time_ist": "03/02/2026 06:28 IST",
+      "user_email": "analyst-exports@kaveri-health.in",
+      "destination_table": "sandbox.adhoc_claims_export",
+      "state": "DONE",
+      "error_result": {
+        "reason": "rateLimitExceeded",
+        "message": "HTTP 429: Exceeded slot reservation quota on adhoc-bi pool; query retried and succeeded on attempt 2"
+      }
+    },
+    {
+      "job_id": "bquxjob_20260203_0101_mart",
+      "creation_time_utc": "2026-02-03T01:01:09Z",
+      "creation_time_ist": "03/02/2026 06:31 IST",
+      "user_email": "dbt-cloud-prod@khs-prod-dw.iam.gserviceaccount.com",
+      "destination_table": "finance_marts.mart_rx_revenue_daily",
+      "num_dml_affected_rows": 36962,
+      "state": "DONE",
+      "error_result": null
+    },
+    {
+      "job_id": "bquxjob_20260204_0101_mart",
+      "creation_time_utc": "2026-02-04T01:01:04Z",
+      "creation_time_ist": "04/02/2026 06:31 IST",
+      "user_email": "dbt-cloud-prod@khs-prod-dw.iam.gserviceaccount.com",
+      "destination_table": "finance_marts.mart_rx_revenue_daily",
+      "num_dml_affected_rows": 35304,
+      "state": "DONE",
+      "error_result": null
+    }
+  ]
+}

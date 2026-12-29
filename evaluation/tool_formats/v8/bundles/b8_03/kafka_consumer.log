@@ -1,0 +1,13 @@
+2026-01-20 13:59:58.112 -0300 WARN  [prometheus-exporter-tls] SSL certificate for metrics.pampasolar.internal expires in 14 days (2026-02-03)
+2026-01-20 14:00:03.441 -0300 INFO  [kafka-coord] Broker broker-02 entered controlled shutdown (planned OS kernel patch). Partition leadership transferred to broker-01/broker-03.
+2026-01-20 14:00:05.209 -0300 INFO  [kafka-coord] Rebalance completed in 1768ms; assigned partitions [0,1,2,3].
+2026-01-20 14:05:11.008 -0300 INFO  [batch-writer] Flushed 5000 inverter frames to TimescaleDB in 34812ms
+2026-01-20 14:10:19.220 -0300 INFO  [batch-writer] Flushed 5000 inverter frames to TimescaleDB in 36104ms
+2026-01-20 14:12:14.001 -0300 INFO  [app-boot] ConfigMap reloaded revision=d40b8f12 max.poll.interval.ms=30000 max.poll.records=5000
+2026-01-20 14:13:02.410 -0300 INFO  [batch-writer] Flushed 5000 inverter frames to TimescaleDB in 35419ms
+2026-01-20 14:13:02.418 -0300 WARN  [ConsumerCoordinator] member cannot complete poll in time; sending LeaveGroup request (max.poll.interval.ms=30000 exceeded)
+2026-01-20 14:13:02.421 -0300 ERROR [kafka-client] CommitFailedException: Commit cannot be completed since the group has already rebalanced
+2026-01-20 14:15:18.904 -0300 WARN  [prometheus-exporter-tls] SSL certificate for metrics.pampasolar.internal expires in 14 days (2026-02-03)
+2026-01-20 14:15:39.002 -0300 WARN  [ConsumerCoordinator] member cannot complete poll in time; sending LeaveGroup request (max.poll.interval.ms=30000 exceeded)
+2026-01-20 14:15:39.006 -0300 ERROR [kafka-client] CommitFailedException: Commit cannot be completed since the group has already rebalanced
+2026-01-20 14:19:44.115 -0300 ERROR [kafka-client] CommitFailedException: Commit cannot be completed since the group has already rebalanced

@@ -1,0 +1,11 @@
+{
+  "incident_id": "NR-ZH-55810",
+  "policy": "Genomic Assay Quality",
+  "condition": "concentration_null_pct > 5%",
+  "state": "OPEN",
+  "opened_at_cet": "18.02.2026 18:14 CET",
+  "opened_at_utc": "2026-02-18T17:14:00Z",
+  "metric_value": 98.8,
+  "prior_run_value": 0.6,
+  "entity": "assay_result_parser (ecs-prod-zurich)"
+}

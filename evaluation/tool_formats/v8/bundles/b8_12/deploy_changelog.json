@@ -1,0 +1,21 @@
+{
+  "service": "ais-track-ingestor",
+  "exported_at_nzdt": "19 Feb 2026 08:05 NZDT",
+  "deployments": [
+    {
+      "ticket": "PMI-701",
+      "commit": "21ab09e4",
+      "deployed_at_nzdt": "18 Feb 2026 17:10 NZDT",
+      "summary": "Update weekly underwriting digest email footer HTML"
+    },
+    {
+      "ticket": "PMI-704",
+      "commit": "b7c412e8",
+      "deployed_at_nzdt": "19 Feb 2026 06:42 NZDT",
+      "deployed_at_utc": "2026-02-18T17:42:00Z",
+      "summary": "Update geo_fence_filter v4.2 bounding-box rules and filter library",
+      "diff_available": false,
+      "diff_note": "Omitted from export: private repo audit mirror unavailable during incident window"
+    }
+  ]
+}

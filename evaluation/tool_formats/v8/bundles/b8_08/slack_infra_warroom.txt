@@ -1,0 +1,5 @@
+#infra-warroom — Bavaria AutoTelemetry (CET / UTC+1)
+[29.01.2026 08:54 CET] lukas.bauer: Alertmanager just lit up — ClickHouse shard-02 got OOM-killed! Did Jenkins #741 (81d4c90e) at 08:15 introduce a memory leak?
+[29.01.2026 08:57 CET] hannah.krause: Checking build #741 diff — it literally only renamed a Slack routing label.
+[29.01.2026 09:01 CET] lukas.bauer: Whoa, look at events_per_sec in Prometheus: we were cruising at ~12k/s all night with RAM creeping 74% -> 84%, then at 08:30 CET ingest jumped to 27.8k/s and 34k/s+!
+[29.01.2026 09:05 CET] hannah.krause: Also saw NTP drift 18ms warning on shard-01, harmless. Checking Jira for customer launches this morning...

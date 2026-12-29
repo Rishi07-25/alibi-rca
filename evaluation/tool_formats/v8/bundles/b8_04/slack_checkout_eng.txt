@@ -1,0 +1,5 @@
+#checkout-releases — Kansai Fresh Mart (JST / UTC+9)
+[2026/02/10 08:42 JST] kenji.watanabe: Just shipped KFM-4418 adding optional aisle_zone to inventory events. Backward compatible!
+[2026/02/10 08:56 JST] haruka.sato: Deploying checkout promo decimal rounding accuracy improvement (KFM-4421) right now for 09:00 JST cutover.
+[2026/02/10 09:18 JST] yuki.takahashi (Data): order_items_silver just flatlined and DLQ is at 100%! Also redis-session-04 is throwing connection warnings and WH_TRANSFORM resized at 08:30.
+[2026/02/10 09:21 JST] kenji.watanabe: INVENTORY_SILVER is still loading cleanly at 09:11 JST, so WH_TRANSFORM and KFM-4418 didn't break Snowflake loads.

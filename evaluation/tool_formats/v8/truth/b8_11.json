@@ -1,0 +1,8 @@
+{
+  "incident": "b8_11",
+  "verdict": "false_alarm",
+  "cause": [],
+  "class": "planned_maintenance",
+  "explanation": "The ~62% scan drop from 2026-01-25 04:00 CET to 10:00 CET matched the approved WMS v6.4 PLC firmware upgrade window (CRQ-8840, announced 5 days earlier). The Datadog mute rule was accidentally left unchecked (`monitoring_mute_checked: false`). Main belts resumed at 10:00:05 CET, buffered parcels cleared by 12:00 CET, and WMS reconciliation shows 100.0% scanned vs manifested with 0 missing parcels and 0 ETL failures.",
+  "tempting_wrong_answer": "Commit 4d8f21b9 (PR #209) deployed at 2026-01-24 23:30 CET and Kafka metadata refresh timeout WARN on broker-03 at 04:12:41 CET. Throughput remained healthy for over 4 hours after PR #209, and the Kafka metadata retry succeeded in 120ms."
+}

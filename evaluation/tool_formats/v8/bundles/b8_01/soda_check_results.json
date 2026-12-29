@@ -1,0 +1,37 @@
+{
+  "scan_time_utc": "2026-01-14T02:08:40Z",
+  "scan_time_cet": "14.01.2026 03:08 CET",
+  "data_source": "snowflake_prod",
+  "table": "prod.billing.customs_demurrage_hourly",
+  "run_partition": "2026-01-14T02:00:00Z",
+  "checks": [
+    {
+      "name": "demurrage_hourly_volume",
+      "outcome": "fail",
+      "value": 611,
+      "threshold": ">= 900",
+      "previous_hour_value": 1023
+    },
+    {
+      "name": "distinct_currencies_present",
+      "outcome": "fail",
+      "value": 1,
+      "observed_values": [
+        "EUR"
+      ],
+      "previous_hour_values": [
+        "EUR",
+        "USD",
+        "GBP",
+        "SEK"
+      ],
+      "threshold": ">= 3"
+    },
+    {
+      "name": "eur_row_count_stability",
+      "outcome": "pass",
+      "value": 611,
+      "previous_hour_value": 628
+    }
+  ]
+}

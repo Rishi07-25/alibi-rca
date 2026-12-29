@@ -1,0 +1,8 @@
+# File: dags/metering/config/prod.yml
+# Last modified: 2025-07-11 (commit 1c90bb42)
+pipeline: hourly_usage_rollup
+region: midwest_illinois
+iana_zone_reference: "America/Chicago"
+billing_tz_offset: -06:00
+tariff_peak_window_local: "16:00-20:00"
+execution_timezone: "UTC"

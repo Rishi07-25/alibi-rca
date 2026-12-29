@@ -1,0 +1,53 @@
+{
+  "success": false,
+  "suite_name": "daily_store_sales_mart.critical",
+  "evaluation_parameters": {
+    "run_date": "04/03/2026",
+    "tz": "Australia/Melbourne"
+  },
+  "meta": {
+    "validation_time": "2026-03-03T18:42:11Z",
+    "validation_time_aedt": "04/03/2026 05:42 AEDT"
+  },
+  "results": [
+    {
+      "expectation_config": {
+        "expectation_type": "expect_column_unique_value_count_to_be_between",
+        "kwargs": {
+          "column": "store_id",
+          "min_value": 490,
+          "max_value": 510
+        }
+      },
+      "success": false,
+      "result": {
+        "observed_value": 287
+      }
+    },
+    {
+      "expectation_config": {
+        "expectation_type": "expect_table_column_count_to_equal",
+        "kwargs": {
+          "value": 18
+        }
+      },
+      "success": true,
+      "result": {
+        "observed_value": 18
+      }
+    },
+    {
+      "expectation_config": {
+        "expectation_type": "expect_column_values_to_not_be_null",
+        "kwargs": {
+          "column": "gross_sales_aud"
+        }
+      },
+      "success": true,
+      "result": {
+        "unexpected_count": 0
+      }
+    }
+  ],
+  "summary": "Observed 287 distinct stores vs 500 on 03/03/2026 (43.9% revenue drop). Missing regions: NSW_REGIONAL, QLD_NORTH."
+}

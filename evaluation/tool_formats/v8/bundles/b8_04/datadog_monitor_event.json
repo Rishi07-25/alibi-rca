@@ -1,0 +1,17 @@
+{
+  "id": 918274011,
+  "monitor_name": "[Prod] orders_cdc_to_snowflake DLQ Ratio > 5%",
+  "alert_status": "Triggered",
+  "priority": "P1",
+  "triggered_at": "2026/02/10 09:16:04 JST",
+  "triggered_at_utc": "2026-02-10T00:16:04Z",
+  "tags": [
+    "env:prod",
+    "connector:orders-sf-sink",
+    "region:ap-northeast-1"
+  ],
+  "metric": "avg(last_15m):kfm.connect.dlq_pct{connector:orders-sf-sink}",
+  "value": 100.0,
+  "threshold": 5.0,
+  "notify": "@pagerduty-data-osaka"
+}

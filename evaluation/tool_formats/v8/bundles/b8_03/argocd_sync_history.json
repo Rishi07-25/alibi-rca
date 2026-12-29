@@ -1,0 +1,47 @@
+{
+  "application": "grid-telemetry-ingestor",
+  "namespace": "telemetry-prod",
+  "cluster": "eks-sa-east-1-prod",
+  "sync_history": [
+    {
+      "id": 211,
+      "revision": "88a1c3f4",
+      "change_ref": "CHG-4410",
+      "synced_at_art": "2026-01-20 12:04:11-03:00",
+      "synced_at_utc": "2026-01-20T15:04:11Z",
+      "author": "lucia.fernandez",
+      "status": "Synced",
+      "message": "Bump inverter metadata label regex"
+    },
+    {
+      "id": 212,
+      "revision": "19f07be2",
+      "change_ref": "CHG-4415",
+      "synced_at_art": "2026-01-20 13:20:44-03:00",
+      "synced_at_utc": "2026-01-20T16:20:44Z",
+      "author": "tomas.aguirre",
+      "status": "Synced",
+      "message": "Add site_capacity_mw Grafana annotation tag"
+    },
+    {
+      "id": 213,
+      "revision": "d40b8f12",
+      "change_ref": "CHG-4418",
+      "synced_at_art": "2026-01-20 14:12:09-03:00",
+      "synced_at_utc": "2026-01-20T17:12:09Z",
+      "author": "martin.rojas",
+      "status": "Synced",
+      "message": "Tighten Kafka consumer poll timeout for faster pod failover"
+    },
+    {
+      "id": 214,
+      "revision": "5c7e1a09",
+      "change_ref": "CHG-4419",
+      "synced_at_art": "2026-01-20 14:32:51-03:00",
+      "synced_at_utc": "2026-01-20T17:32:51Z",
+      "author": "camila.sosa",
+      "status": "Synced",
+      "message": "Update README runbook link"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# GitHub Repo: vektor-genomics/assay-pipeline (times in CET, UTC+1)
+
+--- PR #610 | commit 71b0e3a2 | Merged: 18.02.2026 11:20 CET | Author: dependabot[bot]
+Title: Bump pytest from 7.4.3 to 8.2.0 (dev dependency)
+--- a/requirements-dev.txt
++++ b/requirements-dev.txt
+-pytest==7.4.3
++pytest==8.2.0
+
+--- PR #612 | commit 3a7c5d19 | Merged: 18.02.2026 16:40 CET | Author: dependabot[bot]
+Title: Bump pandas from 1.5.3 to 2.2.2
+--- a/requirements.lock
++++ b/requirements.lock
+-pandas==1.5.3
++pandas==2.2.2
+
+--- PR #613 | commit 88d9c4f1 | Merged: 18.02.2026 16:52 CET | Author: dependabot[bot]
+Title: Bump boto3 from 1.34.101 to 1.34.104
+--- a/requirements.lock
++++ b/requirements.lock
+-boto3==1.34.101
++boto3==1.34.104

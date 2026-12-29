@@ -1,0 +1,21 @@
+{
+  "incident_id": "PD-IE-7742",
+  "title": "iban_settlement_pull HTTP 401 on prod bank settlement API",
+  "status": "triggered",
+  "created_at": "15-02-2026 12:06 GMT",
+  "created_at_iso": "2026-02-15T12:06:00Z",
+  "service": "treasury-settlement-ingest",
+  "assignee": "Niamh Gallagher",
+  "notes": [
+    {
+      "time": "15-02-2026 12:09 GMT",
+      "author": "Niamh Gallagher",
+      "text": "Seeing 401 errors since the 12:00 run; 11:00 run ingested normally."
+    },
+    {
+      "time": "15-02-2026 12:14 GMT",
+      "author": "Conor Doyle",
+      "text": "Also saw loud 503s from sandbox webhook mirror around 11:30 GMT — checking if bank outage spread."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+From: sec-digest@redwoodbio.ca
+To: eng-leads@redwoodbio.ca
+Date: Wed, 28 Jan 2026 00:05:00 -0500
+Subject: Overnight IAM & KMS Least-Privilege Rollout Summary
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi all,
+
+Automated Terraform security changes applied last night (EST):
+- SEC-2081: Rotated KMS alias for staging bucket rb-clinical-staging (16:14 EST)
+- SEC-2084: Added CloudWatch dashboard metric role policy (18:05 EST)
+- SEC-2087: Narrowed S3 write prefix on rb-etl-export-role to match clinical compliance naming (23:15 EST)
+
+Please reply to Security Ops if any batch service reports unexpected authorization errors.

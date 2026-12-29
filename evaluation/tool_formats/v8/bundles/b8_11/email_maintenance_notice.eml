@@ -1,0 +1,17 @@
+From: facility-ops@northstar-parcel.nl
+To: ops-all@northstar-parcel.nl
+Date: Tue, 20 Jan 2026 10:12:00 +0100
+Subject: Planned Maintenance Window — CRQ-8840 (Sunday 2026-01-25 04:00-10:00 CET)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Team,
+
+Reminder of approved maintenance window CRQ-8840 at Rotterdam Hub (RTM-HUB-01):
+- Date: Sunday 2026-01-25
+- Window: 04:00 CET to 10:00 CET (03:00 UTC to 09:00 UTC)
+- Impact: Main automated sorting belts halted for WMS v6.4 PLC firmware upgrade. Inbound parcels will queue safely in inbound buffers; express manual chute continues (~1,600 scans/hr).
+- Catch-up throughput expected between 10:00 and 12:00 CET with zero parcel loss.
+
+Regards,
+Jan de Vries — Rotterdam Operations

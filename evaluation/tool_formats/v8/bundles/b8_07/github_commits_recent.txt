@@ -1,0 +1,15 @@
+Repo: southerncross-retail/sales-dagster
+
+commit 2b94e61f | 03/03/2026 21:04 AEDT | Author: Liam Connor
+  Bump dbt-utils from 1.1.1 to 1.2.0 in packages.yml
+  Diff:
+  -  - package: dbt-labs/dbt_utils
+  -    version: 1.1.1
+  +  - package: dbt-labs/dbt_utils
+  +    version: 1.2.0
+
+commit 77d0a1c2 | 03/03/2026 15:22 AEDT | Author: Chloe Martin
+  Clarify fiscal_week column description in exposures.yml
+
+commit 0e31bc99 | 02/03/2026 11:10 AEDT | Author: Jack Reid
+  Add owner email tag for Melbourne Merchandising dashboard

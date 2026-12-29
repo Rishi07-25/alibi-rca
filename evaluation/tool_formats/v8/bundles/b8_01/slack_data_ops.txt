@@ -1,0 +1,6 @@
+#data-ops — Nordkapp Maritime (times shown in CET, UTC+1)
+[14.01.2026 03:11 CET] astrid.solberg: PagerDuty #4819 fired — billing_customs_sync output dropped from 1023 to 611 rows on the 03:00 CET run (38.9% down).
+[14.01.2026 03:14 CET] marte.vik: Seeing huge red ERROR lines for SMTP relay timeout on port 587 at 03:05 CET too. Could my PR #479 retry delay change have broken something?
+[14.01.2026 03:17 CET] astrid.solberg: Wait, the SMTP error is inside digest_mailer and only ran at 03:05 CET, after the transform task already finished at 03:00:53 CET.
+[14.01.2026 03:20 CET] henrik.dalen: Oddly, the upstream raw customs extract still had 1000 rows on the 03:00 CET run — exact normal volume. EUR count is fine too.
+[14.01.2026 03:24 CET] astrid.solberg: Let me pull the Soda check JSON and overnight git commits before paging Jonas.

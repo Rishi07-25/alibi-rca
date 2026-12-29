@@ -1,0 +1,11 @@
+{
+  "incident": "b8_07",
+  "verdict": "incident",
+  "cause": [
+    "pos_sales_20260304_east_b.parquet",
+    "SYD-CONC-02"
+  ],
+  "class": "late_or_partial_upstream_data",
+  "explanation": "The upstream vendor file `pos_sales_20260304_east_b.parquet` (NSW Regional and QLD North stores) was delayed by a carrier fibre flap at `SYD-CONC-02` and did not land in S3 until 04/03/2026 11:42:18 AEDT — over 6 hours after the 05:30 AEDT pipeline run. The job processed the 3 arrived shards (287 stores, 43.9% revenue drop) and reported SUCCESS.",
+  "tempting_wrong_answer": "Evening dbt-utils bump (commit 2b94e61f on 03/03/2026 21:04 AEDT) and the non-blocking Slack webhook timeout ERROR in op=notify_slack_digest at 05:37:01 AEDT. Neither affected store shard counts — west, south, and east_a loaded normally with expected store counts."
+}

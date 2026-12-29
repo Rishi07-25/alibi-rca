@@ -1,0 +1,11 @@
+{
+  "incident": "b8_08",
+  "verdict": "incident",
+  "cause": [
+    "FLEET-ONB-2026-01",
+    "MEMORY_LIMIT_EXCEEDED"
+  ],
+  "class": "capacity",
+  "explanation": "The fixed 3-node ClickHouse cluster (ch-prod-shard-01..03) was already creeping from 74% to 84% RAM and 84% to 88% disk overnight. When enterprise onboarding FLEET-ONB-2026-01 activated 18,000 vehicles at 29.01.2026 08:30 CET (07:30Z), ingest jumped from ~12,000 to ~34,500 events/sec (~2.9x) with no capacity expansion filed, triggering MEMORY_LIMIT_EXCEEDED, Too many parts, OOM kills, and dropped writes.",
+  "tempting_wrong_answer": "Jenkins build #741 (81d4c90e) at 08:15 CET and NTP drift warning (18ms) on ch-prod-shard-01. Build #741 only renamed a Slack alert routing tag and cannot cause a ~2.9x jump in telemetry events/sec."
+}

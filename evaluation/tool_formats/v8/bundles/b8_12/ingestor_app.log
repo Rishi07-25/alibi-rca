@@ -1,0 +1,5 @@
+19 Feb 2026 06:00:08 NZDT INFO  [ingestor] Batch complete ais_pings_ingested=19515
+19 Feb 2026 06:42:19 NZDT INFO  [config] filter reloaded v4.2 (commit=b7c412e8) — detailed bbox dump suppressed (log_level=INFO)
+19 Feb 2026 07:00:14 NZDT INFO  [ingestor] Batch complete ais_pings_ingested=8885
+19 Feb 2026 07:08:22 NZDT ERROR [rpt-ro-02] postgres: canceling autovacuum task on read replica table underwriting_archive_2024
+19 Feb 2026 07:24:05 NZDT WARN  [cli-investigator] aws s3 ls s3://pmi-ais-raw-vendor/2026-02-19/ -> AccessDenied (on-call role lacks vendor-raw read access)

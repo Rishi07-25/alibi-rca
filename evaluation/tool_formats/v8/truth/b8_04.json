@@ -1,0 +1,11 @@
+{
+  "incident": "b8_04",
+  "verdict": "incident",
+  "cause": [
+    "KFM-4421",
+    "schema_id=214"
+  ],
+  "class": "schema_change",
+  "explanation": "Confluent Schema Registry subject kfm.orders.value had compatibility overridden to NONE and registered version 15 (schema_id=214, change KFM-4421) at 2026/02/10 08:58 JST (23:58Z). It changed `discount_amt` from `double` to Avro `bytes` (logicalType decimal, precision 12, scale 2). Starting at 09:00 JST, orders-sf-sink failed to coerce BYTES to FLOAT64 on every event and routed 100% of orders to dlq.kfm.orders.",
+  "tempting_wrong_answer": "WH_TRANSFORM resize (SMALL -> MEDIUM) at 08:30 JST, KFM-4418 (schema_id=212 on kfm.inventory.value adding nullable aisle_zone with default null), and Redis sidecar retry warnings on redis-session-04. INVENTORY_SILVER continued loading cleanly at 08:56 and 09:11 JST."
+}

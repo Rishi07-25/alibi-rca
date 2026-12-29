@@ -1,0 +1,7 @@
+2026-02-15 10:54:02 GMT INFO  [deploy] Loaded image sha=f302a8c1 (GitHub Actions #1184)
+2026-02-15 11:00:04 GMT INFO  [iban_settlement_pull] correlation_id=sol-1100 GET https://api.emerald-clearing.example/v2/settlements -> HTTP 200 (445 records)
+2026-02-15 11:30:11 GMT ERROR [sandbox_mirror_poller] GET https://sandbox.emerald-clearing.example/webhooks/ping -> HTTP 503 Service Unavailable (planned Sunday window 11:30-12:15 GMT)
+2026-02-15 12:00:03 GMT INFO  [iban_settlement_pull] correlation_id=sol-1200 Presenting client cert serial=4A:8F:21:09:C3:D1:E7:02 (secret=bank-api-mtls-cert-v3)
+2026-02-15 12:00:03 GMT ERROR [iban_settlement_pull] GET https://api.emerald-clearing.example/v2/settlements -> HTTP 401 Unauthorized (peer rejected client certificate: validity window ended 2026-02-15T11:59:59Z)
+2026-02-15 12:15:09 GMT ERROR [sandbox_mirror_poller] GET https://sandbox.emerald-clearing.example/webhooks/ping -> HTTP 503 Service Unavailable
+2026-02-15 13:00:04 GMT ERROR [iban_settlement_pull] GET https://api.emerald-clearing.example/v2/settlements -> HTTP 401 Unauthorized (peer rejected client certificate: validity window ended 2026-02-15T11:59:59Z)

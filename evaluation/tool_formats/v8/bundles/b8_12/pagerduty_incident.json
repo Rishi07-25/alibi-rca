@@ -1,0 +1,9 @@
+{
+  "incident_id": "PD-9931",
+  "title": "ais_vessel_tracks hourly pings dropped 54.5% starting 19 Feb 2026 07:00 NZDT",
+  "status": "triggered",
+  "created_at_nzdt": "19 Feb 2026 07:19 NZDT",
+  "created_at_utc": "2026-02-18T18:19:00Z",
+  "prior_hour_pings": 19515,
+  "current_hour_pings": 8885
+}

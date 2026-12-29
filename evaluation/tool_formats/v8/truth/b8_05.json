@@ -1,0 +1,11 @@
+{
+  "incident": "b8_05",
+  "verdict": "incident",
+  "cause": [
+    "SEC-2087",
+    "c1e74f90-33b2-4a8e-9b11-0f22a8c41201"
+  ],
+  "class": "permission",
+  "explanation": "CloudTrail event c1e74f90-33b2-4a8e-9b11-0f22a8c41201 (change SEC-2087, applied Jan 27, 2026 23:15 EST / 2026-01-28T04:15:39Z) updated rb-etl-export-role's inline policy so s3:PutObject is only permitted under `arn:aws:s3:::rb-clinical-exports/prod/deidentified/*`. The export job writes to `prod/cohort_daily/2026-01-28/`, so ListBucket preflight passed but PutObject failed with 403 AccessDenied.",
+  "tempting_wrong_answer": "ExpiredToken event in CloudTrail at 2026-01-28T05:40:14Z (00:40 EST) and SEC-2081 KMS key rotation. ExpiredToken came from a developer laptop CLI session (`jdoe-laptop-cli`), not rb-etl-export-role, and SEC-2081 only touched the staging bucket alias."
+}

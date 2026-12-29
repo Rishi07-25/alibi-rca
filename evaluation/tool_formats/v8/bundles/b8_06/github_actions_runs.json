@@ -1,0 +1,33 @@
+{
+  "repository": "solstice-fintech/settlement-ingestor",
+  "runs": [
+    {
+      "run_number": 1181,
+      "head_sha": "10ab44d2",
+      "completed_at_iso": "2026-02-14T15:10:00Z",
+      "conclusion": "success",
+      "commit_message": "Add IBAN validation test case"
+    },
+    {
+      "run_number": 1182,
+      "head_sha": "99c1e5b0",
+      "completed_at_iso": "2026-02-14T19:42:00Z",
+      "conclusion": "success",
+      "commit_message": "Update Dockerfile base label"
+    },
+    {
+      "run_number": 1183,
+      "head_sha": "6f72d0a8",
+      "completed_at_iso": "2026-02-15T09:18:00Z",
+      "conclusion": "success",
+      "commit_message": "Bump pytest-cov dev tool"
+    },
+    {
+      "run_number": 1184,
+      "head_sha": "f302a8c1",
+      "completed_at_iso": "2026-02-15T10:52:00Z",
+      "conclusion": "success",
+      "commit_message": "Include correlation_id in structured JSON log formatter"
+    }
+  ]
+}

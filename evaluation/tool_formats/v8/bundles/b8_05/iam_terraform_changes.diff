@@ -1,0 +1,21 @@
+# Repo: redwood-bio/infra-iam (times in EST, UTC-5)
+
+--- SEC-2081 | Applied: Jan 27, 2026 16:14 EST
+- resource "aws_kms_alias" "staging_key" { target_key_id = "staging-2025-q4" }
++ resource "aws_kms_alias" "staging_key" { target_key_id = "staging-2026-q1" }
+
+--- SEC-2084 | Applied: Jan 27, 2026 18:05 EST
++ resource "aws_iam_role_policy" "cw_metrics" { role = "rb-cw-metrics-role" ... }
+
+--- SEC-2087 | Applied: Jan 27, 2026 23:15 EST (2026-01-28T04:15:39Z)
+--- a/iam/etl_export_policy.json
++++ b/iam/etl_export_policy.json
+@@ -6,7 +6,7 @@
+     {
+       "Effect": "Allow",
+       "Action": ["s3:PutObject", "s3:GetObject"],
+-      "Resource": ["arn:aws:s3:::rb-clinical-exports/prod/*"]
++      "Resource": ["arn:aws:s3:::rb-clinical-exports/prod/deidentified/*"]
+     }
+   ]
+ }
