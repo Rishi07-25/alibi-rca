@@ -127,8 +127,8 @@ def status(out_dir: Path) -> tuple[str, str]:
     who = f"{review['decided_by']} at {review['decided_at']}"
     if review["package_sha256"] != package_digest(out_dir):
         return "awaiting_review", f"The package changed after the decision by {who}, so that decision no longer counts."
-    seen = review.get("files_sha256")
-    changed = [n for n, digest in _files_digest(out_dir).items() if seen and seen.get(n) != digest]
+    seen, now = review.get("files_sha256") or {}, _files_digest(out_dir)
+    changed = sorted(n for n in {*seen, *now} if seen.get(n) != now.get(n))
     if changed:
         return "awaiting_review", f"{', '.join(changed)} changed after the decision by {who}, so that decision no longer counts."
     text = {

@@ -33,7 +33,9 @@ def level_for(s: Suspect | None, replay: ReplayResult, threshold: float, pair: d
             f"{pair['inject_recreation']:.0%} of the symptom (threshold {threshold:.0%} each)",
         )
     rep = next((r for r in replay.per_suspect if r.suspect_id == s.id), None)
-    if rep is not None and replay.faithful and rep.passes:
+    timing = s.checks.get("timing")
+    too_late = timing is not None and timing.result == "against"  # what came after the symptom can't have caused it
+    if rep is not None and replay.faithful and rep.passes and not too_late:
         return Confidence(
             "PROVEN",
             f"undo recovered {rep.undo_recovery:.0%} and inject recreated {rep.inject_recreation:.0%} "

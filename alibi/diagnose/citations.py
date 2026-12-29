@@ -24,7 +24,8 @@ class CheckedClaims:
 
     @property
     def root_cause_ok(self) -> bool:
-        return any(c.role == "root_cause" for c in self.kept) or not any(c.role == "root_cause" for c, _ in self.removed)
+        """One failing claim about the root cause is enough to name no cause."""
+        return not any(c.role == "root_cause" for c, _ in self.removed)
 
 
 def check_claims(claims: list[Claim], store: EvidenceStore) -> CheckedClaims:

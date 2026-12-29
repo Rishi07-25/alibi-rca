@@ -26,6 +26,7 @@ from alibi.remediate.patch import (
     reverse_diff,
 )
 from alibi.remediate.rehearse import adapter_file
+from alibi.replay.runner import Artifact
 from alibi.report.package import ProposedAction
 from alibi.timeutil import iso
 
@@ -98,6 +99,8 @@ def gather(run: Run, s: Suspect) -> Facts:
     kit = run.replay.kit
     own = kit.artifacts_for(s.id) if kit else set()
     artifact = kit.artifacts[min(own)] if kit and own else None
+    if change and change.diff and any(not same_change(change.diff, kit.artifacts[i]) for i in own if kit):
+        f.undo_patch = None  # the rehearsal would test another edit than the patch makes, so no patch is offered
     if artifact and artifact.kind == "table":
         f.adapter, f.adapter_note = infer_adapter(artifact.target, artifact.before, artifact.after)
     if change and change.before is not None and change.after is not None:
@@ -113,6 +116,23 @@ def gather(run: Run, s: Suspect) -> Facts:
         if len(f.failed_evidence) < 2:
             f.failed_evidence.append(r.evidence_id)
     return f
+
+
+def same_change(diff: str, artifact: Artifact) -> bool:
+    """Do the recorded diff and the replay material describe the same edit? Only a diff of that very file can tell."""
+    name = artifact.target.rsplit("/", 1)[-1]
+    if artifact.kind != "sql" or name not in {f.rsplit("/", 1)[-1] for f in changed_files(diff)}:
+        return True
+    before, after = (" ".join(text.split()) for text in (artifact.before, artifact.after))
+    inside = False
+    for line in diff.splitlines():
+        if line.startswith(("--- ", "+++ ", "diff --git ")):
+            inside = line.split("\t")[0].rstrip().endswith(f"/{name}")
+            continue
+        text = " ".join(line[1:].split())
+        if inside and text and line[0] in "+-" and text not in (after if line[0] == "+" else before):
+            return False
+    return True
 
 
 def owner_of(run: Run, component: str | None) -> str | None:

@@ -100,9 +100,10 @@ class Stage:
         clears = None
         if self.threshold is not None:
             clears = fixed.value >= self.threshold if self.drop else fixed.value <= self.threshold
-        names = [t for t in fixed.tables if t in self.broken.tables and t in self.healthy.tables]
-        effects = [_effect(t, self.broken.tables[t], self.healthy.tables[t], fixed.tables[t]) for t in names]
         skipped = sorted({*fixed.skipped, *self.broken.skipped, *self.healthy.skipped})
+        names = [t for t in self.broken.tables if t in self.healthy.tables and t not in skipped]
+        # A table that the fix makes disappear has lost all its rows, so it is compared as an empty one.
+        effects = [_effect(t, self.broken.tables[t], self.healthy.tables[t], fixed.tables.get(t, Counter())) for t in names]
         r = Rehearsal(
             "passed",
             "",
@@ -120,6 +121,9 @@ class Stage:
             runs_now = fixed.value > 0
             r.status = "passed" if runs_now else "insufficient"
             r.reason = "the pipeline runs to its end again" if runs_now else "the pipeline still stops with the same error"
+            if runs_now and r.rows_made_worse:
+                r.status = "side_effects"
+                r.reason += f", but {r.rows_made_worse} rows that were right are now wrong"
             return r
         need = self.cfg.confidence.replay_threshold
         moved = (
@@ -149,6 +153,8 @@ def _effect(name: str, broken: Counter, healthy: Counter, fixed: Counter) -> Tab
 
 def with_adapter(state: ReplayState, adapter: Adapter) -> ReplayState:
     name = adapter_file(adapter)
+    if name in state.sql:
+        raise SandboxError(f"the pipeline already has a step called {name}")
     return replace(state, sql={name: adapter.sql, **state.sql}, pipeline=(name, *state.pipeline))
 
 
