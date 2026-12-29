@@ -268,3 +268,15 @@ Does not work / not done: no real LLM run. Severity uses deviation/threshold/bla
   blamed on nothing. The Level 2 video says the old sentence at 3:09; a correction is
   now shown beside it.
 - 686 tests.
+
+## 2026-12-29: Claude leads ChatGPT and Antigravity
+
+- **ChatGPT** (Codex, `gpt-6.1-terra`) wrote general reading rules in two rounds and searched the diagnosis and repair code for
+  bugs. It found 7, all real: among them a rehearsal that could pass although the repair removed a table, an approval without
+  file checksums that still counted, and PROVEN where the timing spoke against the cause. Claude fixed them, each with a test.
+- **Antigravity** (Gemini) wrote two blind sets, `v8` and `v9`, from a brief alone. First runs: 1 of 12, then, after one round of
+  fixes, 3 of 12 on the next set (the submitted version: 1 and 1). Never wrong at high confidence.
+- **Reading:** a zone in the field name (`created_at_utc`), alerts that name their figure as an expression, breaks in dense but
+  short series (which can show an incident, never a false alarm), change sections and row IDs, more time zone letters.
+- `tzdata` is now a dependency: without it, a slim system did not know every zone and read such times as UTC.
+- 713 tests.

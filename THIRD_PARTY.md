@@ -14,6 +14,7 @@ Versions are those in `requirements.lock`. Licences were read from each installe
 | rich, markdown-it-py, mdurl, Pygments, shellingham | 15.0.0, 4.4.0, 0.1.2, 2.21.0, 1.5.4 | MIT, MIT, MIT, BSD-2-Clause, ISC | typer dependencies |
 | Jinja2, MarkupSafe | 3.1.5, 3.0.4 | BSD-3-Clause | HTML report |
 | PyYAML | 6.0.2 | MIT | config, playbooks, manifests |
+| tzdata | 2026.6 | Apache-2.0 | time zones on systems without the full database |
 | pytest, pluggy, iniconfig, packaging | 8.3.4, 1.7.0, 2.3.1, 26.4 | MIT, MIT, MIT, Apache-2.0 OR BSD-2-Clause | tests (dev only) |
 | ruff | 0.9.4 | MIT | lint and format (dev only) |
 

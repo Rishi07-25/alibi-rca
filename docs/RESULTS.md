@@ -36,6 +36,26 @@ some in German, Portuguese or Norwegian. It was told not to open Alibi's code; w
 
 Files: `evaluation/tool_formats/v5` to `v7`, `evaluation/results/tool_formats/v5_first_run_*.json` to `v7_first_run_*.json`.
 
+## Two more blind sets, written by another company's AI
+
+On 29 December Gemini, running in Google's Antigravity, wrote sets `v8` and `v9` from a brief of one page
+(`docs/helpers/job2_antigravity_blind_set.md`). It worked in an empty folder and could not read Alibi's code or the other sets.
+Both were frozen before their first run. No language model ran inside Alibi.
+
+| set | version submitted on 29 December (57eafd7) | newest version at that moment | wrong at high confidence |
+|---|---|---|---|
+| tools 8 (12) | 1/12 | 1/12 (94dd06c) | 0 |
+| tools 9 (12) | 1/12 | **3/12** (2c40585) | 0 |
+
+- **Set 8** showed one common reason: Alibi read the measurements in all 12 folders, but lost the time of alerts and changes when the
+  time zone is part of the field name (`created_at_utc`), and could not tell which figure an alert such as `SUM(net_total)` means.
+- **Set 9** is the fair test of the fix, because it was written without knowing it. This is the first time that a fix carried over to a
+  blind set. The step is small: 3 of 12, and two of the three were already close (one is a case where "unknown" is right).
+- In `b9_01` both versions name the right change by its ticket number. The answer lists only its commit, so it counts as wrong.
+- `b9_08` was right before and is wrong now: an unrelated change close to the start is suspected instead ("confirm first").
+
+Files: `evaluation/tool_formats/v8` and `v9`, `evaluation/results/tool_formats/v8_*.json` and `v9_*.json`.
+
 ## Other systems, other tools: 48 incidents we wrote by hand
 
 Our simulator knows one company and one file format. The judges' incidents will look different, so we wrote four sets of

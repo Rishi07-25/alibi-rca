@@ -136,8 +136,9 @@ no harm. Blaming the loudest error named 28 of 49. Two sets showed faults that w
 
 **Other systems.** On 48 incidents that we wrote in the formats of common tools, with no replay material, the first runs
 without a model got 17 of 48. On 36 more, written by a separate session that had not opened the code, they got **4 of 36** (5
-with Qwen3 8B on a laptop). So in a layout it has never met, Alibi mostly says that it does not know. It was never wrong at high
-confidence on any of these 84.
+with Qwen3 8B on a laptop). On 24 written by Gemini from a one-page brief, the first runs got **1 of 12**, and after one round of
+fixes **3 of 12** on the next set. So in a layout it has never met, Alibi mostly says that it does not know. It was never wrong at
+high confidence on any of these 108.
 
 **A platform to break.** `live/` runs a small pipeline that a person can break by hand, and its alert starts Alibi.
 

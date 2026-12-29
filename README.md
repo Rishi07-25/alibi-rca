@@ -146,7 +146,7 @@ Alibi's code never imports it.
 ```
 
 This uses `uv` when present. It installs pinned versions (`requirements.lock`), generates the simulated bundles and
-runs a quick check. All 686 tests: `.venv/bin/pytest -q` (several minutes, no network, no key). With Docker:
+runs a quick check. All 713 tests: `.venv/bin/pytest -q` (several minutes, no network, no key). With Docker:
 
 ```
 docker build -t alibi .
@@ -311,7 +311,7 @@ the replay and in 68 without it, and gave the expected confidence level in 75 of
 on set 1 it cost one right answer, and in all it made 6 errors at high confidence against 4 without it. Blaming the loudest
 error was right in 43 and confidently wrong in 38.
 
-**Other companies, other tools: the honest weak spot.** 84 incidents are written by hand in the export formats of common
+**Other companies, other tools: the honest weak spot.** 108 incidents are written by hand in the export formats of common
 tools, about other systems and with no replay material. Each set was frozen before its first run.
 
 | set, 12 incidents each | written by | first run, no model | first run with Qwen3 8B on a laptop | current code, no model |
@@ -322,20 +322,22 @@ tools, about other systems and with no replay material. Each set was frozen befo
 | tools 4, where every cause has to be understood, or can't be found | us | 0 | 11 | 3 |
 | **tools 5, blind** | a separate AI session that did not open Alibi's code | **1** | **2** | 10 |
 | **tools 6, blind** | the same way | **2** | **2** | 9 |
-| **tools 7, blind** | the same way | **1** | **1** | 2 |
+| **tools 7, blind** | the same way | **1** | **1** | 3 |
+| **tools 8, blind** | another company's AI (Gemini, in Antigravity), from a brief only | **1** | not run | 3 |
+| **tools 9, blind** | the same way | **3** (the version before: 1) | not run | 3 |
 
 Read the bold rows. **On folders that Alibi has never seen, from tools and layouts we didn't write ourselves, it names the
-cause in 1 or 2 of 12.** In most of the others it says that it doesn't know. The last column only shows that the reasons can
+cause in 1 to 3 of 12.** In most of the others it says that it doesn't know. The last column only shows that the reasons can
 be fixed once they are known. In all of these runs Alibi was **never wrong at high confidence**. The model runs on the
 laptop itself, is asked only when the checks name no cause, and its answer never gets above SUSPECTED.
 [docs/RESULTS.md](docs/RESULTS.md) says how fair each number is.
 
 ## Limits
 
-- **Only tested on incidents that we made.** 105 come from our simulator and 84 are written by hand. We have not seen
+- **Only tested on incidents that we made.** 105 come from our simulator and 108 are written by hand. We have not seen
   the incidents the judges may use, and the organisers set no fixed input format.
-- **Without replay material and in a layout it hasn't met, Alibi seldom names the cause.** On the three blind tool sets it
-  did in 4 of 36 (5 of 36 with the local model). It says so instead of guessing: UNKNOWN, or SUSPECTED with "confirm first".
+- **Without replay material and in a layout it hasn't met, Alibi seldom names the cause.** On the five blind tool sets it
+  did in 8 of 60 (on the first three also 5 of 36 with the local model). It says so instead of guessing: UNKNOWN, or SUSPECTED with "confirm first".
 - **We did not compare it with a plain language model** on a held-out set, so we make no claim about that.
 - **The name on an approval is not checked.** `--by` records who said yes. A real installation would sign people in.
 - **Little model-backed testing so far.** All scores on the simulated incidents are from reduced mode. The local model has run only on the hand-written ones. With Gemini (`gemini-3.6-flash`,
