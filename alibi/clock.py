@@ -16,6 +16,10 @@ _PLACES = ("America/New_York", "America/Chicago", "America/Denver", "America/Los
 _PLACES += ("Europe/Paris", "Europe/Athens", "Australia/Sydney", "Asia/Tokyo", "Asia/Seoul", "Asia/Hong_Kong", "Africa/Nairobi")
 _PLACES += ("Africa/Johannesburg", "Africa/Lagos", "Pacific/Auckland", "Asia/Jakarta", "Asia/Manila", "Australia/Perth")
 _PLACES += ("America/Halifax", "America/Anchorage", "Asia/Karachi", "Europe/Moscow")
+_PLACES += ("Australia/Adelaide", "Pacific/Honolulu", "Europe/Lisbon", "Africa/Maputo")
+# The zone database has only numbers for these places, but people and tools write the letters. Minutes east of UTC.
+_LETTERS = {"ART": -180, "BRT": -180, "UYT": -180, "CLT": -240, "CLST": -180, "COT": -300, "PET": -300, "ECT": -300, "BOT": -240}
+_LETTERS |= {"SGT": 480, "MYT": 480, "PHT": 480, "ICT": 420, "GST": 240, "TRT": 180, "NPT": 345, "UZT": 300}
 _MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), start=1)}
 # The first three letters of the months in other languages, where they differ from English and mean only one month.
 _MONTHS |= {"ene": 1, "gen": 1, "fev": 2, "fév": 2, "mrt": 3, "mär": 3, "abr": 4, "avr": 4, "mai": 5, "mei": 5, "mag": 5}
@@ -53,6 +57,8 @@ def _abbreviations() -> dict[str, timezone]:
             name, offset = moment.tzname(), moment.utcoffset()
             if name and name.isalpha() and offset is not None:
                 out.setdefault(name, timezone(offset))
+    for name, minutes in _LETTERS.items():
+        out.setdefault(name, timezone(timedelta(minutes=minutes)))
     return out
 
 

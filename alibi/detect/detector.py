@@ -10,8 +10,8 @@ from datetime import UTC, datetime, timedelta
 
 from alibi.bundle.records import Bundle, LogLine, MetricPoint, RunRecord, Signal, unsettled
 from alibi.config import DetectConfig
-from alibi.detect.freetext import quoted_lines, resolve_free_text, resolve_named_metric
-from alibi.detect.stats import Baseline, MetricIndex, SeriesKey, is_anomalous
+from alibi.detect.freetext import quoted_lines, resolve_free_text, resolve_metric_expression, resolve_named_metric
+from alibi.detect.stats import SHORT_METHOD, Baseline, MetricIndex, SeriesKey, is_anomalous
 from alibi.evidence import EvidenceStore
 from alibi.investigate.lineage import Lineage, norm
 from alibi.timeutil import iso, template
@@ -44,6 +44,8 @@ def detect(bundle: Bundle, index: MetricIndex, graph: Lineage, store: EvidenceSt
         sig = bundle.signal = resolve_free_text(sig, bundle, index, graph, store)
     elif sig.kind in ("other", "error_alert") and sig.metric is None:
         sig = bundle.signal = resolve_named_metric(sig, index, store)
+    if sig.kind == "metric" and sig.metric and not index.find(sig.metric, sig.component, sig.segment):
+        sig = bundle.signal = resolve_metric_expression(sig, index, store)
     node = _signal_node(sig, graph, bundle)
     if sig.kind == "metric" and not index.find(sig.metric, sig.component, sig.segment):
         job = _job_named_by(sig, bundle)
@@ -192,6 +194,9 @@ def _metric(
             bl_info,
             deviation,
         )
+    if hour_bl.method == SHORT_METHOD:  # enough to see a break, too little to call a value normal
+        reason = f"fewer than {cfg.min_samples} comparable historical points for {key.label()}, and no clear break in the few there are"
+        return Detection("insufficient_data", reason, evidence, symptom=_symptom(sig), series=key)
     return Detection(
         "false_alarm",
         f"value {value:.4g} is within normal variation of {hour_bl.method} (median {hour_bl.median:.4g}, z={z_hour:.1f}, "

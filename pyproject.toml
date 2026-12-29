@@ -12,6 +12,7 @@ dependencies = [
   "click==8.1.8",  # typer 0.15 breaks with click 8.2+ (--help crashes)
   "jinja2==3.1.5",
   "pyyaml==6.0.2",
+  "tzdata==2026.6",  # slim Linux systems lack part of the time zone database
 ]
 
 [project.optional-dependencies]

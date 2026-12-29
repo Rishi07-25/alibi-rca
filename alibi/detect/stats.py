@@ -63,6 +63,8 @@ def _robust(values: list[float]) -> tuple[float, float]:
 
 
 ONSET_SHARE = 0.1
+SHORT_SERIES = 24  # points
+SHORT_METHOD = "first half of a short series"
 SPARSE = timedelta(hours=5)
 EXPORT_LAG = timedelta(hours=6)
 
@@ -132,7 +134,7 @@ class MetricIndex:
             hist = [p for p in hist if p.ts.weekday() == ts.weekday()]
         need = self.cfg.min_weekday_samples if weekday else self.cfg.min_samples
         if len(hist) < need:
-            return None
+            return None if weekday else self._start_of_short_series(key, ts)
         med, mad = _robust([p.value for p in hist])
         scale = _scale(med, mad)
         if weekday:
@@ -141,6 +143,22 @@ class MetricIndex:
                 scale = max(scale, 0.5 * hour_bl.scale)
         method = "same weekday and hour" if weekday else "same hour of day"
         return Baseline(method, len(hist), med, scale, tuple(p.evidence_id for p in hist[-3:]))
+
+    def _start_of_short_series(self, key: SeriesKey, ts: datetime) -> Baseline | None:
+        """An export of a few hours has no earlier day to compare with. Its first half then shows what was usual.
+
+        The whole range of that half counts as usual, because nobody can tell a daily rhythm from a fault in so few hours.
+        """
+        points = self._series.get(key, [])
+        if len(points) < SHORT_SERIES or points[-1].ts - points[0].ts > timedelta(days=self.cfg.min_samples):
+            return None
+        start = points[: len(points) // 2]
+        if ts < start[-1].ts:
+            return None
+        values = [p.value for p in start]
+        med, mad = _robust(values)
+        scale = max(_scale(med, mad), (max(values) - min(values)) / 3)
+        return Baseline(SHORT_METHOD, len(start), med, scale, tuple(p.evidence_id for p in start[-3:]))
 
     def _nearest_slot(self, key: SeriesKey, ts: datetime) -> list[MetricPoint]:
         """For series that are not hourly-aligned, use every point within 30 minutes of the same time of day."""

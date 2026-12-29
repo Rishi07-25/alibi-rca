@@ -109,6 +109,32 @@ def resolve_named_metric(sig: Signal, index: MetricIndex, store: EvidenceStore) 
     )
 
 
+_IDENTIFIER = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+")
+
+
+def resolve_metric_expression(sig: Signal, index: MetricIndex, store: EvidenceStore) -> Signal:
+    """Monitors name a figure as SUM(net_total) or avg(last_5m):app.queue_size{env:x}. Find the series that is meant.
+
+    Only a name in the expression counts, whole or as the end of the longer one, never just a number that fits.
+    """
+    if sig.observed_at is None or not sig.metric:
+        return sig
+    spoken = {norm(w) for w in _IDENTIFIER.findall(sig.metric)}
+    names = {k: norm(k.metric) for k in index.series_keys()}
+    keys = [k for k, name in names.items() if name in spoken]
+    keys = keys or [k for k, name in names.items() if any(name.endswith(f"_{w}") or w.endswith(f"_{name}") for w in spoken)]
+    if sig.segment:
+        keys = [k for k in keys if not k.segment or norm(k.segment) == norm(sig.segment)]
+    if not keys:
+        return sig
+    key = max(keys, key=lambda k: (_abnormality(index, k, sig.observed_at, sig.direction), k.label()))
+    point = index.latest(key, sig.observed_at)
+    if point is None:
+        return sig
+    _record(store, sig, f"{sig.metric} read as {key.label()}, whose value at {iso(point.ts)} is {point.value:.4g}")
+    return replace(sig, metric=key.metric, component=key.component or sig.component, segment=key.segment, value=point.value)
+
+
 def _by_rare_word(text: str, index: MetricIndex, at: datetime, direction: str | None) -> list[SeriesKey]:
     """Series that share an unusual word with the alert, such as a mount point or a queue, and are clearly off."""
     spoken = {w for w in _words(text) if len(w) >= 5}

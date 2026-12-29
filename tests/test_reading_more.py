@@ -146,3 +146,62 @@ def test_message_resolves_a_clearly_abnormal_figure() -> None:
 
 def test_message_does_not_invent_an_abnormal_figure() -> None:
     assert _resolve_message(100.0).kind == "error_alert"
+
+
+def test_zone_letters_that_the_database_only_has_as_numbers() -> None:
+    from datetime import timedelta
+
+    from alibi.clock import zone_named
+
+    hours = {"ART": -3, "BRT": -3, "SGT": 8, "GST": 4, "NZDT": 13, "ACST": 9.5}
+    for name, offset in hours.items():
+        zone = zone_named(name)
+        assert zone is not None and zone.utcoffset(None) == timedelta(hours=offset), name
+    assert zone_named("ERR") is None and zone_named("API") is None
+
+
+def _short_series(values: list[float]) -> tuple:
+    from datetime import UTC, datetime, timedelta
+
+    from alibi.bundle.records import MetricPoint
+    from alibi.config import load_config
+    from alibi.detect.stats import MetricIndex, SeriesKey
+
+    t0 = datetime(2026, 5, 4, 6, tzinfo=UTC)
+    points = [
+        MetricPoint(f"m#{i}", t0 + timedelta(minutes=5 * i), "app_queue_size", v, "app", None) for i, v in enumerate(values)
+    ]
+    index = MetricIndex(points, load_config().detect)
+    return index, SeriesKey("app_queue_size", "app", None), points[-1].ts
+
+
+def test_a_dense_export_of_a_few_hours_can_show_a_break_but_never_a_false_alarm() -> None:
+    from alibi.bundle.records import Bundle, Signal
+    from alibi.config import load_config
+    from alibi.detect.detector import detect
+    from alibi.evidence import EvidenceStore
+    from alibi.investigate.lineage import Lineage
+
+    index, key, end = _short_series([10 + i % 3 for i in range(30)] + [90, 95, 99])
+    base = index.baseline(key, end)
+    assert base is not None and base.median == 11 and base.z(99) > 20
+    assert abs(base.z(12.5)) < 3
+    calm, key, end = _short_series([10 + i % 3 for i in range(33)])
+    sig = Signal("a#r0", "metric", end, None, component="app", metric="app_queue_size", value=12)
+    bundle = Bundle("x", signal=sig, metrics=calm.series(key))
+    assert detect(bundle, calm, Lineage(), EvidenceStore(), load_config().detect).verdict == "insufficient_data"
+    few, key, end = _short_series([10, 11, 12, 90])
+    assert few.baseline(key, end) is None
+
+
+def test_a_monitor_expression_finds_its_series_and_a_foreign_one_does_not() -> None:
+    from alibi.bundle.records import Signal
+    from alibi.detect.freetext import resolve_metric_expression
+    from alibi.evidence import EvidenceStore
+
+    index, key, end = _short_series([10 + i % 3 for i in range(30)] + [90, 95, 99])
+    sig = Signal("a#r0", "metric", end, None, metric="avg(last_15m):shop.queue_size{env:prod}")
+    assert key.metric == "app_queue_size"
+    assert resolve_metric_expression(sig, index, EvidenceStore()).metric == "app_queue_size"
+    other = Signal("a#r0", "metric", end, None, metric="SUM(net_total)")
+    assert resolve_metric_expression(other, index, EvidenceStore()).metric == "SUM(net_total)"

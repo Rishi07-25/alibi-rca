@@ -7,6 +7,7 @@ The playbook says which kinds of fix suit a failure class and in what order; cod
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
@@ -119,20 +120,26 @@ def gather(run: Run, s: Suspect) -> Facts:
 
 
 def same_change(diff: str, artifact: Artifact) -> bool:
-    """Do the recorded diff and the replay material describe the same edit? Only a diff of that very file can tell."""
+    """Do the recorded diff and the replay material describe the same edit? Only a diff of that very file can tell.
+
+    The replay copy may be written a little differently, so the words that went and came are compared, not whole lines.
+    """
     name = artifact.target.rsplit("/", 1)[-1]
     if artifact.kind != "sql" or name not in {f.rsplit("/", 1)[-1] for f in changed_files(diff)}:
         return True
-    before, after = (" ".join(text.split()) for text in (artifact.before, artifact.after))
-    inside = False
+    gone, came, inside = [], [], False
     for line in diff.splitlines():
         if line.startswith(("--- ", "+++ ", "diff --git ")):
             inside = line.split("\t")[0].rstrip().endswith(f"/{name}")
-            continue
-        text = " ".join(line[1:].split())
-        if inside and text and line[0] in "+-" and text not in (after if line[0] == "+" else before):
-            return False
-    return True
+        elif inside and line[:1] in ("+", "-"):
+            (came if line[0] == "+" else gone).append(line[1:])
+    recorded, replayed = _edit("\n".join(gone), "\n".join(came)), _edit(artifact.before, artifact.after)
+    return recorded == replayed or bool(recorded[0] & replayed[0] or recorded[1] & replayed[1])
+
+
+def _edit(before: str, after: str) -> tuple[Counter, Counter]:
+    old, new = (Counter(re.findall(r"\w+|[^\w\s]", text)) for text in (before, after))
+    return old - new, new - old
 
 
 def owner_of(run: Run, component: str | None) -> str | None:
