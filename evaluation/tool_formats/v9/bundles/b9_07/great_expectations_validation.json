@@ -1,0 +1,24 @@
+{
+  "suite_name": "pos_daily_suite",
+  "run_time": "2026-01-15T10:22:00Z",
+  "success": false,
+  "results": [
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "promo_code"
+      },
+      "success": false,
+      "observed_value": "east_region_nulls=1.4%"
+    },
+    {
+      "expectation_type": "expect_table_row_count_to_be_between",
+      "kwargs": {
+        "min_value": 120000,
+        "max_value": 240000
+      },
+      "success": true,
+      "observed_value": 129410
+    }
+  ]
+}

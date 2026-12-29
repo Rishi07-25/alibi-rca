@@ -1,0 +1,8 @@
+2026-02-04T05:00:18Z INFO  ceph-rgw-02 rolling patch INFRA-2201 restart started (brief 503 SlowDown)
+2026-02-04T05:01:03Z INFO  ceph-rgw-02 rolling patch INFRA-2201 complete; health=OK
+2026-02-04T05:08:22Z INFO  etl-worker:v2.14.0 PutObject s3://assay-raw/plate_8812.parquet endpoint=s3.zurich-lab.internal status=200
+2026-02-04T05:12:41Z INFO  kube-rollout deployment=etl-worker image=ghcr.io/linden-bio/etl-worker:v2.15.0 complete
+2026-02-04T05:14:09Z ERROR etl-worker:v2.15.0 PutObject s3://assay-raw/plate_8815.parquet endpoint=s3.zurich-lab.internal status=400 code=NotImplemented msg="Header x-amz-checksum-crc32 unsupported"
+2026-02-04T05:18:55Z INFO  legacy-worker:v2.14.0 PutObject s3://assay-raw/archive_219.parquet endpoint=s3.zurich-lab.internal status=200
+2026-02-04T06:02:11Z ERROR etl-worker:v2.15.0 PutObject s3://assay-raw/plate_8820.parquet endpoint=s3.zurich-lab.internal status=400 code=NotImplemented msg="Header x-amz-checksum-crc32 unsupported"
+2026-02-04T06:04:01Z INFO  etl-worker:v2.15.0 GetObject s3://assay-raw/ref_panel.parquet endpoint=s3.zurich-lab.internal status=200

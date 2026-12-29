@@ -1,0 +1,4 @@
+Key,Summary,Status,Created
+INFRA-2201,Rolling OS patch on ceph-rgw-02,Done,04.02.2026
+BIO-411,PR #312 renovate weekly dependency updates (6f02a8b),Done,04.02.2026
+BIO-414,Assay Parquet uploads failing with HTTP 400,Open,04.02.2026

@@ -1,0 +1,7 @@
+2026-03-31T23:45:10Z INFO  billing-api lb reload complete (502 errors cleared after 180s)
+2026-03-31T23:58:02Z INFO  lims-bridge client_cn=svc-lims-bridge-prod endpoint=/api/v2/results status=200 records=14
+2026-03-31T23:59:41Z INFO  lims-bridge client_cn=svc-lims-bridge-prod endpoint=/api/v2/results status=200 records=9
+2026-04-01T00:00:08Z WARN  lims-bridge client_cn=svc-lims-bridge-prod endpoint=/api/v2/results status=401 err=invalid_client_assertion
+2026-04-01T00:00:23Z WARN  lims-bridge client_cn=svc-lims-bridge-prod endpoint=/api/v2/results status=401 err=invalid_client_assertion
+2026-04-01T00:01:12Z ERROR lims-bridge endpoint=/api/v2/results status=401 token_verification_failed (retrying in 60s)
+2026-04-01T01:00:05Z ERROR lims-bridge endpoint=/api/v2/results status=401 token_verification_failed

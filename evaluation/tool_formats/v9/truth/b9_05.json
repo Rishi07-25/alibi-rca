@@ -1,0 +1,11 @@
+{
+  "incident": "b9_05",
+  "verdict": "incident",
+  "cause": [
+    "SEC-1182",
+    "8c2e-4f1a-90b7"
+  ],
+  "class": "permission",
+  "explanation": "CloudTrail event 8c2e-4f1a-90b7 (change ticket SEC-1182) at 2026-06-07T22:18:09Z (00:18 CEST) applied a PutBucketPolicy on hl-rotterdam-lake-prod denying s3:ListBucket and s3:GetObject on raw/customs_eu/* for role etl-warehouse-loader. Starting on the next run at 23:00:34Z, load_customs_clearance failed with 403 Forbidden on ListObjectsV2 (soft-failed to 0 rows) while s3_customs_files_landed continued arriving normally (18-28 files/hr) and load_vessel_ais succeeded.",
+  "tempting_wrong_answer": "The email suspects an EU customs SFTP outage or the loud OOMKilled error on ais_track_backfill_staging, and CloudTrail also shows SEC-1179 modifying bi-tableau-reader earlier. However, S3 metrics confirm customs files kept landing normally, ais_track_backfill_staging is an unrelated staging job, and bi-tableau-reader is not the Airflow loader role."
+}

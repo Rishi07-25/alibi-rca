@@ -1,0 +1,13 @@
+From: Renata Costa <renata.costa@pampapay.com.br>
+To: treasury-data@pampapay.com.br
+Date: Wed, 12 Nov 2025 11:05:00 -0300
+Subject: USD settlement still showing 0% matched at 09:30 BRT
+
+Hi team,
+
+Every business day since Monday 03/11/2025, our automated reconciliation shows BRL matched at ~99.7%
+and USD matched at 0.0%. Yet when treasury checks the portal later in the afternoon, the Hudson Bank
+files are sitting right there. Did Friday's fx_rounding_policy.py commit (3a7d91e) break USD matching?
+
+Thanks,
+Renata

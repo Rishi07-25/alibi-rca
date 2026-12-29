@@ -1,0 +1,12 @@
+From: noc@celtnet-wholesale.example
+To: ops@sabletelecom.ie
+Date: 16/09/2026 14:40 IST
+Subject: Advisory: Investigating intermittent 5xx reports
+
+Hi partners,
+
+Our NOC has received scattered reports of intermittent 5xx responses on wholesale provisioning
+APIs today. We have not yet isolated start time, affected endpoints, or root cause. Will update
+when diagnostics are complete.
+
+CeltNet NOC

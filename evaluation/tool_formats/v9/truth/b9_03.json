@@ -1,0 +1,11 @@
+{
+  "incident": "b9_03",
+  "verdict": "incident",
+  "cause": [
+    "CHG-4419",
+    "MAX_EVENT_BYTES"
+  ],
+  "class": "configuration",
+  "explanation": "ArgoCD sync 884 (CHG-4419, revision c91f44e) at 2026-01-22T02:55:00Z (13:55 AEDT) lowered MAX_EVENT_BYTES in values-prod.yaml from 1048576 (1 MB) to 131072 (128 KB). In sink_router.jsonl, orders under 128 KB (all D2C orders and small wholesale orders like 68,120 B) continued returning 200 OK, while larger multi-SKU wholesale orders (192,410 B and 294,110 B) immediately began returning HTTP 413 and dropping to DLQ right after 02:55Z.",
+  "tempting_wrong_answer": "The Redis primary failover at 2026-01-22T02:40:12Z (13:40 AEDT) triggered loud ConnectionResetError logs and was flagged in ops_email.eml. However, sink_router.jsonl shows Redis reconnected at 02:41:28Z and a 238,900-byte wholesale order succeeded at 02:42:05Z — fifteen minutes before the 413 drops started."
+}

@@ -1,0 +1,4 @@
+Nordvind Data Platform — Microsoft Teams (#finance-bi-alerts)
+[25.02.2026 08:42 CET] Ingrid Solberg: CFO flagged that daily GWP jumped from ~4.25M NOK to ~7.67M NOK starting 18.02.2026.
+[25.02.2026 08:45 CET] Astrid Bakken: Uh oh, I merged !206 (FX conversion table update) on 17.02.2026 at 21:10 CET and saw the ECB freshness WARN on 18.02 at 06:05 CET. Could EUR/SEK conversion have blown up?
+[25.02.2026 08:49 CET] Ingrid Solberg: Exporting metric_gwp_daily.csv, Snowflake query history, dbt run_results, Soda checks, and recent MRs into the incident bundle so we can verify.

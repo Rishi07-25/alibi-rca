@@ -1,0 +1,7 @@
+2026-09-16T11:10:04Z WARN  redis-session evictions_total=420 (transient cache burst; cleared 11:12Z)
+2026-09-16T12:52:10Z INFO  kube-rollout activation-gateway-ie sha=4b8d19e CHG-6210 rolling update across all 6 pods (no canary)
+2026-09-16T12:58:02Z INFO  kube-rollout activation-gateway-ie complete (6/6 pods on 4b8d19e)
+2026-09-16T13:01:44Z ERROR activation-gateway-ie endpoint=/v2/provision upstream_error status=500 body=[redacted]
+2026-09-16T13:02:19Z ERROR activation-gateway-ie endpoint=/v2/provision upstream_error status=504 body=[redacted]
+2026-09-16T13:05:11Z INFO  retail-sync started serving SIM_BATCH_771 (vendor=NovaSim, 10000 eSIMs)
+2026-09-16T13:11:08Z ERROR activation-gateway-ie endpoint=/v2/provision upstream_error status=500 body=[redacted]

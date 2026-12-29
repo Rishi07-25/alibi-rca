@@ -1,0 +1,22 @@
+{
+  "issues": [
+    {
+      "id": "PAY-318",
+      "title": "USD wire settlement match rate 0% since 03/11/2025",
+      "state": "In Progress",
+      "assignee": "Camila Ferreira"
+    },
+    {
+      "id": "PAY-314",
+      "title": "Investigate Decimal ROUND_HALF_UP deprecation warning",
+      "state": "Backlog",
+      "assignee": "Camila Ferreira"
+    },
+    {
+      "id": "PAY-310",
+      "title": "Confirm Finados holiday calendar handling (Sun 02/11/2025)",
+      "state": "Done",
+      "assignee": "Mateus Silva"
+    }
+  ]
+}

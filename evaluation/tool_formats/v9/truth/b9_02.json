@@ -1,0 +1,11 @@
+{
+  "incident": "b9_02",
+  "verdict": "incident",
+  "cause": [
+    "5c9e0b3",
+    "!207"
+  ],
+  "class": "sql",
+  "explanation": "MR !207 (commit 5c9e0b3, merged 2026-02-17T16:40:00+01:00) modified fct_policy_premiums.sql and dropped the `AND b.is_current = TRUE` predicate from the LEFT JOIN to SCD2 table dim_broker_tiers. Starting on the very next daily run (2026-02-18), fct_row_count jumped ~1.8x (broker rows ~2.55x) while stg_policies stayed flat (1841 on 2026-02-18), Soda flagged 1424 duplicate policy_id values, and direct_gwp_nok remained unchanged.",
+  "tempting_wrong_answer": "MR !206 (FX conversion update, merged later the evening of 2026-02-17 at 21:10 CET) and the loud dbt freshness warning on ecb_fx_rates at 06:05 CET on 2026-02-18 look suspicious. However, eur_direct_gwp_nok stayed completely flat, the ECB check passed on retry at 06:20 CET, and FX rates cannot create duplicate policy_id rows solely on broker policies."
+}

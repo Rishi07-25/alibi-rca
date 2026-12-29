@@ -1,0 +1,4 @@
+#zurich-bio-pipeline (CET = UTC+1)
+[04.02.2026 07:15] Marc Keller: Every single upload from etl-worker to s3.zurich-lab.internal has been failing with HTTP 400 since ~06:15 CET.
+[04.02.2026 07:17] Elena Frei: Infra patched ceph-rgw-02 (INFRA-2201) at 06:00 CET and we saw 503 SlowDown alerts! Did they break the gateway?
+[04.02.2026 07:20] Marc Keller: Wait — reads (GetObject) are still 200 OK, and legacy-worker is still uploading fine! Checking image deploy logs and worker_etl.log.

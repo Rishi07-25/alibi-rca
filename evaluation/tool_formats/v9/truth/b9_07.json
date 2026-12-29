@@ -1,0 +1,11 @@
+{
+  "incident": "b9_07",
+  "verdict": "incident",
+  "cause": [
+    "PB-MAINT-882",
+    "west_store_batch_part2.csv.gz"
+  ],
+  "class": "late or partial upstream data",
+  "explanation": "Vendor notice PB-MAINT-882 shifted PointBeam's western secondary batch (west_store_batch_part2.csv.gz, carrying 30 of the 48 west stores) from ~02:30 EST to 09:38 EST on 2026-01-14 and 10:12 EST on 2026-01-15. Because dag_pos_ingest runs at 05:00 EST (10:00Z), it picked up only west_store_batch_part1.csv.gz (18 stores) and marked the run successful, dropping west_stores_reporting from 48 to 18 and total sales accordingly.",
+  "tempting_wrong_answer": "Commit c4f82e1 edited stg_pos_west.sql on the evening of 2026-01-13 (right before the drop), and Great Expectations failed on promo_code nulls while currency_fx_dag logged a retry warning. However, c4f82e1 only changed a SQL comment, promo_code nulls are in East stores, and the sftp_arrival_log proves part2 arrived 4.5-5 hours after the Airflow DAG had already completed."
+}

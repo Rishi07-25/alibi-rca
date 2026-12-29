@@ -1,0 +1,18 @@
+2026-05-12T08:55:11.012Z INFO  dispatch-scorer pod=ds-7b8c9f parcel=KP908112 status=DELIVERED proof_id=pf-1182 closed=true
+2026-05-12T08:55:14.442Z INFO  dispatch-scorer pod=ds-7b8c9f parcel=KP908115 status=LEFT_SAFE_PLACE proof_id=pf-1183 closed=true
+2026-05-12T08:55:19.104Z INFO  dispatch-scorer pod=ds-7b8c9f parcel=KP908119 status=COLLECTED proof_id=pf-1184 closed=true
+2026-05-12T09:15:02.008Z INFO  kube-rollout deployment=dispatch-scorer-prod rev=418 image=ghcr.io/kestrel/dispatch-scorer:d82f1a4
+2026-05-12T09:15:48.921Z INFO  dispatch-scorer pod=ds-9f1a2e parcel=KP908401 status=DELIVERED proof_id=pf-1210 closed=true
+2026-05-12T09:15:52.317Z INFO  dispatch-scorer pod=ds-9f1a2e parcel=KP908404 status=LEFT_SAFE_PLACE proof_id=pf-1211 closed=false
+2026-05-12T09:16:01.005Z INFO  dispatch-scorer pod=ds-9f1a2e parcel=KP908408 status=COLLECTED proof_id=pf-1212 closed=true
+2026-05-12T09:16:09.772Z INFO  dispatch-scorer pod=ds-9f1a2e parcel=KP908412 status=LEFT_SAFE_PLACE proof_id=pf-1213 closed=false
+2026-05-12T10:41:03.229Z WARN  carrier-webhook-gateway component=thames_maps route=BRS-14 http_status=429 attempt=1 backoff_ms=400
+2026-05-12T10:41:03.658Z INFO  carrier-webhook-gateway component=thames_maps route=BRS-14 http_status=200 attempt=2 latency_ms=1180
+2026-05-12T10:42:18.902Z ERROR carrier-webhook-gateway component=thames_maps msg="Rate limit burst from thames-maps-api (212 req/min vs quota 180)"
+2026-05-12T10:45:10.004Z INFO  kube-rollout deployment=carrier-webhook-gateway rev=192 image=ghcr.io/kestrel/webhook-gw:a11d04e
+2026-05-12T10:52:44.611Z WARN  carrier-webhook-gateway component=thames_maps route=MAN-08 http_status=429 attempt=1 backoff_ms=400
+2026-05-12T10:52:45.109Z INFO  carrier-webhook-gateway component=thames_maps route=MAN-08 http_status=200 attempt=2 latency_ms=940
+2026-05-12T11:30:12.400Z INFO  dispatch-scorer pod=ds-9f1a2e parcel=KP910088 status=LEFT_SAFE_PLACE proof_id=pf-1904 closed=false
+2026-05-12T11:30:14.112Z WARN  sla-evaluator parcel=KP910088 hub=BRS age_min=121 status=LEFT_SAFE_PLACE result=SLA_BREACH
+2026-05-12T11:31:05.887Z INFO  dispatch-scorer pod=ds-9f1a2e parcel=KP910091 status=DELIVERED proof_id=pf-1905 closed=true
+2026-05-12T12:04:01.202Z WARN  sla-evaluator summary="window=2026-05-12T11:00Z/12:00Z sla_miss_rate=11.66% (open_left_safe=141, open_delivered=21, open_collected=1)"

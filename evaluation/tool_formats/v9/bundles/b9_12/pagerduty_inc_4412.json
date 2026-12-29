@@ -1,0 +1,14 @@
+{
+  "incident": {
+    "incident_number": 4412,
+    "title": "[PROD] SIM activation success rate < 85%",
+    "status": "triggered",
+    "created_at": "2026-09-16T13:20:00Z",
+    "service": {
+      "summary": "activation-gateway-ie"
+    },
+    "body": {
+      "details": "Aggregated activation success dropped from ~98.4% to ~79.1% starting 13:00Z (14:00 IST)."
+    }
+  }
+}

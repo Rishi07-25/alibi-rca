@@ -1,0 +1,5 @@
+2025-11-19 06:55:12 UTC [4412] LOG:  checkpoint complete: wrote 1842 buffers (11.2%); sync=0.812 s
+2025-11-19 07:01:04 UTC [4412] LOG:  checkpoint complete: wrote 1901 buffers (11.6%); sync=14.922 s
+2025-11-19 07:04:19 UTC [8821] ERROR:  canceling statement due to statement timeout (INSERT INTO meter_readings)
+2025-11-19 07:06:42 UTC [8834] LOG:  duration: 14812.411 ms  execute s_insert_batch: INSERT INTO meter_readings VALUES (...)
+2025-11-19 07:11:09 UTC [8850] ERROR:  canceling statement due to statement timeout (INSERT INTO meter_readings)

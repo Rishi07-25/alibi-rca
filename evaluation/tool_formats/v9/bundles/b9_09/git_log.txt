@@ -1,0 +1,17 @@
+commit 1f9c02b8a44d7e11c330b8920a1144ef6c02d9a1
+Author: Mateus Silva <m.silva@pampapay.com.br>
+Date:   Thu Oct 30 14:15:00 2025 -0300
+
+    Add retry jitter to BRL Pix webhook helper
+
+commit 3a7d91e5b2c048f79a12d3e4f501b8c9d2e7a411
+Author: Camila Ferreira <c.ferreira@pampapay.com.br>
+Date:   Fri Oct 31 18:02:11 2025 -0300
+
+    Update fx_rounding_policy.py (logs WARN: deprecated Decimal ROUND_HALF_UP alias)
+
+commit 7d0e11c33f90b2a58c17d44e92f0b1a6c3d5e802
+Author: Lucas Oliveira <l.oliveira@pampapay.com.br>
+Date:   Mon Nov 3 09:40:00 2025 -0300
+
+    Add dashboard label for Finados (All Souls' Day) calendar note

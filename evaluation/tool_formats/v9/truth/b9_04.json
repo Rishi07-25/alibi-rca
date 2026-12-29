@@ -1,0 +1,11 @@
+{
+  "incident": "b9_04",
+  "verdict": "incident",
+  "cause": [
+    "1094",
+    "PRE_COOLING"
+  ],
+  "class": "schema change",
+  "explanation": "Schema version 12 (schema_id 1094) of telemetry.reefer.v1-value was registered at 2026-03-10T14:58:04Z (08:58 CST) adding the enum value PRE_COOLING to CompressorState. Starting at 15:00Z, bq-loader-v2 rejected ~30% of Kafka messages with IllegalArgumentException: Unknown enum value 'PRE_COOLING' and routed them to dlq.reefer.v1 while total produced messages stayed steady around 12,000/hr.",
+  "tempting_wrong_answer": "Sofia Mendoza's loud Slack announcement about a 'BREAKING' deploy of logistics.manifest.v2-value v5 (schema_id 1099) at 15:00 CST (21:00Z) and the DEADLINE_EXCEEDED error on weekly_farm_summary (20:44Z) look alarming, but both occurred nearly 6 hours AFTER reefer_readings_raw dropped at 15:00Z (09:00 CST) and target completely unrelated tables."
+}

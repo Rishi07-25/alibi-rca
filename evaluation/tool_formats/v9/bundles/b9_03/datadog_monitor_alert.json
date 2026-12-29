@@ -1,0 +1,15 @@
+{
+  "alert_id": 88412031,
+  "title": "[Triggered] Wholesale order warehouse ingest drop > 40%",
+  "monitor_name": "wholesale-orders-ingest-ratio",
+  "priority": "P2",
+  "alert_transition": "Triggered",
+  "last_triggered_at": "2026-01-22T04:10:00Z",
+  "tags": [
+    "env:prod",
+    "region:ap-southeast-2",
+    "team:data-platform",
+    "service:order-sink-router"
+  ],
+  "message": "Wholesale order ingest ratio dropped to 16.7% (baseline 100.0%). D2C order ingestion appears normal (~248/hr)."
+}

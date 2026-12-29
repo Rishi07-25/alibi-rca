@@ -1,0 +1,5 @@
+Key,Summary,Status,Owner,Created
+NET-402,Update SG ingress descriptions for Rotterdam VPC,Done,NetOps,07-06-2026
+SEC-1179,Refresh Tableau BI reader IAM policy,Done,Daan Vermeer,07-06-2026
+SEC-1182,Restrict EU customs prefix access pending PII audit,Done,Daan Vermeer,07-06-2026
+DATA-910,AIS backfill staging OOM investigation,Open,Lotte Bakker,08-06-2026

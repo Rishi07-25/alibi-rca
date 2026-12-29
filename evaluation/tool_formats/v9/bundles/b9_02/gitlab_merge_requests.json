@@ -1,0 +1,46 @@
+{
+  "project": "nordvind/actuarial-dbt",
+  "exported_at": "2026-02-25T10:15:00+01:00",
+  "merge_requests": [
+    {
+      "iid": "!204",
+      "sha": "1a3f88c",
+      "title": "Add Oslo postal zone macro docs",
+      "author": "Ingrid Solberg",
+      "merged_at": "2026-02-16T11:20:00+01:00",
+      "files": [
+        "models/marts/schema.yml"
+      ]
+    },
+    {
+      "iid": "!205",
+      "sha": "8d2b41a",
+      "title": "Trim whitespace on vehicle registration plate in stg_auto",
+      "author": "Mikkel Haugen",
+      "merged_at": "2026-02-16T15:05:00+01:00",
+      "files": [
+        "models/staging/stg_auto.sql"
+      ]
+    },
+    {
+      "iid": "!206",
+      "sha": "3e7c90d",
+      "title": "Update FX conversion table lookup for EUR/SEK policies",
+      "author": "Astrid Bakken",
+      "merged_at": "2026-02-17T21:10:00+01:00",
+      "files": [
+        "models/staging/stg_fx_rates.sql"
+      ]
+    },
+    {
+      "iid": "!207",
+      "sha": "5c9e0b3",
+      "title": "Add broker commission tier lookup to policy fact",
+      "author": "Mikkel Haugen",
+      "merged_at": "2026-02-17T16:40:00+01:00",
+      "files": [
+        "models/marts/fct_policy_premiums.sql"
+      ]
+    }
+  ]
+}

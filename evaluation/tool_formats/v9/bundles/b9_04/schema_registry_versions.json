@@ -1,0 +1,115 @@
+{
+  "registry_url": "https://sr.caminosverdes.mx",
+  "exported_at": "2026-03-10T23:10:00Z",
+  "subjects": {
+    "telemetry.reefer.v1-value": [
+      {
+        "version": 11,
+        "id": 1072,
+        "compatibility": "BACKWARD",
+        "registered_at": "2026-02-02T17:12:00Z",
+        "schema": {
+          "type": "record",
+          "name": "ReeferReading",
+          "fields": [
+            {
+              "name": "unit_id",
+              "type": "string"
+            },
+            {
+              "name": "temp_c",
+              "type": "double"
+            },
+            {
+              "name": "compressor_state",
+              "type": {
+                "type": "enum",
+                "name": "CompressorState",
+                "symbols": [
+                  "COOLING",
+                  "IDLE",
+                  "DEFROST"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "version": 12,
+        "id": 1094,
+        "compatibility": "BACKWARD",
+        "registered_at": "2026-03-10T14:58:04Z",
+        "schema": {
+          "type": "record",
+          "name": "ReeferReading",
+          "fields": [
+            {
+              "name": "unit_id",
+              "type": "string"
+            },
+            {
+              "name": "temp_c",
+              "type": "double"
+            },
+            {
+              "name": "compressor_state",
+              "type": {
+                "type": "enum",
+                "name": "CompressorState",
+                "symbols": [
+                  "COOLING",
+                  "IDLE",
+                  "DEFROST",
+                  "PRE_COOLING"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "logistics.manifest.v2-value": [
+      {
+        "version": 4,
+        "id": 1081,
+        "compatibility": "NONE",
+        "registered_at": "2026-01-19T19:00:00Z",
+        "schema": {
+          "type": "record",
+          "name": "Manifest",
+          "fields": [
+            {
+              "name": "manifest_id",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      {
+        "version": 5,
+        "id": 1099,
+        "compatibility": "NONE",
+        "registered_at": "2026-03-10T21:00:02Z",
+        "schema": {
+          "type": "record",
+          "name": "Manifest",
+          "fields": [
+            {
+              "name": "manifest_id",
+              "type": "string"
+            },
+            {
+              "name": "broker_ref",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

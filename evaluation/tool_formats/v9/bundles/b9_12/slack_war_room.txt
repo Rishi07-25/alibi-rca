@@ -1,0 +1,5 @@
+#inc-4412-sim-activation (IST = UTC+1)
+[16/09/2026 14:25] Aoife Byrne: Success rate dropped right at 14:00 IST (13:00Z). Did that redis eviction spike at 12:10 IST cause it?
+[16/09/2026 14:28] Ciaran Doyle: No, evictions cleared at 12:12 IST nearly two hours before the drop.
+[16/09/2026 14:32] Aoife Byrne: Can someone paste the diff for CHG-6210 / 4b8d19e? I'm getting 403 on private-telecom-core. It rolled to all 6 pods at 13:52-13:58 IST.
+[16/09/2026 14:35] Ciaran Doyle: Waiting on access too. Also asked CeltNet NOC for endpoint timestamps, and our Grafana CSV export didn't include the sim_vendor tag so I can't check SIM_BATCH_771 yet.

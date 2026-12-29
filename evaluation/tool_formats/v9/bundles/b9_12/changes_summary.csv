@@ -1,0 +1,4 @@
+ChangeID,Time_UTC,System,Summary,Diff_Status
+CHG-6204,2026-09-16T10:30:00Z,sms-marketing,Update welcome SMS copy,available
+CHG-6207,2026-09-16T11:45:00Z,grafana-ops,Add Dublin region tag,available
+CHG-6210,2026-09-16T12:52:00Z,activation-gateway-ie,Commit 4b8d19e: bump pool size & refactor /v2/provision OAuth header builder,unavailable (private-telecom-core repo access pending)
