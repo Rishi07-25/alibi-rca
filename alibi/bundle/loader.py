@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import shlex
 from datetime import UTC, datetime, timedelta
 from pathlib import PurePosixPath
 from typing import Any
@@ -303,6 +304,11 @@ def _ingest(
         for rec, first, last in applied:
             _change(bundle, relpath, gw.store.line_id(relpath, first, last), rec | {"applied_at": when})
         return "changes", f"Terraform output ({len(applied)} resources)"
+    logfmt = _logfmt(text)
+    if logfmt:
+        for rec, line in logfmt:
+            _log_record(bundle, relpath, gw.store.line_id(relpath, line, line), rec)
+        return "logs", f"key-value log ({len(logfmt)} lines)"
     if _is_log(text):
         n = _parse_text_log(bundle, relpath, text)
         return "logs", f"text log ({n} timestamped lines)"
@@ -429,7 +435,10 @@ def _wide_table(
             if value is None:
                 continue
             bundle.metrics.append(MetricPoint(eid, ts, column, value, component, segment))
-            if split:
+            # Percentages and ratios cannot be added across groups without their denominators.
+            if split and not re.search(
+                r"(?i)%|\b(?:pct|percent(?:age)?|ratio|rate)\b|(?:^|_)(?:pct|percent|ratio|rate)(?:_|$)", column
+            ):
                 before, where = totals.get((column, ts), (0.0, []))
                 totals[(column, ts)] = (before + value, [*where, line or 0])
     for (column, ts), (value, where) in totals.items():
@@ -516,6 +525,31 @@ def _is_log(text: str) -> bool:
         return False
     stamped = sum(1 for ln in lines if _leading_time(ln.strip()) is not None)
     return stamped / len(lines) >= 0.3
+
+
+def _logfmt(text: str) -> list[tuple[Record, int]]:
+    """Read key-value log lines only when they explicitly contain a time, level and message."""
+    lines = [(i, line) for i, line in enumerate(text.splitlines(), 1) if line.strip()]
+    found: list[tuple[Record, int]] = []
+    for i, line in lines:
+        try:
+            fields = shlex.split(line)
+        except ValueError:
+            continue
+        if any("=" not in field for field in fields):
+            continue
+        rec = dict(field.split("=", 1) for field in fields)
+        if (
+            get(rec, *TS_KEYS) is not None
+            and parse_ts(get(rec, *TS_KEYS))[0] is not None
+            and str(get(rec, "level", "severity", "lvl") or "").upper() in _LEVEL_NAMES
+            and get(rec, "message", "msg", "text", "event") is not None
+        ):
+            found.append((rec, i))
+    return found if lines and len(found) / len(lines) >= 0.5 else []
+
+
+_LEVEL_NAMES = frozenset(("TRACE", "DEBUG", "INFO", "NOTICE", "WARN", "WARNING", "ERROR", "ERR", "CRITICAL", "FATAL", "SEVERE"))
 
 
 def _structured_kind(hint: str | None, records: list[tuple[Record, int | None]], relpath: str, text: str) -> str:

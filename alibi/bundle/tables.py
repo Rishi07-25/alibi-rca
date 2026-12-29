@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from contextlib import suppress
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Any
 
 from alibi.bundle.parse import Record, as_float
@@ -34,6 +36,7 @@ OUTCOMES |= {"running", "queued", "skipped", "retrying", "up_for_retry", "upstre
 _SAMPLE = 400
 _ID = re.compile(r"^(?=.*\d)[A-Za-z]{0,10}[-_#]?[\w.\-]{2,40}$")
 _HEADER_ZONE = re.compile(r"^(.*?)\s*[\(\[]([A-Z]{3,5}|UTC[+-]\d{1,2}(?::?\d{2})?)[\)\]]$")
+_SHORT_DATE = re.compile(r"^\d{1,2}-[A-Za-z]{3}-\d{2}$")
 _VERSION = re.compile(r"^(?:[A-Za-z][\w\-]*[-_ ])?v?\d+\.\d+(?:\.\d+)?[\w.\-+]*$")
 _PERSON = re.compile(r"^(?:[a-z]{1,3}\.[a-z\-]{2,}|[A-Z][\w\-]+ [A-Z][\w\-]+|<[A-Z_]+_\d+>|[\w.\-]+@[\w.\-]+)$")
 _WHO = re.compile(r"(?i)(?:^|[\s_])(?:by|who|author|user|owner|reporter|actor|assignee|assigned to|av|von|por|par)$")
@@ -163,12 +166,13 @@ def zoned(records: list[tuple[Record, int | None]]) -> list[tuple[Record, int | 
         m = _HEADER_ZONE.match(str(name))
         if m and m.group(1) and zone_named(m.group(2)) is not None:
             renames[name] = (m.group(1), m.group(2))
-    if not renames:
-        return records
     out = []
     for rec, line in records:
         new: Record = {}
         for k, v in rec.items():
+            if isinstance(v, str) and _SHORT_DATE.fullmatch(v.strip()):
+                with suppress(ValueError):
+                    v = datetime.strptime(v.strip(), "%d-%b-%y").date().isoformat()
             if k in renames:
                 k, zone = renames[k]
                 v = f"{v} {zone}" if v and find_time(str(v)) else v
